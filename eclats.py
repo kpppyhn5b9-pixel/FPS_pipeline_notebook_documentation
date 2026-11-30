@@ -30,7 +30,9 @@ def init_state(config: Dict[str, Any], dt: float) -> Dict[str, Any]:
     cfg = config.get('eclats', {}) or {}
     omega = float(config.get('spiral', {}).get('omega', 0.05))
     hab = max(10, int(round(float(cfg.get('habituel_t', 40.0)) / dt)))
+    tau_c = float(config.get('attention', {}).get('attachement', {}).get('tau_c', 5.0))   # le temps que le contexte met à être reconnu
     return {
+        'ext_window': max(1, int(round(tau_c / dt))),
         'seuil': float(cfg.get('seuil', 1.3)), 'hab': hab,
         'min_steps': max(1, int(round(float(cfg.get('min_t', 1.0)) / dt))),
         'breath': max(1, int(round(1.0 / max(omega, 1e-9) / dt))),
@@ -71,8 +73,12 @@ def _track(ep: Dict[str, Any], Rc: float) -> None:
 
 
 def step(st: Dict[str, Any], act: Optional[float], rloc: Optional[np.ndarray], oabs: np.ndarray,
-         surprise: Optional[float], dedans: bool) -> Tuple[float, float]:
-    """Un pas. Renvoie (eclat_etat, eclat_origine). N'agit sur rien."""
+         surprise: Optional[float], dedans: bool, external: bool = False) -> Tuple[float, float]:
+    """Un pas. Renvoie (eclat_etat, eclat_origine). N'agit sur rien.
+    `dedans` : un rappel ou un rêve est en cours et l'entrée se tait ; `external` : l'entrée parle (contexte au-dessus du
+    seuil). L'origine est provisoire jusqu'à la première unité de temps : si le monde parle pendant celle-ci, l'éclat
+    vient du dehors, même s'il a commencé une seconde avant que le contexte franchisse le seuil (le retour d'un foyer
+    pendant un rappel, vu le 30/11 sur le banc `bref`)."""
     rising = _finite(act) and act > st['seuil'] and rloc is not None
     etat = RIEN
     if st['phase'] in (ATTENTE, AFFICHE) and rising:
@@ -84,6 +90,7 @@ def step(st: Dict[str, Any], act: Optional[float], rloc: Optional[np.ndarray], o
         if rising:
             ep['n'] += 1
             ep['oabs_acc'] = oabs.astype(float).copy() if ep['oabs_acc'] is None else ep['oabs_acc'] + oabs
+            if ep['n'] <= st['ext_window'] and external: ep['origine'] = 1   # le monde a parlé dans le temps qu'il lui faut pour être reconnu (tau_c)
             if ep['n'] == st['min_steps'] and ep['O_before'] is not None:
                 rise = ep['oabs_acc'] / ep['n'] - ep['O_before']
                 ep['carry'] = np.argsort(rise)[-N_PORTEUSES:]
