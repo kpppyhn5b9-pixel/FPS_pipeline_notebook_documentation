@@ -35,6 +35,8 @@
         "attention_rappel",
         "attention_porte",
         "attention_rappel_etat",
+        "eclat_etat",
+        "eclat_origine",
         "innovation_cjs",
         "innovation_H",
         "mean_abs_error",

@@ -67,6 +67,7 @@ C'est ici que vit ce qui fait d'un run *ce* run : ce qui a été vécu et qui n'
 | `perception_state` | `filter`, `weights` : le filtre en place ; `last_eval_t`, `last_switch_t` ; les compteurs d'entrée et de sortie du switch. | Dwell 10 u.t., évaluation toutes les 5 u.t. |
 | `resilience_state` | `lag` : calibré une fois sur la relaxation 1/e puis **figé** ; `ac_hist`, `var_hist`, `ac_recent` : les verdicts ; `last`. | Lag figé ; verdicts sur W_res, recalculés tous les `stride` = 5 pas. |
 | `adaptive_state` | `gamma_journal` : le journal des découvertes de γ et G ; `regulation_state` avec sa `regulation_memory`. | Toute la durée du run ; exporté par morceaux (`discoveries_coupled_*`). |
+| `eclat_state` (30/11, `eclats.py`) | Les 40 dernières u.t. d'activité, de cohérence locale, de |Oₙ| et de surprise ; l'éclat en cours (porteuses, habituel, plus bas, revenue) ; le verdict affiché. Ne nourrit rien. | Mémoire de travail bornée à 40 u.t. ; verdict affiché une respiration. |
 
 ## 5. Le hasard
 

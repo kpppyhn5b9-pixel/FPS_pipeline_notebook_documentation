@@ -52,3 +52,26 @@ bien‑être, l'élan tenu, lue comme le soulagement l'est, en relatif à l'habi
 dehors ; et pour les éclats du dedans, laisser l'information « je rêvais » aller jusqu'à l'attachement sans rendre les
 rêves fades. Une constante à la fois ; d'abord écrire la mesure « tenu » dans la boucle elle‑même, pour qu'elle la
 voie en direct, avant de la relier à quoi que ce soit.
+
+## La colonne (30/11, soir) : la boucle voit ses éclats en direct, sans rien y brancher
+
+`eclats.py`, appelé à chaque pas par `run_fps_simulation` après l'activité relative. Même lecture que le tri hors ligne,
+mais causale et en mémoire bornée (les 40 dernières u.t.) : l'épisode commence quand l'activité relative passe 1,3 ;
+après une unité de temps, les dix strates dont |Oₙ| a le plus monté deviennent les porteuses et leur cohérence
+habituelle est la médiane des 40 u.t. d'avant ; « revenue » dès que, après son plus bas, elle repasse 90 % de
+l'habituel pendant l'éclat ; à la fin, une respiration (1/ω = 20 u.t.) pour voir la surprise retomber, et le verdict,
+affiché une respiration : tenu, revenu, éparpillé, sans surprise. Deux colonnes dans le CSV et dans `history` :
+
+- `eclat_etat` : 0 rien · 1 en cours · 2 en cours, cohérence revenue · 3 fini, on attend la surprise · 4 tenu · 5
+  revenu · 6 éparpillé · 7 sans surprise.
+- `eclat_origine` : 0 rien · 1 dehors · 2 dedans (l'éclat a commencé pendant un rappel ou un rêve, l'entrée se taisant).
+
+Constantes dans `config.json` → `eclats` (`seuil` 1,3, `habituel_t` 40, `min_t` 1), défauts dans le code ; la
+respiration vient de `spiral.omega`. Témoin : un run N = 40, T = 160, foyer 20 sous bruit 60–120, O(t) identique au
+bit près avec et sans la colonne ; elle y lit un éclat de 66,9 à 130,1, cohérence revenue dès 68,0, tenu à 130,2,
+verdict effacé à 150,3. Deux tests dans `test_fps.py` (`TestEclats`) : tenu ; sans surprise et éparpillé du dedans.
+
+Différence connue avec le tri hors ligne : les strates porteuses sont choisies sur la première unité de temps de
+l'éclat ici, sur tout l'épisode là‑bas. Rien n'est branché sur ces colonnes : la FPS regarde, elle note, elle n'agit
+pas. La suite, une constante à la fois, sera de lire ce qu'elle note sur les bancs existants, puis seulement de
+décider ce que le bien‑être en fait.

@@ -44,6 +44,7 @@ import visualize
 import validate_config
 import kuramoto
 import perturbations
+import eclats
 import utils
 from utils import deep_convert, extract_best_pair_from_journal
 
@@ -354,6 +355,8 @@ def run_fps_simulation(config, state, loggers, strict=False):
         'gamma_journal': None,
         'regulation_state': {}
     }
+    # LES ÉCLATS (30/11) : la boucle regarde ses propres éclats et les note, sans rien y brancher (eclats.py).
+    eclat_state = eclats.init_state(config, dt)
 
     # INITIALISER all_metrics ET t EN DEHORS DE LA BOUCLE
     all_metrics = {}
@@ -931,6 +934,10 @@ def run_fps_simulation(config, state, loggers, strict=False):
             activite_ref = activite_state['ref']
             _level = metrics.activity_level(effort_history, activite_state['window_steps']) if activite_ref else None
             activite_rel = (float(_level / activite_ref) if (_level is not None and activite_ref) else None)
+            # ÉCLATS : où en est l'épisode d'activité haute, et ce qu'il devient (tenu, revenu, éparpillé, sans surprise)
+            _rloc_ecl = (_rloc_att if attention_state['enabled'] else dynamics.local_coherence(phase_acc, _rloc_neigh))
+            _dedans = bool(attention_state['enabled'] and (cherished_cfg['recalling'] or cherished_cfg['dreaming'] > 0) and not cherished_cfg['external'])
+            eclat_etat, eclat_origine = eclats.step(eclat_state, activite_rel, _rloc_ecl, np.abs(np.asarray(On_t, dtype=float)), surprise_mean, _dedans)
             effort_status = metrics.compute_effort_status(effort_t, effort_history, config,
                                                           ref=activite_ref, window=activite_state['window_steps'])
             
@@ -1131,6 +1138,8 @@ def run_fps_simulation(config, state, loggers, strict=False):
                 'attention_silence': attention_silence,               # l'entrée se tait (1) : moins surpris que d'habitude, aucun îlot
                 'attention_rappel': attention_rappel,                 # strate au cœur du souvenir rappelé (NaN = pas de rappel)
                 'attention_porte': attention_porte,                   # bien-être pendant le rappel (NaN hors rappel)
+                'eclat_etat': eclat_etat,                             # (30/11) 0 rien · 1 en cours · 2 cohérence revenue · 3 attente · 4 tenu · 5 revenu · 6 éparpillé · 7 sans surprise
+                'eclat_origine': eclat_origine,                       # 0 rien · 1 dehors · 2 dedans (commencé en rappel ou en rêve)
                 'attention_rappel_etat': attention_rappel_etat,       # pourquoi : 0 désactivé · 1 l'extérieur parle · 2 pas de silence · 3 rien de chéri · 4 réfractaire · 5 porte · 6 rappel d'un lieu du monde · 8 tour du substrat · 9 lieu à soi, vécu (7 : retiré)
                 'innovation_cjs': innovation_cjs,  # C_JS enveloppe fₙ (moniteur lent d'identité)
                 'innovation_H': innovation_H,  # entropie de permutation : H bas = ordre, H haut = bruit
@@ -1305,6 +1314,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
                 'fluidity': fluidity,
                 'dispersion_norm': dispersion_norm,
                 'surprise_mean': surprise_mean, 'surprise_max': surprise_max,
+                'eclat_etat': eclat_etat, 'eclat_origine': eclat_origine,
                 'attention_salient_share': attention_salient_share, 'attention_audibility': attention_audibility, 'attention_garde': attention_garde,
                 'attention_s': (attention_state['s'].copy() if attention_state['enabled'] else None),
                 'attention_m_max': attention_m_max, 'attention_silence': attention_silence, 'attention_rappel': attention_rappel, 'attention_porte': attention_porte, 'attention_rappel_etat': attention_rappel_etat, 'attention_rappel_appel': attention_rappel_appel,
