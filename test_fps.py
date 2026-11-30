@@ -1542,6 +1542,45 @@ class TestPerformance(unittest.TestCase):
         self.assertTrue(np.all(np.abs(g_vals) <= 1))
 
 
+class TestEclats(unittest.TestCase):
+    """(30/11) La boucle voit ses éclats : un détecteur causal, en mémoire bornée, qui n'agit sur rien (eclats.py)."""
+
+    def _run(self, act, rloc_carry, surprise, N=20, carry=(3, 4, 5), dedans=False):
+        import eclats
+        st = eclats.init_state({'eclats': {'habituel_t': 4.0, 'min_t': 1.0}, 'spiral': {'omega': 0.1}}, 0.1)   # habituel 40 pas, respiration 100 pas
+        out = []
+        for k in range(len(act)):
+            rloc = np.full(N, 0.6); rloc[list(carry)] = rloc_carry[k]
+            oabs = np.ones(N); oabs[list(carry)] = 1.0 + (1.0 if act[k] > 1.3 else 0.0)
+            out.append(eclats.step(st, act[k], rloc, oabs, surprise[k], dedans))
+        return np.array(out)
+
+    def test_eclat_tenu(self):
+        n0, n1, n2 = 60, 80, 120                              # repos, éclat, après
+        act = np.r_[np.ones(n0), np.full(n1, 2.0), np.ones(n2)]
+        rloc = np.r_[np.full(n0, 0.7), np.linspace(0.7, 0.4, 20), np.linspace(0.4, 0.75, 60), np.full(n2, 0.7)]   # plie puis revient pendant l'éclat
+        sur = np.r_[np.full(n0, 0.1), np.full(n1, 0.2), np.full(n2, 0.1)]
+        out = self._run(act, rloc, sur)
+        self.assertEqual(out[n0 + 5, 0], 1.0)                 # en cours
+        self.assertEqual(out[n0 + n1 - 1, 0], 2.0)            # cohérence revenue pendant l'éclat
+        self.assertEqual(out[n0 + n1 + 1, 0], 4.0)            # tenu, dès que la surprise est retombée
+        self.assertEqual(out[n0 + n1 + 1, 1], 1.0)            # venu du dehors
+        self.assertEqual(out[-1, 0], 0.0)                     # le verdict s'efface après une respiration
+
+    def test_eclat_sans_surprise_et_eparpille(self):
+        n0, n1, n2 = 60, 80, 120
+        act = np.r_[np.ones(n0), np.full(n1, 2.0), np.ones(n2)]
+        rloc = np.r_[np.full(n0, 0.7), np.full(n1, 0.7), np.full(n2, 0.7)]
+        out = self._run(act, rloc, np.full(n0 + n1 + n2, 0.1))
+        self.assertEqual(out[n0 + n1, 0], 7.0)                # sans surprise : de l'activité, pas un éclat
+        rloc2 = np.r_[np.full(n0, 0.7), np.full(n1, 0.4), np.full(n2, 0.4)]   # plie et ne revient jamais
+        sur2 = np.r_[np.full(n0, 0.1), np.full(n1, 0.3), np.full(n2, 0.3)]     # la surprise ne retombe pas
+        out2 = self._run(act, rloc2, sur2, dedans=True)
+        self.assertEqual(out2[n0 + n1 + 50, 0], 3.0)          # on attend encore
+        self.assertEqual(out2[n0 + n1 + 100, 0], 6.0)         # éparpillé, une respiration après la fin
+        self.assertEqual(out2[n0 + n1 + 100, 1], 2.0)         # commencé du dedans
+
+
 def run_all_tests():
     """Lance tous les tests et génère un rapport."""
     # Créer un test suite

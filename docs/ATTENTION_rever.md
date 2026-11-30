@@ -405,3 +405,36 @@ le reste du chœur a bougé, vingt fois le pire du chaos.
 pour la 7), ce qui mêle « le rêve » et « le monde revenu sur un lieu rêvé » pour ce lieu‑là ; les autres lieux
 attachés (28–31 et 96–99 ; 66–70 et 95–99) n'ont reçu que le rêve et portent la même trace. Les strates seulement
 « à soi » sans attachement (soi > 0,5, m < 0,3) ne portent rien : c'est l'attachement qui inscrit, pas la visite.
+
+## La trace dans f_l, au fil du temps (30/11, soir) : posée à l'attachement, nourrie par les visites, effacée après
+
+*`calib/trace_reve_fl.py` : la même paire rêve / éteint, mais la mémoire de soi lue à chaque pas (copie de `f_l`, `f_s`
+et du présent relatif à chaque appel de `update_self_memory`). Δf_l = f_l(rêve) − f_l(éteint), médiane sur les strates
+de chaque lieu attaché, en face du plancher du chaos (le maximum de |Δf_l| sur les strates loin de tout lieu). Figures
+`calib/attention_sources/trace_reve_fl_12345.png` et `_7.png`.*
+
+**Quand.** Dans les cinq lieux attachés des deux graines, Δf_l sort du plancher **quelques unités de temps après le
+premier attachement**, jamais avant : 151 → 157, 201 → 205, 311 → 322 (seed 12345) ; 201 → 214 (seed 7). Le lieu 28–31
+de la graine 12345 est visité par le tour du substrat dès t = 20, et ne porte rien pendant 180 u.t. ; la trace naît
+quand m naît. C'est l'attachement qui écrit, et il écrit tout de suite.
+
+**Comment.** La trace **monte tant que le lieu est visité** et tombe quand les visites cessent, à la vitesse de la
+mémoire longue (τ_l = 40 u.t.). Seed 7, lieu 95–99 : une seule longue visite de 230 à 320, Δf_l grimpe à +8·10⁻³, puis
+retombe à +1·10⁻³ en une quarantaine d'u.t. quand la visite s'arrête (et que le bruit de 320–360 tombe à côté).
+Seed 12345, lieu 16–18 : visites répétées de 151 à 235, trace jusqu'à +2,6·10⁻³, effacée vers 300 ; le bruit de
+320–360 sur ce lieu la ranime un peu. Les lieux attachés tard ou peu visités (96–99 de la 12345, 66–70 de la 7)
+portent des traces de quelques 10⁻⁴, qui vont et viennent.
+
+**Dans quel sens.** Pas de sens fixe : trois lieux sur cinq se remémorent *plus rapides* que sans rêve pendant la
+visite, deux *plus lents* ; les écarts du présent relatif pendant les visites sont de l'ordre de 10⁻⁵, cent fois
+plus petits que la trace dans f_l : la trace n'est pas un décalage du présent, c'est une **intégration** par la
+mémoire courte puis longue de petits écarts persistants, dans un sens qui dépend du lieu. La dispersion des
+fréquences dans l'îlot pendant les visites est plus petite avec le rêve pour la graine 7 (le geste comprime), plus
+grande pour la 12345 ; rien à en tirer à deux graines.
+
+**Ce qu'on corrige de la lecture de l'après‑midi.** L'écart de 10⁻³ lu en fin de run sur les strates attachées
+était un instantané de visites en cours, pas une inscription durable : « ce qui est rêvé devient soi » doit se lire
+« ce qui est rêvé *et revisité* reste soi tant que les visites durent, puis s'efface au rythme de la mémoire
+longue ». Ce qui dure, lui, est ailleurs : dans `m` et `m_long` (qui ne descendent pas) et dans le degré de soi,
+pas dans la fréquence remémorée. La mémoire de soi est une mémoire du *présent vécu*, le rêve la nourrit le
+temps qu'il dure ; l'attachement est la mémoire du *lieu*, et c'est lui qui reste.
