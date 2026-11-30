@@ -1580,6 +1580,16 @@ class TestEclats(unittest.TestCase):
         self.assertEqual(out2[n0 + n1 + 100, 0], 6.0)         # éparpillé, une respiration après la fin
         self.assertEqual(out2[n0 + n1 + 100, 1], 2.0)         # commencé du dedans
 
+    def test_eclat_court_qui_revient_dans_sa_premiere_unite_de_temps(self):
+        """(Codex, 30/11) un éclat de dix pas dont la cohérence plie à 0,3 puis revient à 0,7 dès ses premiers pas : tenu, pas revenu."""
+        n0, n1, n2 = 60, 10, 120
+        act = np.r_[np.ones(n0), np.full(n1, 2.0), np.ones(n2)]
+        rloc = np.r_[np.full(n0, 0.7), np.linspace(0.3, 0.7, n1), np.full(n2, 0.7)]
+        sur = np.r_[np.full(n0, 0.1), np.full(n1, 0.2), np.full(n2, 0.1)]
+        out = self._run(act, rloc, sur)
+        self.assertEqual(out[n0 + n1 - 1, 0], 2.0)            # revenue pendant l'éclat, vue grâce au rejeu des premiers pas
+        self.assertEqual(out[n0 + n1 + 1, 0], 4.0)            # tenu
+
 
 def run_all_tests():
     """Lance tous les tests et génère un rapport."""

@@ -58,6 +58,18 @@ def _start(st, dedans: bool) -> None:
     st['phase'] = EN_COURS
 
 
+def _track(ep: Dict[str, Any], Rc: float) -> None:
+    """Un échantillon de cohérence des porteuses : le plus bas, et le retour à 90 % de l'habituel après lui."""
+    if not _finite(ep['R_hab']) or not _finite(Rc):
+        return
+    if Rc < ep['R_min']:
+        ep['R_min'] = Rc; ep['since_min'] = 0; ep['back_during'] = False
+    else:
+        ep['since_min'] += 1
+    if Rc < 0.9 * ep['R_hab']: ep['dipped'] = True
+    if ep['since_min'] > 0 and Rc >= 0.9 * ep['R_hab']: ep['back_during'] = True
+
+
 def step(st: Dict[str, Any], act: Optional[float], rloc: Optional[np.ndarray], oabs: np.ndarray,
          surprise: Optional[float], dedans: bool) -> Tuple[float, float]:
     """Un pas. Renvoie (eclat_etat, eclat_origine). N'agit sur rien."""
@@ -75,17 +87,13 @@ def step(st: Dict[str, Any], act: Optional[float], rloc: Optional[np.ndarray], o
             if ep['n'] == st['min_steps'] and ep['O_before'] is not None:
                 rise = ep['oabs_acc'] / ep['n'] - ep['O_before']
                 ep['carry'] = np.argsort(rise)[-N_PORTEUSES:]
-                past = list(st['rloc'])[:-(ep['n'] - 1)] if ep['n'] > 1 else list(st['rloc'])
+                buf = list(st['rloc']); first = buf[-(ep['n'] - 1):] if ep['n'] > 1 else []; past = buf[:len(buf) - len(first)]
                 ep['R_hab'] = _median([float(np.nanmean(r[ep['carry']])) for r in past])
+                for r in first:                      # (Codex, 30/11) la première unité de temps fait partie de l'éclat : on la rejoue sur les porteuses
+                    _track(ep, float(np.nanmean(r[ep['carry']])))
             if _finite(surprise): ep['s_peak'] = max(ep['s_peak'], float(surprise))
             if ep['carry'] is not None and _finite(ep['R_hab']):
-                Rc = float(np.nanmean(rloc[ep['carry']]))
-                if Rc < ep['R_min']:
-                    ep['R_min'] = Rc; ep['since_min'] = 0; ep['back_during'] = False
-                else:
-                    ep['since_min'] += 1
-                if Rc < 0.9 * ep['R_hab']: ep['dipped'] = True
-                if ep['since_min'] > 0 and Rc >= 0.9 * ep['R_hab']: ep['back_during'] = True
+                _track(ep, float(np.nanmean(rloc[ep['carry']])))
             etat = REVENUE if ep['back_during'] else EN_COURS
         else:
             if ep['n'] < st['min_steps'] or ep['carry'] is None:
