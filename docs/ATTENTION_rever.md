@@ -393,6 +393,15 @@ soit, deux mille fois sa valeur ordinaire. La signature de la mémoire de soi es
 f = fₙ/⟨f⟩ relatifs au chœur), et c'est la part fréquentielle qui porte la trace du rêve, strate par strate, au
 lieu même de l'attachement. « Ce qui est rêvé devient soi » se lit là : dans `f_l`, pas dans `A_l`.
 
-**Prudences.** Une graine (la 7 est en cours au moment d'écrire) ; le bruit de 320–360 tombe sur un lieu à soi
-(16–18) dans le run rêve et sur rien dans le run éteint, ce qui mêle « le rêve » et « le monde revenu sur un lieu
-rêvé » pour ce lieu‑là ; les lieux 28–31 et 96–99, eux, n'ont reçu que le rêve, et portent la même trace.
+**Seconde graine (7), même protocole.** Même déroulé : rêve du substrat dès 20,1, rien d'écrit et identité au bit
+près jusqu'au premier attachement à t = 152,3, puis 29 strates à soi et 10 attachées (66–70, 95–99), m max 0,97,
+`m_long` 0,67 ; rêve éteint : rien. Mémoire de soi, médianes rêve / éteint, contrôle du chaos en face :
+`A_l` 1,6 % contre 1,3 % ; `f_l` toutes strates 2,5·10⁻⁵ contre 1,2·10⁻⁵ ; **`f_l` strates attachées 2,8·10⁻³**
+(max 4,9·10⁻³) contre un maximum du contrôle de 1,4·10⁻⁴ où que ce soit ; `f_l` strates ni attachées ni à soi
+2,4·10⁻⁵. Le même dessin : la fréquence remémorée ne porte la trace qu'au lieu de l'attachement, cent fois ce que
+le reste du chœur a bougé, vingt fois le pire du chaos.
+
+**Prudences.** Deux graines ; le bruit de 320–360 tombe sur la zone du premier motif à soi (16 pour la 12345, 91
+pour la 7), ce qui mêle « le rêve » et « le monde revenu sur un lieu rêvé » pour ce lieu‑là ; les autres lieux
+attachés (28–31 et 96–99 ; 66–70 et 95–99) n'ont reçu que le rêve et portent la même trace. Les strates seulement
+« à soi » sans attachement (soi > 0,5, m < 0,3) ne portent rien : c'est l'attachement qui inscrit, pas la visite.
