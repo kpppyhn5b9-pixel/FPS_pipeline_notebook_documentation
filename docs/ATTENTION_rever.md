@@ -352,3 +352,56 @@ de référence est inchangé. *(07/10 : deux corrections sur lecture de Gepetto,
 accumulé et le degré lu strate par strate ; puis `dwell` devenu un plafond pour les lieux à soi, la présence
 décidant de la durée, et temps plein pour les souvenirs du monde ; `ATTENTION_pistes.md` § 8.)* La piste qui reste, notée dans `ATTENTION_pistes.md` : les deux vitesses
 de m.
+
+## Relu avec la carte des états (30/11) : ce que le rêve écrit, et où
+
+*Après `docs/CARTE_etats_boucle.md`. Témoin `calib/temoin_reve.py` : les modes `reve` et `reve_off` de
+`run_insitu_memoire` sur la même graine (20 présent sous bruit 60–120, long silence ensuite, un bruit à 320–360 sur
+la zone du premier motif à soi), et la différence lue dans la **mémoire** en fin de run, pas dans les colonnes :
+le degré de soi (`q_soi`, `q_monde`, `soi`), l'attachement (`m`, `m_long`), la mémoire de soi (`A_l`, `f_l`,
+`A_s`, `f_s`). Puis un **contrôle du chaos** : rêve éteint plus une piqûre d'épingle de 10⁻⁹ sur une strate pendant
+un pas, à l'instant exact où les deux runs avaient divergé, pour savoir ce que vaut un écart de mémoire dû au seul
+chaos. Seed 12345, N = 100, T = 460.*
+
+**Le rêve ne touche le présent qu'au moment où il s'attache.** Le tour du substrat commence à t = 20,1 (état 8),
+mais pendant 130 u.t. il n'écrit rien : `m` reste à zéro, et les deux runs sont **identiques au bit près**
+jusqu'à t = 151,1, l'instant du premier attachement né d'un motif tenu et encore là. La saillance est pondérée par
+m ; un rêve qui n'a encore rien chéri est inaudible. À 151,1 `s` diffère, à 151,2 O(t) diffère, à 158 `m` passe
+0,3, à 161 les premières strates sont à soi.
+
+**Ce qu'il écrit, directement.** En fin de run, rêve allumé : 21 strates à soi en cinq lieux (9–13, 16–18, 28–31,
+51–54, 95–99), 11 strates attachées (m ≥ 0,3, trois lieux : 16–18, 28–31, 96–99), m max 0,87, `m_long` max 0,38.
+Rêve éteint : rien, nulle part (`q_soi` = 0, m = 0, 2670 pas « rien de chéri », aucun rappel) : le monde de ce
+scénario ne donne rien à chérir, et le rêve seul a peuplé la mémoire des moments. C'est ce qu'on avait vu le 28/09 ;
+ici c'est mesuré sur les états eux‑mêmes.
+
+**Ce qu'il écrit, par le présent : la mémoire de soi.** Écart relatif entre rêve allumé et éteint, en fin de run,
+médiane sur les strates ; en face, le contrôle du chaos (même instant de divergence, sans rêve) :
+
+| | rêve / éteint | contrôle chaos / éteint |
+|---|---|---|
+| `A_l` (amplitude remémorée, longue) | 1,7 % (max 21 %) | 1,5 % (max 19 %) |
+| `A_s` (courte) | 3,5 % | 3,1 % |
+| `f_l` (fréquence remémorée, longue), toutes strates | 6·10⁻⁷ | 2·10⁻⁶ |
+| `f_l`, **strates attachées** (m ≥ 0,3) | **1·10⁻³** (max 5·10⁻³) | max 3·10⁻⁴ n'importe où |
+| `f_l`, strates ni attachées ni à soi | 4·10⁻⁷ | |
+
+Lecture : l'amplitude remémorée bouge autant avec le rêve qu'avec une piqûre d'épingle, c'est du chaos, pas une
+inscription. La **fréquence remémorée**, elle, ne bouge pas du tout (10⁻⁷, la précision du calcul) sauf **là où le
+rêve s'est attaché**, où elle a changé de l'ordre du millième : dix fois le maximum que le chaos produit où que ce
+soit, deux mille fois sa valeur ordinaire. La signature de la mémoire de soi est fréquentielle (a = Aₙ/⟨A⟩,
+f = fₙ/⟨f⟩ relatifs au chœur), et c'est la part fréquentielle qui porte la trace du rêve, strate par strate, au
+lieu même de l'attachement. « Ce qui est rêvé devient soi » se lit là : dans `f_l`, pas dans `A_l`.
+
+**Seconde graine (7), même protocole.** Même déroulé : rêve du substrat dès 20,1, rien d'écrit et identité au bit
+près jusqu'au premier attachement à t = 152,3, puis 29 strates à soi et 10 attachées (66–70, 95–99), m max 0,97,
+`m_long` 0,67 ; rêve éteint : rien. Mémoire de soi, médianes rêve / éteint, contrôle du chaos en face :
+`A_l` 1,6 % contre 1,3 % ; `f_l` toutes strates 2,5·10⁻⁵ contre 1,2·10⁻⁵ ; **`f_l` strates attachées 2,8·10⁻³**
+(max 4,9·10⁻³) contre un maximum du contrôle de 1,4·10⁻⁴ où que ce soit ; `f_l` strates ni attachées ni à soi
+2,4·10⁻⁵. Le même dessin : la fréquence remémorée ne porte la trace qu'au lieu de l'attachement, cent fois ce que
+le reste du chœur a bougé, vingt fois le pire du chaos.
+
+**Prudences.** Deux graines ; le bruit de 320–360 tombe sur la zone du premier motif à soi (16 pour la 12345, 91
+pour la 7), ce qui mêle « le rêve » et « le monde revenu sur un lieu rêvé » pour ce lieu‑là ; les autres lieux
+attachés (28–31 et 96–99 ; 66–70 et 95–99) n'ont reçu que le rêve et portent la même trace. Les strates seulement
+« à soi » sans attachement (soi > 0,5, m < 0,3) ne portent rien : c'est l'attachement qui inscrit, pas la visite.
