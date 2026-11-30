@@ -5,7 +5,10 @@ premier motif à soi à 320–360), et la différence lue dans la MÉMOIRE plut�
   1) q_soi / q_monde / soi par strate   2) m et m_long   3) la mémoire de soi (A_l, f_l et A_s, f_s)
 capturées en fin de run en gardant la main sur les dicts que dynamics.init_* renvoie (ils sont mutés en place).
 Avec, pour ne pas se raconter d'histoires : l'instant du premier rêve et l'instant où les deux runs divergent.
-usage : python3 calib/temoin_reve.py [seed=12345] [N=100]"""
+usage : python3 calib/temoin_reve.py [seed=12345] [N=100]
+        python3 calib/temoin_reve.py SEED N controle T_DIV   : le contrôle du chaos, rêve éteint plus une piqûre d'épingle
+        (1e-9 sur la strate N/2 pendant un pas, à T_DIV, l'instant où les deux runs ont divergé) comparé au run éteint
+        sauvé par le premier appel : l'écart de mémoire que fait le seul chaos, à lire en face de celui du rêve."""
 import sys, os, copy, numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, 'calib'))
 import dynamics
@@ -21,8 +24,27 @@ dynamics.init_self_memory = _wrap('soi', _ism); dynamics.init_cherished_state = 
 
 def zone(N, c, width=6.0): return np.exp(-0.5 * ((np.arange(N) - c) / width) ** 2) > 0.5
 
+def controle(seed, N, t_div):
+    saved = np.load(os.path.join(ROOT, 'calib', 'attention_sources', f'temoin_reve_{seed}.npz'))
+    base = np.load(os.path.join(ROOT, 'calib', 'attention_sources', f'insitu_reve_off_{seed}.npz'))
+    kw = dict(insitu.MODES['reve_off']); kw['plateaus'] = [(t_div, t_div + 0.1, N // 2, 0, 1e-9)]
+    d = insitu.run('reve_off_controle', seed, N, **kw); soi, cheri = captures['soi'], captures['cheri']
+    t = d['t']; dO = np.abs(d['O'] - base['O']).max(axis=1); div = np.nonzero(dO > 1e-12)[0]
+    print(f"\n=== contrôle du chaos, seed {seed} : rêve éteint + 1e-9 sur la strate {N // 2} à t = {t_div}")
+    print(f"divergence avec le run éteint à t = {t[div[0]] if len(div) else None} ; |ΔO| max en fin de run {dO[-1]:.3e}, max sur le run {dO.max():.3e}")
+    for key in ('q_soi', 'soi', 'm', 'm_long'):
+        va, vb = np.asarray(cheri[key], float), saved[f'reve_off_{key}']
+        print(f"{key:8s} | contrôle : max {va.max():.3f} | éteint : max {vb.max():.3f} | max|Δ| {np.abs(va - vb).max():.3f}")
+    for key in ('A_l', 'f_l', 'A_s', 'f_s'):
+        va = soi.get(key); vb = saved.get(f'reve_off_{key}')
+        if va is None or vb is None: print(f"{key:8s} | absent"); continue
+        va = np.asarray(va, float); rel = np.abs(va - vb) / np.maximum(np.abs(vb), 1e-12)
+        print(f"{key:8s} | écart relatif contrôle/éteint : max {rel.max():.2e} (strate {int(np.argmax(rel))}), médiane {np.median(rel):.2e}")
+
 def main():
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 12345; N = int(sys.argv[2]) if len(sys.argv) > 2 else 100
+    if len(sys.argv) > 3 and sys.argv[3] == 'controle':
+        return controle(seed, N, float(sys.argv[4]))
     runs = {}
     for name in ('reve', 'reve_off'):
         kw = dict(insitu.MODES[name]); d = insitu.run(name, seed, N, **kw)
