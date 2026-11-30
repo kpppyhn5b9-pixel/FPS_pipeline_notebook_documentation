@@ -937,7 +937,8 @@ def run_fps_simulation(config, state, loggers, strict=False):
             # ÉCLATS : où en est l'épisode d'activité haute, et ce qu'il devient (tenu, revenu, éparpillé, sans surprise)
             _rloc_ecl = (_rloc_att if attention_state['enabled'] else dynamics.local_coherence(phase_acc, _rloc_neigh))
             _dedans = bool(attention_state['enabled'] and (cherished_cfg['recalling'] or cherished_cfg['dreaming'] > 0) and not cherished_cfg['external'])
-            eclat_etat, eclat_origine = eclats.step(eclat_state, activite_rel, _rloc_ecl, np.abs(np.asarray(On_t, dtype=float)), surprise_mean, _dedans)
+            eclat_etat, eclat_origine = eclats.step(eclat_state, activite_rel, _rloc_ecl, np.abs(np.asarray(On_t, dtype=float)), surprise_mean, _dedans,
+                                                    external=bool(attention_state['enabled'] and cherished_cfg['external']))
             effort_status = metrics.compute_effort_status(effort_t, effort_history, config,
                                                           ref=activite_ref, window=activite_state['window_steps'])
             

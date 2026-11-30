@@ -30,7 +30,9 @@ def init_state(config: Dict[str, Any], dt: float) -> Dict[str, Any]:
     cfg = config.get('eclats', {}) or {}
     omega = float(config.get('spiral', {}).get('omega', 0.05))
     hab = max(10, int(round(float(cfg.get('habituel_t', 40.0)) / dt)))
+    tau_c = float(config.get('attention', {}).get('attachement', {}).get('tau_c', 5.0))   # le temps que le contexte met à être reconnu
     return {
+        'ext_window': max(1, int(round(tau_c / dt))),
         'seuil': float(cfg.get('seuil', 1.3)), 'hab': hab,
         'min_steps': max(1, int(round(float(cfg.get('min_t', 1.0)) / dt))),
         'breath': max(1, int(round(1.0 / max(omega, 1e-9) / dt))),
@@ -58,9 +60,25 @@ def _start(st, dedans: bool) -> None:
     st['phase'] = EN_COURS
 
 
+def _track(ep: Dict[str, Any], Rc: float) -> None:
+    """Un échantillon de cohérence des porteuses : le plus bas, et le retour à 90 % de l'habituel après lui."""
+    if not _finite(ep['R_hab']) or not _finite(Rc):
+        return
+    if Rc < ep['R_min']:
+        ep['R_min'] = Rc; ep['since_min'] = 0; ep['back_during'] = False
+    else:
+        ep['since_min'] += 1
+    if Rc < 0.9 * ep['R_hab']: ep['dipped'] = True
+    if ep['since_min'] > 0 and Rc >= 0.9 * ep['R_hab']: ep['back_during'] = True
+
+
 def step(st: Dict[str, Any], act: Optional[float], rloc: Optional[np.ndarray], oabs: np.ndarray,
-         surprise: Optional[float], dedans: bool) -> Tuple[float, float]:
-    """Un pas. Renvoie (eclat_etat, eclat_origine). N'agit sur rien."""
+         surprise: Optional[float], dedans: bool, external: bool = False) -> Tuple[float, float]:
+    """Un pas. Renvoie (eclat_etat, eclat_origine). N'agit sur rien.
+    `dedans` : un rappel ou un rêve est en cours et l'entrée se tait ; `external` : l'entrée parle (contexte au-dessus du
+    seuil). L'origine est provisoire jusqu'à la première unité de temps : si le monde parle pendant celle-ci, l'éclat
+    vient du dehors, même s'il a commencé une seconde avant que le contexte franchisse le seuil (le retour d'un foyer
+    pendant un rappel, vu le 30/11 sur le banc `bref`)."""
     rising = _finite(act) and act > st['seuil'] and rloc is not None
     etat = RIEN
     if st['phase'] in (ATTENTE, AFFICHE) and rising:
@@ -72,20 +90,17 @@ def step(st: Dict[str, Any], act: Optional[float], rloc: Optional[np.ndarray], o
         if rising:
             ep['n'] += 1
             ep['oabs_acc'] = oabs.astype(float).copy() if ep['oabs_acc'] is None else ep['oabs_acc'] + oabs
+            if ep['n'] <= st['ext_window'] and external: ep['origine'] = 1   # le monde a parlé dans le temps qu'il lui faut pour être reconnu (tau_c)
             if ep['n'] == st['min_steps'] and ep['O_before'] is not None:
                 rise = ep['oabs_acc'] / ep['n'] - ep['O_before']
                 ep['carry'] = np.argsort(rise)[-N_PORTEUSES:]
-                past = list(st['rloc'])[:-(ep['n'] - 1)] if ep['n'] > 1 else list(st['rloc'])
+                buf = list(st['rloc']); first = buf[-(ep['n'] - 1):] if ep['n'] > 1 else []; past = buf[:len(buf) - len(first)]
                 ep['R_hab'] = _median([float(np.nanmean(r[ep['carry']])) for r in past])
+                for r in first:                      # (Codex, 30/11) la première unité de temps fait partie de l'éclat : on la rejoue sur les porteuses
+                    _track(ep, float(np.nanmean(r[ep['carry']])))
             if _finite(surprise): ep['s_peak'] = max(ep['s_peak'], float(surprise))
             if ep['carry'] is not None and _finite(ep['R_hab']):
-                Rc = float(np.nanmean(rloc[ep['carry']]))
-                if Rc < ep['R_min']:
-                    ep['R_min'] = Rc; ep['since_min'] = 0; ep['back_during'] = False
-                else:
-                    ep['since_min'] += 1
-                if Rc < 0.9 * ep['R_hab']: ep['dipped'] = True
-                if ep['since_min'] > 0 and Rc >= 0.9 * ep['R_hab']: ep['back_during'] = True
+                _track(ep, float(np.nanmean(rloc[ep['carry']])))
             etat = REVENUE if ep['back_during'] else EN_COURS
         else:
             if ep['n'] < st['min_steps'] or ep['carry'] is None:

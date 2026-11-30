@@ -1579,6 +1579,25 @@ class TestEclats(unittest.TestCase):
         self.assertEqual(out2[n0 + n1 + 50, 0], 3.0)          # on attend encore
         self.assertEqual(out2[n0 + n1 + 100, 0], 6.0)         # éparpillé, une respiration après la fin
         self.assertEqual(out2[n0 + n1 + 100, 1], 2.0)         # commencé du dedans
+        # le monde qui parle pendant la première unité de temps : l'origine devient « dehors » même si le rappel était en cours
+        import eclats
+        st = eclats.init_state({'eclats': {'habituel_t': 4.0, 'min_t': 1.0}, 'spiral': {'omega': 0.1}}, 0.1)
+        N = 20; out3 = []
+        for k in range(n0 + 30):
+            rloc = np.full(N, 0.7); oabs = np.ones(N); oabs[3:6] += 1.0 if k >= n0 else 0.0
+            out3.append(eclats.step(st, 2.0 if k >= n0 else 1.0, rloc, oabs, 0.1, dedans=True, external=(k >= n0 + 4)))
+        self.assertEqual(out3[n0 + 2][1], 2.0)                # provisoirement du dedans
+        self.assertEqual(out3[n0 + 20][1], 1.0)               # puis du dehors : le monde a parlé dans le délai de reconnaissance du contexte (tau_c)
+
+    def test_eclat_court_qui_revient_dans_sa_premiere_unite_de_temps(self):
+        """(Codex, 30/11) un éclat de dix pas dont la cohérence plie à 0,3 puis revient à 0,7 dès ses premiers pas : tenu, pas revenu."""
+        n0, n1, n2 = 60, 10, 120
+        act = np.r_[np.ones(n0), np.full(n1, 2.0), np.ones(n2)]
+        rloc = np.r_[np.full(n0, 0.7), np.linspace(0.3, 0.7, n1), np.full(n2, 0.7)]
+        sur = np.r_[np.full(n0, 0.1), np.full(n1, 0.2), np.full(n2, 0.1)]
+        out = self._run(act, rloc, sur)
+        self.assertEqual(out[n0 + n1 - 1, 0], 2.0)            # revenue pendant l'éclat, vue grâce au rejeu des premiers pas
+        self.assertEqual(out[n0 + n1 + 1, 0], 4.0)            # tenu
 
 
 def run_all_tests():

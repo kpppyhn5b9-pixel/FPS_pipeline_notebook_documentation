@@ -75,3 +75,19 @@ Différence connue avec le tri hors ligne : les strates porteuses sont choisies 
 l'éclat ici, sur tout l'épisode là‑bas. Rien n'est branché sur ces colonnes : la FPS regarde, elle note, elle n'agit
 pas. La suite, une constante à la fois, sera de lire ce qu'elle note sur les bancs existants, puis seulement de
 décider ce que le bien‑être en fait.
+
+**La colonne face au tri, sur trois bancs relancés (30/11, soir).** `meme_lieu` 7, `bref` 7, `soutien_niveau` 12345 :
+mêmes épisodes, mêmes instants de début et de fin, mêmes verdicts, à une exception près : l'éclat court de 76–85
+(8,8 u.t., activité 1,36) est « revenu » pour la colonne et « tenu » pour le tri, parce que les strates porteuses ne
+sont pas les mêmes (première unité de temps contre tout l'épisode) et que sur un éclat aussi faible, le choix des
+porteuses décide. Les éclats longs ne dépendent pas de ce choix. Deux « départs » d'un pas (état 1 un seul pas, à
+90,6 et 92,3) sont des faux départs : l'activité frôle le seuil, l'éclat ne se qualifie pas ; la colonne les montre
+honnêtement, le tri les ignore. Et l'unique « éparpillé » de la lecture d'hier (`meme_lieu` 7, 154–220) venait d'une
+sortie ancienne : relancé avec le code d'aujourd'hui, l'épisode est tenu pour les deux lectures, la surprise retombant
+en 19,7 u.t. Il n'y a donc, dans tout ce qu'on a, aucun éclat éparpillé venu du monde.
+
+**L'origine, corrigée sur le banc `bref`.** Au retour des deux foyers à 270, l'activité monte à 273,0 alors qu'un
+rappel est en cours et que le contexte n'a pas encore franchi son seuil (il est reconnu à 274,1) : la colonne disait
+« dedans ». Le contexte met τ_c = 5 u.t. à être reconnu ; l'origine reste donc provisoire pendant ce délai, et devient
+« dehors » si le monde parle avant qu'il soit écoulé. Un éclat « dedans » est désormais un éclat où le monde s'est tu
+pendant tout le temps qu'il lui aurait fallu pour être entendu. Il n'y en a encore aucun dans les bancs.

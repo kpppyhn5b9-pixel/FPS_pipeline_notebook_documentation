@@ -130,7 +130,8 @@ def run(name, seed, N, T, foyers, noise, attach=True, porte=True, plateaus=(), m
                appel=np.array([x.get('attention_rappel_appel', np.nan) if x.get('attention_rappel_appel') is not None else np.nan for x in h], dtype=float),
                etat=np.array([x.get('attention_rappel_etat', np.nan) for x in h], dtype=float),
                audib=np.array([x['attention_audibility'] for x in h], dtype=float), act=np.array([x['activite_rel'] if x.get('activite_rel') is not None else np.nan for x in h], dtype=float),
-               surprise=np.array([x['surprise_mean'] if x.get('surprise_mean') is not None else np.nan for x in h], dtype=float))
+               surprise=np.array([x['surprise_mean'] if x.get('surprise_mean') is not None else np.nan for x in h], dtype=float),
+               eclat_etat=np.array([x.get('eclat_etat', np.nan) for x in h], dtype=float), eclat_origine=np.array([x.get('eclat_origine', np.nan) for x in h], dtype=float))   # (30/11) la colonne des éclats
     np.savez_compressed(os.path.join(ROOT, 'calib', 'attention_sources', f'insitu_{name}_{seed}.npz'), **out)
     json.dump({k: (float(v) if isinstance(v, (int, float, np.floating)) else v) for k, v in res['metrics'].items() if isinstance(v, (int, float, np.floating, str)) and not isinstance(v, bool)},
               open(os.path.join(ROOT, 'calib', 'attention_sources', f'insitu_{name}_{seed}.json'), 'w'), indent=1)
