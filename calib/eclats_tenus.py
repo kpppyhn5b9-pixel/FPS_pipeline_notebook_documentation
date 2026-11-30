@@ -5,7 +5,7 @@ Un éclat = un épisode contigu d'activité relative > SEUIL (après t = 40, la 
 l'habituel = la médiane des 40 u.t. qui précèdent ; la cohérence des strates qui portent l'éclat (les dix dont |O|
 monte le plus) et du chœur : avant, au plus bas pendant, et à la fin ; la dispersion avant / pendant ; la surprise :
 son pic et si elle retombe sous 1,1 × son niveau d'avant en moins d'une respiration (20 u.t.) après la fin.
-Verdict : « tenu » si la cohérence des strates porteuses revient à ≥ 90 % de l'habituel avant la fin de l'éclat (elle
+Verdict (« inachevé » si le run s'arrête moins d'une respiration après l'éclat) : « tenu » si la cohérence des strates porteuses revient à ≥ 90 % de l'habituel avant la fin de l'éclat (elle
 a pu plier) ET la surprise retombe ; « revenu » si la cohérence ne revient qu'après, dans la respiration ; sinon
 « éparpillé ». La surprise est exigée (pic ≥ 1,2 × avant) : sans surprise ce n'est pas un éclat, c'est de l'activité.
 usage : python3 calib/eclats_tenus.py [seuil=1.3] run ...   (ex. reve_12345 reve_off_12345 reve_7 reve_off_7)"""
@@ -26,9 +26,8 @@ def episodes(mask):
     return out
 
 def source(t0, t1):
-    if t1 >= 60 and t0 < 120: return 'foyer sous bruit 60–120'
-    if t1 >= 320 and t0 < 360: return 'bruit 320–360'
-    return 'rien dehors'
+    """Ce que le scénario faisait alors (lu dans run_insitu_memoire : les scénarios diffèrent, seul le temps est sûr)."""
+    return f"t {t0:.0f}–{t1:.0f}"
 
 totals = {}
 for run in RUNS:
@@ -39,7 +38,7 @@ for run in RUNS:
     mask = np.isfinite(act) & (act > SEUIL) & (t >= 40)
     eps = [(i, j) for i, j in episodes(mask) if j - i + 1 >= 10]          # au moins une unité de temps
     print(f"\n=== {run} : {len(eps)} éclat(s) d'au moins 1 u.t. au-dessus de {SEUIL} (sur {100 * mask.mean():.0f} % des pas)")
-    counts = {'tenu': 0, 'revenu': 0, 'éparpillé': 0, 'sans surprise': 0}
+    counts = {'tenu': 0, 'revenu': 0, 'éparpillé': 0, 'sans surprise': 0, 'inachevé': 0}
     for i, j in eps:
         h0 = max(0, i - HAB); hab = slice(h0, i); after = slice(j + 1, min(len(t), j + 1 + BREATH))
         dO = np.abs(O[i:j + 1]).mean(axis=0) - np.abs(O[hab]).mean(axis=0); carry = np.argsort(dO)[-10:]
@@ -54,7 +53,8 @@ for run in RUNS:
         s_after = sur[after]; back = np.nonzero(s_after <= 1.1 * s_hab)[0] if np.isfinite(s_hab) else []
         s_back_t = (back[0] * dt) if len(back) else None
         has_surprise = np.isfinite(s_hab) and s_peak >= 1.2 * s_hab
-        if not has_surprise: verdict = 'sans surprise'
+        if j + 1 + BREATH > len(t): verdict = 'inachevé'            # le run s'arrête dans l'éclat ou juste après : rien à conclure
+        elif not has_surprise: verdict = 'sans surprise'
         elif came_back_during and s_back_t is not None: verdict = 'tenu'
         elif np.isfinite(Rc_after) and Rc_after >= 0.9 * Rc_hab and s_back_t is not None: verdict = 'revenu'
         else: verdict = 'éparpillé'
