@@ -19,7 +19,7 @@ essayées (dernier token, trente derniers, alignement token à token) : le sens 
 À k=4 (0.4 u.t. par token), la FPS n'attache rien sur A (m reste à 0, `attention_sources/ecoute_modele_L12_A_base_k4_d0_12345`) ;
 les écoutes qui chérissent des lieux sont à k=12.
 
-## Deux textes qui changent en route (05/12, pour la tâche de reconnaissance)
+## Deux textes qui changent en route (05/12, pour la question de la reconnaissance)
 
 Assemblés depuis les activations rangées, moitié par moitié (chaque moitié garde les états que le modèle lui a donnés
 dans son propre texte) :

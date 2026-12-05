@@ -189,7 +189,7 @@ def ecouter(nom, mots, I_tok, k, seed, silence=200.0, N=None, reve=None):
                part=g('attention_salient_share'), audib=g('attention_audibility'), disp=g('dispersion_norm'), act=g('activite_rel'),
                surprise=g('surprise_mean'), gamma=g('gamma'), I_tok=I_tok, k=k, dt=dt, t_debut=t_debut, T_text=T_text)
     # (05/12) toute colonne `attention_*` nouvelle de l'historique sort aussi, sous son nom sans le préfixe (une lecture ajoutée
-    # à la boucle, par exemple `attention_reconnaissance`, se retrouve dans le .npz sans toucher au banc)
+    # à la boucle, par exemple une nouvelle `attention_quelquechose`, se retrouve dans le .npz sans toucher au banc)
     deja = {'attention_s', 'attention_m', 'attention_m_long', 'attention_soi', 'attention_m_max', 'attention_silence', 'attention_rappel',
             'attention_porte', 'attention_rappel_etat', 'attention_rappel_appel', 'attention_garde', 'attention_salient_share', 'attention_audibility'}
     for key in sorted(set().union(*(x.keys() for x in h[-3:])) if h else []):
