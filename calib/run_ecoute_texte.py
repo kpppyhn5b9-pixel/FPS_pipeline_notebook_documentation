@@ -188,6 +188,15 @@ def ecouter(nom, mots, I_tok, k, seed, silence=200.0, N=None, reve=None):
                etat=g('attention_rappel_etat'), appel=g('attention_rappel_appel'), garde=g('attention_garde'),
                part=g('attention_salient_share'), audib=g('attention_audibility'), disp=g('dispersion_norm'), act=g('activite_rel'),
                surprise=g('surprise_mean'), I_tok=I_tok, k=k, dt=dt, t_debut=t_debut, T_text=T_text)
+    # (05/12) toute colonne `attention_*` nouvelle de l'historique sort aussi, sous son nom sans le préfixe (une lecture ajoutée
+    # à la boucle, par exemple `attention_reconnaissance`, se retrouve dans le .npz sans toucher au banc)
+    deja = {'attention_s', 'attention_m', 'attention_m_long', 'attention_soi', 'attention_m_max', 'attention_silence', 'attention_rappel',
+            'attention_porte', 'attention_rappel_etat', 'attention_rappel_appel', 'attention_garde', 'attention_salient_share', 'attention_audibility'}
+    for key in sorted(set().union(*(x.keys() for x in h[-3:])) if h else []):
+        if key.startswith('attention_') and key not in deja and key[10:] not in out:
+            vals = [x.get(key) for x in h]
+            try: out[key[10:]] = np.array([np.nan if v is None else v for v in vals], dtype=float)
+            except (ValueError, TypeError): out[key[10:]] = np.array([np.full_like(np.asarray(next(v for v in vals if v is not None), dtype=float), np.nan) if v is None else v for v in vals], dtype=float)
     base = os.path.join(ROOT, 'calib', 'attention_sources', f'ecoute_{nom}_{seed}')
     np.savez_compressed(base + '.npz', **out)
     json.dump({'mots': mots, 'k': k, 'dt': dt, 'N': N, 'seed': seed, 'T_text': T_text, 'silence': silence, **EXTRA}, open(base + '.json', 'w'), ensure_ascii=False)
