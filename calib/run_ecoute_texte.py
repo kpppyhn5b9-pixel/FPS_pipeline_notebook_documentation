@@ -187,7 +187,7 @@ def ecouter(nom, mots, I_tok, k, seed, silence=200.0, N=None, reve=None):
                m_max=g('attention_m_max'), silence=g('attention_silence'), rappel=g('attention_rappel'), porte=g('attention_porte'),
                etat=g('attention_rappel_etat'), appel=g('attention_rappel_appel'), garde=g('attention_garde'),
                part=g('attention_salient_share'), audib=g('attention_audibility'), disp=g('dispersion_norm'), act=g('activite_rel'),
-               surprise=g('surprise_mean'), I_tok=I_tok, k=k, dt=dt, t_debut=t_debut, T_text=T_text)
+               surprise=g('surprise_mean'), gamma=g('gamma'), I_tok=I_tok, k=k, dt=dt, t_debut=t_debut, T_text=T_text)
     # (05/12) toute colonne `attention_*` nouvelle de l'historique sort aussi, sous son nom sans le préfixe (une lecture ajoutée
     # à la boucle, par exemple `attention_reconnaissance`, se retrouve dans le .npz sans toucher au banc)
     deja = {'attention_s', 'attention_m', 'attention_m_long', 'attention_soi', 'attention_m_max', 'attention_silence', 'attention_rappel',
