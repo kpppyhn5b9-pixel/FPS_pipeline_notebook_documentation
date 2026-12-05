@@ -32,10 +32,10 @@ def main():
     cfg = json.load(open(os.path.join(banc.ROOT, 'config.json'))); dt = float(cfg['system']['dt'])
     d1 = np.load(a.premier, allow_pickle=True); d2 = np.load(a.second, allow_pickle=True) if a.second else d1
     m1, m2 = [str(x) for x in d1['mots']], [str(x) for x in d2['mots']]
-    proj = lambda E: banc.projeter(E.astype(np.float64), a.N, a.dirs_seed, a.echelle)
+    proj = lambda E: banc.projeter(np.asarray(E), a.N, a.dirs_seed, a.echelle)          # E tel que rangé (float32, comme le modèle le rend au banc) : même arithmétique, mêmes bits
     if a.habitude and a.habitude.lower() != 'none':
         H = np.load(a.habitude); rng = np.random.default_rng(a.dirs_seed); d = d1['E'].shape[1]; Dm = rng.normal(0.0, 1.0 / np.sqrt(d), (d, a.N))
-        proj = lambda E: ((((E.astype(np.float64) - H['mu_E']) / H['sd_E']) @ Dm) - H['mu_P']) / H['sd_P'] * a.echelle
+        proj = lambda E: ((((np.asarray(E) - H['mu_E']) / H['sd_E']) @ Dm) - H['mu_P']) / H['sd_P'] * a.echelle
     I1 = proj(d1['E']); I2 = proj(d2['E'])
     n_gap = int(round(a.silence / (a.k * dt)))
     I = np.vstack([I1, np.zeros((n_gap, a.N)), I2]); mots = m1 + ['·'] * n_gap + m2
