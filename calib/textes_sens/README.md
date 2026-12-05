@@ -18,3 +18,16 @@ essayées (dernier token, trente derniers, alignement token à token) : le sens 
 
 À k=4 (0.4 u.t. par token), la FPS n'attache rien sur A (m reste à 0, `attention_sources/ecoute_modele_L12_A_base_k4_d0_12345`) ;
 les écoutes qui chérissent des lieux sont à k=12.
+
+## Deux textes qui changent en route (05/12, pour la tâche de reconnaissance)
+
+Assemblés depuis les activations rangées, moitié par moitié (chaque moitié garde les états que le modèle lui a donnés
+dans son propre texte) :
+
+| fichier | ce que c'est |
+|---|---|
+| `F_A_puis_D.npz` | la première moitié de A, puis la seconde moitié de D : le sujet s'en va au milieu |
+| `G_D_puis_B.npz` | la première moitié de D, puis la seconde moitié de B : le sens de A revient au milieu |
+
+`habitude_commune.npz` : moyenne et écart‑type du modèle sur les cinq textes (896 dims), puis des cent strates projetées
+(graine 0) ; `relire_npz.py` lit relative à elle par défaut.
