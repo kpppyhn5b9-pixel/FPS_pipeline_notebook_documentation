@@ -3,7 +3,13 @@
 Les textes sont des .npz de `calib/textes_sens/` (clés `mots`, `E` : l'état caché du modèle ouvert, un vecteur par token).
 Même chemin que `run_ecoute_texte.py --source modele --relire R --puis X` : `projeter` puis `ecouter`, mêmes graines, même
 dynamique ; seule la provenance de E change (lue au lieu d'être calculée). Témoin : A puis A, k 12, silence 100 u.t.,
-redonne au bit près `attention_sources/ecoute_modele_relu100_L12_A_base_k12_d0_12345.npz`.
+`--habitude none`, redonne au bit près `attention_sources/ecoute_modele_relu100_L12_A_base_k12_d0_12345.npz`.
+
+Par défaut les activations sont lues relatives à une HABITUDE COMMUNE (`textes_sens/habitude_commune.npz` : moyenne et
+écart-type du modèle sur les cinq textes, puis des cent strates), et non centrées sur chaque texte comme dans le banc :
+ce qui reste d'un texte, sa scène, passe alors aux strates (B +0.69 avec A, E −0.78, D −0.19 sur le profil moyen par
+strate), au lieu d'être effacé. Témoin du 05/12 : sous cette habitude la relecture du même texte creuse encore les mêmes
+strates (corr Δm +0.86), la paraphrase et le mélange toujours pas (−0.06, −0.11).
 
     python calib/relire_npz.py --premier calib/textes_sens/A_base.npz --second calib/textes_sens/E_melange.npz --out run.npz
 
@@ -20,11 +26,17 @@ def main():
     ap.add_argument('--silence', type=float, default=100.0, help='u.t. entre les deux textes'); ap.add_argument('--k', type=int, default=12)
     ap.add_argument('--apres', type=float, default=50.0, help='u.t. de silence après le second texte'); ap.add_argument('--seed', type=int, default=12345)
     ap.add_argument('--N', type=int, default=100); ap.add_argument('--dirs-seed', type=int, default=0); ap.add_argument('--echelle', type=float, default=0.25)
+    ap.add_argument('--habitude', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'textes_sens', 'habitude_commune.npz'),
+                    help="un .npz (mu_E, sd_E, mu_P, sd_P) : les activations sont lues relatives à cette habitude COMMUNE (par défaut celle des cinq textes), pas à chaque texte ; ce qui RESTE d'un texte (sa scène) passe alors aux strates, ce que le pont du banc efface. `none` : le pont du banc, centré par texte")
     ap.add_argument('--out', required=True); a = ap.parse_args()
     cfg = json.load(open(os.path.join(banc.ROOT, 'config.json'))); dt = float(cfg['system']['dt'])
     d1 = np.load(a.premier, allow_pickle=True); d2 = np.load(a.second, allow_pickle=True) if a.second else d1
     m1, m2 = [str(x) for x in d1['mots']], [str(x) for x in d2['mots']]
-    I1 = banc.projeter(d1['E'].astype(np.float64), a.N, a.dirs_seed, a.echelle); I2 = banc.projeter(d2['E'].astype(np.float64), a.N, a.dirs_seed, a.echelle)
+    proj = lambda E: banc.projeter(E.astype(np.float64), a.N, a.dirs_seed, a.echelle)
+    if a.habitude and a.habitude.lower() != 'none':
+        H = np.load(a.habitude); rng = np.random.default_rng(a.dirs_seed); d = d1['E'].shape[1]; Dm = rng.normal(0.0, 1.0 / np.sqrt(d), (d, a.N))
+        proj = lambda E: ((((E.astype(np.float64) - H['mu_E']) / H['sd_E']) @ Dm) - H['mu_P']) / H['sd_P'] * a.echelle
+    I1 = proj(d1['E']); I2 = proj(d2['E'])
     n_gap = int(round(a.silence / (a.k * dt)))
     I = np.vstack([I1, np.zeros((n_gap, a.N)), I2]); mots = m1 + ['·'] * n_gap + m2
     nom = f"relire_npz_{os.getpid()}"
@@ -33,7 +45,7 @@ def main():
     passe[(tok >= 0) & (tok < len(m1))] = 1; passe[(tok >= len(m1)) & (tok < len(m1) + n_gap)] = 0; passe[tok >= len(m1) + n_gap] = 2
     base = os.path.join(banc.ROOT, 'calib', 'attention_sources', f'ecoute_{nom}_{a.seed}')
     np.savez_compressed(a.out, passe=passe, **out)
-    json.dump({'premier': a.premier, 'second': a.second or a.premier, 'k': a.k, 'dt': dt, 'silence_entre_ut': a.silence, 'tokens_premier': len(m1),
+    json.dump({'premier': a.premier, 'habitude': a.habitude, 'second': a.second or a.premier, 'k': a.k, 'dt': dt, 'silence_entre_ut': a.silence, 'tokens_premier': len(m1),
                'tokens_silence_entre': n_gap, 'tokens_second': len(m2), 'mots': mots}, open(os.path.splitext(a.out)[0] + '.json', 'w'), ensure_ascii=False)
     for ext in ('.npz', '.json'):
         try: os.remove(base + ext)
