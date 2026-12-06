@@ -31,3 +31,15 @@ dans son propre texte) :
 
 `habitude_commune.npz` : moyenne et écart‑type du modèle sur les cinq textes (896 dims), puis des cent strates projetées
 (graine 0) ; `relire_npz.py` lit relative à elle par défaut.
+
+## Deux textes de plus (06/12)
+
+| fichier | ce que c'est |
+|---|---|
+| `Dp_paraphrase_D` | D en d'autres mots : le même chantier, la même échéance (+0.89 avec D sur le profil moyen par strate) |
+| `H_theoreme` | un troisième sujet, loin des deux autres : la preuve d'Euclide (−0.02 avec A, +0.21 avec D) |
+
+`habitude_commune_7.npz` : la même habitude, calculée sur sept textes (A, B, C, D, E, Dp, H). Sous l'habitude à cinq
+textes, dont trois de la famille de A, tout texte inconnu tire un peu vers D ; sous celle‑ci, H est aussi loin de D que
+de A. `relire_npz.py --habitude calib/textes_sens/habitude_commune_7.npz` pour la choisir ; la première reste le défaut,
+les écoutes du 05/12 restent lisibles.
