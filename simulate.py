@@ -315,6 +315,13 @@ def run_fps_simulation(config, state, loggers, strict=False):
         'porte_floor': float(_porte_cfg.get('floor', 0.5)), 'porte_refractory': float(_porte_cfg.get('refractory', 30.0)),
         'w': None, 'external': False, 'recalling': False, 'etat': 0,
     }
+    # RECONNAÎTRE (10/12, lecture seule) : entend-elle à nouveau ce qu'elle a chéri ? Voir dynamics.cherished_reconnaissance.
+    # Éteinte : la colonne attention_reconnaissance n'existe pas et rien d'autre ne change ; allumée : rien d'autre ne change non plus.
+    _rec_cfg = _atcfg.get('reconnaissance', {})
+    reco_cfg = {'enabled': bool(attention_state['enabled'] and _rec_cfg.get('enabled', False)),
+                'tau_scene': float(_rec_cfg.get('tau_scene', 40.0)), 'tenue_silence': float(_rec_cfg.get('tenue_silence', 20.0)),
+                'tau_consolide': float(_rec_cfg.get('tau_consolide', 10.0)), 'corr_pleine': float(_rec_cfg.get('corr_pleine', 0.5))}
+    reco_state = dynamics.init_reconnaissance_state(N) if reco_cfg['enabled'] else None
     # Filtres de perception (spec 15/07/2026) — état du switch
     _pcfg = config.get('perception', {})
     perception_mode = _pcfg.get('filter_mode', 'static')
@@ -506,10 +513,15 @@ def run_fps_simulation(config, state, loggers, strict=False):
                     dynamics.cherished_update_state_signature(cherished_state, np.array([float(np.mean(An_t)), _sig_att]), dt, cherished_cfg['tau_sig'])
                     dynamics.cherished_update_rloc(cherished_state, _rloc_att, dt, cherished_cfg['reve_tau'])   # ce que le substrat produit et qui reste
                     dynamics.cherished_wellbeing_ref(cherished_state, cherished_cfg['w'], dt, cherished_cfg['tau_ref'])
+                    if reco_cfg['enabled']:
+                        _m_avant = cherished_state['m'].copy(); _ml_avant = cherished_state['m_long'].copy()   # ce qu'elle chérit avant ce pas
                     if cherished_cfg['attach']:
                         dynamics.cherished_attach(cherished_state, _ctx_on, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'])
                     _quiet = dynamics.cherished_silence(cherished_state, memory_state.get('surprise'), cherished_cfg['external'], dt,
                                                         cherished_cfg['tau_short'], cherished_cfg['tau_long'], cherished_cfg['enter'], cherished_cfg['exit'])
+                    if reco_cfg['enabled']:   # (10/12) lecture seule : ce que le monde vient de faire creuser, et la scène qu'il laisse
+                        dynamics.cherished_reconnaissance(reco_state, In_t, np.concatenate([cherished_state['m'] - _m_avant, cherished_state['m_long'] - _ml_avant]),
+                                                          bool(_quiet), dt, reco_cfg['tau_scene'], reco_cfg['tenue_silence'], reco_cfg['tau_consolide'], reco_cfg['corr_pleine'])
                     # l'état du rappel, journalisé (colonne attention_rappel_etat) : 0 désactivé · 1 l'extérieur parle ·
                     # 2 pas de silence · 3 rien de chéri · 4 réfractaire · 5 porte fermée à l'instant · 6 rappel en cours
                     if not (cherished_cfg['attach'] and cherished_cfg['rappel']):
@@ -1326,6 +1338,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
                 'attention_sig': (cherished_state['sig'].copy() if attention_state['enabled'] else None),          # (30/09, observation) la signature de chaque strate
                 'attention_g': (None if not attention_state['enabled'] or cherished_state.get('g') is None else np.asarray(cherished_state['g'], dtype=float).copy()),   # et l'état présent
                 'attention_present': (bool(dynamics.cherished_self_present(cherished_state, cherished_state.get('recall_comp'))) if attention_state['enabled'] and cherished_state.get('recall_comp') is not None else None),   # le lieu visité est-il là ?
+                **({'attention_reconnaissance': float(reco_state['valeur'])} if reco_cfg['enabled'] else {}),   # (10/12) entend-elle à nouveau ce qu'elle a chéri ? [0, 1] ; 0 en silence ; absente si éteinte
                 'mean_abs_error': mean_abs_error,
                 'effort_status': effort_status,
                 'En_mean(t)': En_mean_t,

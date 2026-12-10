@@ -1827,6 +1827,50 @@ def cherished_silence(st: Dict[str, Any], u_prev: Optional[np.ndarray], external
     return bool(st['quiet'])
 
 
+def init_reconnaissance_state(N: int) -> Dict[str, Any]:
+    """(10/12) L'état de la reconnaissance, en LECTURE SEULE : la scène présente (ce qui reste de l'entrée, relief lent), l'épisode
+    en cours (la scène pesée par ce que la boucle vient de creuser), le souvenir (les épisodes consolidés aux silences tenus)."""
+    N = int(N)
+    return {'scene': np.zeros(N), 'episode': np.zeros(N), 'episode_poids': 0.0, 'souvenir': np.zeros(N), 'souvenir_poids': 0.0,
+            'silence_tenu': 0.0, 'valeur': float('nan')}
+
+
+def cherished_reconnaissance(st: Dict[str, Any], In_t: np.ndarray, dm: np.ndarray, quiet: bool, dt: float,
+                             tau_scene: float = 40.0, tenue_silence: float = 20.0, tau_consolide: float = 10.0,
+                             corr_pleine: float = 0.5) -> float:
+    """(10/12) Entend-elle à nouveau ce qu'elle a chéri ? Une lecture, rien d'autre : rien de ce qui est calculé ici n'entre
+    dans m, m_long, le silence, le rappel, le rêve ni les oscillateurs.
+
+    La SCÈNE est le relief de l'entrée (I moins sa médiane : qui reçoit plus que les autres) moyenné sur `tau_scene` : non plus
+    « qui dépasse en ce moment » (les îlots, τ_c) mais « qui est resté haut depuis une minute » : de quoi ça parle, pas quels mots.
+    L'ÉPISODE n'écrit la scène qu'au prorata de ce que la boucle vient de creuser (`dm` : les accroissements de m et de m_long à
+    ce pas) : ce qui n'est pas chéri ne laisse pas de souvenir, et attachement éteint, rien n'est jamais reconnu.
+    Quand le silence propre de la boucle tient `tenue_silence`, l'épisode se CONSOLIDE dans le souvenir (τ_consolide) et la
+    scène se vide au même rythme : elle lâche, doucement, ce qu'elle a rangé.
+    La LECTURE est la corrélation (centrée) de la scène présente au souvenir, pleine dès `corr_pleine` ; 0 en silence ou sans
+    souvenir. Idée reprise d'une des cinq propositions lues le 10/12 (celle qui part de la trace de m, pas de l'entrée)."""
+    x = np.asarray(In_t, dtype=float); x = x - float(np.median(x))
+    st['scene'] += min(1.0, dt / max(float(tau_scene), dt)) * (x - st['scene'])
+    g = float(np.sum(np.maximum(np.asarray(dm, dtype=float), 0.0)))
+    if g > 0.0:
+        st['episode'] += g * x; st['episode_poids'] += g
+    st['silence_tenu'] = st['silence_tenu'] + dt if quiet else 0.0
+    if st['silence_tenu'] >= float(tenue_silence):
+        a = min(1.0, dt / max(float(tau_consolide), dt))
+        if st['episode_poids'] > 0.0:
+            st['souvenir'] += a * st['episode']; st['souvenir_poids'] += a * st['episode_poids']
+            st['episode'] -= a * st['episode']; st['episode_poids'] -= a * st['episode_poids']
+        st['scene'] -= a * st['scene']
+    if quiet or st['souvenir_poids'] <= 0.0:
+        st['valeur'] = 0.0
+        return st['valeur']
+    a_ = st['scene'] - float(np.mean(st['scene'])); b_ = st['souvenir'] - float(np.mean(st['souvenir']))
+    den = float(np.linalg.norm(a_) * np.linalg.norm(b_))
+    c = float(a_ @ b_) / den if den > 1e-300 else 0.0
+    st['valeur'] = float(np.clip(c / max(float(corr_pleine), 1e-9), 0.0, 1.0))
+    return st['valeur']
+
+
 def cherished_recall(st: Dict[str, Any], t: float, m_min: float = 0.3, res_min: float = 0.2,
                      sig_width=(0.2, 0.1)) -> Optional[np.ndarray]:
     """
