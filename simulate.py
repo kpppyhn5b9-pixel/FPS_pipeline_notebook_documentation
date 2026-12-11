@@ -1339,7 +1339,9 @@ def run_fps_simulation(config, state, loggers, strict=False):
                 'attention_sig': (cherished_state['sig'].copy() if attention_state['enabled'] else None),          # (30/09, observation) la signature de chaque strate
                 'attention_g': (None if not attention_state['enabled'] or cherished_state.get('g') is None else np.asarray(cherished_state['g'], dtype=float).copy()),   # et l'état présent
                 'attention_present': (bool(dynamics.cherished_self_present(cherished_state, cherished_state.get('recall_comp'))) if attention_state['enabled'] and cherished_state.get('recall_comp') is not None else None),   # le lieu visité est-il là ?
-                **({'attention_reconnaissance': float(reco_state['valeur'])} if reco_cfg['enabled'] else {}),   # (10/12) entend-elle à nouveau ce qu'elle a chéri ? [0, 1] ; 0 en silence ; absente si éteinte
+                **({'attention_reconnaissance': float(reco_state['valeur'])} if reco_cfg['enabled'] else {}),
+                'attention_w': (float(cherished_cfg['w']) if attention_state['enabled'] and cherished_cfg['w'] is not None else None),   # (11/12, observation) le bien-être que l'attachement voit à ce pas
+                'attention_ctx': (cherished_state['ctx'].astype(float).copy() if attention_state['enabled'] else None),              # (11/12, observation) les strates du contexte allumées (l'îlot tenu)   # (10/12) entend-elle à nouveau ce qu'elle a chéri ? [0, 1] ; 0 en silence ; absente si éteinte
                 'mean_abs_error': mean_abs_error,
                 'effort_status': effort_status,
                 'En_mean(t)': En_mean_t,
