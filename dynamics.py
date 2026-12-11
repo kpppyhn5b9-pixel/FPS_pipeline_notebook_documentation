@@ -1837,7 +1837,7 @@ def init_reconnaissance_state(N: int) -> Dict[str, Any]:
 
 def cherished_reconnaissance(st: Dict[str, Any], In_t: np.ndarray, dm: np.ndarray, quiet: bool, dt: float,
                              tau_scene: float = 40.0, tenue_silence: float = 20.0, tau_consolide: float = 10.0,
-                             corr_pleine: float = 0.5) -> float:
+                             corr_pleine: float = 0.5, poids: str = 'cheri') -> float:
     """(10/12) Entend-elle à nouveau ce qu'elle a chéri ? Une lecture, rien d'autre : rien de ce qui est calculé ici n'entre
     dans m, m_long, le silence, le rappel, le rêve ni les oscillateurs.
 
@@ -1848,10 +1848,14 @@ def cherished_reconnaissance(st: Dict[str, Any], In_t: np.ndarray, dm: np.ndarra
     Quand le silence propre de la boucle tient `tenue_silence`, l'épisode se CONSOLIDE dans le souvenir (τ_consolide) et la
     scène se vide au même rythme : elle lâche, doucement, ce qu'elle a rangé.
     La LECTURE est la corrélation (centrée) de la scène présente au souvenir, pleine dès `corr_pleine` ; 0 en silence ou sans
-    souvenir. Idée reprise d'une des cinq propositions lues le 10/12 (celle qui part de la trace de m, pas de l'entrée)."""
+    souvenir.
+    `poids` : 'cheri' (défaut) pèse l'épisode par ce que la boucle creuse ; 'uniforme' l'écrit à égalité dès que le monde parle :
+    le témoin qui dit si la boucle CHOISIT ce qu'elle retient ou si elle n'est qu'une porte. Idée reprise d'une des cinq propositions lues le 10/12 (celle qui part de la trace de m, pas de l'entrée)."""
     x = np.asarray(In_t, dtype=float); x = x - float(np.median(x))
     st['scene'] += min(1.0, dt / max(float(tau_scene), dt)) * (x - st['scene'])
     g = float(np.sum(np.maximum(np.asarray(dm, dtype=float), 0.0)))
+    if poids == 'uniforme':                                   # (10/12, témoin) l'épisode s'écrit à égalité dès que le monde parle : la boucle ne choisit plus
+        g = 1.0 if float(np.max(np.abs(x))) > 0.0 else 0.0
     if g > 0.0:
         st['episode'] += g * x; st['episode_poids'] += g
     st['silence_tenu'] = st['silence_tenu'] + dt if quiet else 0.0

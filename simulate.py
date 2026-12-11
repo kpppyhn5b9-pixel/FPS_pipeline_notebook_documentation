@@ -320,7 +320,8 @@ def run_fps_simulation(config, state, loggers, strict=False):
     _rec_cfg = _atcfg.get('reconnaissance', {})
     reco_cfg = {'enabled': bool(attention_state['enabled'] and _rec_cfg.get('enabled', False)),
                 'tau_scene': float(_rec_cfg.get('tau_scene', 40.0)), 'tenue_silence': float(_rec_cfg.get('tenue_silence', 20.0)),
-                'tau_consolide': float(_rec_cfg.get('tau_consolide', 10.0)), 'corr_pleine': float(_rec_cfg.get('corr_pleine', 0.5))}
+                'tau_consolide': float(_rec_cfg.get('tau_consolide', 10.0)), 'corr_pleine': float(_rec_cfg.get('corr_pleine', 0.5)),
+                'poids': str(_rec_cfg.get('poids', 'cheri'))}
     reco_state = dynamics.init_reconnaissance_state(N) if reco_cfg['enabled'] else None
     # Filtres de perception (spec 15/07/2026) — état du switch
     _pcfg = config.get('perception', {})
@@ -521,7 +522,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
                                                         cherished_cfg['tau_short'], cherished_cfg['tau_long'], cherished_cfg['enter'], cherished_cfg['exit'])
                     if reco_cfg['enabled']:   # (10/12) lecture seule : ce que le monde vient de faire creuser, et la scène qu'il laisse
                         dynamics.cherished_reconnaissance(reco_state, In_t, np.concatenate([cherished_state['m'] - _m_avant, cherished_state['m_long'] - _ml_avant]),
-                                                          bool(_quiet), dt, reco_cfg['tau_scene'], reco_cfg['tenue_silence'], reco_cfg['tau_consolide'], reco_cfg['corr_pleine'])
+                                                          bool(_quiet), dt, reco_cfg['tau_scene'], reco_cfg['tenue_silence'], reco_cfg['tau_consolide'], reco_cfg['corr_pleine'], reco_cfg['poids'])
                     # l'état du rappel, journalisé (colonne attention_rappel_etat) : 0 désactivé · 1 l'extérieur parle ·
                     # 2 pas de silence · 3 rien de chéri · 4 réfractaire · 5 porte fermée à l'instant · 6 rappel en cours
                     if not (cherished_cfg['attach'] and cherished_cfg['rappel']):
@@ -1338,7 +1339,9 @@ def run_fps_simulation(config, state, loggers, strict=False):
                 'attention_sig': (cherished_state['sig'].copy() if attention_state['enabled'] else None),          # (30/09, observation) la signature de chaque strate
                 'attention_g': (None if not attention_state['enabled'] or cherished_state.get('g') is None else np.asarray(cherished_state['g'], dtype=float).copy()),   # et l'état présent
                 'attention_present': (bool(dynamics.cherished_self_present(cherished_state, cherished_state.get('recall_comp'))) if attention_state['enabled'] and cherished_state.get('recall_comp') is not None else None),   # le lieu visité est-il là ?
-                **({'attention_reconnaissance': float(reco_state['valeur'])} if reco_cfg['enabled'] else {}),   # (10/12) entend-elle à nouveau ce qu'elle a chéri ? [0, 1] ; 0 en silence ; absente si éteinte
+                **({'attention_reconnaissance': float(reco_state['valeur'])} if reco_cfg['enabled'] else {}),
+                'attention_w': (float(cherished_cfg['w']) if attention_state['enabled'] and cherished_cfg['w'] is not None else None),   # (11/12, observation) le bien-être que l'attachement voit à ce pas
+                'attention_ctx': (cherished_state['ctx'].astype(float).copy() if attention_state['enabled'] else None),              # (11/12, observation) les strates du contexte allumées (l'îlot tenu)   # (10/12) entend-elle à nouveau ce qu'elle a chéri ? [0, 1] ; 0 en silence ; absente si éteinte
                 'mean_abs_error': mean_abs_error,
                 'effort_status': effort_status,
                 'En_mean(t)': En_mean_t,
