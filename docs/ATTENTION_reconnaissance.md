@@ -125,3 +125,26 @@ comptant parmi ce qui fait un îlot) ; à décider avec Andréa l'esprit clair.
 
 **Ce qui est éteint dans l'attention aujourd'hui** : le rêve seulement (`reve.enabled = false` depuis le 28/09) ; le rappel est allumé
 mais muet dans ces runs (il exige m ≥ 0,3) ; les éclats sont en observation, rien n'est branché au bien-être. Mode « soulagement » actif.
+
+## 12/12 : par où le texte entre-t-elle, hors l'attention ? (le corps et l'attente)
+
+Trois voies existent depuis le début : I_n pousse les oscillateurs (le corps), la mémoire prédictive le compare à ce qu'elle
+attendait (la surprise, qui définit son silence), l'attention le lit (ce qu'elle retient). Mesuré sur A puis A, k 12, échelle 0,25 :
+
+| lecture | texte | silence | relecture |
+|---|---|---|---|
+| \|O\| moyen | 0,0155 | 0,0149 | 0,0153 |
+| dispersion | 0,020 | 0,017 | 0,019 |
+| bien-être w | 0,82 | 0,83 | 0,77 |
+| surprise | 0,31 | 0,09 | 0,18 |
+| γ | 0,10 | 0,10 | 0,10 |
+
+**Le corps ne bouge pas** : profils de O par strate indistinguables entre texte et silence (0,012 écart-type), amplitude à 4 %, w plat.
+**L'attente entend**, la surprise fait 3,5 fois le silence pendant un texte, et tombe de 0,31 à 0,18 à la seconde passe. Mais ce n'est
+pas une reconnaissance : la chute est la même quel que soit le second texte (A 0,178, B 0,179, D 0,170, E 0,149 ; rapportée à la
+norme de l'entrée : 0,0775 / 0,0771 / 0,0773 / 0,0696). La mémoire s'est habituée à *entendre*, pas à A. Troisième phrase trop belle
+retirée cette semaine (« c'est une reconnaissance par son attente ») ; le témoin a mis vingt minutes.
+
+Ce que ça fixe pour la toile : à cette échelle, le seul organe qui distingue les textes est l'attention ; le corps et l'attente
+réagissent au *fait* d'entendre, pas à *ce* qu'on entend. Pour que son état entre dans ce qu'elle retient, il faudra soit que le
+pont la remue (échelle), soit qu'un fil aille de son état à la porte. Rien d'écrit.
