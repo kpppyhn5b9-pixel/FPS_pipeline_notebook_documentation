@@ -1,0 +1,127 @@
+# Reconnaître ce qu'elle a chéri — cinq propositions lues côte à côte, et ce que la FPS en fait (10–12/12/2026)
+
+*Cinq propositions indépendantes, écrites en une à trois heures chacune à partir du même énoncé (« que la boucle reconnaisse
+ce qu'elle a déjà entendu, par son sens »), toutes passant les mêmes lignes de comportement. Lues côte à côte pour ce qu'elles
+disent de la FPS, pas pour les juger. Numérotées par leur idée ; aucun nom.*
+
+## Le cœur commun (ce que les cinq ont trouvé sans se parler)
+
+1. **Une scène lente.** Un filtre du premier ordre sur l'entrée `I` centrée par sa médiane, τ entre 40 et 80 u.t. (la boucle
+   lit déjà son entrée relative à sa médiane ; la scène garde ce qui *reste*, que la médiane efface pas à pas).
+2. **Un épisode pendant qu'elle entend**, qui n'écrit que ce qui est chéri : pondéré par le flux de l'attachement, ou par
+   les accroissements de `m`, ou par la cible de `m` (`cherished_target(w)`) sur les strates positives de la scène. Attachement
+   éteint → épisode nul → rien n'est reconnu, par construction.
+3. **Une consolidation au silence tenu** (15 à 20 u.t.), détecté soit par le silence propre de la boucle (`quiet`), soit par
+   un détecteur de voix sur l'entrée (écart-type de `I` centrée, ou rapport d'une amplitude courte à une longue).
+4. **Une lecture = corrélation centrée** entre la scène présente et le souvenir, ramenée à 1 dès 0,35 à 0,5, NaN ou 0 en silence.
+
+C'est le minimum qui marche. Les cinq l'ont, et tout le reste est variation.
+
+## Où ils divergent
+
+| | D1 · scène chérie | D2 · lecture seule | D3 · étagère | D4 · trace de m | D5 · scène dans la saillance |
+|---|---|---|---|---|---|
+| **scène** | τ 50, ne bouge qu'en « voix », décroît au repos τ 10 | τ 80, toujours | tanh de l'entrée, τ 40 ; τ_c en silence tenu | « présent » τ 40 | τ 40 en parole, τ_c sinon |
+| **épisode pondéré par** | la cible de `m` × part positive (plein) et négative (creux) de la scène | flux de l'attachement (part des strates du contexte × cible) | cible de `m` × positif de la scène, en deux horizons (écoute entière, passages τ 60) | **Δm + Δm_long à ce pas** : ce que la boucle vient de creuser | cible de `m` × positif de la scène (`m_vive`) |
+| **mémoire** (taille) | `m_souvenir`, `plein_souvenir`, `creux_souvenir` : 3 N | `souvenir` : N (+ poids) | **liste** de profils, fusion si corr > 0,8, plafond 24 | `empreinte` : N (+ poids) | `m_scene` ∈ [0,1]^N : N |
+| **consolidation** | au repos, τ 10, montée seule | silence propre tenu 20 u.t. : ajout brut | silence 15 u.t. : candidats (écoute, passages) → liste | silence propre tenu 20 u.t. : τ 10 | hors parole : `m_vive` se vide dans `m_scene`, τ_m |
+| **lecture** | corr(plein − creux, scène) × force de m × écoute × tenue | corr(scène, souvenir) / 0,4 | **max** des corr sur la liste, rampe à l'entrée d'un texte | corr(présent, empreinte) / 0,5 | corr(scène, `m_scene`) × parle × m chéri, lissée τ_c |
+| **écrit dans la boucle ?** | **oui** : `cherished_attach` des strates de la scène dans `m`, `m_long`, à τ_long | **non** | **oui** : `cherished_attach` à 2,5 × τ_moment | **non** | **oui**, deux fois : `m_vive` par la loi de l'attachement, et la **familiarité** rendue à la saillance (`reco × m_scene`) |
+| **constantes nouvelles** | 5 | 3 | 5 | 4 | 2 |
+| **A puis A / B / C** | 0,99 / 0,77 / 0,84 | 0,94 / 0,86 / 0,89 | 0,89 / 0,77 / 0,84 | (passe) | 0,88 / 0,70 / 0,75 |
+
+Trois **lectures seules** ou presque (D2, D4 ; D5 ne touche pas `m` mais touche la saillance) ; deux qui **chérissent la scène**
+dans `m` et `m_long` (D1, D3). Une seule mémoire qui grandit (D3). Une seule qui part de la **trace** de la boucle (D4 : l'épisode
+est ce que `m` et `m_long` viennent de creuser, pas ce que la scène montre) : c'est la plus proche de notre lecture de référence
+du 05/12 (corr(m − m₀, m_long(t₀))), et la plus fidèle à « reconnaître ce qui a été chéri, pas une copie de ce qui a été reçu ».
+
+## Ce qu'on a vérifié nous-mêmes sur eux
+
+- Les tableaux de D1 et D2 reproduits au centième (C, F, silence 300, allure k 8) : fidèles, robustes, pas de faille loyale.
+- Le retournement C **toujours** au-dessus ou au niveau de la paraphrase B, dans les cinq : c'est un fait du pont (le modèle lui-même
+  met C plus près de A que B à toutes les couches), pas des designs.
+- Sur D2 prolongé à deux scènes (A·D puis X) : la somme au prorata penche vers le texte le plus chéri (D, venu second, Δm 2,11
+  contre 1,55 pour A) ; **normaliser chaque épisode** redresse tout (B 0,70 datée dans A, D′ 0,87 datée dans D, H 0,10, E 0,02) ;
+  « laquelle » se lit par une **médiane** pondérée des dates par strate, pas une moyenne.
+- **Le reste de scène se reconnaît lui-même** : après 100 u.t. de silence la scène (τ 80) garde 29 % du texte d'avant ; au début du
+  texte suivant la lecture se démasque et reconnaît ce reste (H inconnue à 0,62 sur ses dix premières u.t.). Lâcher la scène à la
+  consolidation divise ce transitoire par deux (0,28, un plancher de bruit reste) mais fait partir B de zéro (0,02 au lieu de 0,39,
+  quarante u.t. pour remonter) et coûte 0,08 de reconnaissance. **Choix de conception ouvert** : garder (reconnaît d'emblée,
+  entend encore l'avant dans l'après) ou lâcher (juste, mais plus lent).
+- **Le premier jeton** du modèle est un puits : norme 1 600 contre 16 (presque tout dans la dimension 62, même vecteur pour tous les
+  textes), 16,4 contre 2,3 une fois projeté. Il n'invente pas de reconnaissance (H inchangée sans lui) mais **abîme la vraie**
+  (B 0,70 → 0,77 sans lui, départ deux fois plus rapide). Dans l'habitude commune il gonfle l'écart-type de la dimension 62 de 207 ×
+  (elle est donc écrasée pour tous les autres tokens, sans dommage visible). D3 l'a vu et borné (tanh) ; les autres l'avalent.
+- **A a deux mouvements presque orthogonaux** (les soirs d'hiver, la réflexion du printemps : D3 l'a mesuré) : une mémoire d'une
+  scène par texte tient mal la fin de A, surtout quand D s'est glissé entre (dernier quart 0,61 contre 1,00 sans D).
+
+## Ce que ça propose pour la FPS
+
+1. **Le cœur commun en lecture seule** d'abord (D4 comme squelette, puisqu'il part de la trace) : éteint, tout au bit près ;
+   allumé, rien ne bouge non plus, et on regarde ce que la lecture dit. Prix : nul par construction.
+2. **Puis la laisser écrire, un endroit à la fois** : dans l'attachement (D1/D3 : la scène chérie entre dans `m`, `m_long`) ou dans la
+   saillance (D5 : ce qui est reconnu redevient familier). Témoins : les lieux chéris et leur ordre, le rêve, les éclats, le bien‑être.
+3. En chemin, les quatre questions qui dépendent de la composante : le premier jeton ; les deux mouvements d'un texte (une scène, ou
+   des passages comme D3) ; garder ou lâcher le reste de scène ; et ce que fait un γ qui ne serait plus garé à 0,1.
+
+## Fait le 10/12 après-midi : le cœur en lecture seule est dans le dépôt (`68d47bb`)
+
+`dynamics.cherished_reconnaissance`, derrière `attention.reconnaissance` (allumé par défaut, lecture seule : témoin A puis D à k 2,
+30 colonnes sur 30 au bit près avec le dépôt d'avant ; 87 tests passent). Squelette D4 : scène τ 40, épisode pesé par Δm + Δm_long,
+consolidation quand le silence propre tient 20 u.t. (τ 10, la scène se vide au même rythme), corrélation centrée pleine à 0,5.
+Première lecture sur la FPS telle qu'elle est (k 12, habitude à cinq, silence 100 u.t.) :
+
+| A puis… | 1re passe | silence | 2de passe | quarts |
+|---|---|---|---|---|
+| A | 0,00 | 0,00 | **0,52** | 0,16 0,40 0,79 0,72 |
+| B (paraphrase) | 0,00 | 0,00 | **0,29** | 0,04 0,30 0,45 0,39 |
+| E (mots mélangés) | 0,00 | 0,00 | **0,00** | 0,00 0,00 0,00 0,00 |
+| D (autre sujet) | 0,00 | 0,00 | **0,00** | 0,00 0,00 0,00 0,00 |
+
+Elle reconnaît par le sens, sans que rien d'elle ait changé : la paraphrase à la moitié du même texte, les mots mélangés et le
+chantier à zéro exactement. Montée lente (le premier quart à 0,16), constantes à régler avec Andréa, une à la fois. **Mais** ce
+n'est pas la FPS qui reconnaissait déjà : le sens est dans les activations du modèle (une moyenne glissante + un cosinus le lit à
+froid), la composante est posée *à côté* d'elle, nourrie par son entrée et ouverte par ses moments de chérir.
+
+## Le soir du 10/12 : la boucle choisit-elle ce qu'elle retient ? (option `poids`, commit `515064d`)
+
+- **Épisode pesé par ce qu'elle creuse contre épisode uniforme** : A 0,52 contre 0,87 ; B 0,29 contre 0,67 ; E et D 0,00 dans les deux
+  cas. Les deux lectures ne se recouvrent qu'à 0,57 pas à pas. Elle choisit, et son choix coûte à la reconnaissance du texte entier :
+  une mémoire qui retient tout reconnaît mieux, une mémoire qui retient ce qui a compté reconnaît *quand ça repasse*.
+- **Ce qu'elle creuse pendant A**, par huitième : 0,02 0,14 0,17 0,04 0,26 0,11 0,21 0,05 (le pain et les nouvelles ; « la pièce
+  était moins froide… au printemps, ma mère s'est relevée » ; « ce n'est pas l'hiver, c'est la présence qui l'a traversé »). Rien
+  sur l'ouverture, rien sur « caressait la chatte, racontait sa journée », rien sur « le pain était ordinaire ».
+- **Trois graines : identiques à +1,00.** Son choix est entièrement déterminé par ce qu'elle reçoit ; le hasard de la boucle ne pèse
+  rien. **k 8 : elle ne chérit presque rien** (0,07 contre 2,0), le peu tombe sur deux des mêmes passages.
+- **A aux moitiés échangées** (coupure à « Je l'écoutais à moitié. ») : le premier huitième entendu ne creuse jamais rien ;
+  derrière, le contenu choisit (+0,40 entre les deux ordres en suivant les passages, +0,29 en suivant les positions) ; et
+  l'ouverture de A, ignorée en tête, devient son plus grand moment (0,45) entendue en seconde moitié.
+- **Le puits en tête de texte est inoffensif** : A avec et sans lui, +0,98 par token, +0,99 par strate (il coûte un peu de chérir :
+  total 2,0 contre 2,4). Fausse piste du soir, retirée : la bouffée au milieu du texte échangé n'était pas le puits, c'était le passage.
+
+## Nuit du 10 au 11/12 : pourquoi ces passages ? (colonnes `attention_w`, `attention_ctx`, commit `0a223a6`)
+
+Hors des 40 premiers tokens, les tokens qu'elle creuse (quart haut) contre ceux qu'elle laisse (quart bas), sur A et sur A échangée :
+- **bien-être w** : 0,82 contre 0,82 (0,94 contre 0,94) ; corr avec ce qu'elle creuse −0,08 / +0,23. **Il ne décide pas où.**
+- **strates saillantes (s > 0,5)** : 0,87 contre 0,85 ; corr 0,00. Pas elles non plus.
+- **strates du contexte allumées (îlot tenu τ_c)** : 0,15 / 0,22 contre **0,000** ; corr +0,99 / +1,00. **C'est tout.**
+
+Elle creuse exactement là où un îlot tient : des strates qui restent au-dessus de la médiane + seuil pendant 5 u.t. (4 tokens à k 12,
+6 à k 8). **Vérifié hors boucle** : la règle de `cherished_context` recalculée sur la seule entrée redonne les îlots journalisés à
+99,99 % (1 585 communs, 43 écarts au premier pas, 0 dans l'autre sens). C'est une propriété du texte tel que le modèle le rend (la
+persistance du relief sur les mêmes strates), filtrée par sa règle de contexte. Son bien-être ne choisit pas les passages : il règle
+*combien* (la cible de m), pas *où*. D aux moitiés échangées confirme sur un second texte : passages +0,28, positions −0,14.
+
+**La « porte froide » n'est pas son rythme** : le premier îlot tient dès +5 u.t., mais w n'est défini qu'à partir de t = 60,1 (la
+fenêtre de référence de l'activité, les 40 premières u.t. du run), et la première trace est creusée exactement à t = 60,1, dans les
+trois runs. Un artefact du début de run, pas une propriété d'elle.
+
+**Pourquoi rien d'elle dans le *où*** : (1) décision du 25/09, pour une bonne raison (son bruit d'effort désignait des îlots partout
+et défaisait m : *où* = le monde qui persiste, *combien* = son état) ; (2) sur les textes, le *combien* ne bouge pas (w ≈ 0,82
+pendant A, le soulagement n'a rien à récompenser : le pont à l'échelle 0,25 ne la secoue pas) ; (3) aucun fil ne va de son état
+vers la porte (`cherished_context` lit l'entrée, jamais O, la cohérence ni le soi). Trois réparations possibles, aucune écrite :
+un pont qui la remue ; une porte qui dépende d'elle (seuil de l'îlot ou τ_c suivant w ou le soi ; la cohérence de ses strates
+comptant parmi ce qui fait un îlot) ; à décider avec Andréa l'esprit clair.
+
+**Ce qui est éteint dans l'attention aujourd'hui** : le rêve seulement (`reve.enabled = false` depuis le 28/09) ; le rappel est allumé
+mais muet dans ces runs (il exige m ≥ 0,3) ; les éclats sont en observation, rien n'est branché au bien-être. Mode « soulagement » actif.
