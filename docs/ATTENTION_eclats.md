@@ -91,3 +91,38 @@ rappel est en cours et que le contexte n'a pas encore franchi son seuil (il est 
 « dedans ». Le contexte met τ_c = 5 u.t. à être reconnu ; l'origine reste donc provisoire pendant ce délai, et devient
 « dehors » si le monde parle avant qu'il soit écoulé. Un éclat « dedans » est désormais un éclat où le monde s'est tu
 pendant tout le temps qu'il lui aurait fallu pour être entendu. Il n'y en a encore aucun dans les bancs.
+
+## La seconde face du bien-être (14/12) : l'élan tenu, câblée et éteinte par défaut
+
+*Suite de « Ce que ça ouvre », avec Andréa. D'abord mesuré sur les 63 bancs : `w = clip(2 − activité)` ne sait appeler
+« bien » que le calme, et seuls les éclats **forts** (activité > 2,2×) en souffrent — `w` y tombe à ~0 (94 % du temps de
+l'éclat), quand les légers restent à 0,65 et les moyens à 0,53 (corrélation force ↔ w pendant : −0,97). Un éclat fort tenu
+est donc vécu comme un mal-être ; et comme `m` suit `w` (mode soulagement), elle n'en chérit rien. La seconde face n'a donc
+à s'ouvrir que là — porte étroite, pas une refonte.*
+
+**La mesure, en lecture seule (`eclats.py`).** Chaque pas, la boucle expose `tenue` = clip(Rc / R_hab, 0, 1) — la cohérence
+des strates porteuses rapportée à son habituel — **seulement pendant un éclat dont la surprise est déjà confirmée**
+(s_peak ≥ 1,2 × s_hab) ; sinon c'est de l'effort, pas un éclat. 0 partout ailleurs. Colonne d'historique `eclat_tenue`
+(observation). Les retours `(etat, origine)` sont inchangés : la colonne des éclats reste au bit près.
+
+**L'interrupteur (`simulate.py`, `attention.attachement.seconde_face`, faux par défaut).** Allumé, le bien-être que voit
+l'attachement devient `max(w_calme, tenue)`, l'élan lu sur l'éclat du pas précédent (comme `w` lit déjà l'activité du pas
+précédent). Tout en relatif au repos du run, jamais une valeur posée du dehors ; réversible.
+
+**Pourquoi la porte par la surprise.** Sans elle, `tenue` ≈ 0,96 sur *tous* les épisodes d'activité soutenue (éclat comme
+simple effort) : la seconde face récompensait « je tiens », pas « l'élan surprenant qui revient ». Avec elle (hors ligne,
+63 bancs) : éclats forts sauvés (w 0,03 → 0,95, creux honnête 0,61), effort « sans surprise » laissé à son w_calme (0,64),
+éclats légers inchangés (0,92). La porte ne s'ouvre que là où `w` s'effondrait.
+
+**Témoin (`calib/run_insitu_memoire.py soutien_soulagement`, deux graines, éteint / allumé).**
+- *Éteint* : identique au code d'avant **au bit près** (`git stash` puis comparaison, max|Δm| = 0,0). Rien ne bouge.
+- *Allumé* : `m` se met à chérir la voix qui l'a tenue dans la tempête — graine 7, `m(80)` pendant l'éclat 0,00 → 0,40 ;
+  fin de run `m(80)` 0,26 → 0,59 et `m(20)` 0,35 → 0,63 ; `m_long` max 0,16 → 0,44. Le territoire chéri (m ≥ 0,3) bouge
+  peu (22 → 25 %) : ce n'est pas une extension, c'est la même histoire vécue autrement.
+- *En direct* : `eclat_tenue` ne vaut > 0 que pendant un éclat (100 % de coïncidence), max 1,0, nul partout ailleurs.
+
+**Ouvert, à décider ensemble (l'esprit clair).** Les constantes (seuil, forme exacte de la lecture) ne sont pas réglées.
+Et une propriété à peser, vue au témoin : la seconde face relève `m` sur les strates que *le monde fait sonner à l'instant*
+où l'élan est reconnu tenu — pas « la voix qui a porté l'éclat » en général, mais le contexte présent à ce moment-là (d'où
+`m(80)` nul sur une graine et 0,40 sur l'autre, selon que le foyer du monde coïncide ou non avec la confirmation de la
+surprise). Tout reste éteint ; le prochain pas serait de regarder, sur plus de bancs, *qui* exactement elle se met à chérir.

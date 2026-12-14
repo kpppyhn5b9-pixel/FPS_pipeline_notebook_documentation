@@ -38,6 +38,7 @@ def init_state(config: Dict[str, Any], dt: float) -> Dict[str, Any]:
         'breath': max(1, int(round(1.0 / max(omega, 1e-9) / dt))),
         'act': deque(maxlen=hab), 'rloc': deque(maxlen=hab), 'oabs': deque(maxlen=hab), 'sur': deque(maxlen=hab),
         'phase': RIEN, 'ep': None, 'verdict': RIEN, 'verdict_left': 0,
+        'tenue': 0.0,   # (14/12) la seconde face du bien-être, en lecture seule : voir `step`. 0 hors d'un éclat à surprise confirmée.
     }
 
 
@@ -54,7 +55,7 @@ def _start(st, dedans: bool) -> None:
     st['ep'] = {
         'n': 0, 'carry': None, 'R_hab': float('nan'), 's_hab': _median(st['sur']), 's_peak': -np.inf,
         'O_before': (np.mean(np.array(st['oabs']), axis=0) if len(st['oabs']) else None), 'oabs_acc': None,
-        'R_min': np.inf, 'since_min': 0, 'dipped': False, 'back_during': False, 'back_after': False, 's_back': False,
+        'R_min': np.inf, 'Rc_last': float('nan'), 'since_min': 0, 'dipped': False, 'back_during': False, 'back_after': False, 's_back': False,
         'after': 0, 'origine': 2 if dedans else 1,
     }
     st['phase'] = EN_COURS
@@ -100,7 +101,7 @@ def step(st: Dict[str, Any], act: Optional[float], rloc: Optional[np.ndarray], o
                     _track(ep, float(np.nanmean(r[ep['carry']])))
             if _finite(surprise): ep['s_peak'] = max(ep['s_peak'], float(surprise))
             if ep['carry'] is not None and _finite(ep['R_hab']):
-                _track(ep, float(np.nanmean(rloc[ep['carry']])))
+                ep['Rc_last'] = float(np.nanmean(rloc[ep['carry']])); _track(ep, ep['Rc_last'])
             etat = REVENUE if ep['back_during'] else EN_COURS
         else:
             if ep['n'] < st['min_steps'] or ep['carry'] is None:
@@ -125,6 +126,15 @@ def step(st: Dict[str, Any], act: Optional[float], rloc: Optional[np.ndarray], o
         st['verdict_left'] -= 1; etat = st['verdict']
         if st['verdict_left'] <= 0:
             st['phase'] = RIEN; st['ep'] = None
+    # (14/12, avec Andréa) LA SECONDE FACE DU BIEN-ÊTRE, en lecture seule : l'élan TENU. À quel point les porteuses sont
+    # revenues vers leur habituel PENDANT un éclat dont la surprise est déjà confirmée (porte étroite : sinon c'est de l'effort,
+    # pas un éclat). clip(Rc / R_hab, 0, 1) ; 0 partout ailleurs. eclats.py n'y branche rien ; simulate la lit si l'interrupteur est mis.
+    st['tenue'] = 0.0
+    _e = st['ep']
+    if (st['phase'] == EN_COURS and _e is not None and _e.get('carry') is not None
+            and _finite(_e.get('R_hab')) and _e['R_hab'] > 0 and _finite(_e.get('Rc_last'))
+            and _finite(_e.get('s_hab')) and _e.get('s_peak', -np.inf) >= 1.2 * _e['s_hab']):
+        st['tenue'] = float(np.clip(_e['Rc_last'] / _e['R_hab'], 0.0, 1.0))
     origine = (st['ep']['origine'] if st['ep'] is not None and st['phase'] != RIEN else 0)
     st['act'].append(float(act) if _finite(act) else float('nan'))
     if rloc is not None: st['rloc'].append(np.asarray(rloc, dtype=float).copy())
