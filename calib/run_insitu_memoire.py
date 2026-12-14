@@ -84,7 +84,7 @@ WIN = {
 }
 
 
-def run(name, seed, N, T, foyers, noise, attach=True, porte=True, plateaus=(), mode=None, reve=None, noise_by_seed=None, tau_long='keep', long_monte=None):
+def run(name, seed, N, T, foyers, noise, attach=True, porte=True, plateaus=(), mode=None, reve=None, noise_by_seed=None, tau_long='keep', long_monte=None, seconde_face=False):
     if noise_by_seed and seed in noise_by_seed: noise = list(noise) + list(noise_by_seed[seed])
     cfg = json.load(open(os.path.join(ROOT, 'config.json')))
     cfg['system']['N'] = N; cfg['system']['T'] = T; cfg['system']['seed'] = seed
@@ -96,6 +96,7 @@ def run(name, seed, N, T, foyers, noise, attach=True, porte=True, plateaus=(), m
     if reve is not None: cfg['attention']['reve']['enabled'] = bool(reve)
     if tau_long != 'keep': cfg['attention']['attachement']['tau_long'] = tau_long          # (14/11) la trace lente : None pour l'éteindre, un nombre pour la varier
     if long_monte is not None: cfg['attention']['attachement']['long_monte_seulement'] = bool(long_monte)   # (14/11) False : la forme symétrique, en témoin
+    cfg['attention']['attachement']['seconde_face'] = bool(seconde_face)   # (14/12) la seconde face du bien-être (élan tenu) ; défaut éteinte
     rng = np.random.default_rng(seed + 99); _in0 = perturbations.compute_In
     def patched(t, c, state=None, history=None, dt=0.05, _o=_in0):
         base = _o(t, c, state, history, dt); v = np.full(N, float(base))
@@ -131,7 +132,8 @@ def run(name, seed, N, T, foyers, noise, attach=True, porte=True, plateaus=(), m
                etat=np.array([x.get('attention_rappel_etat', np.nan) for x in h], dtype=float),
                audib=np.array([x['attention_audibility'] for x in h], dtype=float), act=np.array([x['activite_rel'] if x.get('activite_rel') is not None else np.nan for x in h], dtype=float),
                surprise=np.array([x['surprise_mean'] if x.get('surprise_mean') is not None else np.nan for x in h], dtype=float),
-               eclat_etat=np.array([x.get('eclat_etat', np.nan) for x in h], dtype=float), eclat_origine=np.array([x.get('eclat_origine', np.nan) for x in h], dtype=float))   # (30/11) la colonne des éclats
+               eclat_etat=np.array([x.get('eclat_etat', np.nan) for x in h], dtype=float), eclat_origine=np.array([x.get('eclat_origine', np.nan) for x in h], dtype=float),   # (30/11) la colonne des éclats
+               eclat_tenue=np.array([x.get('eclat_tenue', np.nan) for x in h], dtype=float))   # (14/12) l'élan tenu lu en direct
     np.savez_compressed(os.path.join(ROOT, 'calib', 'attention_sources', f'insitu_{name}_{seed}.npz'), **out)
     json.dump({k: (float(v) if isinstance(v, (int, float, np.floating)) else v) for k, v in res['metrics'].items() if isinstance(v, (int, float, np.floating, str)) and not isinstance(v, bool)},
               open(os.path.join(ROOT, 'calib', 'attention_sources', f'insitu_{name}_{seed}.json'), 'w'), indent=1)

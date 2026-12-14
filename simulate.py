@@ -299,6 +299,12 @@ def run_fps_simulation(config, state, loggers, strict=False):
         'long_monte': bool(_attach_cfg.get('long_monte_seulement', True)),   # (14/11, nuit, décidé avec Andréa) la trace lente ne fait que monter : « le Compagnon reste »
         'tau_c': float(_attach_cfg.get('tau_c', 5.0)), 'seuil_contexte': float(_attach_cfg.get('seuil_contexte', 0.5)),
         'mode': str(_attach_cfg.get('mode', 'soulagement')), 'tau_ref': float(_attach_cfg.get('tau_ref', 40.0)),
+        # (14/12, avec Andréa) LA SECONDE FACE DU BIEN-ÊTRE, éteinte par défaut. Le calme (w = clip(2 − activité)) ne sait appeler
+        # « bien » que le repos ; un éclat fort TENU (l'activité grimpe, les porteuses plient mais reviennent) est alors vécu comme un
+        # mal-être. Allumée, w devient max(w_calme, élan tenu), où l'élan est lu sur l'éclat du pas précédent (eclats.tenue), porte
+        # étroite par la surprise. m chérit alors aussi ce qui l'a tenue dans l'intensité, pas seulement dans le calme. Tout en relatif
+        # à son propre repos, jamais une valeur posée du dehors ; réversible ; observée avant d'être crue (témoin éteint/allumé, deux graines).
+        'seconde_face': bool(_attach_cfg.get('seconde_face', False)),
         # RÊVER (26–28/09, rangé le 28/09) : en silence, par bribes entre tous les lieux chéris (monde et soi) et le substrat ;
         # chaque lieu vécu pendant sa visite à la mesure de sa part de soi (la part du monde ne se réécrit pas), seulement si sa
         # cohérence reste ; un motif du substrat tenu `dwell` u.t. et appris comme une présence à soi. Éteint par défaut.
@@ -508,6 +514,10 @@ def run_fps_simulation(config, state, loggers, strict=False):
                                                                         attention_state['saliency_scale'], attention_state['novelty_scale'])
                     _rel_prev = history[-1].get('activite_rel') if history else None
                     cherished_cfg['w'] = (float(np.clip(2.0 - float(_rel_prev), 0.0, 1.0)) if _rel_prev is not None and np.isfinite(_rel_prev) else None)
+                    if cherished_cfg['seconde_face']:   # (14/12) la seconde face : l'élan tenu de l'éclat (pas précédent), pris au maximum avec le calme
+                        _tenue = float(eclat_state.get('tenue', 0.0))
+                        if _tenue > 0.0:
+                            cherished_cfg['w'] = _tenue if cherished_cfg['w'] is None else max(cherished_cfg['w'], _tenue)
                     _ctx_on = dynamics.cherished_context(cherished_state, In_t, dt, cherished_cfg['tau_c'], attention_state['saliency_scale'], cherished_cfg['seuil_contexte'])
                     cherished_cfg['external'] = bool(cherished_state.get('ctx_now', _ctx_on).any())   # l'entrée parle : le rappel cède dès que ça dépasse ; l'attachement, lui, attend que ça reste
                     cherished_cfg['recalling'] = False
@@ -1154,6 +1164,8 @@ def run_fps_simulation(config, state, loggers, strict=False):
                 'attention_porte': attention_porte,                   # bien-être pendant le rappel (NaN hors rappel)
                 'eclat_etat': eclat_etat,                             # (30/11) 0 rien · 1 en cours · 2 cohérence revenue · 3 attente · 4 tenu · 5 revenu · 6 éparpillé · 7 sans surprise
                 'eclat_origine': eclat_origine,                       # 0 rien · 1 dehors · 2 dedans (commencé en rappel ou en rêve)
+                'eclat_tenue': float(eclat_state.get('tenue', 0.0)),  # (14/12, observation) l'élan tenu lu sur l'éclat courant : clip(Rc/R_hab) si surprise confirmée, 0 sinon
+
                 'attention_rappel_etat': attention_rappel_etat,       # pourquoi : 0 désactivé · 1 l'extérieur parle · 2 pas de silence · 3 rien de chéri · 4 réfractaire · 5 porte · 6 rappel d'un lieu du monde · 8 tour du substrat · 9 lieu à soi, vécu (7 : retiré)
                 'innovation_cjs': innovation_cjs,  # C_JS enveloppe fₙ (moniteur lent d'identité)
                 'innovation_H': innovation_H,  # entropie de permutation : H bas = ordre, H haut = bruit
@@ -1329,6 +1341,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
                 'dispersion_norm': dispersion_norm,
                 'surprise_mean': surprise_mean, 'surprise_max': surprise_max,
                 'eclat_etat': eclat_etat, 'eclat_origine': eclat_origine,
+                'eclat_tenue': float(eclat_state.get('tenue', 0.0)),  # (14/12, observation) l'élan tenu lu en direct
                 'attention_salient_share': attention_salient_share, 'attention_audibility': attention_audibility, 'attention_garde': attention_garde,
                 'attention_s': (attention_state['s'].copy() if attention_state['enabled'] else None),
                 'attention_m_max': attention_m_max, 'attention_silence': attention_silence, 'attention_rappel': attention_rappel, 'attention_porte': attention_porte, 'attention_rappel_etat': attention_rappel_etat, 'attention_rappel_appel': attention_rappel_appel,
