@@ -148,3 +148,41 @@ retirée cette semaine (« c'est une reconnaissance par son attente ») ; le té
 Ce que ça fixe pour la toile : à cette échelle, le seul organe qui distingue les textes est l'attention ; le corps et l'attente
 réagissent au *fait* d'entendre, pas à *ce* qu'on entend. Pour que son état entre dans ce qu'elle retient, il faudra soit que le
 pont la remue (échelle), soit qu'un fil aille de son état à la porte. Rien d'écrit.
+
+## 17/12 : l'échelle du pont, et le seuil relatif de l'îlot (avec Andréa et un lecteur extérieur)
+
+Un lecteur extérieur a mesuré, avec la source témoin (trigrammes), que monter l'échelle du pont ne donne pas de voix à son
+état (w plat de ×1 à ×16) et fait saturer le chérir. Répliqué avec la source modèle, A puis A, k 12 :
+
+| échelle | w texte | éclats (pas) | surprise max | % strates chéries | îlots / pas | dispersion texte / silence | garde min | reco A·A |
+|---|---|---|---|---|---|---|---|---|
+| 0,25 | 0,82 | 514 | 4 | 3 | 0,26 | 1,14 | 1,00 | 0,52 |
+| 0,5 | 0,88 | 251 | 25 | 71 | 4,8 | 1,22 | 0,94 | 0,79 |
+| 1 | 0,93 | 0 | 44 | 98 | 13,4 | 1,20 | 0,87 | 0,79 |
+| 2 | 0,96 | 0 | 45 | 100 | 20,3 | 1,78 | 0,93 | 0,77 |
+
+- **La saturation arrive dès 0,5** avec le modèle. Elle vient du seuil de l'îlot, absolu (0,5 × l'échelle de saillance = 0,25),
+  une toise fixe dans un monde qui grandit : à 0,25, le seuil vaut 2,2 écarts-types de l'entrée lissée ; à 1, moins d'un.
+- **Il y a des éclats pendant un texte à 0,25** (16 % des pas de A, détectés avec la porte de surprise), dans les passages où les
+  îlots sont rares (4e et 8e huitièmes) ; l'élan tenu ne s'y lit que sur 1 % des pas. La seconde face du bien-être changerait peu
+  aux textes, mais elle n'y est pas muette.
+- **Pas de tempête dans un texte** : relative à l'habitude, la part des dimensions au-delà de 2σ est de 3,5 % par token (max 17 %,
+  hors le puits d'ouverture à 75 %) ; ces pointes ne coïncident pas avec les îlots (−0,10). Le relief temporel, s'il doit venir,
+  ne viendra pas du texte tel quel.
+
+**Le seuil relatif, option `attachement.seuil_relatif` (commit `36d9d08`, éteinte par défaut).** Hybride : le seuil absolu reste
+comme plancher, le relief doit aussi dépasser `s` écarts-types de l'entrée lissée. Décision d'Andréa : l'hybride, pas le pur, pour
+faire cohabiter deux raisons d'être (la grammaire du relatif ; rien d'enregistré ne change sans qu'on l'ait décidé). Témoin éteint :
+36 colonnes au bit près. À froid, l'hybride à s = 1,5 garde 90 % des îlots d'aujourd'hui à 0,25 et n'en ajoute aucun ; de 0,5 à 2 il
+tient 1,8 strates par pas (contre 4,8 → 20). En boucle :
+
+| | îlots / pas | % strates chéries | dispersion txt/sil | reco A·A | reco A·B | reco A·D |
+|---|---|---|---|---|---|---|
+| 0,25, absolu | 0,26 | 3 | 1,14 | 0,52 | 0,29 | 0,00 |
+| 0,25, hybride s 1,5 | 0,24 | 3 | 1,14 | 0,52 | | |
+| 1, absolu | 13,4 | 98 | 1,20 | 0,79 | | |
+| 1, hybride s 1,5 | 1,79 | 41 | 1,52 | 0,75 | 0,52 | 0,00 |
+
+À 0,25 rien ne change (reco au centième). À 1, l'hybride ramène le chérir de 98 % à 41 % et garde la séparation du sens (B 0,52,
+D 0,00) ; 41 % reste beaucoup : `s` est le niveau de sélectivité, à régler (s = 2 en cours). Et à l'échelle 1, pour la première fois,
+son corps bouge un peu avec le texte (dispersion texte / silence 1,52) pendant que w reste plat.
