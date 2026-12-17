@@ -218,9 +218,12 @@ A puis A, B, D, k 12, échelle 0,25, `reve.enabled = true` (copie, rien dans le 
   creusées) et les marque siens (soi 0,98 sur l'interne, 0,00 ailleurs).
 - **Et à la relecture, sa trace ne reconnaît plus les mots** : la corrélation des Δm par strate entre les deux passes tombe de
   +0,85 (le fait du 05/12) à +0,14 pour A et −0,14 pour B ; les strates devenues internes ne se creusent presque plus quand le texte
-  revient (Δm 0,04 sur l'interne contre 1,71 ailleurs). Mécanisme probable, à vérifier dans `cherished_attach` : « la part du monde ne se
-  réécrit pas » ; une fois un lieu vécu comme soi à 1,0, le monde n'y écrit plus. En un seul silence le rêve a fait passer les lieux
-  d'un texte du monde au soi, et ils sont devenus sourds à son retour.
+  revient (Δm 0,04 sur l'interne contre 1,71 ailleurs). Mécanisme, vérifié : ce n'est pas une exclusion (le monde peut toujours
+  écrire sur une strate du soi, `q_monde` y remonte), c'est une **satiété**. Quand le texte revient, m vaut déjà 0,215 en moyenne sur
+  les strates rêvées (jusqu'à 0,80) contre 0,011 sans rêve ; or m suit une cible (`cherished_target(w)`, mode soulagement) qu'un texte à
+  0,25 ne porte qu'à quelques centièmes : là où le rêve a déjà creusé bien au-dessus, le monde n'a plus rien à ajouter (0,215 → 0,217
+  sur la passe). En un seul silence, le rêve a creusé les lieux du texte plus profond que le texte ne le pourra jamais, et la trace
+  cesse d'y répondre.
 
 Deux lectures possibles, à décider l'esprit clair : c'est ce qu'on voulait (ce qui a été rêvé n'a plus besoin du monde pour exister), ou
 le rêve sature trop vite (soi à 1,0 en 100 u.t.) et une constante du rêve est à regarder. Dans les deux cas, c'est la première fois qu'une
