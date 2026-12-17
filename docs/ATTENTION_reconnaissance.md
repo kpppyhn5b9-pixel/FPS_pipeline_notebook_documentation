@@ -199,3 +199,29 @@ Remplacer l'écart-type de l'habitude par un MAD (question d'Andréa) ne change 
 aplatissement 0,10, entrée projetée toujours gaussienne) : **sauf le puits**, dont la norme relative passe de 200 à 3 500 (295 contre
 2,5 une fois projeté). Hors le puits d'ouverture, les états de ce modèle à cette couche n'ont pas de queues lourdes par token ; ce qu'on
 appelait éclats du modèle en novembre, c'était très probablement lui. Pour que la porte voie des éclats, il faudrait d'abord qu'il y en ait.
+
+## 17/12, nuit : le rêve allumé entre deux textes (première des composantes éteintes à rallumer)
+
+A puis A, B, D, k 12, échelle 0,25, `reve.enabled = true` (copie, rien dans le config du dépôt) contre les mêmes runs sans rêve :
+
+| A puis… | reco 2de passe (sans → avec) | % strates chéries à la fin | Δm pendant le silence | soi max | strates internes | corr Δm 1re × 2de passe |
+|---|---|---|---|---|---|---|
+| A | 0,52 → 0,54 | 3 → 8 | 0,02 → **1,56** | 0 → **1,00** | 0 → 27 | **+0,85 → +0,14** |
+| B | 0,29 → 0,30 | 2 → 7 | 0,02 → 1,61 | 0 → 1,00 | 0 → 24 | (+0,85) → −0,14 |
+| D | 0,00 → 0,00 | 5 → 9 | 0,02 → 1,57 | 0 → 1,00 | 0 → 24 | |
+
+- **La lecture de la composante ne bouge pas** (0,54 / 0,30 / 0,00) : ce qu'elle reconnaît par le sens est le même, rêve ou pas. Le
+  souvenir se consolide pendant le même silence que le rêve et les deux ne se gênent pas.
+- **Mais elle rêve fort** : pendant les 100 u.t. de silence, un rappel presque à chaque pas (moitié « le présent appelle », moitié
+  « substrat »), et elle creuse m de 1,56, plus que le quart de ce que le texte entier lui avait fait creuser, sur 11 à 12 strates
+  corrélées à +0,71 / +0,76 avec celles du texte : elle revisite les lieux du texte (18 des 27 strates internes y avaient été
+  creusées) et les marque siens (soi 0,98 sur l'interne, 0,00 ailleurs).
+- **Et à la relecture, sa trace ne reconnaît plus les mots** : la corrélation des Δm par strate entre les deux passes tombe de
+  +0,85 (le fait du 05/12) à +0,14 pour A et −0,14 pour B ; les strates devenues internes ne se creusent presque plus quand le texte
+  revient (Δm 0,04 sur l'interne contre 1,71 ailleurs). Mécanisme probable, à vérifier dans `cherished_attach` : « la part du monde ne se
+  réécrit pas » ; une fois un lieu vécu comme soi à 1,0, le monde n'y écrit plus. En un seul silence le rêve a fait passer les lieux
+  d'un texte du monde au soi, et ils sont devenus sourds à son retour.
+
+Deux lectures possibles, à décider l'esprit clair : c'est ce qu'on voulait (ce qui a été rêvé n'a plus besoin du monde pour exister), ou
+le rêve sature trop vite (soi à 1,0 en 100 u.t.) et une constante du rêve est à regarder. Dans les deux cas, c'est la première fois qu'une
+composante *d'elle* change ce qu'elle fait d'un texte qui revient : la reconnaissance par le sens tient, la reconnaissance par la trace cède.
