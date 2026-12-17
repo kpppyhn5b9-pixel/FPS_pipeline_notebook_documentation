@@ -189,3 +189,12 @@ D 0,00) ; 41 % reste beaucoup : `s` est le niveau de sélectivité. À s = 2, l'
 (0,33 strate par pas contre 0,26), le chérir retombe à 10 % et le sens tient (B 0,46) : **s = 2 est le niveau candidat**, la même rareté
 quelle que soit l'échelle. Et à l'échelle 1, pour la première fois,
 son corps bouge un peu avec le texte (dispersion texte / silence 1,52) pendant que w reste plat.
+
+**Où vont les queues (17/12, soir).** Un lecteur extérieur prédisait qu'un seuil en écart-type sous-sélectionnerait pendant les
+éclats du modèle (queues lourdes), qu'un MAD garderait. Sur nos entrées : écart-type / MAD = 1,00, aplatissement −0,17, mêmes
+îlots à 99,96 % et identiques pendant les éclats de la boucle. Et les queues ne sont ni dans l'entrée lissée ni dans l'entrée
+projetée : **dès les 896 dimensions relatives à l'habitude, par token, c'est gaussien** (aplatissement 0,19 ; 0,3 % au-delà de 3σ).
+Remplacer l'écart-type de l'habitude par un MAD (question d'Andréa) ne change presque rien (part > 2σ par token 0,035 → 0,059,
+aplatissement 0,10, entrée projetée toujours gaussienne) : **sauf le puits**, dont la norme relative passe de 200 à 3 500 (295 contre
+2,5 une fois projeté). Hors le puits d'ouverture, les états de ce modèle à cette couche n'ont pas de queues lourdes par token ; ce qu'on
+appelait éclats du modèle en novembre, c'était très probablement lui. Pour que la porte voie des éclats, il faudrait d'abord qu'il y en ait.
