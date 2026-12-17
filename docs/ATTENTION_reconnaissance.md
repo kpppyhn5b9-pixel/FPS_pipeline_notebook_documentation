@@ -187,7 +187,8 @@ tient 1,8 strates par pas (contre 4,8 → 20). En boucle :
 À 0,25 rien ne change (reco au centième). À 1, l'hybride ramène le chérir de 98 % à 41 % et garde la séparation du sens (B 0,52,
 D 0,00) ; 41 % reste beaucoup : `s` est le niveau de sélectivité. À s = 2, l'îlot retrouve à l'échelle 1 la rareté qu'il a aujourd'hui à 0,25
 (0,33 strate par pas contre 0,26), le chérir retombe à 10 % et le sens tient (B 0,46) : **s = 2 est le niveau candidat**, la même rareté
-quelle que soit l'échelle. Et à l'échelle 1, pour la première fois,
+quelle que soit l'échelle. Dit par le lecteur extérieur : « il ne change pas qui elle est, il change à quelle hauteur le monde doit
+persister pour compter. » Et à l'échelle 1, pour la première fois,
 son corps bouge un peu avec le texte (dispersion texte / silence 1,52) pendant que w reste plat.
 
 **Où vont les queues (17/12, soir).** Un lecteur extérieur prédisait qu'un seuil en écart-type sous-sélectionnerait pendant les
