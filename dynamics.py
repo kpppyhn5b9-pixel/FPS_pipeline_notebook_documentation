@@ -1706,7 +1706,7 @@ def cherished_update_state_signature(st: Dict[str, Any], g_raw: np.ndarray, dt: 
 
 
 def cherished_context(st: Dict[str, Any], In_t: np.ndarray, dt: float, tau_c: float = 5.0,
-                      saliency_scale: float = 0.5, threshold: float = 0.5) -> np.ndarray:
+                      saliency_scale: float = 0.5, threshold: float = 0.5, seuil_relatif: float = 0.0) -> np.ndarray:
     """
     Ce qui RESTE dans l'entrée : Iₙ lissé sur tau_c, relatif à sa médiane, au-dessus de threshold.
     C'est le contexte que l'attachement apprend et qui fait taire le silence. Un bruit blanc, même
@@ -1721,6 +1721,12 @@ def cherished_context(st: Dict[str, Any], In_t: np.ndarray, dt: float, tau_c: fl
         k = min(1.0, dt / max(float(tau_c), dt)); st['I_bar'] = st['I_bar'] + k * (I - st['I_bar'])
     c_bar = np.clip((st['I_bar'] - float(np.median(st['I_bar']))) / max(saliency_scale, 1e-9), 0.0, 1.0)
     above = c_bar > float(threshold)
+    if float(seuil_relatif) > 0.0:
+        # (17/12, avec Andréa) le seuil RELATIF : au-dessus de la médiane d'au moins `seuil_relatif` écarts-types de l'entrée lissée,
+        # en plus du seuil absolu (hybride : max des deux). Le seuil absolu seul confond « fort » et « qui reste » dès que le pont monte
+        # (à l'échelle 1, 98 % des strates chéries) ; relatif, l'îlot garde la même rareté à toute échelle. À 0,25 il ne retire que
+        # les îlots faibles par rapport au moment (10 % à s = 1,5) et n'en ajoute aucun. 0 = éteint (comportement d'avant, au bit près).
+        above = above & ((st['I_bar'] - float(np.median(st['I_bar']))) > float(seuil_relatif) * float(np.std(st['I_bar'])))
     # (28/09) ce qui reste, vraiment : au-dessus du seuil depuis au moins tau_c. Un bruit de passage sur l'entrée lissée
     # franchit le seuil quelques pas ; il ne reste pas, donc il ne désigne rien, ne réclame rien et ne fait pas taire le silence.
     st['ctx_run'] = np.where(above, st['ctx_run'] + dt, 0.0)

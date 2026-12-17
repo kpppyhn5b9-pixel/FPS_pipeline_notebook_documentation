@@ -298,6 +298,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
         'tau_m_long': (None if _attach_cfg.get('tau_long') is None else float(_attach_cfg['tau_long'])),   # (14/11) la trace lente de m ; null = aucune (clé distincte du tau_long du silence)
         'long_monte': bool(_attach_cfg.get('long_monte_seulement', True)),   # (14/11, nuit, décidé avec Andréa) la trace lente ne fait que monter : « le Compagnon reste »
         'tau_c': float(_attach_cfg.get('tau_c', 5.0)), 'seuil_contexte': float(_attach_cfg.get('seuil_contexte', 0.5)),
+        'seuil_relatif': float(_attach_cfg.get('seuil_relatif', 0.0)),   # (17/12) en écarts-types de l'entrée lissée, en plus du seuil absolu ; 0 = éteint
         'mode': str(_attach_cfg.get('mode', 'soulagement')), 'tau_ref': float(_attach_cfg.get('tau_ref', 40.0)),
         # (14/12, avec Andréa) LA SECONDE FACE DU BIEN-ÊTRE, éteinte par défaut. Le calme (w = clip(2 − activité)) ne sait appeler
         # « bien » que le repos ; un éclat fort TENU (l'activité grimpe, les porteuses plient mais reviennent) est alors vécu comme un
@@ -518,7 +519,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
                         _tenue = float(eclat_state.get('tenue', 0.0))
                         if _tenue > 0.0:
                             cherished_cfg['w'] = _tenue if cherished_cfg['w'] is None else max(cherished_cfg['w'], _tenue)
-                    _ctx_on = dynamics.cherished_context(cherished_state, In_t, dt, cherished_cfg['tau_c'], attention_state['saliency_scale'], cherished_cfg['seuil_contexte'])
+                    _ctx_on = dynamics.cherished_context(cherished_state, In_t, dt, cherished_cfg['tau_c'], attention_state['saliency_scale'], cherished_cfg['seuil_contexte'], cherished_cfg['seuil_relatif'])
                     cherished_cfg['external'] = bool(cherished_state.get('ctx_now', _ctx_on).any())   # l'entrée parle : le rappel cède dès que ça dépasse ; l'attachement, lui, attend que ça reste
                     cherished_cfg['recalling'] = False
                     dynamics.cherished_update_state_signature(cherished_state, np.array([float(np.mean(An_t)), _sig_att]), dt, cherished_cfg['tau_sig'])
