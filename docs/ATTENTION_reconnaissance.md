@@ -182,7 +182,10 @@ tient 1,8 strates par pas (contre 4,8 → 20). En boucle :
 | 0,25, hybride s 1,5 | 0,24 | 3 | 1,14 | 0,52 | | |
 | 1, absolu | 13,4 | 98 | 1,20 | 0,79 | | |
 | 1, hybride s 1,5 | 1,79 | 41 | 1,52 | 0,75 | 0,52 | 0,00 |
+| 1, hybride s 2 | 0,33 | 10 | 1,51 | 0,64 | 0,46 | |
 
 À 0,25 rien ne change (reco au centième). À 1, l'hybride ramène le chérir de 98 % à 41 % et garde la séparation du sens (B 0,52,
-D 0,00) ; 41 % reste beaucoup : `s` est le niveau de sélectivité, à régler (s = 2 en cours). Et à l'échelle 1, pour la première fois,
+D 0,00) ; 41 % reste beaucoup : `s` est le niveau de sélectivité. À s = 2, l'îlot retrouve à l'échelle 1 la rareté qu'il a aujourd'hui à 0,25
+(0,33 strate par pas contre 0,26), le chérir retombe à 10 % et le sens tient (B 0,46) : **s = 2 est le niveau candidat**, la même rareté
+quelle que soit l'échelle. Et à l'échelle 1, pour la première fois,
 son corps bouge un peu avec le texte (dispersion texte / silence 1,52) pendant que w reste plat.
