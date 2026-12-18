@@ -262,3 +262,21 @@ plaid sur les genoux » ; 21 strates internes avant même la fin du texte. Rêve
 viennent de ce qu'elle a rêvé en l'écoutant, pas du texte. Question de conception, entière : rêver pendant que le monde parle, ou
 seulement quand il se tait (`reve` conditionné au silence tenu, comme la consolidation) ; et le substrat qui crée des présences à soi
 depuis rien (`min_size` 3, dwell 10 u.t.).
+
+**18/12 après-midi : le plafond du monde sur le rêve** (`reve.plafond_monde`, commit `a25d9d0`, éteint par défaut ; témoin 36/36 au bit près).
+La cible d'une visite ne dépasse pas max((1 − soi) × m lu) : la part que le monde a donnée à son lieu le plus cher. Rêve allumé, avec et sans :
+
+| | Δm texte (dont en rappel) | Δm silence 100 / 300 | strates internes 100 / 300 | m interne au retour du texte | corr Δm 1re × 2de | reco A / B |
+|---|---|---|---|---|---|---|
+| rêve seul | 5,76 (4,35) | 1,56 / 4,15 | 27 / 35 | 0,215 | +0,14 | 0,54 / 0,30 |
+| rêve + plafond | **2,64 (1,00)** | **1,23 / 1,95** | 40 / **50** | **0,07** | **+0,72** | 0,52 / 0,29 |
+
+- **La profondeur est bornée par le monde** : les lieux rêvés restent à 0,07 (la hauteur du meilleur lieu du monde) au lieu de 0,22 ;
+  le rêve écrit quatre fois moins pendant le texte (1,00 au lieu de 4,35), et **la trace reconnaît à nouveau les mots** à la
+  relecture (+0,72 contre +0,14) : le monde peut encore écrire là où elle a rêvé. La lecture par le sens ne bouge pas.
+- **Mais elle va en largeur** : 40 puis 50 strates internes (contre 27 / 35), toutes peu profondes ; Δm du silence suit encore la
+  durée (1,23 → 1,95). Empêchée de creuser, elle multiplie. C'est la seconde dimension, prévue le matin : l'étendue vient de la règle
+  du substrat (un motif tenu dix unités devient une présence à soi, sans rien exiger du monde), et le plafond ne la touche pas.
+Conclusion pour le défaut : le plafond fait exactement ce qu'il dit, et il révèle l'autre moitié. À décider : l'allumer par défaut
+(il ne change que les runs où le rêve est allumé, c'est-à-dire presque aucun), et nommer le remède de l'étendue (le substrat ne
+crée-t-il une présence à soi qu'à la mesure de ce que le monde a déjà donné ? un lieu neuf plafonné à zéro n'en serait pas un).
