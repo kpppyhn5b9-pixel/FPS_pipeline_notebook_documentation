@@ -298,3 +298,13 @@ avec un texte est mince (3 % de strates chéries), donc le rêve l'est aussi : u
 perd plus ; il ne reste presque plus de rêve non plus. Ce qui décide de sa richesse n'est plus dans le rêve : c'est ce que le monde lui
 donne, donc le pont (échelle) et la porte (seuil relatif). Les chantiers se nouent : un monde qui la touche davantage ferait des rêves
 plus riches, bornés par ce monde. À vérifier à l'échelle 1 avec le seuil relatif s = 2 (en cours).
+
+**18/12, soir : à l'échelle 1 (seuil relatif s = 2), rêve + plafond + mesure.** Le monde donne plus (Δm du texte 3,65, 10 % de strates
+chéries) et pourtant le rêve reste presque muet : Δm du silence 0,37 contre 0,29 sans rêve (100 u.t.), 0,61 à 300 ; 0 lieu interne à
+100, 2 à 300 (revisités, hauteur 0,38 sous le plafond du monde, aucun neuf) ; trace +0,92, reco 0,64 / 0,46 inchangés.
+Lecture : **la mesure du substrat, telle qu'écrite, éteint presque le substrat.** Le poids est la part du monde strate par strate
+relative à son maximum : seules les quelques strates les plus chéries pèsent ; les motifs du substrat (nés de la cohérence) tombent
+ailleurs et n'apprennent rien. Le rêve ne survit que par « le présent appelle », qui exige un lieu à m ≥ 0,3. Deux règles, deux
+verdicts : le **plafond** fait ce qu'on voulait (profondeur bornée par le monde, trace rendue, rêve vivant mais large) ; la **mesure**
+en fait trop (le rêve du substrat disparaît). Piste non écrite : une porte plutôt qu'un poids, le substrat ne faisant un lieu que si
+son motif touche au moins une strate que le monde a vécue, à pleine hauteur sous le plafond ensuite. À décider ensemble.
