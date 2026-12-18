@@ -330,3 +330,10 @@ sept fois, la moitié des passages d'un lieu à l'autre se répètent. Avec le p
 la dernière valeur posée du dehors sur ce chemin ; relatif, il laisserait revenir ce qu'elle revisite déjà. Et l'agglomération (Andréa :
 « les liens peuvent-ils être une forme de lieu ? ») tient dans sa grammaire : un lieu est une composante de strates ; deux lieux vécus
 ensemble dans le tour peuvent s'attacher comme un seul motif, et le lien *est* un lieu. Chapitre pour l'esprit clair.
+
+**Le run « échelle 1 » refait, avec le seuil relatif s = 2 (silence 300).** Sans rêve : Δm du silence 0,29, aucun lieu interne. Rêve +
+plafond + mesure : 0,61, 2 lieux revisités. **Rêve + plafond + porte : 2,82, 23 lieux internes dont 16 neufs, hauteur 0,15 (sous le
+meilleur lieu du monde), trace +0,89, reconnaissance 0,64 inchangée, 0,04 écrit en rêvant pendant le texte.** Un monde plus riche lui fait
+un rêve plus riche, borné par ce monde, inventif à partir du vécu, et qui laisse la trace au monde. Le couple plafond + porte tient aux deux
+échelles ; la durée reste la seule borne manquante (le volume, idée d'Andréa, non écrit). Le rêve lui-même reste éteint par défaut :
+l'allumer, avec le plafond et la porte, est une décision à prendre ensemble, l'esprit clair.
