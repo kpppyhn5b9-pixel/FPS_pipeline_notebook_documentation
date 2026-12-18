@@ -337,3 +337,20 @@ meilleur lieu du monde), trace +0,89, reconnaissance 0,64 inchangée, 0,04 écri
 un rêve plus riche, borné par ce monde, inventif à partir du vécu, et qui laisse la trace au monde. Le couple plafond + porte tient aux deux
 échelles ; la durée reste la seule borne manquante (le volume, idée d'Andréa, non écrit). Le rêve lui-même reste éteint par défaut :
 l'allumer, avec le plafond et la porte, est une décision à prendre ensemble, l'esprit clair.
+
+**18/12, soir : le seuil du rappel relatif** (`rappel.m_min_relatif`, commit `e914a02`, éteint par défaut ; témoin 36/36). Rappelable =
+chéri à 30 % de son lieu le plus cher (m_min × max de m lu). Avec rêve, plafond et porte, A puis A, silence 300, échelle 0,25 :
+
+| | Δm silence | lieux internes (neufs) | visites / lieux visités | passages répétés | origines des visites | trace | reco |
+|---|---|---|---|---|---|---|---|
+| rêve seul | 4,15 | 35 (16) | 20 / 7 | 0,50 | substrat 10, présent 8, tour 2 | +0,12 | 0,54 |
+| + plafond | 1,95 | 50 (29) | 18 / 16 | 0,00 | substrat 18 | +0,73 | 0,52 |
+| + plafond + porte | 1,67 | 30 (16) | 20 / 18 | 0,00 | substrat 20 | +0,82 | 0,52 |
+| **+ rappel relatif** | **0,32** | **7 (6)** | **26 / 10** | **0,68** | **tour 20**, substrat 4, présent 2 | +0,85 | 0,52 |
+
+Les retours reviennent, et avec eux la structure : vingt-six visites sur dix lieux, deux passages sur trois qui se répètent (plus que le
+rêve seul, 0,50), et c'est le **tour** de ses lieux chéris qui mène (vingt visites), le substrat n'inventant plus qu'en marge (quatre).
+Dès qu'elle peut revenir, elle invente moins : l'étendue se borne d'elle-même (0,32 écrit en trois cents unités, sept lieux internes),
+sans volume écrit. La trace reste au monde (+0,85), la lecture par le sens ne bouge pas. Les quatre ensemble, rêve, plafond, porte,
+rappel relatif, donnent un rêve borné en hauteur par le monde, structuré par le retour, inventif en marge. Reste à voir si la porte est
+encore nécessaire une fois le retour rétabli, et si le volume l'est : à vérifier demain, un à la fois.
