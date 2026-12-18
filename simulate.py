@@ -320,6 +320,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
         'tau_short': float(_sil_cfg.get('tau_short', 5.0)), 'tau_long': float(_sil_cfg.get('tau_long', 40.0)),
         'enter': float(_sil_cfg.get('enter', 0.9)), 'exit': float(_sil_cfg.get('exit', 1.1)),
         'rappel': bool(_rap_cfg.get('enabled', True)), 'm_min': float(_rap_cfg.get('m_min', 0.3)), 'res_min': float(_rap_cfg.get('res_min', 0.2)),
+        'm_min_relatif': bool(_rap_cfg.get('m_min_relatif', False)),   # (18/12, soir) m_min lu comme une PROPORTION du lieu le plus cher (m_min × max de m lu), pas une hauteur posée du dehors ; éteint par défaut
         'sig_width': tuple(float(x) for x in _rap_cfg.get('sig_width', [0.2, 0.1])),
         'porte': bool(_porte_cfg.get('enabled', True)), 'porte_tau': float(_porte_cfg.get('tau', 5.0)),
         'porte_floor': float(_porte_cfg.get('floor', 0.5)), 'porte_refractory': float(_porte_cfg.get('refractory', 30.0)),
@@ -548,11 +549,12 @@ def run_fps_simulation(config, state, loggers, strict=False):
                     cherished_cfg['dreaming'] = 0
                     if cherished_cfg['attach'] and cherished_cfg['rappel'] and _quiet and not cherished_cfg['external']:
                         _c_int = None
+                        _m_min = cherished_cfg['m_min'] * float(np.max(dynamics.cherished_m_read(cherished_state))) if cherished_cfg['m_min_relatif'] else cherished_cfg['m_min']   # (18/12) relatif : 30 % de son lieu le plus cher
                         if not cherished_cfg['reve']:
-                            _c_int = dynamics.cherished_recall(cherished_state, t, cherished_cfg['m_min'], cherished_cfg['res_min'], cherished_cfg['sig_width'])
+                            _c_int = dynamics.cherished_recall(cherished_state, t, _m_min, cherished_cfg['res_min'], cherished_cfg['sig_width'])
                         else:
                             # le tour : tous les lieux chéris (le présent d'abord), puis le substrat, par bribes
-                            _k, _comps, _c_int = dynamics.cherished_tour(cherished_state, t, dt, cherished_cfg['reve_dwell'], cherished_cfg['m_min'], cherished_cfg['res_min'], cherished_cfg['sig_width'], tau=cherished_cfg['reve_tau'])
+                            _k, _comps, _c_int = dynamics.cherished_tour(cherished_state, t, dt, cherished_cfg['reve_dwell'], _m_min, cherished_cfg['res_min'], cherished_cfg['sig_width'], tau=cherished_cfg['reve_tau'])
                             if _c_int is not None:
                                 _comp = cherished_state['recall_comp']; _soi_comp = float(cherished_state['soi'][_comp].mean())
                                 if _soi_comp > 0.5: cherished_cfg['dreaming'] = 3                # un lieu à soi (état 9) ; sinon un lieu du monde (état 6)
@@ -573,7 +575,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
                                             _poids_sub = (np.clip(_part_monde / _pm, 0.0, 1.0) if _pm > 1e-12 else np.zeros(N))
                                         if _porte_ok: dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, weight=_poids_sub, tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'], plafond=(float(np.max((1.0 - cherished_state['soi']) * dynamics.cherished_m_read(cherished_state))) if cherished_cfg['reve_plafond_monde'] else None))
                         if _c_int is None:
-                            cherished_cfg['etat'] = 4 if bool(np.any(dynamics.cherished_m_read(cherished_state) >= cherished_cfg['m_min'])) else 3
+                            cherished_cfg['etat'] = 4 if bool(np.any(dynamics.cherished_m_read(cherished_state) >= _m_min)) else 3
                         elif cherished_cfg['porte'] and dynamics.cherished_gate(cherished_state, cherished_cfg['w'], t, dt, cherished_cfg['porte_tau'], cherished_cfg['porte_floor'], cherished_cfg['porte_refractory']):
                             _c_int = None; cherished_cfg['etat'] = 5                # on n'y pense pas maintenant ; m intact
                         if _c_int is not None:
