@@ -315,7 +315,8 @@ def run_fps_simulation(config, state, loggers, strict=False):
         'reve_dwell': 0.5 / max(float(config.get('spiral', {}).get('omega', 0.05)), 1e-9),
         'reve_tau': float(_atcfg.get('reve', {}).get('tau_substrat', 5.0)), 'reve_min_size': int(_atcfg.get('reve', {}).get('min_size', 3)), 'dreaming': 0,
         'reve_plafond_monde': bool(_atcfg.get('reve', {}).get('plafond_monde', False)),
-        'reve_substrat_mesure': bool(_atcfg.get('reve', {}).get('substrat_mesure_monde', False)),   # (18/12) un motif du substrat ne devient une présence à soi qu'à la mesure de ce que le monde a déjà donné à ces strates ; éteint par défaut   # (18/12) le rêve ne chérit pas un lieu plus que le monde n'a chéri son lieu le plus cher ; éteint par défaut
+        'reve_substrat_mesure': bool(_atcfg.get('reve', {}).get('substrat_mesure_monde', False)),
+        'reve_substrat_porte': bool(_atcfg.get('reve', {}).get('substrat_porte_monde', False)),   # (18/12, soir) le substrat ne fait un lieu que si son motif touche au moins une strate que le monde a vécue ; éteint par défaut   # (18/12) un motif du substrat ne devient une présence à soi qu'à la mesure de ce que le monde a déjà donné à ces strates ; éteint par défaut   # (18/12) le rêve ne chérit pas un lieu plus que le monde n'a chéri son lieu le plus cher ; éteint par défaut
         'tau_short': float(_sil_cfg.get('tau_short', 5.0)), 'tau_long': float(_sil_cfg.get('tau_long', 40.0)),
         'enter': float(_sil_cfg.get('enter', 0.9)), 'exit': float(_sil_cfg.get('exit', 1.1)),
         'rappel': bool(_rap_cfg.get('enabled', True)), 'm_min': float(_rap_cfg.get('m_min', 0.3)), 'res_min': float(_rap_cfg.get('res_min', 0.2)),
@@ -566,10 +567,11 @@ def run_fps_simulation(config, state, loggers, strict=False):
                                     if dynamics.cherished_self_present(cherished_state, cherished_state['recall_comp']):   # tenu ET encore là : appris comme une présence à soi
                                         _on_motif = np.zeros(N, dtype=bool); _on_motif[cherished_state['recall_comp']] = True
                                         _poids_sub = 1.0
+                                        _porte_ok = (not cherished_cfg['reve_substrat_porte']) or bool(np.any(cherished_state['q_monde'][cherished_state['recall_comp']] > 1e-9))   # (18/12, soir) une porte, pas un poids : au moins une strate du motif vécue par le monde
                                         if cherished_cfg['reve_substrat_mesure']:   # (18/12, avec Andréa) à la mesure de ce que le monde a donné à chaque strate, relative à son lieu le plus cher : là où le monde n'est pas passé, le substrat ne fait pas de lieu
                                             _part_monde = (1.0 - cherished_state['soi']) * dynamics.cherished_m_read(cherished_state); _pm = float(np.max(_part_monde))
                                             _poids_sub = (np.clip(_part_monde / _pm, 0.0, 1.0) if _pm > 1e-12 else np.zeros(N))
-                                        dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, weight=_poids_sub, tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'], plafond=(float(np.max((1.0 - cherished_state['soi']) * dynamics.cherished_m_read(cherished_state))) if cherished_cfg['reve_plafond_monde'] else None))
+                                        if _porte_ok: dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, weight=_poids_sub, tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'], plafond=(float(np.max((1.0 - cherished_state['soi']) * dynamics.cherished_m_read(cherished_state))) if cherished_cfg['reve_plafond_monde'] else None))
                         if _c_int is None:
                             cherished_cfg['etat'] = 4 if bool(np.any(dynamics.cherished_m_read(cherished_state) >= cherished_cfg['m_min'])) else 3
                         elif cherished_cfg['porte'] and dynamics.cherished_gate(cherished_state, cherished_cfg['w'], t, dt, cherished_cfg['porte_tau'], cherished_cfg['porte_floor'], cherished_cfg['porte_refractory']):
