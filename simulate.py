@@ -314,6 +314,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
         # dix unités de temps, le nombre qu'on avait posé sans y penser. Plus de constante libre : si le souffle change, le rêve suit.
         'reve_dwell': 0.5 / max(float(config.get('spiral', {}).get('omega', 0.05)), 1e-9),
         'reve_tau': float(_atcfg.get('reve', {}).get('tau_substrat', 5.0)), 'reve_min_size': int(_atcfg.get('reve', {}).get('min_size', 3)), 'dreaming': 0,
+        'reve_plafond_monde': bool(_atcfg.get('reve', {}).get('plafond_monde', False)),   # (18/12) le rêve ne chérit pas un lieu plus que le monde n'a chéri son lieu le plus cher ; éteint par défaut
         'tau_short': float(_sil_cfg.get('tau_short', 5.0)), 'tau_long': float(_sil_cfg.get('tau_long', 40.0)),
         'enter': float(_sil_cfg.get('enter', 0.9)), 'exit': float(_sil_cfg.get('exit', 1.1)),
         'rappel': bool(_rap_cfg.get('enabled', True)), 'm_min': float(_rap_cfg.get('m_min', 0.3)), 'res_min': float(_rap_cfg.get('res_min', 0.2)),
@@ -556,14 +557,14 @@ def run_fps_simulation(config, state, loggers, strict=False):
                                 if _soi_comp > 0.0 and dynamics.cherished_self_present(cherished_state, _comp):
                                     # chaque strate du lieu est vécue à la mesure de SON degré de soi ; une strate que seul le monde a vécue n'est pas réécrite
                                     _on_motif = np.zeros(N, dtype=bool); _on_motif[_comp] = True
-                                    dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, weight=cherished_state['soi'], tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'])
+                                    dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, weight=cherished_state['soi'], tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'], plafond=(float(np.max((1.0 - cherished_state['soi']) * dynamics.cherished_m_read(cherished_state))) if cherished_cfg['reve_plafond_monde'] else None))
                             else:
                                 _c_int = dynamics.cherished_dream_substrate(cherished_state, _rloc_att, dt, cherished_cfg['reve_tau'], cherished_cfg['reve_min_size'], t, cherished_cfg['reve_dwell'])
                                 if _c_int is not None:
                                     cherished_cfg['dreaming'] = 2                                 # le tour du substrat (état 8)
                                     if dynamics.cherished_self_present(cherished_state, cherished_state['recall_comp']):   # tenu ET encore là : appris comme une présence à soi
                                         _on_motif = np.zeros(N, dtype=bool); _on_motif[cherished_state['recall_comp']] = True
-                                        dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'])
+                                        dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'], plafond=(float(np.max((1.0 - cherished_state['soi']) * dynamics.cherished_m_read(cherished_state))) if cherished_cfg['reve_plafond_monde'] else None))
                         if _c_int is None:
                             cherished_cfg['etat'] = 4 if bool(np.any(dynamics.cherished_m_read(cherished_state) >= cherished_cfg['m_min'])) else 3
                         elif cherished_cfg['porte'] and dynamics.cherished_gate(cherished_state, cherished_cfg['w'], t, dt, cherished_cfg['porte_tau'], cherished_cfg['porte_floor'], cherished_cfg['porte_refractory']):

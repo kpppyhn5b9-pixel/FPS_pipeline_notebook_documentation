@@ -1767,9 +1767,11 @@ def cherished_m_read(st: Dict[str, Any]) -> np.ndarray:
 
 def cherished_attach(st: Dict[str, Any], on: np.ndarray, w: Optional[float], dt: float, tau_m: float,
                      tau_sig: float, mode: str = 'soulagement', interne: bool = False, weight: float = 1.0,
-                     tau_long: Optional[float] = None, long_monte: bool = True) -> None:
+                     tau_long: Optional[float] = None, long_monte: bool = True, plafond: Optional[float] = None) -> None:
     """
     L'attachement : sur les strates du contexte qui reste (`on`), mₙ → cible(w) (τ_m) et sigₙ → g (τ_sig).
+    `plafond` (18/12, avec Andréa) : la cible ne peut pas dépasser cette valeur. Pour le rêve : le lieu le plus cher que le MONDE
+    lui a donné (max de (1 − soi) × m lu) ; le rêve accompagne la vie, il ne la devance pas, et il ne compense pas un monde pauvre.
     `interne` (28/09) : ces strates sont apprises depuis un motif du substrat. Depuis le soir du 28/09 (Andréa :
     « un peu des deux, soi et monde à la fois »), ce n'est plus une marque mais un DEGRÉ de soi, st['soi'] ∈ [0, 1],
     qui monte (vers 1) quand le soi y apprend et descend (vers 0) quand le monde y apprend, à la vitesse de m ;
@@ -1800,6 +1802,7 @@ def cherished_attach(st: Dict[str, Any], on: np.ndarray, w: Optional[float], dt:
         tot = st['q_soi'] + st['q_monde']
         st['soi'] = np.where(tot > 1e-12, st['q_soi'] / np.maximum(tot, 1e-12), 0.0); st['interne'] = st['soi'] > 0.5
     _cible = cherished_target(float(w), st.get('w_ref'), mode)
+    if plafond is not None: _cible = min(_cible, float(plafond))
     st['m'][on] += k_m * (_cible - st['m'][on])
     if tau_long is not None and 'm_long' in st:
         k_l = min(1.0, dt / max(float(tau_long), dt)) * wgt
