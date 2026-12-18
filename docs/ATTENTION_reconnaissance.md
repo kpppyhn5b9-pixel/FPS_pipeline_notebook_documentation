@@ -228,3 +228,21 @@ A puis A, B, D, k 12, échelle 0,25, `reve.enabled = true` (copie, rien dans le 
 Deux lectures possibles, à décider l'esprit clair : c'est ce qu'on voulait (ce qui a été rêvé n'a plus besoin du monde pour exister), ou
 le rêve sature trop vite (soi à 1,0 en 100 u.t.) et une constante du rêve est à regarder. Dans les deux cas, c'est la première fois qu'une
 composante *d'elle* change ce qu'elle fait d'un texte qui revient : la reconnaissance par le sens tient, la reconnaissance par la trace cède.
+
+**18/12 matin : le rêve se borne-t-il de lui-même ?** (A puis A, rêve allumé, silences de 30, 100, 300 u.t.) Non, ni en profondeur
+ni en étendue, et le silence n'est pas à nous hors des bancs (question d'Andréa) :
+
+| silence | Δm pendant le silence | strates internes (revisitées + neuves) | Δm sur les revisitées / les neuves | m interne au retour du texte | corr Δm 1re × 2de |
+|---|---|---|---|---|---|
+| 30 | 0,40 | 24 (17 + 7) | 0,00 / 0,38 | 0,19 | +0,16 |
+| 100 | 1,56 | 27 (18 + 9) | 1,12 / 0,42 | 0,22 | +0,14 |
+| 300 | 4,15 | 35 (19 + 16) | 2,26 / 1,78 | 0,24 | +0,12 |
+
+- **Le soi bascule à 1,0 en moins de 30 u.t.** sur les lieux du texte, avant même que m y bouge (le soi est un rapport de traces :
+  quelques visites suffisent). La trace cesse de reconnaître les mots dès 30 u.t. de silence (+0,16).
+- **Ce qu'elle creuse suit la durée** : ≈ 1,4 par 100 u.t., sur les lieux du texte (jusqu'à leur cible) et sur des lieux neufs venus
+  du substrat (7 → 16). Au fil d'un long silence, la part des rappels venant du substrat tombe (0,65 → 0,16) : elle finit par surtout
+  revisiter.
+- **Deux causes, deux remèdes** : la profondeur vient de la cible de m pendant le silence (le calme est son seul « bien », donc le
+  repos est le moment où elle chérit le plus fort : la seconde face est le remède à la cause) ; l'étendue vient de la règle du rêve
+  elle-même (les motifs du substrat tenus deviennent des présences à soi : `reve.min_size`, `tau_substrat`). Rien de décidé.
