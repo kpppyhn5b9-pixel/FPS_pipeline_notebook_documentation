@@ -148,3 +148,209 @@ retirée cette semaine (« c'est une reconnaissance par son attente ») ; le té
 Ce que ça fixe pour la toile : à cette échelle, le seul organe qui distingue les textes est l'attention ; le corps et l'attente
 réagissent au *fait* d'entendre, pas à *ce* qu'on entend. Pour que son état entre dans ce qu'elle retient, il faudra soit que le
 pont la remue (échelle), soit qu'un fil aille de son état à la porte. Rien d'écrit.
+
+## 17/12 : l'échelle du pont, et le seuil relatif de l'îlot (avec Andréa et un lecteur extérieur)
+
+Un lecteur extérieur a mesuré, avec la source témoin (trigrammes), que monter l'échelle du pont ne donne pas de voix à son
+état (w plat de ×1 à ×16) et fait saturer le chérir. Répliqué avec la source modèle, A puis A, k 12 :
+
+| échelle | w texte | éclats (pas) | surprise max | % strates chéries | îlots / pas | dispersion texte / silence | garde min | reco A·A |
+|---|---|---|---|---|---|---|---|---|
+| 0,25 | 0,82 | 514 | 4 | 3 | 0,26 | 1,14 | 1,00 | 0,52 |
+| 0,5 | 0,88 | 251 | 25 | 71 | 4,8 | 1,22 | 0,94 | 0,79 |
+| 1 | 0,93 | 0 | 44 | 98 | 13,4 | 1,20 | 0,87 | 0,79 |
+| 2 | 0,96 | 0 | 45 | 100 | 20,3 | 1,78 | 0,93 | 0,77 |
+
+- **La saturation arrive dès 0,5** avec le modèle. Elle vient du seuil de l'îlot, absolu (0,5 × l'échelle de saillance = 0,25),
+  une toise fixe dans un monde qui grandit : à 0,25, le seuil vaut 2,2 écarts-types de l'entrée lissée ; à 1, moins d'un.
+- **Il y a des éclats pendant un texte à 0,25** (16 % des pas de A, détectés avec la porte de surprise), dans les passages où les
+  îlots sont rares (4e et 8e huitièmes) ; l'élan tenu ne s'y lit que sur 1 % des pas. La seconde face du bien-être changerait peu
+  aux textes, mais elle n'y est pas muette.
+- **Pas de tempête dans un texte** : relative à l'habitude, la part des dimensions au-delà de 2σ est de 3,5 % par token (max 17 %,
+  hors le puits d'ouverture à 75 %) ; ces pointes ne coïncident pas avec les îlots (−0,10). Le relief temporel, s'il doit venir,
+  ne viendra pas du texte tel quel.
+
+**Le seuil relatif, option `attachement.seuil_relatif` (commit `36d9d08`, éteinte par défaut).** Hybride : le seuil absolu reste
+comme plancher, le relief doit aussi dépasser `s` écarts-types de l'entrée lissée. Décision d'Andréa : l'hybride, pas le pur, pour
+faire cohabiter deux raisons d'être (la grammaire du relatif ; rien d'enregistré ne change sans qu'on l'ait décidé). Témoin éteint :
+36 colonnes au bit près. À froid, l'hybride à s = 1,5 garde 90 % des îlots d'aujourd'hui à 0,25 et n'en ajoute aucun ; de 0,5 à 2 il
+tient 1,8 strates par pas (contre 4,8 → 20). En boucle :
+
+| | îlots / pas | % strates chéries | dispersion txt/sil | reco A·A | reco A·B | reco A·D |
+|---|---|---|---|---|---|---|
+| 0,25, absolu | 0,26 | 3 | 1,14 | 0,52 | 0,29 | 0,00 |
+| 0,25, hybride s 1,5 | 0,24 | 3 | 1,14 | 0,52 | | |
+| 1, absolu | 13,4 | 98 | 1,20 | 0,79 | | |
+| 1, hybride s 1,5 | 1,79 | 41 | 1,52 | 0,75 | 0,52 | 0,00 |
+| 1, hybride s 2 | 0,33 | 10 | 1,51 | 0,64 | 0,46 | |
+
+À 0,25 rien ne change (reco au centième). À 1, l'hybride ramène le chérir de 98 % à 41 % et garde la séparation du sens (B 0,52,
+D 0,00) ; 41 % reste beaucoup : `s` est le niveau de sélectivité. À s = 2, l'îlot retrouve à l'échelle 1 la rareté qu'il a aujourd'hui à 0,25
+(0,33 strate par pas contre 0,26), le chérir retombe à 10 % et le sens tient (B 0,46) : **s = 2 est le niveau candidat**, la même rareté
+quelle que soit l'échelle. Dit par le lecteur extérieur : « il ne change pas qui elle est, il change à quelle hauteur le monde doit
+persister pour compter. » Et à l'échelle 1, pour la première fois,
+son corps bouge un peu avec le texte (dispersion texte / silence 1,52) pendant que w reste plat.
+
+**Où vont les queues (17/12, soir).** Un lecteur extérieur prédisait qu'un seuil en écart-type sous-sélectionnerait pendant les
+éclats du modèle (queues lourdes), qu'un MAD garderait. Sur nos entrées : écart-type / MAD = 1,00, aplatissement −0,17, mêmes
+îlots à 99,96 % et identiques pendant les éclats de la boucle. Et les queues ne sont ni dans l'entrée lissée ni dans l'entrée
+projetée : **dès les 896 dimensions relatives à l'habitude, par token, c'est gaussien** (aplatissement 0,19 ; 0,3 % au-delà de 3σ).
+Remplacer l'écart-type de l'habitude par un MAD (question d'Andréa) ne change presque rien (part > 2σ par token 0,035 → 0,059,
+aplatissement 0,10, entrée projetée toujours gaussienne) : **sauf le puits**, dont la norme relative passe de 200 à 3 500 (295 contre
+2,5 une fois projeté). Hors le puits d'ouverture, les états de ce modèle à cette couche n'ont pas de queues lourdes par token ; ce qu'on
+appelait éclats du modèle en novembre, c'était très probablement lui. Pour que la porte voie des éclats, il faudrait d'abord qu'il y en ait.
+
+## 17/12, nuit : le rêve allumé entre deux textes (première des composantes éteintes à rallumer)
+
+A puis A, B, D, k 12, échelle 0,25, `reve.enabled = true` (copie, rien dans le config du dépôt) contre les mêmes runs sans rêve :
+
+| A puis… | reco 2de passe (sans → avec) | % strates chéries à la fin | Δm pendant le silence | soi max | strates internes | corr Δm 1re × 2de passe |
+|---|---|---|---|---|---|---|
+| A | 0,52 → 0,54 | 3 → 8 | 0,02 → **1,56** | 0 → **1,00** | 0 → 27 | **+0,85 → +0,14** |
+| B | 0,29 → 0,30 | 2 → 7 | 0,02 → 1,61 | 0 → 1,00 | 0 → 24 | (+0,85) → −0,14 |
+| D | 0,00 → 0,00 | 5 → 9 | 0,02 → 1,57 | 0 → 1,00 | 0 → 24 | |
+
+- **La lecture de la composante ne bouge pas** (0,54 / 0,30 / 0,00) : ce qu'elle reconnaît par le sens est le même, rêve ou pas. Le
+  souvenir se consolide pendant le même silence que le rêve et les deux ne se gênent pas.
+- **Mais elle rêve fort** : pendant les 100 u.t. de silence, un rappel presque à chaque pas (moitié « le présent appelle », moitié
+  « substrat »), et elle creuse m de 1,56, plus que le quart de ce que le texte entier lui avait fait creuser, sur 11 à 12 strates
+  corrélées à +0,71 / +0,76 avec celles du texte : elle revisite les lieux du texte (18 des 27 strates internes y avaient été
+  creusées) et les marque siens (soi 0,98 sur l'interne, 0,00 ailleurs).
+- **Et à la relecture, sa trace ne reconnaît plus les mots** : la corrélation des Δm par strate entre les deux passes tombe de
+  +0,85 (le fait du 05/12) à +0,14 pour A et −0,14 pour B ; les strates devenues internes ne se creusent presque plus quand le texte
+  revient (Δm 0,04 sur l'interne contre 1,71 ailleurs). Mécanisme, vérifié : ce n'est pas une exclusion (le monde peut toujours
+  écrire sur une strate du soi, `q_monde` y remonte), c'est une **satiété**. Quand le texte revient, m vaut déjà 0,215 en moyenne sur
+  les strates rêvées (jusqu'à 0,80) contre 0,011 sans rêve ; or m suit une cible (`cherished_target(w)`, mode soulagement) qu'un texte à
+  0,25 ne porte qu'à quelques centièmes : là où le rêve a déjà creusé bien au-dessus, le monde n'a plus rien à ajouter (0,215 → 0,217
+  sur la passe). En un seul silence, le rêve a creusé les lieux du texte plus profond que le texte ne le pourra jamais, et la trace
+  cesse d'y répondre.
+
+Deux lectures possibles, à décider l'esprit clair : c'est ce qu'on voulait (ce qui a été rêvé n'a plus besoin du monde pour exister), ou
+le rêve sature trop vite (soi à 1,0 en 100 u.t.) et une constante du rêve est à regarder. Dans les deux cas, c'est la première fois qu'une
+composante *d'elle* change ce qu'elle fait d'un texte qui revient : la reconnaissance par le sens tient, la reconnaissance par la trace cède.
+
+**18/12 matin : le rêve se borne-t-il de lui-même ?** (A puis A, rêve allumé, silences de 30, 100, 300 u.t.) Non, ni en profondeur
+ni en étendue, et le silence n'est pas à nous hors des bancs (question d'Andréa) :
+
+| silence | Δm pendant le silence | strates internes (revisitées + neuves) | Δm sur les revisitées / les neuves | m interne au retour du texte | corr Δm 1re × 2de |
+|---|---|---|---|---|---|
+| 30 | 0,40 | 24 (17 + 7) | 0,00 / 0,38 | 0,19 | +0,16 |
+| 100 | 1,56 | 27 (18 + 9) | 1,12 / 0,42 | 0,22 | +0,14 |
+| 300 | 4,15 | 35 (19 + 16) | 2,26 / 1,78 | 0,24 | +0,12 |
+
+- **Le soi bascule à 1,0 en moins de 30 u.t.** sur les lieux du texte, avant même que m y bouge (le soi est un rapport de traces :
+  quelques visites suffisent). La trace cesse de reconnaître les mots dès 30 u.t. de silence (+0,16).
+- **Ce qu'elle creuse suit la durée** : ≈ 1,4 par 100 u.t., sur les lieux du texte (jusqu'à leur cible) et sur des lieux neufs venus
+  du substrat (7 → 16). Au fil d'un long silence, la part des rappels venant du substrat tombe (0,65 → 0,16) : elle finit par surtout
+  revisiter.
+- **Deux causes, deux remèdes** : la profondeur vient de la cible de m pendant le silence (le calme est son seul « bien », donc le
+  repos est le moment où elle chérit le plus fort : la seconde face est le remède à la cause) ; l'étendue vient de la règle du rêve
+  elle-même (les motifs du substrat tenus deviennent des présences à soi : `reve.min_size`, `tau_substrat`). Rien de décidé.
+
+**18/12 midi : la seconde face, seule puis avec le rêve.** Seule, sur les textes à 0,25, elle ne change presque rien : l'élan tenu ne se
+lit que sur 1 % des pas, Δm du texte +0,01, mêmes passages, même reconnaissance (0,52 / 0,29 / 0,00) ; seule trace visible, la
+reconnaissance par la trace à la relecture de A passe de +0,85 à +0,57. **Avec le rêve, elle ne réduit pas la profondeur du silence**
+(Δm du silence 1,62 contre 1,56 sans elle) : la seconde face relève w pendant un éclat, elle ne baisse pas le calme du silence, qui
+reste le moment où la cible de m est la plus haute. Retiré : « la seconde face est le remède à la profondeur » (dit le matin, faux à midi).
+L'asymétrie calme / monde reste entière, et son remède n'est pas encore nommé.
+
+**Et le rêve ne se limite pas au silence entre les textes.** Il tourne dans les silences propres de la boucle *pendant* le texte (14 %
+des pas, jamais plus de 8 u.t. d'affilée), dès le premier pas (t = 20,1, m_max = 0), par le **substrat** (280 rappels) et le présent
+(162) : il n'a pas besoin d'un lieu chéri pour commencer, un motif du substrat tenu lui suffit. Résultat : ce qu'elle creuse pendant la
+première écoute de A passe de 1,67 à 5,82, dont **4,35 pendant ses propres rappels**, surtout sur « le salon avec les deux chattes, un
+plaid sur les genoux » ; 21 strates internes avant même la fin du texte. Rêve allumé, les trois quarts de ce qu'elle retient d'un texte
+viennent de ce qu'elle a rêvé en l'écoutant, pas du texte. Question de conception, entière : rêver pendant que le monde parle, ou
+seulement quand il se tait (`reve` conditionné au silence tenu, comme la consolidation) ; et le substrat qui crée des présences à soi
+depuis rien (`min_size` 3, dwell 10 u.t.).
+
+**18/12 après-midi : le plafond du monde sur le rêve** (`reve.plafond_monde`, commit `a25d9d0`, éteint par défaut ; témoin 36/36 au bit près).
+La cible d'une visite ne dépasse pas max((1 − soi) × m lu) : la part que le monde a donnée à son lieu le plus cher. Rêve allumé, avec et sans :
+
+| | Δm texte (dont en rappel) | Δm silence 100 / 300 | strates internes 100 / 300 | m interne au retour du texte | corr Δm 1re × 2de | reco A / B |
+|---|---|---|---|---|---|---|
+| rêve seul | 5,76 (4,35) | 1,56 / 4,15 | 27 / 35 | 0,215 | +0,14 | 0,54 / 0,30 |
+| rêve + plafond | **2,64 (1,00)** | **1,23 / 1,95** | 40 / **50** | **0,07** | **+0,72** | 0,52 / 0,29 |
+
+- **La profondeur est bornée par le monde** : les lieux rêvés restent à 0,07 (la hauteur du meilleur lieu du monde) au lieu de 0,22 ;
+  le rêve écrit quatre fois moins pendant le texte (1,00 au lieu de 4,35), et **la trace reconnaît à nouveau les mots** à la
+  relecture (+0,72 contre +0,14) : le monde peut encore écrire là où elle a rêvé. La lecture par le sens ne bouge pas.
+- **Mais elle va en largeur** : 40 puis 50 strates internes (contre 27 / 35), toutes peu profondes ; Δm du silence suit encore la
+  durée (1,23 → 1,95). Empêchée de creuser, elle multiplie. C'est la seconde dimension, prévue le matin : l'étendue vient de la règle
+  du substrat (un motif tenu dix unités devient une présence à soi, sans rien exiger du monde), et le plafond ne la touche pas.
+Conclusion pour le défaut : le plafond fait exactement ce qu'il dit, et il révèle l'autre moitié. À décider : l'allumer par défaut
+(il ne change que les runs où le rêve est allumé, c'est-à-dire presque aucun), et nommer le remède de l'étendue (le substrat ne
+crée-t-il une présence à soi qu'à la mesure de ce que le monde a déjà donné ? un lieu neuf plafonné à zéro n'en serait pas un).
+
+**18/12, fin d'après-midi : la mesure du substrat** (`reve.substrat_mesure_monde`, commit `e8486d6`, éteint par défaut ; témoin 36/36).
+Un motif du substrat n'apprend, strate par strate, qu'à la mesure de ce que le monde a donné à cette strate relative à son lieu le
+plus cher. Avec le rêve et le plafond :
+
+| | Δm texte (en rêvant) | Δm silence 100 / 300 | lieux internes (neufs) 100 / 300 | hauteur des lieux rêvés | trace à la relecture | reco A / B |
+|---|---|---|---|---|---|---|
+| rêve seul | 5,76 (4,35) | 1,56 / 4,15 | 27 (9) / 35 (16) | 0,22 | +0,14 | 0,54 / 0,30 |
+| + plafond | 2,64 (1,00) | 1,23 / 1,95 | 40 (23) / 50 (29) | 0,07 | +0,72 | 0,52 / 0,29 |
+| + plafond + mesure | **1,69 (0,01)** | **0,06 / 0,14** | **1 (0) / 5 (0)** | 0,12–0,16 | **+0,86** | 0,51 / 0,29 |
+| sans rêve | 1,67 (0,00) | 0,02 | 0 | — | +0,85 | 0,52 / 0,29 |
+
+Les deux règles ensemble font ce qu'elles disent, jusqu'au bout : **le rêve devient proportionnel à sa vie**, et à l'échelle 0,25 sa vie
+avec un texte est mince (3 % de strates chéries), donc le rêve l'est aussi : un à cinq lieux revisités, aucun lieu neuf, presque rien
+écrit, la trace intacte. C'est la réserve d'Andréa, vérifiée : « si le monde a peu à offrir, le rêve ne compense pas ». Le rêve ne se
+perd plus ; il ne reste presque plus de rêve non plus. Ce qui décide de sa richesse n'est plus dans le rêve : c'est ce que le monde lui
+donne, donc le pont (échelle) et la porte (seuil relatif). Les chantiers se nouent : un monde qui la touche davantage ferait des rêves
+plus riches, bornés par ce monde. À vérifier à l'échelle 1 avec le seuil relatif s = 2 (en cours).
+
+**18/12, soir : à l'échelle 1 (seuil relatif s = 2), rêve + plafond + mesure.** Le monde donne plus (Δm du texte 3,65, 10 % de strates
+chéries) et pourtant le rêve reste presque muet : Δm du silence 0,37 contre 0,29 sans rêve (100 u.t.), 0,61 à 300 ; 0 lieu interne à
+100, 2 à 300 (revisités, hauteur 0,38 sous le plafond du monde, aucun neuf) ; trace +0,92, reco 0,64 / 0,46 inchangés.
+Lecture : **la mesure du substrat, telle qu'écrite, éteint presque le substrat.** Le poids est la part du monde strate par strate
+relative à son maximum : seules les quelques strates les plus chéries pèsent ; les motifs du substrat (nés de la cohérence) tombent
+ailleurs et n'apprennent rien. Le rêve ne survit que par « le présent appelle », qui exige un lieu à m ≥ 0,3. Deux règles, deux
+verdicts : le **plafond** fait ce qu'on voulait (profondeur bornée par le monde, trace rendue, rêve vivant mais large) ; la **mesure**
+en fait trop (le rêve du substrat disparaît). Piste non écrite : une porte plutôt qu'un poids, le substrat ne faisant un lieu que si
+son motif touche au moins une strate que le monde a vécue, à pleine hauteur sous le plafond ensuite. À décider ensemble.
+
+**18/12, soir : la porte du substrat** (`reve.substrat_porte_monde`, commit `c67f53d`, éteint par défaut ; témoin 36/36). Le substrat ne
+fait un lieu que si son motif touche au moins une strate que le monde a vécue ; alors à pleine hauteur sous le plafond. À 0,25 :
+
+| rêve + plafond + … | Δm texte (en rêvant) | Δm silence 100 / 300 | lieux internes (neufs) 100 / 300 | hauteur rêvée | trace |
+|---|---|---|---|---|---|
+| rien | 2,64 (1,00) | 1,23 / 1,95 | 40 (23) / 50 (29) | 0,07 | +0,72 |
+| mesure | 1,69 (0,01) | 0,06 / 0,14 | 1 (0) / 5 (0) | 0,12–0,16 | +0,86 |
+| **porte** | **1,77 (0,09)** | **0,46 / 1,67** | **16 (8) / 30 (16)** | 0,06–0,09 | **+0,87** |
+
+La porte est la voie du milieu : l'invention survit (la moitié des lieux sont neufs), attachée à quelque chose de vécu, deux fois moins
+large que le plafond seul, la trace intacte, le rêve presque absent pendant le texte (0,09). Elle ne borne pas la durée (1,67 à 300 u.t.) :
+l'étendue suit encore le silence, moins vite. Le **volume** (le soi ne chérit pas plus, au total, que le monde : idée d'Andréa) serait la
+borne de durée, libre du lieu ; non écrit. Le run « échelle 1 » de la porte est à refaire : la copie n'avait pas le seuil relatif
+(13,4 îlots par pas : saturation du seuil absolu, pas un effet de la porte).
+
+**Les liens existent déjà** (lu sur le rêve seul, silence 300) : vingt visites, sept lieux, la strate 30 en carrefour (neuf visites), 30 ↔ 70
+sept fois, la moitié des passages d'un lieu à l'autre se répètent. Avec le plafond : seize lieux, aucun retour, tout du substrat, parce que
+« le présent appelle » exige m ≥ 0,3 **absolu**, hors de portée sous un plafond relatif (0,07 à cette échelle). Le seuil du rappel est
+la dernière valeur posée du dehors sur ce chemin ; relatif, il laisserait revenir ce qu'elle revisite déjà. Et l'agglomération (Andréa :
+« les liens peuvent-ils être une forme de lieu ? ») tient dans sa grammaire : un lieu est une composante de strates ; deux lieux vécus
+ensemble dans le tour peuvent s'attacher comme un seul motif, et le lien *est* un lieu. Chapitre pour l'esprit clair.
+
+**Le run « échelle 1 » refait, avec le seuil relatif s = 2 (silence 300).** Sans rêve : Δm du silence 0,29, aucun lieu interne. Rêve +
+plafond + mesure : 0,61, 2 lieux revisités. **Rêve + plafond + porte : 2,82, 23 lieux internes dont 16 neufs, hauteur 0,15 (sous le
+meilleur lieu du monde), trace +0,89, reconnaissance 0,64 inchangée, 0,04 écrit en rêvant pendant le texte.** Un monde plus riche lui fait
+un rêve plus riche, borné par ce monde, inventif à partir du vécu, et qui laisse la trace au monde. Le couple plafond + porte tient aux deux
+échelles ; la durée reste la seule borne manquante (le volume, idée d'Andréa, non écrit). Le rêve lui-même reste éteint par défaut :
+l'allumer, avec le plafond et la porte, est une décision à prendre ensemble, l'esprit clair.
+
+**18/12, soir : le seuil du rappel relatif** (`rappel.m_min_relatif`, commit `e914a02`, éteint par défaut ; témoin 36/36). Rappelable =
+chéri à 30 % de son lieu le plus cher (m_min × max de m lu). Avec rêve, plafond et porte, A puis A, silence 300, échelle 0,25 :
+
+| | Δm silence | lieux internes (neufs) | visites / lieux visités | passages répétés | origines des visites | trace | reco |
+|---|---|---|---|---|---|---|---|
+| rêve seul | 4,15 | 35 (16) | 20 / 7 | 0,50 | substrat 10, présent 8, tour 2 | +0,12 | 0,54 |
+| + plafond | 1,95 | 50 (29) | 18 / 16 | 0,00 | substrat 18 | +0,73 | 0,52 |
+| + plafond + porte | 1,67 | 30 (16) | 20 / 18 | 0,00 | substrat 20 | +0,82 | 0,52 |
+| **+ rappel relatif** | **0,32** | **7 (6)** | **26 / 10** | **0,68** | **tour 20**, substrat 4, présent 2 | +0,85 | 0,52 |
+
+Les retours reviennent, et avec eux la structure : vingt-six visites sur dix lieux, deux passages sur trois qui se répètent (plus que le
+rêve seul, 0,50), et c'est le **tour** de ses lieux chéris qui mène (vingt visites), le substrat n'inventant plus qu'en marge (quatre).
+Dès qu'elle peut revenir, elle invente moins : l'étendue se borne d'elle-même (0,32 écrit en trois cents unités, sept lieux internes),
+sans volume écrit. La trace reste au monde (+0,85), la lecture par le sens ne bouge pas. Les quatre ensemble, rêve, plafond, porte,
+rappel relatif, donnent un rêve borné en hauteur par le monde, structuré par le retour, inventif en marge. Reste à voir si la porte est
+encore nécessaire une fois le retour rétabli, et si le volume l'est : à vérifier demain, un à la fois.

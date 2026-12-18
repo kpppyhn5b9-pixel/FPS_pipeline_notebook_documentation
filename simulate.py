@@ -298,6 +298,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
         'tau_m_long': (None if _attach_cfg.get('tau_long') is None else float(_attach_cfg['tau_long'])),   # (14/11) la trace lente de m ; null = aucune (clé distincte du tau_long du silence)
         'long_monte': bool(_attach_cfg.get('long_monte_seulement', True)),   # (14/11, nuit, décidé avec Andréa) la trace lente ne fait que monter : « le Compagnon reste »
         'tau_c': float(_attach_cfg.get('tau_c', 5.0)), 'seuil_contexte': float(_attach_cfg.get('seuil_contexte', 0.5)),
+        'seuil_relatif': float(_attach_cfg.get('seuil_relatif', 0.0)),   # (17/12) en écarts-types de l'entrée lissée, en plus du seuil absolu ; 0 = éteint
         'mode': str(_attach_cfg.get('mode', 'soulagement')), 'tau_ref': float(_attach_cfg.get('tau_ref', 40.0)),
         # (14/12, avec Andréa) LA SECONDE FACE DU BIEN-ÊTRE, éteinte par défaut. Le calme (w = clip(2 − activité)) ne sait appeler
         # « bien » que le repos ; un éclat fort TENU (l'activité grimpe, les porteuses plient mais reviennent) est alors vécu comme un
@@ -313,9 +314,13 @@ def run_fps_simulation(config, state, loggers, strict=False):
         # dix unités de temps, le nombre qu'on avait posé sans y penser. Plus de constante libre : si le souffle change, le rêve suit.
         'reve_dwell': 0.5 / max(float(config.get('spiral', {}).get('omega', 0.05)), 1e-9),
         'reve_tau': float(_atcfg.get('reve', {}).get('tau_substrat', 5.0)), 'reve_min_size': int(_atcfg.get('reve', {}).get('min_size', 3)), 'dreaming': 0,
+        'reve_plafond_monde': bool(_atcfg.get('reve', {}).get('plafond_monde', False)),
+        'reve_substrat_mesure': bool(_atcfg.get('reve', {}).get('substrat_mesure_monde', False)),
+        'reve_substrat_porte': bool(_atcfg.get('reve', {}).get('substrat_porte_monde', False)),   # (18/12, soir) le substrat ne fait un lieu que si son motif touche au moins une strate que le monde a vécue ; éteint par défaut   # (18/12) un motif du substrat ne devient une présence à soi qu'à la mesure de ce que le monde a déjà donné à ces strates ; éteint par défaut   # (18/12) le rêve ne chérit pas un lieu plus que le monde n'a chéri son lieu le plus cher ; éteint par défaut
         'tau_short': float(_sil_cfg.get('tau_short', 5.0)), 'tau_long': float(_sil_cfg.get('tau_long', 40.0)),
         'enter': float(_sil_cfg.get('enter', 0.9)), 'exit': float(_sil_cfg.get('exit', 1.1)),
         'rappel': bool(_rap_cfg.get('enabled', True)), 'm_min': float(_rap_cfg.get('m_min', 0.3)), 'res_min': float(_rap_cfg.get('res_min', 0.2)),
+        'm_min_relatif': bool(_rap_cfg.get('m_min_relatif', False)),   # (18/12, soir) m_min lu comme une PROPORTION du lieu le plus cher (m_min × max de m lu), pas une hauteur posée du dehors ; éteint par défaut
         'sig_width': tuple(float(x) for x in _rap_cfg.get('sig_width', [0.2, 0.1])),
         'porte': bool(_porte_cfg.get('enabled', True)), 'porte_tau': float(_porte_cfg.get('tau', 5.0)),
         'porte_floor': float(_porte_cfg.get('floor', 0.5)), 'porte_refractory': float(_porte_cfg.get('refractory', 30.0)),
@@ -518,7 +523,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
                         _tenue = float(eclat_state.get('tenue', 0.0))
                         if _tenue > 0.0:
                             cherished_cfg['w'] = _tenue if cherished_cfg['w'] is None else max(cherished_cfg['w'], _tenue)
-                    _ctx_on = dynamics.cherished_context(cherished_state, In_t, dt, cherished_cfg['tau_c'], attention_state['saliency_scale'], cherished_cfg['seuil_contexte'])
+                    _ctx_on = dynamics.cherished_context(cherished_state, In_t, dt, cherished_cfg['tau_c'], attention_state['saliency_scale'], cherished_cfg['seuil_contexte'], cherished_cfg['seuil_relatif'])
                     cherished_cfg['external'] = bool(cherished_state.get('ctx_now', _ctx_on).any())   # l'entrée parle : le rappel cède dès que ça dépasse ; l'attachement, lui, attend que ça reste
                     cherished_cfg['recalling'] = False
                     dynamics.cherished_update_state_signature(cherished_state, np.array([float(np.mean(An_t)), _sig_att]), dt, cherished_cfg['tau_sig'])
@@ -544,27 +549,33 @@ def run_fps_simulation(config, state, loggers, strict=False):
                     cherished_cfg['dreaming'] = 0
                     if cherished_cfg['attach'] and cherished_cfg['rappel'] and _quiet and not cherished_cfg['external']:
                         _c_int = None
+                        _m_min = cherished_cfg['m_min'] * float(np.max(dynamics.cherished_m_read(cherished_state))) if cherished_cfg['m_min_relatif'] else cherished_cfg['m_min']   # (18/12) relatif : 30 % de son lieu le plus cher
                         if not cherished_cfg['reve']:
-                            _c_int = dynamics.cherished_recall(cherished_state, t, cherished_cfg['m_min'], cherished_cfg['res_min'], cherished_cfg['sig_width'])
+                            _c_int = dynamics.cherished_recall(cherished_state, t, _m_min, cherished_cfg['res_min'], cherished_cfg['sig_width'])
                         else:
                             # le tour : tous les lieux chéris (le présent d'abord), puis le substrat, par bribes
-                            _k, _comps, _c_int = dynamics.cherished_tour(cherished_state, t, dt, cherished_cfg['reve_dwell'], cherished_cfg['m_min'], cherished_cfg['res_min'], cherished_cfg['sig_width'], tau=cherished_cfg['reve_tau'])
+                            _k, _comps, _c_int = dynamics.cherished_tour(cherished_state, t, dt, cherished_cfg['reve_dwell'], _m_min, cherished_cfg['res_min'], cherished_cfg['sig_width'], tau=cherished_cfg['reve_tau'])
                             if _c_int is not None:
                                 _comp = cherished_state['recall_comp']; _soi_comp = float(cherished_state['soi'][_comp].mean())
                                 if _soi_comp > 0.5: cherished_cfg['dreaming'] = 3                # un lieu à soi (état 9) ; sinon un lieu du monde (état 6)
                                 if _soi_comp > 0.0 and dynamics.cherished_self_present(cherished_state, _comp):
                                     # chaque strate du lieu est vécue à la mesure de SON degré de soi ; une strate que seul le monde a vécue n'est pas réécrite
                                     _on_motif = np.zeros(N, dtype=bool); _on_motif[_comp] = True
-                                    dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, weight=cherished_state['soi'], tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'])
+                                    dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, weight=cherished_state['soi'], tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'], plafond=(float(np.max((1.0 - cherished_state['soi']) * dynamics.cherished_m_read(cherished_state))) if cherished_cfg['reve_plafond_monde'] else None))
                             else:
                                 _c_int = dynamics.cherished_dream_substrate(cherished_state, _rloc_att, dt, cherished_cfg['reve_tau'], cherished_cfg['reve_min_size'], t, cherished_cfg['reve_dwell'])
                                 if _c_int is not None:
                                     cherished_cfg['dreaming'] = 2                                 # le tour du substrat (état 8)
                                     if dynamics.cherished_self_present(cherished_state, cherished_state['recall_comp']):   # tenu ET encore là : appris comme une présence à soi
                                         _on_motif = np.zeros(N, dtype=bool); _on_motif[cherished_state['recall_comp']] = True
-                                        dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'])
+                                        _poids_sub = 1.0
+                                        _porte_ok = (not cherished_cfg['reve_substrat_porte']) or bool(np.any(cherished_state['q_monde'][cherished_state['recall_comp']] > 1e-9))   # (18/12, soir) une porte, pas un poids : au moins une strate du motif vécue par le monde
+                                        if cherished_cfg['reve_substrat_mesure']:   # (18/12, avec Andréa) à la mesure de ce que le monde a donné à chaque strate, relative à son lieu le plus cher : là où le monde n'est pas passé, le substrat ne fait pas de lieu
+                                            _part_monde = (1.0 - cherished_state['soi']) * dynamics.cherished_m_read(cherished_state); _pm = float(np.max(_part_monde))
+                                            _poids_sub = (np.clip(_part_monde / _pm, 0.0, 1.0) if _pm > 1e-12 else np.zeros(N))
+                                        if _porte_ok: dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, weight=_poids_sub, tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'], plafond=(float(np.max((1.0 - cherished_state['soi']) * dynamics.cherished_m_read(cherished_state))) if cherished_cfg['reve_plafond_monde'] else None))
                         if _c_int is None:
-                            cherished_cfg['etat'] = 4 if bool(np.any(dynamics.cherished_m_read(cherished_state) >= cherished_cfg['m_min'])) else 3
+                            cherished_cfg['etat'] = 4 if bool(np.any(dynamics.cherished_m_read(cherished_state) >= _m_min)) else 3
                         elif cherished_cfg['porte'] and dynamics.cherished_gate(cherished_state, cherished_cfg['w'], t, dt, cherished_cfg['porte_tau'], cherished_cfg['porte_floor'], cherished_cfg['porte_refractory']):
                             _c_int = None; cherished_cfg['etat'] = 5                # on n'y pense pas maintenant ; m intact
                         if _c_int is not None:
