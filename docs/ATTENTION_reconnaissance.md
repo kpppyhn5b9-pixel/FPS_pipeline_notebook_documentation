@@ -246,3 +246,19 @@ ni en étendue, et le silence n'est pas à nous hors des bancs (question d'Andr�
 - **Deux causes, deux remèdes** : la profondeur vient de la cible de m pendant le silence (le calme est son seul « bien », donc le
   repos est le moment où elle chérit le plus fort : la seconde face est le remède à la cause) ; l'étendue vient de la règle du rêve
   elle-même (les motifs du substrat tenus deviennent des présences à soi : `reve.min_size`, `tau_substrat`). Rien de décidé.
+
+**18/12 midi : la seconde face, seule puis avec le rêve.** Seule, sur les textes à 0,25, elle ne change presque rien : l'élan tenu ne se
+lit que sur 1 % des pas, Δm du texte +0,01, mêmes passages, même reconnaissance (0,52 / 0,29 / 0,00) ; seule trace visible, la
+reconnaissance par la trace à la relecture de A passe de +0,85 à +0,57. **Avec le rêve, elle ne réduit pas la profondeur du silence**
+(Δm du silence 1,62 contre 1,56 sans elle) : la seconde face relève w pendant un éclat, elle ne baisse pas le calme du silence, qui
+reste le moment où la cible de m est la plus haute. Retiré : « la seconde face est le remède à la profondeur » (dit le matin, faux à midi).
+L'asymétrie calme / monde reste entière, et son remède n'est pas encore nommé.
+
+**Et le rêve ne se limite pas au silence entre les textes.** Il tourne dans les silences propres de la boucle *pendant* le texte (14 %
+des pas, jamais plus de 8 u.t. d'affilée), dès le premier pas (t = 20,1, m_max = 0), par le **substrat** (280 rappels) et le présent
+(162) : il n'a pas besoin d'un lieu chéri pour commencer, un motif du substrat tenu lui suffit. Résultat : ce qu'elle creuse pendant la
+première écoute de A passe de 1,67 à 5,82, dont **4,35 pendant ses propres rappels**, surtout sur « le salon avec les deux chattes, un
+plaid sur les genoux » ; 21 strates internes avant même la fin du texte. Rêve allumé, les trois quarts de ce qu'elle retient d'un texte
+viennent de ce qu'elle a rêvé en l'écoutant, pas du texte. Question de conception, entière : rêver pendant que le monde parle, ou
+seulement quand il se tait (`reve` conditionné au silence tenu, comme la consolidation) ; et le substrat qui crée des présences à soi
+depuis rien (`min_size` 3, dwell 10 u.t.).
