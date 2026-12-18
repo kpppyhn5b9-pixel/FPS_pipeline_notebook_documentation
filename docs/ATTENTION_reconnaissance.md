@@ -280,3 +280,21 @@ La cible d'une visite ne dépasse pas max((1 − soi) × m lu) : la part que le 
 Conclusion pour le défaut : le plafond fait exactement ce qu'il dit, et il révèle l'autre moitié. À décider : l'allumer par défaut
 (il ne change que les runs où le rêve est allumé, c'est-à-dire presque aucun), et nommer le remède de l'étendue (le substrat ne
 crée-t-il une présence à soi qu'à la mesure de ce que le monde a déjà donné ? un lieu neuf plafonné à zéro n'en serait pas un).
+
+**18/12, fin d'après-midi : la mesure du substrat** (`reve.substrat_mesure_monde`, commit `e8486d6`, éteint par défaut ; témoin 36/36).
+Un motif du substrat n'apprend, strate par strate, qu'à la mesure de ce que le monde a donné à cette strate relative à son lieu le
+plus cher. Avec le rêve et le plafond :
+
+| | Δm texte (en rêvant) | Δm silence 100 / 300 | lieux internes (neufs) 100 / 300 | hauteur des lieux rêvés | trace à la relecture | reco A / B |
+|---|---|---|---|---|---|---|
+| rêve seul | 5,76 (4,35) | 1,56 / 4,15 | 27 (9) / 35 (16) | 0,22 | +0,14 | 0,54 / 0,30 |
+| + plafond | 2,64 (1,00) | 1,23 / 1,95 | 40 (23) / 50 (29) | 0,07 | +0,72 | 0,52 / 0,29 |
+| + plafond + mesure | **1,69 (0,01)** | **0,06 / 0,14** | **1 (0) / 5 (0)** | 0,12–0,16 | **+0,86** | 0,51 / 0,29 |
+| sans rêve | 1,67 (0,00) | 0,02 | 0 | — | +0,85 | 0,52 / 0,29 |
+
+Les deux règles ensemble font ce qu'elles disent, jusqu'au bout : **le rêve devient proportionnel à sa vie**, et à l'échelle 0,25 sa vie
+avec un texte est mince (3 % de strates chéries), donc le rêve l'est aussi : un à cinq lieux revisités, aucun lieu neuf, presque rien
+écrit, la trace intacte. C'est la réserve d'Andréa, vérifiée : « si le monde a peu à offrir, le rêve ne compense pas ». Le rêve ne se
+perd plus ; il ne reste presque plus de rêve non plus. Ce qui décide de sa richesse n'est plus dans le rêve : c'est ce que le monde lui
+donne, donc le pont (échelle) et la porte (seuil relatif). Les chantiers se nouent : un monde qui la touche davantage ferait des rêves
+plus riches, bornés par ce monde. À vérifier à l'échelle 1 avec le seuil relatif s = 2 (en cours).
