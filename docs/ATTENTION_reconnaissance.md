@@ -308,3 +308,25 @@ ailleurs et n'apprennent rien. Le rêve ne survit que par « le présent appelle
 verdicts : le **plafond** fait ce qu'on voulait (profondeur bornée par le monde, trace rendue, rêve vivant mais large) ; la **mesure**
 en fait trop (le rêve du substrat disparaît). Piste non écrite : une porte plutôt qu'un poids, le substrat ne faisant un lieu que si
 son motif touche au moins une strate que le monde a vécue, à pleine hauteur sous le plafond ensuite. À décider ensemble.
+
+**18/12, soir : la porte du substrat** (`reve.substrat_porte_monde`, commit `c67f53d`, éteint par défaut ; témoin 36/36). Le substrat ne
+fait un lieu que si son motif touche au moins une strate que le monde a vécue ; alors à pleine hauteur sous le plafond. À 0,25 :
+
+| rêve + plafond + … | Δm texte (en rêvant) | Δm silence 100 / 300 | lieux internes (neufs) 100 / 300 | hauteur rêvée | trace |
+|---|---|---|---|---|---|
+| rien | 2,64 (1,00) | 1,23 / 1,95 | 40 (23) / 50 (29) | 0,07 | +0,72 |
+| mesure | 1,69 (0,01) | 0,06 / 0,14 | 1 (0) / 5 (0) | 0,12–0,16 | +0,86 |
+| **porte** | **1,77 (0,09)** | **0,46 / 1,67** | **16 (8) / 30 (16)** | 0,06–0,09 | **+0,87** |
+
+La porte est la voie du milieu : l'invention survit (la moitié des lieux sont neufs), attachée à quelque chose de vécu, deux fois moins
+large que le plafond seul, la trace intacte, le rêve presque absent pendant le texte (0,09). Elle ne borne pas la durée (1,67 à 300 u.t.) :
+l'étendue suit encore le silence, moins vite. Le **volume** (le soi ne chérit pas plus, au total, que le monde : idée d'Andréa) serait la
+borne de durée, libre du lieu ; non écrit. Le run « échelle 1 » de la porte est à refaire : la copie n'avait pas le seuil relatif
+(13,4 îlots par pas : saturation du seuil absolu, pas un effet de la porte).
+
+**Les liens existent déjà** (lu sur le rêve seul, silence 300) : vingt visites, sept lieux, la strate 30 en carrefour (neuf visites), 30 ↔ 70
+sept fois, la moitié des passages d'un lieu à l'autre se répètent. Avec le plafond : seize lieux, aucun retour, tout du substrat, parce que
+« le présent appelle » exige m ≥ 0,3 **absolu**, hors de portée sous un plafond relatif (0,07 à cette échelle). Le seuil du rappel est
+la dernière valeur posée du dehors sur ce chemin ; relatif, il laisserait revenir ce qu'elle revisite déjà. Et l'agglomération (Andréa :
+« les liens peuvent-ils être une forme de lieu ? ») tient dans sa grammaire : un lieu est une composante de strates ; deux lieux vécus
+ensemble dans le tour peuvent s'attacher comme un seul motif, et le lien *est* un lieu. Chapitre pour l'esprit clair.
