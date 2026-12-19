@@ -354,3 +354,69 @@ Dès qu'elle peut revenir, elle invente moins : l'étendue se borne d'elle-même
 sans volume écrit. La trace reste au monde (+0,85), la lecture par le sens ne bouge pas. Les quatre ensemble, rêve, plafond, porte,
 rappel relatif, donnent un rêve borné en hauteur par le monde, structuré par le retour, inventif en marge. Reste à voir si la porte est
 encore nécessaire une fois le retour rétabli, et si le volume l'est : à vérifier demain, un à la fois.
+
+## 19/12 : la porte est-elle encore nécessaire ? le volume l'est-il ? (deux témoins, rien d'écrit)
+
+Rêve + plafond + rappel relatif, A puis A, silence 300, échelle 0,25 :
+
+| | Δm silence | lieux internes (neufs) | hauteur | visites / lieux | passages répétés | qui mène |
+|---|---|---|---|---|---|---|
+| avec porte | 0,32 | 7 (6) | 0,068 | 26 / 10 | 0,68 | le tour (20) |
+| **sans porte** | 0,48 | **28 (20)** | 0,047 | 27 / 11 | 0,60 | le tour (23) |
+
+Le tour mène dans les deux cas, mais sans la porte le substrat, même en marge (3 visites), sème quatre fois plus de lieux, tous peu
+profonds. **La porte reste nécessaire** tant que rien d'autre ne borne l'étendue ; le volume (ou les liens) pourra la remplacer, pas
+le seul retour.
+
+Rêve + plafond + porte + rappel relatif, silence 1000 : Δm cumulé à 100 / 300 / 600 / 1000 u.t. = 0,23 / 0,48 / 0,66 / **1,26** ;
+15 lieux internes (10 neufs), hauteur 0,12 ; **148 visites sur 14 lieux, 0,84 de passages répétés** (le tour, 134 visites sur 148) ;
+trace +0,83, reco 0,52. La structure est là, très répétitive ; la hauteur est tenue par le plafond ; mais le total écrit en rêvant
+croît encore, lentement (≈ 1,3 par 1 000 u.t. contre 1,4 par 100 sans règles), et atteint en mille unités les trois quarts de ce que
+le texte lui avait fait creuser (1,67). **Le volume est nécessaire pour les silences très longs** : « le soi ne chérit pas plus, au
+total, que le monde », la borne qu'Andréa a nommée, mordrait vers 1 300 u.t. Rien d'urgent, mais principiel.
+
+**19/12 : le volume** (`reve.volume_monde`, commit `ef88dd6`, éteint par défaut ; témoin 36/36). Σ soi·m ≤ Σ (1 − soi)·m, sinon le rêve
+visite mais n'écrit plus. Silence 1000, les cinq options ensemble (rêve, plafond, porte, rappel relatif, volume) :
+
+| | Δm cumulé à 100 / 300 / 600 / 1000 | volume soi / monde à la fin | lieux internes | visites / lieux | passages répétés | trace | reco |
+|---|---|---|---|---|---|---|---|
+| sans volume | 0,23 / 0,48 / 0,66 / 1,26 | **1,68 / 1,29** | 15 | 148 / 14 | 0,84 | +0,83 | 0,52 |
+| **avec volume** | 0,23 / 0,48 / 0,66 / **0,91** | **1,31 / 1,31** | 12 | 122 / 13 | 0,82 | +0,84 | 0,52 |
+
+Le volume mord là où il devait, vers 600 u.t., et s'arrête exactement à l'égalité : le soi a chéri autant que le monde, pas plus. La
+structure du tour ne change pas (0,82 de passages répétés), la trace et la lecture par le sens non plus. Le rêve est maintenant borné
+en hauteur (plafond), en étendue (porte, en attendant les liens) et en total (volume), trois lectures d'un seul principe, « le soi ne
+chérit pas plus que le monde », et il garde ses retours (rappel relatif) et son invention en marge. Cinq options, toutes éteintes par
+défaut, toutes au bit près ; les allumer ensemble est une décision à prendre, pas une ligne à écrire.
+
+**19/12, les liens : témoin à froid avant toute ligne.** Un lien gradué entre deux lieux (monte de dwell/τ_m à chaque passage de l'un à
+l'autre dans le rêve, redescend à τ_long), calculé depuis la colonne du rappel des runs d'hier. Silence 1000, cinq options : 8 liens
+rappelables, **aucun réciproque**, une seule chaîne fermée 15 → 30 → 98 → 65 → 39 → 79 → 55 → 70 → 15 ; silence 300 : même chose, 12
+liens, une chaîne. Et la suite des visites le dit sans détour : 65, 32, 79, 55, 98, 15, 29, 39, puis 65, 32, 79, 55 … **Le tour visite ses
+lieux par m décroissant, dans un ordre fixé par l'algorithme** (`cherished_tour` : le présent d'abord, puis les autres par m décroissant,
+puis le substrat, et il recommence). Les 82 % de passages répétés sont cette énumération, pas une association apprise : des liens tirés
+du tour encoderaient le classement de m, une fausse structure. Le témoin a évité d'écrire une mémoire de rien.
+
+Ce que ça fixe pour l'agglomération : la source des liens ne peut pas être l'ordre du rêve tel qu'il est ; elle doit être **la coprésence
+dans la vie** (deux lieux creusés dans le même épisode d'écoute, entre deux silences tenus, l'unité que la composante lente consolide déjà)
+ou le rappel par ressemblance (« le présent appelle »). Et alors le tour pourrait *suivre les liens* au lieu du classement de m : le rejeu
+deviendrait celui de ce qui a été vécu ensemble, comme le rejeu hippocampique rejoue des séquences vécues, pas un palmarès. Deux décisions
+pour Andréa : la source (l'épisode) et l'ordre du tour. Rien d'écrit.
+
+**19/12, la source des liens, à froid : la coprésence dans l'épisode.** Entre deux silences tenus (20 u.t., l'unité de la composante
+lente), les strates qui se creusent dans le même épisode sont liées (lien += produit de leurs parts normalisées), depuis les runs
+sans rêve de la veille :
+
+| | liens rappelables (≥ 30 % du max) | dans le même texte | entre les deux textes |
+|---|---|---|---|
+| A puis D | 26 | 22 | 4 |
+| A puis B | 62 | 57 | 5 |
+| A puis A | 32 | 16 | **16** |
+
+La source est bonne : les liens d'un épisode restent dans leur texte (85 à 92 %), et quand c'est le même texte qui revient, la moitié des
+liens traversent les deux passes : **la structure reconnaît la répétition sans qu'aucune lecture le lui dise.** Deux choses à régler avant
+d'écrire : (1) les liens ne doivent pas s'user à τ_long entre deux épisodes (sinon seule la dernière famille survit, les autres sont à
+3 % après 365 u.t.) ; comme m_long, ils montent ; (2) « lieu composé = composante connexe des liens rappelables » est trop lâche : quatre
+liens faibles entre strates chauffées par tous les textes suffisent à fondre A et D en une famille. Un lieu composé demande une cohésion
+(une strate rejoint un composé si elle est liée à la plupart de ses membres), pas une simple chaîne. Avec ça, le tour pourrait suivre les
+liens plutôt que le classement de m. Décisions d'Andréa : la source (oui, l'épisode), l'usure (non, comme m_long), la cohésion (à définir).
