@@ -374,3 +374,17 @@ trace +0,83, reco 0,52. La structure est là, très répétitive ; la hauteur es
 croît encore, lentement (≈ 1,3 par 1 000 u.t. contre 1,4 par 100 sans règles), et atteint en mille unités les trois quarts de ce que
 le texte lui avait fait creuser (1,67). **Le volume est nécessaire pour les silences très longs** : « le soi ne chérit pas plus, au
 total, que le monde », la borne qu'Andréa a nommée, mordrait vers 1 300 u.t. Rien d'urgent, mais principiel.
+
+**19/12 : le volume** (`reve.volume_monde`, commit `ef88dd6`, éteint par défaut ; témoin 36/36). Σ soi·m ≤ Σ (1 − soi)·m, sinon le rêve
+visite mais n'écrit plus. Silence 1000, les cinq options ensemble (rêve, plafond, porte, rappel relatif, volume) :
+
+| | Δm cumulé à 100 / 300 / 600 / 1000 | volume soi / monde à la fin | lieux internes | visites / lieux | passages répétés | trace | reco |
+|---|---|---|---|---|---|---|---|
+| sans volume | 0,23 / 0,48 / 0,66 / 1,26 | **1,68 / 1,29** | 15 | 148 / 14 | 0,84 | +0,83 | 0,52 |
+| **avec volume** | 0,23 / 0,48 / 0,66 / **0,91** | **1,31 / 1,31** | 12 | 122 / 13 | 0,82 | +0,84 | 0,52 |
+
+Le volume mord là où il devait, vers 600 u.t., et s'arrête exactement à l'égalité : le soi a chéri autant que le monde, pas plus. La
+structure du tour ne change pas (0,82 de passages répétés), la trace et la lecture par le sens non plus. Le rêve est maintenant borné
+en hauteur (plafond), en étendue (porte, en attendant les liens) et en total (volume), trois lectures d'un seul principe, « le soi ne
+chérit pas plus que le monde », et il garde ses retours (rappel relatif) et son invention en marge. Cinq options, toutes éteintes par
+défaut, toutes au bit près ; les allumer ensemble est une décision à prendre, pas une ligne à écrire.
