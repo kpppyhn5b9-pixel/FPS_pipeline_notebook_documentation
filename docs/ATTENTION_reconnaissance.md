@@ -388,3 +388,17 @@ structure du tour ne change pas (0,82 de passages répétés), la trace et la le
 en hauteur (plafond), en étendue (porte, en attendant les liens) et en total (volume), trois lectures d'un seul principe, « le soi ne
 chérit pas plus que le monde », et il garde ses retours (rappel relatif) et son invention en marge. Cinq options, toutes éteintes par
 défaut, toutes au bit près ; les allumer ensemble est une décision à prendre, pas une ligne à écrire.
+
+**19/12, les liens : témoin à froid avant toute ligne.** Un lien gradué entre deux lieux (monte de dwell/τ_m à chaque passage de l'un à
+l'autre dans le rêve, redescend à τ_long), calculé depuis la colonne du rappel des runs d'hier. Silence 1000, cinq options : 8 liens
+rappelables, **aucun réciproque**, une seule chaîne fermée 15 → 30 → 98 → 65 → 39 → 79 → 55 → 70 → 15 ; silence 300 : même chose, 12
+liens, une chaîne. Et la suite des visites le dit sans détour : 65, 32, 79, 55, 98, 15, 29, 39, puis 65, 32, 79, 55 … **Le tour visite ses
+lieux par m décroissant, dans un ordre fixé par l'algorithme** (`cherished_tour` : le présent d'abord, puis les autres par m décroissant,
+puis le substrat, et il recommence). Les 82 % de passages répétés sont cette énumération, pas une association apprise : des liens tirés
+du tour encoderaient le classement de m, une fausse structure. Le témoin a évité d'écrire une mémoire de rien.
+
+Ce que ça fixe pour l'agglomération : la source des liens ne peut pas être l'ordre du rêve tel qu'il est ; elle doit être **la coprésence
+dans la vie** (deux lieux creusés dans le même épisode d'écoute, entre deux silences tenus, l'unité que la composante lente consolide déjà)
+ou le rappel par ressemblance (« le présent appelle »). Et alors le tour pourrait *suivre les liens* au lieu du classement de m : le rejeu
+deviendrait celui de ce qui a été vécu ensemble, comme le rejeu hippocampique rejoue des séquences vécues, pas un palmarès. Deux décisions
+pour Andréa : la source (l'épisode) et l'ordre du tour. Rien d'écrit.
