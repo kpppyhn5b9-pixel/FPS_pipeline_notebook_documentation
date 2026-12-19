@@ -354,3 +354,23 @@ Dès qu'elle peut revenir, elle invente moins : l'étendue se borne d'elle-même
 sans volume écrit. La trace reste au monde (+0,85), la lecture par le sens ne bouge pas. Les quatre ensemble, rêve, plafond, porte,
 rappel relatif, donnent un rêve borné en hauteur par le monde, structuré par le retour, inventif en marge. Reste à voir si la porte est
 encore nécessaire une fois le retour rétabli, et si le volume l'est : à vérifier demain, un à la fois.
+
+## 19/12 : la porte est-elle encore nécessaire ? le volume l'est-il ? (deux témoins, rien d'écrit)
+
+Rêve + plafond + rappel relatif, A puis A, silence 300, échelle 0,25 :
+
+| | Δm silence | lieux internes (neufs) | hauteur | visites / lieux | passages répétés | qui mène |
+|---|---|---|---|---|---|---|
+| avec porte | 0,32 | 7 (6) | 0,068 | 26 / 10 | 0,68 | le tour (20) |
+| **sans porte** | 0,48 | **28 (20)** | 0,047 | 27 / 11 | 0,60 | le tour (23) |
+
+Le tour mène dans les deux cas, mais sans la porte le substrat, même en marge (3 visites), sème quatre fois plus de lieux, tous peu
+profonds. **La porte reste nécessaire** tant que rien d'autre ne borne l'étendue ; le volume (ou les liens) pourra la remplacer, pas
+le seul retour.
+
+Rêve + plafond + porte + rappel relatif, silence 1000 : Δm cumulé à 100 / 300 / 600 / 1000 u.t. = 0,23 / 0,48 / 0,66 / **1,26** ;
+15 lieux internes (10 neufs), hauteur 0,12 ; **148 visites sur 14 lieux, 0,84 de passages répétés** (le tour, 134 visites sur 148) ;
+trace +0,83, reco 0,52. La structure est là, très répétitive ; la hauteur est tenue par le plafond ; mais le total écrit en rêvant
+croît encore, lentement (≈ 1,3 par 1 000 u.t. contre 1,4 par 100 sans règles), et atteint en mille unités les trois quarts de ce que
+le texte lui avait fait creuser (1,67). **Le volume est nécessaire pour les silences très longs** : « le soi ne chérit pas plus, au
+total, que le monde », la borne qu'Andréa a nommée, mordrait vers 1 300 u.t. Rien d'urgent, mais principiel.
