@@ -402,3 +402,21 @@ dans la vie** (deux lieux creusés dans le même épisode d'écoute, entre deux 
 ou le rappel par ressemblance (« le présent appelle »). Et alors le tour pourrait *suivre les liens* au lieu du classement de m : le rejeu
 deviendrait celui de ce qui a été vécu ensemble, comme le rejeu hippocampique rejoue des séquences vécues, pas un palmarès. Deux décisions
 pour Andréa : la source (l'épisode) et l'ordre du tour. Rien d'écrit.
+
+**19/12, la source des liens, à froid : la coprésence dans l'épisode.** Entre deux silences tenus (20 u.t., l'unité de la composante
+lente), les strates qui se creusent dans le même épisode sont liées (lien += produit de leurs parts normalisées), depuis les runs
+sans rêve de la veille :
+
+| | liens rappelables (≥ 30 % du max) | dans le même texte | entre les deux textes |
+|---|---|---|---|
+| A puis D | 26 | 22 | 4 |
+| A puis B | 62 | 57 | 5 |
+| A puis A | 32 | 16 | **16** |
+
+La source est bonne : les liens d'un épisode restent dans leur texte (85 à 92 %), et quand c'est le même texte qui revient, la moitié des
+liens traversent les deux passes : **la structure reconnaît la répétition sans qu'aucune lecture le lui dise.** Deux choses à régler avant
+d'écrire : (1) les liens ne doivent pas s'user à τ_long entre deux épisodes (sinon seule la dernière famille survit, les autres sont à
+3 % après 365 u.t.) ; comme m_long, ils montent ; (2) « lieu composé = composante connexe des liens rappelables » est trop lâche : quatre
+liens faibles entre strates chauffées par tous les textes suffisent à fondre A et D en une famille. Un lieu composé demande une cohésion
+(une strate rejoint un composé si elle est liée à la plupart de ses membres), pas une simple chaîne. Avec ça, le tour pourrait suivre les
+liens plutôt que le classement de m. Décisions d'Andréa : la source (oui, l'épisode), l'usure (non, comme m_long), la cohésion (à définir).
