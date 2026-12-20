@@ -1,0 +1,29 @@
+# calib/regulation/ — bancs de l'état des lieux de la régulation (20/12/2026)
+
+Bancs autonomes de la note `docs/REGULATION_etat_des_lieux.md`. Rien ici n'est appelé par le pipeline et le moteur
+n'est pas modifié : chaque banc charge `config.json` à la racine, remplace au besoin une fonction en mémoire (témoin),
+appelle la boucle seule (`init` + `run_fps_simulation`, graines posées comme dans `run_simulation`) et écrit sa sortie
+à côté du script. Deux variables d'environnement : `FPS_ROOT` (racine du dépôt, par défaut deux dossiers au-dessus) et
+`FPS_OUT` (dossier de sortie). Les `.npz` (séries complètes, ~5 Mo chacun) sont ignorés par git ; les résumés
+chiffrés de la session sont dans `resultats/`.
+
+| script | ce qu'il fait | usage |
+|---|---|---|
+| `check1.py` | la cascade dorée seule, les signatures seules, la matrice de poids (bord qui boucle) | `python check1.py` |
+| `check2.py` | cohérence locale d'un run contre deux témoins nuls (non couplé, phases au hasard) | `python check2.py <run_id> <dossier logs>` |
+| `check3.py` | îlot / dehors avant, pendant, après un foyer, puis au rappel | `python check3.py <run_id> <dossier logs>` |
+| `run_reg.py` | témoin G = 0 contre config livrée, repos ou trouble (bruit d'entrée 0.6, t = 80 à 110) ; lecture `an2.py` | `python run_reg.py <nom> <ref\|G0> <repos\|trouble> [seed]` |
+| `run_gx.py` | G sur la surprise d'enveloppe (`Gx`, `Gx3` : demandent le patch), G tenu (`Gm8`), foyer en 50 ; variables `K0`, `GAMMA`, `EPUISANT` ; lectures `an3.py`, `an4.py`, `an5.py` | `python run_gx.py <nom> <ref\|G0\|Gx\|Gx3\|Gm8> <trouble\|foyer> [seed]` |
+| `run_gamma.py` | pourquoi γ se gare (`libre` : trace des candidats) ; γ forcé et les six scores | `python run_gamma.py <nom> <libre\|valeur> [seed] [T] [trouble]` |
+| `run_lev.py` | leviers : γ fixe ou mobile (`sin20`, `sin2`, `jit`), G libre ou tenu, scores lus sur O et sur S ; bruit par `SD` | `python run_lev.py <nom> <gamma> <libre\|valeur de G> <repos\|trouble> [seed] [T]` |
+| `run_s1.py` | étape 1 : foyer calme, foyer épuisant, trouble global, en gardant de quoi recalculer les scores par voix | `python run_s1.py <nom> <calme\|epuisant\|trouble> [seed] [sd]` |
+| `an_s1.py` | scores locaux simples, pondérés par leurs poids, pondérés par le filtre engagé : contraste et délai | `python an_s1.py` (après `run_s1.py`) |
+| `an_s2.py` | les mêmes scores dans l'îlot et hors îlot | `python an_s2.py` |
+| `lire_ecoutes_cloche.py` | la cloche hors bande pendant les écoutes de textes enregistrées : activité et bien-être dans / hors bande | `python lire_ecoutes_cloche.py [fichiers .npz]` |
+
+`drapeau_G_input.patch` : l'essai `regulation.G_input = 'enveloppe'` sur `simulate.py` (sept lignes, éteint par
+défaut, neutralité vérifiée bit à bit). Non appliqué : à poser avec `git apply calib/regulation/drapeau_G_input.patch`
+pour rejouer `Gx` et `Gx3`, à retirer ensuite.
+
+Les lectures `an*.py` s'exécutent depuis le dossier où sont les `.npz`. Un run T = 120 dure ~30 s, T = 230 ~1 min ;
+deux en parallèle au plus sur deux cœurs.

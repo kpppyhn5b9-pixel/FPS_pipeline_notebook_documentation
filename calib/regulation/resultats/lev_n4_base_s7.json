@@ -1,0 +1,34 @@
+{
+ "scores_O": {
+  "dispersion": 2.8333333333333335,
+  "regulation": 5.0,
+  "fluidity": 5.0,
+  "resilience": 3.0,
+  "innovation": 4.5,
+  "activite": 1.5
+ },
+ "raw_O": {
+  "dispersion": 0.03509291662860549,
+  "fluidity": 0.9491694567399822,
+  "innovation": 0.28430089727715363,
+  "regulation": 0.007490726080805283,
+  "activite": 3.4019577801483063
+ },
+ "scores_S": {
+  "dispersion": 2.8333333333333335,
+  "regulation": 5.0,
+  "fluidity": 5.0,
+  "resilience": 3.0,
+  "innovation": 4.5,
+  "activite": 1.5
+ },
+ "raw_S": {
+  "dispersion": 0.03509291662860549,
+  "fluidity": 0.9491694567399822,
+  "innovation": 0.28430089727715363,
+  "regulation": 0.007490726080805283,
+  "activite": 3.4019577801483063
+ },
+ "A_mean": 0.03752010070586364,
+ "f_mean": 3.6459455544614934
+}

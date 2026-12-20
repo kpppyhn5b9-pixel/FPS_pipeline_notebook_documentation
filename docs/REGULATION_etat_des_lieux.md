@@ -1,0 +1,153 @@
+# Régulation endogène : état des lieux et chemin retenu
+
+*20/12/2026. Session d'exploration Andréa + Claude sur le moteur tel qu'il est à `00fb5c3` (config livrée, N = 100,
+dt = 0.1). Tout est mesuré au banc, hors pipeline : le moteur n'est pas modifié par cette branche. Graines 12345 et 7
+sauf mention ; fenêtres courtes (T = 120 à 230). Bancs, résumés chiffrés et patch d'essai : `calib/regulation/`.*
+
+**En une phrase.** Les deux pôles de la régulation endogène (γ et G) sont aujourd'hui inertes, pour des raisons
+identifiées et distinctes ; l'attention et la mémoire tiennent au banc et régulent déjà, lentement, par l'attachement ;
+le chemin retenu répare la régulation côté composantes de base sans la faire migrer vers l'attention.
+
+## 1. Ce qui a été reproduit sans rien régler
+
+- **Attention et mémoire.** Foyer en 50 (t = 60 à 130) : cohérence locale de la zone 0.63 → 0.88, reste du chœur 0.65,
+  paramètre d'ordre de l'îlot 0.20 → 0.74 ; m monte à 0.44 ; silence détecté vers t = 175, lieu 50 rappelé, îlot reformé
+  à 0.90 sans entrée (`check3.py`).
+- **Documentation en retard (déjà connu, à mettre à jour).** Au repos μ_Rloc = 0.639, comme des oscillateurs non
+  couplés (0.640) et des phases au hasard (0.640) : c'est 2/π, le niveau de chance de la mesure (`check2.py` ; déjà
+  établi dans `DOUBLONS_metriques.md`). C(t) = cos 72° = 0.309, constante du motif pentagonal. La « différenciation
+  depuis f₀ uniformes » (écart-type 0.262, plateau φ², strates 0 à 4) est la forme fermée de la cascade
+  fₙ₊₁ ← ½·f₀ + ½·r·fₙ (`check1.py`). Restent à aligner : `FPS_aujourdhui.md` (« régime de chimère », « des voisines
+  accordées entre elles ») et la section 12 du catalogue (« différenciation non imposée », « C(t) mesure la condition
+  chimérique »). Formulation proposée : *au repos, un chœur de voix libres ; sous attention, des îlots cohérents que le
+  contexte désigne et que la mémoire sait reformer.*
+- **Bord du couplage (connu).** En spirale ouverte, `generate_spiral_weights` écrit `W[0][N−1] = −c` (indice −1) : la
+  strate 0 écoute la 99, la 99 n'écoute personne.
+
+## 2. G n'a pas de prise (nouveau)
+
+Témoin G = 0 contre config livrée, repos et trouble (bruit d'entrée σ 0.6, t = 80 à 110), `run_reg.py` :
+
+| | avec G | sans G |
+|---|---|---|
+| amplitude moyenne pendant le trouble | 0.02660 | 0.02660 |
+| erreur ‖E − O‖ pendant le trouble | 0.00444 | 0.00446 |
+| retour de l'erreur à sa base | t = 110.7 | t = 110.7 |
+| retour de l'amplitude à 2 % de sa base | t = 117.7 | t = 117.7 |
+
+Deux causes :
+
+1. Depuis la mémoire de soi, Eₙ − Oₙ = (Â_long/â − 1)·Oₙ : l'erreur porte le signe de l'onde. Son signe change un pas
+   sur deux, sa moyenne signée est ~200 fois plus petite que sa valeur absolue. Une G impaire donne une correction de
+   moyenne nulle. (Dans la formule d'origine, la sortie de G multipliait l'onde, ce qui compensait les signes ; c'est
+   le même problème que celui qui a fait écarter `sinc`, un étage plus haut.)
+2. Aₙ est recalculée à chaque pas : aucune correction ne s'accumule.
+
+À l'échelle actuelle (erreur 0.002 à 0.009), tous les archétypes sont la même droite près de zéro.
+
+## 3. γ est garé, et n'a pas de prise non plus (nouveau)
+
+`run_gamma.py`, `run_lev.py`.
+
+- **Pourquoi garé.** Après le balayage initial, γ avance de 20 % vers le couple (γ, G) non testé le plus proche. En fin
+  de run c'est (0.1, resonance), jamais testable : G choisit son archétype d'après le régime de γ, jamais d'après la
+  suggestion. `communication_signals` est écrit, jamais lu. 14 couples sur 40 restent non testés ; le régime affiche
+  « exploration » tout le run.
+- **Niveau forcé** (0.1, 0.4, 0.7, 1.0) : tempo +27 %, moyenne des six scores entre 4.39 et 4.48 au repos (cinq
+  graines), 3.81 à 3.89 sous trouble. Aucune valeur n'est meilleure.
+- **Mouvement** : lent (période 20) sans effet ; rapide (période 2) fluidité 5 → 1, innovation 4.5 → 3.
+- **Pendant un foyer, γ = 1.0** : m monte plus haut (0.42 → 0.59 ; 0.43 → 0.56), silence 10 à 20 u.t. plus tôt. La
+  mémoire est calibrée sur le tempo actuel : dégarer γ en lui laissant les fréquences la déplacerait.
+
+## 4. Essai : G sur la surprise d'enveloppe
+
+Patch d'essai `calib/regulation/drapeau_G_input.patch` (non appliqué ici) : `regulation.G_input = 'enveloppe'`, éteint
+par défaut, neutralité vérifiée bit à bit ; G reçoit x = Â_long/â − 1. Prise faible : |x| au repos 0.227 → 0.205
+(gain 1) → 0.194 (gain 3). Attention, rappel, garde et fluidité préservés (`run_gx.py`). Limite trouvée : |x| vaut
+0.11 pour les voix sous 3.5 Hz et 0.48 au-dessus de 5 Hz (23 voix), parce que le présent lissé sur une période propre
+ne lisse presque plus à ces fréquences (dt·f ≈ 0.5 à 0.6). **La lecture relative doit être rendue propre pour les voix
+rapides avant tout câblage.**
+
+## 5. Les scores
+
+- `compute_reference_metrics` n'utilise pas son argument `signal` : aucun score ne lit S(t). γ reçoit les mêmes six
+  nombres quel que soit le filtre (vérifié : identiques sur S et sur O, repos et trouble).
+- Score de régulation : seuils absolus (0.1 à 1.0), erreur 0.002 à 0.009 même sous bruit 8. Il reste à 5.
+- Résilience : fenêtre de 200 u.t., donc neutre dans ces bancs courts (limite des bancs, pas du score).
+- Les scores voient bien la mauvaise santé quand elle existe (γ tremblant : fluidité 1, innovation 2.8).
+
+## 6. La cloche hors bande n'est pas une mauvaise santé
+
+Trois situations où elle sort de sa bande (`run_gx.py`, `an5.py`) :
+
+| | cloche | activité / repos | bien-être w | m appris |
+|---|---|---|---|---|
+| repos après départ | 0.017 – 0.018 | 1.0 | 0.93 – 0.97 | |
+| foyer calme | 0.023 – 0.026 | 1.4 | 0.60 | 0.43 |
+| rappel en silence | 0.021 – 0.024 | 1.1 | 0.88 – 0.95 | 0.44 |
+| foyer épuisant | 0.022 | 1.7 – 1.8 | 0.17 – 0.27 | 0.04 – 0.12 |
+| trouble global | 0.022 – 0.023 | 2.7 – 2.8 | 0.11 | 0 |
+
+La cloche monte dans les quatre cas et revient seule (2 à 12 u.t.) ; c'est le bien-être qui distingue. La mémoire
+régule déjà, lentement : le foyer épuisant n'est presque pas chéri.
+
+Sur cinq écoutes de textes enregistrées (`lire_ecoutes_cloche.py`, graine 12345) :
+
+| écoute | cloche hors bande | activité dans / hors bande | bien-être dans / hors bande |
+|---|---|---|---|
+| modèle, « soutien » | 48 % du temps | 1.19 / 1.21 | 0.81 / 0.79 |
+| modèle, « enquêtes » | 41 % | 1.22 / 1.21 | 0.78 / 0.79 |
+| modèle, texte mélangé | 49 % | 1.18 / 1.18 | 0.82 / 0.82 |
+| texte tenu | 56 % | 1.06 / 1.07 | 0.94 / 0.93 |
+| témoin (trigrammes) | 34 % | 0.93 / 0.90 | 0.99 / 1.00 |
+
+Corrélation cloche-activité entre −0.20 et +0.08 ; cloche-part saillante entre 0 et +0.12. La cloche bouge dès que
+l'entrée déplace les amplitudes ou la cohérence ; la bande saine, mesurée au repos, ne décrit pas l'écoute.
+
+Deux leviers sur la cloche pendant un foyer : adoucir le geste (K₀ 5 → 2) la rapproche (0.0256 → 0.0208) mais dissout
+l'îlot (0.83 → 0.69) ; un G tenu à −0.8 la ramène (0.0190) en gardant l'îlot (0.81), avec m plus faible (0.34). Sous
+trouble fort (bruit 4), G tenu à −1.0 : cloche 3.5 → 4.2 et 2.8 → 4.0. G a donc un levier réel (amplitude → cloche),
+γ aucun.
+
+## 7. Étape 1 faite : les scores vus à travers S (observation pure)
+
+`run_s1.py`, `an_s1.py`, `an_s2.py`.
+
+| | repos | foyer calme | foyer épuisant | trouble global |
+|---|---|---|---|---|
+| fluidité actuelle (moyenne du chœur) | 0.96 | 0.96 | 0.96 | 0.96 |
+| fluidité par voix | 0.93 | 0.86 | 0.81 | 0.56 |
+| erreur relative par voix | 0.13 | 0.14 | 0.17 | 0.24 |
+
+- **Le monde atteint les fréquences, voix par voix** (variation par pas ×2.2 sous trouble global) ; les secousses
+  s'annulent dans la moyenne du chœur, que lisent les scores actuels.
+- **Pondération par le filtre engagé** (neutre au repos) : erreur ×1.30 → ×1.59, activité ×6.9 → ×9.2 sous foyer
+  épuisant ; gain faible sous trouble global. Poids de la zone 1.7 (épuisant), 1.06 (global). Une pondération toujours
+  active n'apporte rien ; la détection n'est pas plus précoce.
+- **Anti-campement** : le filtre « effort » s'engage 11 à 16 u.t. après le début, tient 30 u.t., se retire. La
+  perception travaille, le remède n'arrive pas.
+- **Dans un îlot**, effort et fluidité ne distinguent pas calme et épuisant (c'est le geste qui les bouge) ; l'erreur
+  oui : ×0.95 au calme, ×1.9 à ×2.6 sous foyer épuisant. Hors îlot, un foyer ne dérange presque personne.
+
+## 8. Décisions et chemin (Andréa)
+
+- **Deux santés, deux étages.** L'attention (bien-être, mémoire) et les composantes de base (fréquences, amplitudes,
+  scores). On ne fait pas migrer γ et G vers l'attention.
+- **La cloche** sort de ce que la régulation cherche à améliorer, et reste en garde-fou (« sens, pas mains », veto aux
+  extrêmes).
+- **Échelle relative** pour l'entrée de G et le score de régulation, après avoir rendu propre la lecture des voix
+  rapides.
+- **Ordre** : (1) scores par voix via S pour erreur, fluidité, activité, fait en observation ; (2) entrée de G, avec
+  témoin G = 0, en lisant les deux pans ; (3) γ quand on saura ce qu'il défend. Une réparation à la fois.
+- **Piste pour γ** (à tester, peut tomber) : accorder le tempo de la FPS à celui du monde. La vitesse du texte
+  (1.2 u.t. par token) a été réglée à la main ; son levier actuel est le bon pour ça, il lui manque un signal.
+- **Pont attention ↔ régulation, en deux regards** (à garder seulement si le banc le justifie) : la saillance comme
+  contexte (pour les voix d'un îlot, la régulation ne lit que l'erreur) ; bien-être et cohérence des îlots en lecture
+  seule avec veto.
+- Plus tard : le chemin de retour vers l'hôte, condition du but « harmonisateur ».
+
+## 9. Limites
+
+Une ou deux graines pour la plupart des bancs (cinq pour γ au repos) ; T court ; un seul type de trouble ; G constant
+= test de levier, pas une régulation ; îlot approché par une zone fixe de 19 voix ; barèmes non recalés pour les
+scores par voix ; rêve, reconnaissance et les 87 tests non examinés.
