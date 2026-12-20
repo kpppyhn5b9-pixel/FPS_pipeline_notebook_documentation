@@ -293,10 +293,14 @@ Le reste du chœur est à 0.656 dans tous les cas ; la garde ne mord jamais (min
   fois plus de voix deviennent saillantes, l'îlot fait 78 % du signal perçu au lieu de 11 %, et la cloche de
   dispersion vaut 2.5 fois le haut de sa bande. C'est lui qui garde le chœur « libre globalement » quand un îlot se
   forme.
-- **Les réglages intermédiaires cassent la mémoire** (m nul ou sous le seuil, aucun rappel). Le bien-être y tombe à
-  0 pendant la présence : au repos déjà, l'activité y dérive à 1.7 à 1.8 fois sa référence, calibrée tôt dans le run.
-  La couche attention et mémoire tient au point livré et au point fixe, pas entre les deux : couplage caché à
-  comprendre (référence d'activité) avant de toucher à k.
+- **Les réglages intermédiaires cassent la mémoire** (m nul ou sous le seuil, aucun rappel), et la cause est
+  identifiée : la référence d'activité est calibrée une seule fois, de t = 40 à 60 (`activite.calib_start_t`,
+  `calib_window_t`), puis figée. Au point livré le frémissement est installé dès t = 20 (activité relative stable,
+  0.94 à 1.04). À k = 3 ou 6 il met plus de 100 u.t. à s'installer (variation brute par voix à k = 6 : 0.02, puis 2.6,
+  46, 94 par tranches de 30 u.t.) : le « repos » est donc mesuré avant qu'il soit là, l'activité paraît ensuite à
+  1.7 à 2 fois sa référence, le bien-être tombe à 0 et rien n'est chéri. Ce n'est pas une dépendance profonde, c'est
+  une horloge : une référence prise à heure fixe. À remplacer, avant tout portage, par une référence qui attend la
+  stationnarité ou qui suit lentement (le patron existe déjà pour l'enveloppe de résilience).
 - Le foyer épuisant reste distingué du foyer calme au point livré (m 0.02 contre 0.43) et au point fixe (0.04 contre
   0.84).
 - Les variations d'amplitude de deux voisines sont indépendantes au repos (corrélation +0.01) : chaque voix frémit
@@ -309,5 +313,7 @@ branché en section 11, agit donc indirectement sur l'attention en entamant le f
 **Avis (Claude, à la demande d'Andréa).** Garder le frémissement : il est porteur, pas parasite. Mais ne pas le
 traiter comme une surface : c'est un élément de structure, dont le niveau (k = 1.5) n'a pas été choisi et dont
 l'attention dépend fortement. Pour G : lire l'excès au-dessus du frémissement habituel de chaque voix (zone morte au
-niveau habituel) plutôt que la surprise elle-même, pour qu'il ne l'entame pas. Une graine, mémoire encore jeune au
+niveau habituel) plutôt que la surprise elle-même, pour qu'il ne l'entame pas. L'erreur elle-même reste telle quelle :
+l'enveloppe la lit pour faire battre le frémissement, et elle a beaucoup d'autres lecteurs ; ce sont les lecteurs qui
+corrigent (G, le score de régulation) qui doivent lire l'excès, un à la fois. Une graine, mémoire encore jeune au
 moment du foyer : à répliquer.
