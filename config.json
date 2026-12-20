@@ -332,9 +332,10 @@
     "attachement": {"enabled": true, "mode": "soulagement", "tau_m": 20.0, "tau_long": 100.0, "long_monte_seulement": true, "tau_sig": 5.0, "tau_c": 5.0, "seuil_contexte": 0.5, "tau_ref": 40.0},
     "silence": {"tau_short": 5.0, "tau_long": 40.0, "enter": 0.9, "exit": 1.1},
     "rappel": {"enabled": true, "m_min": 0.3, "res_min": 0.2, "sig_width": [0.2, 0.1],
-               "porte": {"enabled": true, "tau": 5.0, "floor": 0.5, "refractory": 30.0}},
-    "reve": {"enabled": false, "tau_substrat": 5.0, "min_size": 3},
-    "reconnaissance": {"enabled": true, "tau_scene": 40.0, "tenue_silence": 20.0, "tau_consolide": 10.0, "corr_pleine": 0.5}
+               "porte": {"enabled": true, "tau": 5.0, "floor": 0.5, "refractory": 30.0}, "m_min_relatif": true},
+    "reve": {"enabled": true, "tau_substrat": 5.0, "min_size": 3, "plafond_monde": true, "substrat_porte_monde": true, "volume_monde": true},
+    "reconnaissance": {"enabled": true, "tau_scene": 40.0, "tenue_silence": 20.0, "tau_consolide": 10.0, "corr_pleine": 0.5},
+    "liens": {"enabled": true, "tenue_silence": 20.0, "proportion": 0.3, "cohesion": 0.5}
   },
   "context": {
     "foyers": []

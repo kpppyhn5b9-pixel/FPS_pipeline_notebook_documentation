@@ -1382,6 +1382,7 @@ class TestCherishedMemory(unittest.TestCase):
             config['system']['input']['perturbations'] = [{'type': 'none', 'amplitude': 0.0, 't0': 0.0, 'weight': 1.0}]
             config['analysis'] = {**config.get('analysis', {}), 'compare_kuramoto': False}
             config['context'] = {'foyers': foyers}
+            config['attention']['reve']['enabled'] = False   # (20/12) ce test regarde le rappel seul, sans rêve : le rêve (allumé par défaut depuis le 20/12) visite le substrat entre deux rappels (états 8 et 9)
             if tau_long != 'keep': config['attention']['attachement']['tau_long'] = tau_long
             tmp = tempfile.mkdtemp(); cwd = os.getcwd()
             try:

@@ -558,7 +558,10 @@ def run_fps_simulation(config, state, loggers, strict=False):
                     cherished_cfg['dreaming'] = 0
                     if cherished_cfg['attach'] and cherished_cfg['rappel'] and _quiet and not cherished_cfg['external']:
                         _c_int = None
-                        _m_min = cherished_cfg['m_min'] * float(np.max(dynamics.cherished_m_read(cherished_state))) if cherished_cfg['m_min_relatif'] else cherished_cfg['m_min']   # (18/12) relatif : 30 % de son lieu le plus cher
+                        if cherished_cfg['m_min_relatif']:   # (18/12) relatif : 30 % de son lieu le plus cher ; (20/12) rien de chéri, rien de rappelable (sinon 30 % de zéro laissait tout passer)
+                            _mx = float(np.max(dynamics.cherished_m_read(cherished_state))); _m_min = cherished_cfg['m_min'] * _mx if _mx > 1e-12 else float('inf')
+                        else:
+                            _m_min = cherished_cfg['m_min']
                         if cherished_cfg['reve_volume_monde']:   # (19/12) le volume : ce que le soi a chéri au total ne dépasse pas ce que le monde a chéri au total
                             _mr = dynamics.cherished_m_read(cherished_state); _volume_ok = bool(float(np.sum(cherished_state['soi'] * _mr)) <= float(np.sum((1.0 - cherished_state['soi']) * _mr)))
                         else:
@@ -577,6 +580,10 @@ def run_fps_simulation(config, state, loggers, strict=False):
                                     dynamics.cherished_attach(cherished_state, _on_motif, cherished_cfg['w'], dt, cherished_cfg['tau_m'], cherished_cfg['tau_sig'], cherished_cfg['mode'], interne=True, weight=cherished_state['soi'], tau_long=cherished_cfg['tau_m_long'], long_monte=cherished_cfg['long_monte'], plafond=(float(np.max((1.0 - cherished_state['soi']) * dynamics.cherished_m_read(cherished_state))) if cherished_cfg['reve_plafond_monde'] else None))
                             else:
                                 _c_int = dynamics.cherished_dream_substrate(cherished_state, _rloc_att, dt, cherished_cfg['reve_tau'], cherished_cfg['reve_min_size'], t, cherished_cfg['reve_dwell'])
+                                if _c_int is not None and cherished_cfg['reve_substrat_porte'] and not bool(np.any(cherished_state['q_monde'][cherished_state['recall_comp']] > 1e-9)):
+                                    # (20/12, soir) la porte vaut aussi pour la VISITE : un motif du substrat qui ne touche aucune strate vécue par le monde n'est pas
+                                    # visité (pas de monde vécu, pas de rêve ; sans îlot dans l'entrée, inerte, comme le 25/09). Le substrat reste un lieu de passage.
+                                    _c_int = None; cherished_state['recall_comp'] = None; cherished_state['recall_center'] = None
                                 if _c_int is not None:
                                     cherished_cfg['dreaming'] = 2                                 # le tour du substrat (état 8)
                                     if dynamics.cherished_self_present(cherished_state, cherished_state['recall_comp']):   # tenu ET encore là : appris comme une présence à soi
