@@ -420,3 +420,24 @@ d'écrire : (1) les liens ne doivent pas s'user à τ_long entre deux épisodes 
 liens faibles entre strates chauffées par tous les textes suffisent à fondre A et D en une famille. Un lieu composé demande une cohésion
 (une strate rejoint un composé si elle est liée à la plupart de ses membres), pas une simple chaîne. Avec ça, le tour pourrait suivre les
 liens plutôt que le classement de m. Décisions d'Andréa : la source (oui, l'épisode), l'usure (non, comme m_long), la cohésion (à définir).
+
+## 20/12 : les liens dans la boucle, en lecture seule (`attention.liens`, commits `0b3d47c`, puis le seuil local)
+
+`dynamics.liens_step` : l'épisode accumule ce que m et m_long creusent ; au silence propre tenu 20 u.t., l'épisode normalisé lie toutes
+ses paires ; `lien` (N × N) ne fait que monter. `liens_familles` : un lien est rappelable **localement** (≥ 30 % du lien le plus fort de
+chacune des deux strates) ; une strate rejoint une famille si elle est liée à au moins la moitié de ses membres. Colonnes :
+`attention_liens_n`, `attention_familles_n`, `attention_famille`. Rien ne lit `lien`. Témoin éteint 36/36, 87 tests. En boucle, k 12,
+échelle 0,25, sans rêve ; les consolidations tombent aux deux silences tenus (365 et ≈ 790) :
+
+| | familles à la fin | composition (strates propres au texte 1 / au texte 2 / aux deux) |
+|---|---|---|
+| A puis D | 2 | **A : 9** (7 / 0 / 2) ; **D : 5** (0 / 4 / 1) |
+| A puis A | 1 (+ une paire) | **11** (0 / 1 / 10) : une seule famille qui traverse les deux passes |
+| A puis B | 2 | **A : 7** (5 / 0 / 2) ; **B : 15** (0 / 12 / 3) |
+
+Chaque texte garde sa famille ; le même texte n'en fait qu'une ; la paraphrase forme la sienne à côté de celle de A : les liens disent
+« autres mots » là où la scène lente dit « même sens », et les deux sont vrais. Avec le seuil *global* (30 % du plus fort du monde
+entier), la famille de A s'effaçait dès que D doublait le maximum sur les strates partagées : l'usure par le seuil, retirée.
+**Une troisième mémoire est en place**, structurelle, à elle, et elle ne touche encore à rien. La suite, décidée avec Andréa, est le tour
+qui suit les liens au lieu du classement de m (« remplacer une constante par une dynamique ») : un changement de la dynamique du rêve,
+pour un autre jour, avec ses témoins.
