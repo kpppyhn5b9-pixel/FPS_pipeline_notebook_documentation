@@ -317,3 +317,34 @@ niveau habituel) plutôt que la surprise elle-même, pour qu'il ne l'entame pas.
 l'enveloppe la lit pour faire battre le frémissement, et elle a beaucoup d'autres lecteurs ; ce sont les lecteurs qui
 corrigent (G, le score de régulation) qui doivent lire l'excès, un à la fois. Une graine, mémoire encore jeune au
 moment du foyer : à répliquer.
+
+## 14. La fenêtre de référence dans l'écoute de texte
+
+Dans `calib/run_ecoute_texte.py`, le texte commence à t = 20 (`t_debut`), alors que la référence d'activité est
+calibrée de t = 40 à 60 : le « repos » y est donc mesuré pendant que le texte parle déjà. Sur les écoutes
+enregistrées, l'activité relative vaut 1.05 à 1.2 pendant le texte et 1.07 à 1.21 dans le silence final (0.86 à 0.90
+pour le témoin trigrammes). Conséquences :
+
+- les comparaisons à l'intérieur d'une écoute restent valides (même référence partout), dont celle de la section 6 ;
+- mais le bien-être y est lu par rapport au début du texte, pas par rapport au repos : les attachements m appris sur
+  un texte ne sont pas comparables à ceux des bancs à foyer (où le foyer arrive à t = 60, après la calibration), et
+  « elle va bien pendant l'écoute » (section 6) est à lire avec cette réserve.
+
+Correction la plus simple, côté banc : faire commencer le texte après la fenêtre de calibration (t ≥ 60). Elle change
+la comparabilité avec les écoutes déjà faites : à décider, non appliquée ici. La correction de fond est celle de la
+section 13 (une référence qui attend la stationnarité ou qui suit lentement).
+
+## 15. Chantiers ouverts (liste à tenir)
+
+1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
+2. Scores par voix à travers S pour erreur, fluidité, activité (section 7), avec une règle pour les voix d'un îlot.
+3. G lit l'excès au-dessus du frémissement habituel de chaque voix : banc à faire, témoin G = 0, deux pans
+   (sections 11 et 13). L'erreur elle-même ne change pas.
+4. Référence d'activité : la rendre relative au temps (stationnarité ou suivi lent) avant tout portage (section 13) ;
+   en attendant, fenêtre de l'écoute de texte (section 14).
+5. Échelle relative pour le score de régulation, sur la lecture propre (sections 5 et 10).
+6. Nommer le frémissement, le protéger par un test, décider si k = 1.5 est gardé tel quel (sections 12 et 13).
+7. γ : le dégarer seulement quand on saura ce qu'il défend ; piste du tempo accordé à celui du monde (section 8).
+8. La cloche de dispersion en garde-fou de la régulation, pas en objectif ; bande à relire selon l'état (section 6).
+9. Bord du couplage : `W[0][N−1]` en spirale ouverte (section 1).
+10. Plus tard : le chemin de retour vers l'hôte.
