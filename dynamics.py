@@ -1900,7 +1900,11 @@ def liens_familles(L: np.ndarray, proportion: float = 0.3, cohesion: float = 0.5
     N = L.shape[0]; fam = np.full(N, -1.0); Lm = float(L.max())
     if Lm <= 0.0:
         return fam
-    R = L >= proportion * Lm; np.fill_diagonal(R, False)
+    # (20/12, midi) rappelable LOCALEMENT : un lien compte s'il est, pour CHACUNE des deux strates, parmi ses plus forts (≥ `proportion`
+    # de son propre lien le plus fort). Relatif au lien le plus fort du monde entier, la famille d'un texte s'effaçait dès qu'un second
+    # texte doublait le maximum sur les strates partagées (A puis D : la famille de A disparaissait) ; local, chaque texte garde la sienne.
+    rmax = L.max(1, keepdims=True)
+    R = (L >= proportion * rmax) & (L >= proportion * rmax.T) & (L > 0.0); np.fill_diagonal(R, False)
     deg = R.sum(1); ordre = [int(i) for i in np.argsort(-deg) if deg[i] > 0]
     familles: list = []
     for i in ordre:
@@ -1934,7 +1938,7 @@ def liens_step(st: Dict[str, Any], dm: np.ndarray, quiet: bool, dt: float, tenue
         if n > 1e-12:
             e = st['episode'] / n; st['lien'] += np.outer(e, e); np.fill_diagonal(st['lien'], 0.0)
             st['famille'] = liens_familles(st['lien'], proportion, cohesion)
-            Lm = float(st['lien'].max()); st['n_liens'] = float(np.triu(st['lien'] >= proportion * Lm, 1).sum()) if Lm > 0 else 0.0
+            _rm = st['lien'].max(1, keepdims=True); st['n_liens'] = float(np.triu((st['lien'] >= proportion * _rm) & (st['lien'] >= proportion * _rm.T) & (st['lien'] > 0.0), 1).sum())
             st['n_familles'] = float(st['famille'].max() + 1) if (st['famille'] >= 0).any() else 0.0
         st['episode'] = np.zeros_like(st['episode']); st['silence_tenu'] = 0.0   # un épisode consolidé est clos ; le silence qui continue n'en ouvre pas un autre tant que rien ne se creuse
 
