@@ -150,4 +150,47 @@ trouble fort (bruit 4), G tenu à −1.0 : cloche 3.5 → 4.2 et 2.8 → 4.0. G 
 
 Une ou deux graines pour la plupart des bancs (cinq pour γ au repos) ; T court ; un seul type de trouble ; G constant
 = test de levier, pas une régulation ; îlot approché par une zone fixe de 19 voix ; barèmes non recalés pour les
-scores par voix ; rêve, reconnaissance et les 87 tests non examinés.
+scores par voix ; rêve, reconnaissance et les 87 tests non examinés. Dans les bancs courts des sections 4 et 7, la
+surprise d'enveloppe est lue entre t = 40 et 60, avant que la mémoire longue (née à t = 20, τ 40) soit mûre : les voix
+lentes y paraissent plus calmes qu'elles ne le seront (leur |x| double ensuite). La section 10 refait ces lectures
+avec une mémoire mûre.
+
+## 10. Préalable de l'étape 2 : une lecture relative propre pour les voix rapides
+
+`lectures.py`, `run_long.py`, `an_long.py`, `an_borne.py` ; mémoire mûre (repos lu de t = 150 à 200), trouble ou foyer
+épuisant de t = 200 à 260, graines 12345 / 7 ; tables dans `resultats/lectures_*.txt`.
+
+Deux défauts dans la lecture actuelle x = Â_long/â − 1 :
+
+1. **Le présent n'est pas lissé pour les voix rapides.** « Une période propre » fait moins de deux pas au-dessus de
+   5 Hz. À dt = 0.05, où plus aucune voix ne dépasse Nyquist, l'excès des voix rapides tombe de ×5.9 à ×1.8 dans la
+   même fenêtre : environ deux tiers de l'excès est de l'échantillonnage. Le reste est réel : l'amplitude des voix
+   rapides ondule davantage (écart-type relatif 0.46, contre 0.11 pour les plus lentes).
+2. **Le rapport est asymétrique.** Il explose quand la voix passe près du plancher (jusqu'à 28 au repos, 3.5 % des
+   pas au-delà de 1), et il est biaisé : sous une secousse sans tendance, sa moyenne signée vaut +0.20 dans la zone
+   épuisante. G y lirait « plus faible que d'habitude » et amplifierait justement les voix qui tremblent (c'est la
+   légère hausse d'amplitude vue dans l'essai de la section 4).
+
+Lecture proposée, en deux gestes :
+
+- lisser le présent sur une période propre, **mais jamais sur moins de 5 pas** : k = min(dt·fₙ, 1/5) ;
+- lire la surprise en forme **symétrique et bornée** : x_s = 2·(Â_long − p)/(Â_long + p), dans [−2, 2].
+
+| | actuelle | au moins 3 pas + x_s | au moins 5 pas + x_s |
+|---|---|---|---|
+| repos, voix rapides / voix lentes | ×3.7 / ×3.5 | ×1.87 / ×1.85 | ×1.44 / ×1.44 |
+| plus grande valeur au repos | 27.7 / 21.7 | 1.6 / 1.6 | 1.2 / 1.2 |
+| part des pas au-delà de 1 | 3.5 % / 3.7 % | 0.3 % | 0.02 % / 0.01 % |
+| trouble global, pendant / repos | ×1.75 / ×1.78 | ×1.88 / ×1.91 | ×1.80 / ×1.83 |
+| foyer épuisant, zone / dehors | ×2.29 / ×2.33 | ×2.12 / ×2.19 | ×1.72 / ×1.80 |
+| moyenne signée dans la zone épuisante | +0.20 / +0.21 | +0.04 / +0.03 | +0.01 / 0.00 |
+
+La sensibilité au trouble est conservée, la détection n'est pas plus lente (0 à 0.1 u.t. contre 0.4 à 0.5, parce que
+le repos est moins bruité). Le prix est la localisation, ×2.3 → ×1.75 à 5 pas : le plancher touche toutes les voix
+au-dessus de 2 Hz à dt = 0.1, dont celles de la zone. Le choix 3 ou 5 pas est un arbitrage (platitude contre
+localisation) qui revient à Andréa. Écartés : un plancher de 1 u.t. (plat, mais sensibilité ×1.46 et localisation
+×1.2), la médiane glissante (pire), la mémoire courte −uA (aveugle à ce trouble), la normalisation par l'habitude de
+chaque voix (plate, mais sensibilité ×1.25).
+
+À décider au câblage : donner à G sa propre lecture du présent, sans toucher à `update_self_memory`, pour que la
+mémoire de soi, la nouveauté et le silence de l'attention restent strictement inchangés.

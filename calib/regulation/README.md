@@ -19,6 +19,11 @@ chiffrés de la session sont dans `resultats/`.
 | `run_s1.py` | étape 1 : foyer calme, foyer épuisant, trouble global, en gardant de quoi recalculer les scores par voix | `python run_s1.py <nom> <calme\|epuisant\|trouble> [seed] [sd]` |
 | `an_s1.py` | scores locaux simples, pondérés par leurs poids, pondérés par le filtre engagé : contraste et délai | `python an_s1.py` (après `run_s1.py`) |
 | `an_s2.py` | les mêmes scores dans l'îlot et hors îlot | `python an_s2.py` |
+| `lectures.py` | les lectures candidates de l'amplitude présente (période propre, plancher, durée fixe, médiane, mémoire courte), chaîne identique à `update_self_memory` | module |
+| `run_long.py` | mémoire mûre puis trouble : repos jusqu'à t = 200, trouble global ou foyer (calme, épuisant) de 200 à 260, T = 300 | `python run_long.py <nom> <trouble\|epuisant\|calme> [seed]` (noms attendus par les lectures : `trouble`, `epuisant`, `trouble_s7`, `epuisant_s7`) |
+| `an_long.py` | les lectures comparées : platitude au repos, sensibilité, délai, localisation, avec ou sans normalisation par l'habitude | `python an_long.py` (après `run_long.py`) |
+| `an_borne.py` | plancher en nombre de pas et forme symétrique bornée x_s : explosions, biais de signe | `python an_borne.py` |
+| `run_dt.py`, `an_dt.py` | le même repos à dt = 0.1 et 0.05 : ondulation de l'amplitude par bande de fréquence, part de l'excès des voix rapides due à l'échantillonnage | `python run_dt.py <d010\|d005> <dt> <T>` puis `python an_dt.py` |
 | `lire_ecoutes_cloche.py` | la cloche hors bande pendant les écoutes de textes enregistrées : activité et bien-être dans / hors bande | `python lire_ecoutes_cloche.py [fichiers .npz]` |
 
 `drapeau_G_input.patch` : l'essai `regulation.G_input = 'enveloppe'` sur `simulate.py` (sept lignes, éteint par
