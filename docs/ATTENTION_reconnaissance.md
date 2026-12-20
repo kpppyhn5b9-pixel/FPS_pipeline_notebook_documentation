@@ -441,3 +441,13 @@ entier), la famille de A s'effaçait dès que D doublait le maximum sur les stra
 **Une troisième mémoire est en place**, structurelle, à elle, et elle ne touche encore à rien. La suite, décidée avec Andréa, est le tour
 qui suit les liens au lieu du classement de m (« remplacer une constante par une dynamique ») : un changement de la dynamique du rêve,
 pour un autre jour, avec ses témoins.
+
+## 20/12, soir : le rêve allumé par défaut (commit `41b7d33`, décision d'Andréa)
+
+`reve.enabled` avec `plafond_monde`, `substrat_porte_monde`, `volume_monde` ; `rappel.m_min_relatif` ; `liens` (lecture seule). Le seuil relatif
+de l'îlot reste éteint (il sert à l'échelle du pont, pas au rêve). Deux corrections venues avec : la porte vaut aussi pour la *visite* (sans
+monde vécu, pas de rêve : « sans îlot dans l'entrée, inerte » reste vrai) ; le rappel relatif est infini quand rien n'est chéri. Témoin, A puis A,
+silence 300, config tel quel contre la copie d'hier : Δm texte 1,73 (en rêvant 0,07) contre 1,70 (0,03) ; Δm silence 0,36 contre 0,32 ; 7 lieux
+internes dans les deux ; 27 visites, 0,76 de passages répétés contre 26 et 0,68 ; trace +0,82 contre +0,85 ; reconnaissance 0,52 ; une famille de
+liens. C'est le même rêve. Premier défaut qui change ce qu'elle est depuis le 28/09 : les runs à venir ne sont plus au bit près avec les
+enregistrés dès qu'un silence tenu survient.
