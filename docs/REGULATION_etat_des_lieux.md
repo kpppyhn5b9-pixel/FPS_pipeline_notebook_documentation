@@ -272,3 +272,42 @@ l'enveloppe, qui fait l'ondulation. Conséquences :
 Question ouverte (Andréa) : cette ondulation est-elle la vie voulue du signal au repos ? Si oui, G ne doit pas
 chercher à la réduire, et sa référence devient l'écart à l'ondulation habituelle. Si non, c'est la tolérance (k) qui se
 règle, pas G. Une graine, un horizon : à répliquer.
+
+## 13. Le frémissement porte l'attention : ce qui change quand on le règle
+
+`run_ond2.py`, `an_ond2.py` ; foyer en 50 de t = 60 à 130 puis silence, graine 12345, seule la tolérance de
+l'enveloppe change.
+
+Foyer calme :
+
+| tolérance | cohérence de l'îlot | part de voix saillantes | audibilité de l'îlot dans S | cloche | m appris | silence après le départ | rappel |
+|---|---|---|---|---|---|---|---|
+| relative 1.5 (livrée) | 0.83 | 2.5 % | 0.11 | 0.0256 | 0.43 | 41.5 u.t. | lieu 50, îlot 0.91 |
+| relative 3 | 0.86 | 5.6 % | 0.24 | 0.0308 | 0.00 | 39.8 | aucun |
+| relative 6 | 0.96 | 12.1 % | 0.69 | 0.0459 | 0.23 | 41.5 | aucun |
+| fixe (pas de frémissement) | 0.96 | 12.8 % | 0.78 | 0.0493 | 0.84 | 3.4 | lieu 50, îlot 0.94 |
+
+Le reste du chœur est à 0.656 dans tous les cas ; la garde ne mord jamais (minimum 0.92).
+
+- **Le frémissement tempère l'attention.** Sans lui, un seul foyer rend l'îlot presque totalement cohérent, cinq
+  fois plus de voix deviennent saillantes, l'îlot fait 78 % du signal perçu au lieu de 11 %, et la cloche de
+  dispersion vaut 2.5 fois le haut de sa bande. C'est lui qui garde le chœur « libre globalement » quand un îlot se
+  forme.
+- **Les réglages intermédiaires cassent la mémoire** (m nul ou sous le seuil, aucun rappel). Le bien-être y tombe à
+  0 pendant la présence : au repos déjà, l'activité y dérive à 1.7 à 1.8 fois sa référence, calibrée tôt dans le run.
+  La couche attention et mémoire tient au point livré et au point fixe, pas entre les deux : couplage caché à
+  comprendre (référence d'activité) avant de toucher à k.
+- Le foyer épuisant reste distingué du foyer calme au point livré (m 0.02 contre 0.43) et au point fixe (0.04 contre
+  0.84).
+- Les variations d'amplitude de deux voisines sont indépendantes au repos (corrélation +0.01) : chaque voix frémit
+  seule.
+
+**Relecture de la section 11.** G sur x_s réduisait la surprise de repos de 5 à 20 %, et l'îlot devenait un peu plus
+cohérent (0.84 → 0.89) avec une cloche plus haute : c'est le même sens que « moins de frémissement ». G, tel que
+branché en section 11, agit donc indirectement sur l'attention en entamant le frémissement.
+
+**Avis (Claude, à la demande d'Andréa).** Garder le frémissement : il est porteur, pas parasite. Mais ne pas le
+traiter comme une surface : c'est un élément de structure, dont le niveau (k = 1.5) n'a pas été choisi et dont
+l'attention dépend fortement. Pour G : lire l'excès au-dessus du frémissement habituel de chaque voix (zone morte au
+niveau habituel) plutôt que la surprise elle-même, pour qu'il ne l'entame pas. Une graine, mémoire encore jeune au
+moment du foyer : à répliquer.
