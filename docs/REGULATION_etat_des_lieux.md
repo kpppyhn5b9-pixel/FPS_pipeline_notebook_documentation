@@ -241,3 +241,34 @@ est même un peu plus cohérent). Mais la prise est petite, et deux raisons stru
 
 La réparation de l'entrée est donc faite au sens du câblage ; ce qui limite G désormais n'est plus ce qu'il reçoit,
 mais ce qu'il y a à réguler. Deux graines, un gain, une seule réparation à la fois : à confirmer avant toute décision.
+
+## 12. D'où vient l'ondulation de l'amplitude au repos
+
+`run_ond.py`, `an_ond.py` ; repos, graine 12345, T = 150, lecture de t = 90 à 150.
+
+| tolérance de l'enveloppe | ondulation de l'amplitude | pas sous la moitié de l'amplitude | amplitude moyenne | cloche (dispersion) | surprise x_s | erreur relative par voix |
+|---|---|---|---|---|---|---|
+| relative, k = 1.5 (livrée) | 0.33 | 15 % | 0.0234 | 0.0177 | 0.097 | 0.042 |
+| relative, k = 3 | 0.17 | 5 % | 0.0266 | 0.0199 | 0.086 | 0.026 |
+| relative, k = 6 | 0.10 | 2 % | 0.0284 | 0.0210 | 0.050 | 0.013 |
+| fixe 0.2 (avant le 15/07) | 0.00 | 0 % | 0.0297 | 0.0217 | 0.013 | 0.006 |
+
+Fluidité (0.960) et μ_Rloc (0.642) identiques dans les quatre cas.
+
+L'ondulation vient entièrement de `enveloppe.sigma_mode = 'relative'` : chaque voix baisse quand son erreur dépasse
+k fois l'écart interquartile des erreurs du chœur. Comme la tolérance suit l'échelle des erreurs, l'ondulation ne
+dépend pas de cette échelle : réduire les erreurs resserre la tolérance d'autant. Et depuis la mémoire de soi
+(septembre), l'erreur EST la surprise d'amplitude, Eₙ − Oₙ = (Â_long/â − 1)·Oₙ. Les deux réglages, chacun fondé,
+ferment ensemble une boucle : l'ondulation fait la surprise, la surprise fait l'erreur, l'erreur fait baisser
+l'enveloppe, qui fait l'ondulation. Conséquences :
+
+- la surprise d'enveloppe au repos (0.097) est presque toute fabriquée par l'enveloppe (0.013 sans elle) : c'est ce
+  que G essaie de réduire en section 11, et ce qui borne sa prise ;
+- le constat du 15/07 (« l'erreur médiane chute de 25 % en relatif ») valait pour l'ancien Eₙ ; avec le Eₙ de la
+  mémoire, l'erreur relative par voix est sept fois plus grande en relatif qu'en fixe ;
+- la bande saine de la cloche de dispersion (centre 0.0157) a été mesurée avec cette ondulation : sans elle, le repos
+  est à 0.0217, hors bande.
+
+Question ouverte (Andréa) : cette ondulation est-elle la vie voulue du signal au repos ? Si oui, G ne doit pas
+chercher à la réduire, et sa référence devient l'écart à l'ondulation habituelle. Si non, c'est la tolérance (k) qui se
+règle, pas G. Une graine, un horizon : à répliquer.

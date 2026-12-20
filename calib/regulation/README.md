@@ -25,6 +25,7 @@ chiffrés de la session sont dans `resultats/`.
 | `an_borne.py` | plancher en nombre de pas et forme symétrique bornée x_s : explosions, biais de signe | `python an_borne.py` |
 | `run_g2.py` | étape 2 : G sur la lecture propre x_s (`Gs`, demande `drapeau_G_surprise.patch`), témoin `G0`, mémoire mûre puis trouble global, foyer épuisant ou foyer calme + silence de t = 150 à 210 | `python run_g2.py <cond>_<bras> <ref\|G0\|Gs> <trouble\|epuisant\|calme> [seed] [gain] [pas_min] [T]` |
 | `an_g2.py`, `an_g2_s7.py` | les deux pans : surprise, erreur, fluidité et effort par voix, cloche, activité ; îlot, m, silence, rappel, porte, garde | `python an_g2.py ref G0 Gs1 Gs3 Gs3p3` |
+| `run_ond.py`, `an_ond.py` | d'où vient l'ondulation de l'amplitude au repos : tolérance de l'enveloppe relative (k = 1.5, 3, 6) ou fixe | `python run_ond.py <k15\|k3\|k6\|statique> <1.5\|3\|6\|statique> [seed] [T]` puis `python an_ond.py` |
 | `run_dt.py`, `an_dt.py` | le même repos à dt = 0.1 et 0.05 : ondulation de l'amplitude par bande de fréquence, part de l'excès des voix rapides due à l'échantillonnage | `python run_dt.py <d010\|d005> <dt> <T>` puis `python an_dt.py` |
 | `lire_ecoutes_cloche.py` | la cloche hors bande pendant les écoutes de textes enregistrées : activité et bien-être dans / hors bande | `python lire_ecoutes_cloche.py [fichiers .npz]` |
 
