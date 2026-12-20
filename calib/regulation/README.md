@@ -23,12 +23,18 @@ chiffrés de la session sont dans `resultats/`.
 | `run_long.py` | mémoire mûre puis trouble : repos jusqu'à t = 200, trouble global ou foyer (calme, épuisant) de 200 à 260, T = 300 | `python run_long.py <nom> <trouble\|epuisant\|calme> [seed]` (noms attendus par les lectures : `trouble`, `epuisant`, `trouble_s7`, `epuisant_s7`) |
 | `an_long.py` | les lectures comparées : platitude au repos, sensibilité, délai, localisation, avec ou sans normalisation par l'habitude | `python an_long.py` (après `run_long.py`) |
 | `an_borne.py` | plancher en nombre de pas et forme symétrique bornée x_s : explosions, biais de signe | `python an_borne.py` |
+| `run_g2.py` | étape 2 : G sur la lecture propre x_s (`Gs`, demande `drapeau_G_surprise.patch`), témoin `G0`, mémoire mûre puis trouble global, foyer épuisant ou foyer calme + silence de t = 150 à 210 | `python run_g2.py <cond>_<bras> <ref\|G0\|Gs> <trouble\|epuisant\|calme> [seed] [gain] [pas_min] [T]` |
+| `an_g2.py`, `an_g2_s7.py` | les deux pans : surprise, erreur, fluidité et effort par voix, cloche, activité ; îlot, m, silence, rappel, porte, garde | `python an_g2.py ref G0 Gs1 Gs3 Gs3p3` |
 | `run_dt.py`, `an_dt.py` | le même repos à dt = 0.1 et 0.05 : ondulation de l'amplitude par bande de fréquence, part de l'excès des voix rapides due à l'échantillonnage | `python run_dt.py <d010\|d005> <dt> <T>` puis `python an_dt.py` |
 | `lire_ecoutes_cloche.py` | la cloche hors bande pendant les écoutes de textes enregistrées : activité et bien-être dans / hors bande | `python lire_ecoutes_cloche.py [fichiers .npz]` |
 
 `drapeau_G_input.patch` : l'essai `regulation.G_input = 'enveloppe'` sur `simulate.py` (sept lignes, éteint par
 défaut, neutralité vérifiée bit à bit). Non appliqué : à poser avec `git apply calib/regulation/drapeau_G_input.patch`
 pour rejouer `Gx` et `Gx3`, à retirer ensuite.
+
+`drapeau_G_surprise.patch` : l'essai de l'étape 2, `regulation.G_input = 'surprise'` (G lit x_s sur sa propre
+lecture du présent, `update_self_memory` intact ; éteint par défaut, neutralité vérifiée bit à bit). Non appliqué :
+même usage, pour rejouer les bras `Gs` de `run_g2.py`.
 
 Les lectures `an*.py` s'exécutent depuis le dossier où sont les `.npz`. Un run T = 120 dure ~30 s, T = 230 ~1 min ;
 deux en parallèle au plus sur deux cœurs.

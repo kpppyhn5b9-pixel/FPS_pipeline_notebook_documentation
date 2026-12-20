@@ -194,3 +194,50 @@ chaque voix (plate, mais sensibilité ×1.25).
 
 À décider au câblage : donner à G sa propre lecture du présent, sans toucher à `update_self_memory`, pour que la
 mémoire de soi, la nouveauté et le silence de l'attention restent strictement inchangés.
+
+## 11. Étape 2 : G branché sur la lecture propre (banc)
+
+Patch d'essai `calib/regulation/drapeau_G_surprise.patch` (non appliqué) : `regulation.G_input = 'surprise'`, éteint
+par défaut, neutralité vérifiée bit à bit contre le moteur du dépôt. G reçoit x_s (section 10) calculé sur **sa
+propre lecture** du présent ; `update_self_memory` n'est pas touché. `G_input_gain` (1 ou 3), `G_input_pas_min` (3 ou
+5). Seule l'entrée de G change : le choix d'archétype, γ et tous les lecteurs de Eₙ restent ceux d'aujourd'hui.
+Banc `run_g2.py` : mémoire mûre, puis de t = 150 à 210 un trouble global, un foyer épuisant ou un foyer calme suivi du
+silence ; témoin G = 0 ; lectures `an_g2.py`, `an_g2_s7.py`.
+
+**Pan composantes de base** (config livrée → G sur x_s, gain 3, 5 pas ; graines 12345 / 7) :
+
+| | surprise d'enveloppe | erreur relative par voix |
+|---|---|---|
+| repos | −20 % / −5 % | |
+| trouble global | −3 % / −12 % | −1 % / −8 % |
+| foyer épuisant | −18 % / −9 % | −11 % / −1 % |
+
+Fluidité par voix, cloche et activité : inchangées (écarts dans les deux sens, de l'ordre de la graine). Au gain 1
+l'effet est à peu près la moitié (repos −10 %). Le témoin G = 0 se confond avec la config livrée, comme en section 2.
+Entre 3 et 5 pas, pas de différence mesurable sur une graine.
+
+**Pan attention** (foyer calme puis silence) :
+
+| | config livrée | G sur x_s (gain 3, 5 pas) |
+|---|---|---|
+| cohérence de l'îlot | 0.840 / 0.786 | 0.893 / 0.824 |
+| reste du chœur | 0.637 / 0.641 | 0.637 / 0.641 |
+| îlot au rappel | 0.927 / 0.864 | 0.919 / 0.862 |
+| m appris | 0.52 / 0.42 | 0.53 / 0.48 |
+| lieu rappelé | 50 / 50 | 50 / 50 |
+| bien-être pendant la présence | 0.61 / 0.56 | 0.66 / 0.62 |
+| cloche pendant la présence | 0.0255 / 0.0248 | 0.0279 / 0.0257 |
+
+Silence après le départ : 22.2 → 21.8 u.t. et 32.3 → 22.1. Porte au rappel : 1.00 → 0.99 et 0.99 → 0.90. La garde
+ne mord dans aucun bras.
+
+**Lecture.** G a maintenant une prise réelle, du bon signe, sans explosion, et l'attention n'est pas dérangée (l'îlot
+est même un peu plus cohérent). Mais la prise est petite, et deux raisons structurelles la bornent :
+
+1. un trouble fait de secousses indépendantes d'un pas à l'autre ne se corrige pas par une rétroaction qui arrive un
+   pas plus tard sur une lecture lissée : on peut ne pas l'amplifier, pas l'annuler ;
+2. l'écart que G lit est en grande partie refabriqué à chaque pas par l'enveloppe d'amplitude elle-même (ondulation
+   relative 0.33 au repos), et l'amplitude n'a pas d'état où une correction s'accumulerait.
+
+La réparation de l'entrée est donc faite au sens du câblage ; ce qui limite G désormais n'est plus ce qu'il reçoit,
+mais ce qu'il y a à réguler. Deux graines, un gain, une seule réparation à la fois : à confirmer avant toute décision.
