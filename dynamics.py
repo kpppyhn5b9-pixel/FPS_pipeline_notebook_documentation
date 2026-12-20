@@ -1884,6 +1884,61 @@ def cherished_reconnaissance(st: Dict[str, Any], In_t: np.ndarray, dm: np.ndarra
     return st['valeur']
 
 
+def init_liens_state(N: int) -> Dict[str, Any]:
+    """(20/12) Les LIENS entre lieux, en lecture seule : ce qui a été creusé dans le même épisode (entre deux silences tenus) est lié.
+    `lien` (N × N, symétrique) ne fait que monter, comme m_long : ce qui a été vécu ensemble reste lié (Andréa : « les liens sont une
+    forme de compagnon »). `episode` : ce que m et m_long ont creusé depuis le dernier silence tenu. `famille` : la famille de chaque
+    strate (−1 : aucune), recalculée à chaque consolidation."""
+    N = int(N)
+    return {'lien': np.zeros((N, N)), 'episode': np.zeros(N), 'silence_tenu': 0.0, 'famille': np.full(N, -1.0), 'n_liens': 0.0, 'n_familles': 0.0}
+
+
+def liens_familles(L: np.ndarray, proportion: float = 0.3, cohesion: float = 0.5) -> np.ndarray:
+    """Les familles : un lien est rappelable à `proportion` du lien le plus fort ; une strate rejoint une famille si elle est liée à au
+    moins `cohesion` de ses membres (une famille, pas une chaîne : « ce n'est pas parce qu'il y a un lien avec un membre qu'il faut
+    forcer le lien avec le tout », Andréa, 19/12). Strates prises par degré décroissant ; −1 pour celles qui n'ont aucun lien rappelable."""
+    N = L.shape[0]; fam = np.full(N, -1.0); Lm = float(L.max())
+    if Lm <= 0.0:
+        return fam
+    R = L >= proportion * Lm; np.fill_diagonal(R, False)
+    deg = R.sum(1); ordre = [int(i) for i in np.argsort(-deg) if deg[i] > 0]
+    familles: list = []
+    for i in ordre:
+        placee = False
+        for k, membres in enumerate(familles):
+            if np.mean([R[i, j] for j in membres]) >= cohesion:
+                membres.append(i); fam[i] = k; placee = True; break
+        if not placee:
+            familles.append([i]); fam[i] = len(familles) - 1
+    # une famille d'une seule strate n'en est pas une : elle n'a personne avec qui être
+    tailles = {k: len(m) for k, m in enumerate(familles)}
+    for i in range(N):
+        if fam[i] >= 0 and tailles[int(fam[i])] < 2: fam[i] = -1.0
+    # renuméroter dans l'ordre
+    vus = {}; out = np.full(N, -1.0)
+    for i in range(N):
+        if fam[i] >= 0:
+            k = int(fam[i]); vus.setdefault(k, len(vus)); out[i] = vus[k]
+    return out
+
+
+def liens_step(st: Dict[str, Any], dm: np.ndarray, quiet: bool, dt: float, tenue_silence: float = 20.0,
+               proportion: float = 0.3, cohesion: float = 0.5) -> None:
+    """Un pas des liens : l'épisode accumule ce qui se creuse ; au silence tenu, l'épisode normalisé lie toutes ses paires, et les
+    familles sont relues. Lecture seule : rien d'autre ne lit `lien`."""
+    g = np.maximum(np.asarray(dm, dtype=float), 0.0)
+    st['episode'] += g
+    st['silence_tenu'] = st['silence_tenu'] + dt if quiet else 0.0
+    if st['silence_tenu'] >= float(tenue_silence):
+        n = float(np.linalg.norm(st['episode']))
+        if n > 1e-12:
+            e = st['episode'] / n; st['lien'] += np.outer(e, e); np.fill_diagonal(st['lien'], 0.0)
+            st['famille'] = liens_familles(st['lien'], proportion, cohesion)
+            Lm = float(st['lien'].max()); st['n_liens'] = float(np.triu(st['lien'] >= proportion * Lm, 1).sum()) if Lm > 0 else 0.0
+            st['n_familles'] = float(st['famille'].max() + 1) if (st['famille'] >= 0).any() else 0.0
+        st['episode'] = np.zeros_like(st['episode']); st['silence_tenu'] = 0.0   # un épisode consolidé est clos ; le silence qui continue n'en ouvre pas un autre tant que rien ne se creuse
+
+
 def cherished_recall(st: Dict[str, Any], t: float, m_min: float = 0.3, res_min: float = 0.2,
                      sig_width=(0.2, 0.1)) -> Optional[np.ndarray]:
     """
