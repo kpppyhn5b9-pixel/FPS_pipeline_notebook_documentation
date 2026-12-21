@@ -334,12 +334,48 @@ Correction la plus simple, côté banc : faire commencer le texte après la fen�
 la comparabilité avec les écoutes déjà faites : à décider, non appliquée ici. La correction de fond est celle de la
 section 13 (une référence qui attend la stationnarité ou qui suit lentement).
 
-## 15. Chantiers ouverts (liste à tenir)
+## 15. G ne lit que l'excès au-dessus du frémissement (banc, 21/12)
+
+`drapeau_G_surprise.patch` étendu (non appliqué) : `regulation.G_input_zone` (0 par défaut : rien ne change, vérifié
+bit à bit contre le G de la section 11). G ne reçoit que l'excès de |x_s| au-dessus de zone × h_n, où h_n est la
+moyenne lente de |x_s| de la voix (même horloge que la mémoire longue, formée pendant 20 u.t. où G est muet, puis
+suivie sans courir après les pointes). Banc `run_g2.py` avec `ZONE=1` ou `2`, gain 3, 5 pas ; lecture `an_gz.py` ;
+graines 12345 / 7 / 777.
+
+| | config livrée | G sur x_s (§ 11) | G sur l'excès, zone 1 | G sur l'excès, zone 2 |
+|---|---|---|---|---|
+| ondulation au repos | 0.337 / 0.333 / 0.327 | 0.348 / 0.337 / 0.343 | 0.335 / 0.338 / · | 0.336 / 0.333 / 0.331 |
+| surprise au repos | 0.099 / 0.099 / 0.101 | 0.079 / 0.095 / 0.083 | 0.086 / 0.086 / · | 0.092 / 0.092 / 0.098 |
+| cohérence de l'îlot (foyer calme) | 0.840 / 0.786 / 0.765 | 0.893 / 0.824 / 0.820 | 0.841 / 0.797 / · | 0.810 / 0.793 / 0.800 |
+| cloche pendant le foyer calme | 0.0255 / 0.0248 / 0.0231 | 0.0279 / 0.0257 / 0.0256 | 0.0253 / 0.0251 / · | 0.0245 / 0.0241 / 0.0243 |
+| porte au rappel | 1.00 / 0.99 / 0.93 | 0.99 / 0.90 / 0.83 | 0.98 / 0.92 / · | 0.92 / 0.93 / 0.90 |
+| silence après le départ (u.t.) | 22.2 / 32.3 / 21.9 | 21.8 / 22.1 / 3.4 | 22.6 / 23.1 / · | 24.1 / 22.2 / 21.9 |
+| foyer épuisant : surprise pendant | 0.139 / 0.137 / 0.135 | 0.114 / 0.124 / 0.111 | 0.129 / 0.131 / · | 0.133 / 0.129 / 0.124 |
+| foyer épuisant : erreur relative | 0.154 / 0.153 / 0.150 | 0.137 / 0.152 / 0.141 | 0.149 / 0.151 / · | 0.148 / 0.148 / 0.145 |
+| trouble global : erreur relative | 0.223 / 0.222 / 0.214 | 0.220 / 0.204 / 0.211 | 0.221 / 0.219 / · | 0.222 / 0.219 / 0.212 |
+
+Le lieu 50 est rappelé dans tous les bras. Part des pas où G reçoit un excès non nul (graine 12345) : zone 1, 31 % au
+repos, 56 % sous trouble global, 38 % sous foyer épuisant ; zone 2, 10 %, 26 % et 18 %.
+
+- **L'effet indirect de la section 11 est confirmé sur trois graines** : sans zone morte, G rend l'îlot plus
+  cohérent (+0.04 à +0.055), monte la cloche et baisse la porte au rappel ; sur la graine 777 le silence est détecté
+  presque aussitôt.
+- **La zone morte le supprime.** Le frémissement est intact, et le pan attention revient au niveau de la config
+  livrée, à la variation entre graines près.
+- **Ce qui reste de G est petit et constant** : sous foyer épuisant, erreur −3 à −4 % et surprise −4 à −8 % sur les
+  trois graines (zone 2) ; sous trouble global, −1 %.
+
+Lecture : G peut être branché sans déranger l'attention ni le frémissement, mais son bénéfice mesuré est marginal.
+Ce qui le limite n'est plus son entrée, c'est le peu qu'il y a à réguler de durable dans l'amplitude (section 11).
+Recommandation : ne pas fusionner dans le moteur pour l'instant ; garder le patch et le banc comme témoin. Zone 1 n'a
+pas tourné sur la graine 777.
+
+## 16. Chantiers ouverts (liste à tenir)
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité (section 7), avec une règle pour les voix d'un îlot.
-3. G lit l'excès au-dessus du frémissement habituel de chaque voix : banc à faire, témoin G = 0, deux pans
-   (sections 11 et 13). L'erreur elle-même ne change pas.
+3. G lit l'excès au-dessus du frémissement habituel de chaque voix : banc fait (section 15), bénéfice marginal,
+   non fusionné. À rouvrir si l'amplitude reçoit un état où une correction peut s'accumuler.
 4. Référence d'activité : la rendre relative au temps (stationnarité ou suivi lent) avant tout portage (section 13) ;
    en attendant, fenêtre de l'écoute de texte (section 14).
 5. Échelle relative pour le score de régulation, sur la lecture propre (sections 5 et 10).

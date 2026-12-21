@@ -24,6 +24,7 @@ chiffrés de la session sont dans `resultats/`.
 | `an_long.py` | les lectures comparées : platitude au repos, sensibilité, délai, localisation, avec ou sans normalisation par l'habitude | `python an_long.py` (après `run_long.py`) |
 | `an_borne.py` | plancher en nombre de pas et forme symétrique bornée x_s : explosions, biais de signe | `python an_borne.py` |
 | `run_g2.py` | étape 2 : G sur la lecture propre x_s (`Gs`, demande `drapeau_G_surprise.patch`), témoin `G0`, mémoire mûre puis trouble global, foyer épuisant ou foyer calme + silence de t = 150 à 210 | `python run_g2.py <cond>_<bras> <ref\|G0\|Gs> <trouble\|epuisant\|calme> [seed] [gain] [pas_min] [T]` |
+| `an_gz.py` | G sur l'excès (zone morte) contre la config livrée et le G de la section 11, trois graines, deux pans | `python an_gz.py` (après `ZONE=1` ou `ZONE=2 python run_g2.py <cond>_Gz1\|Gz2[_s7\|_s777] Gs <cond> <seed> 3 5`) |
 | `an_g2.py`, `an_g2_s7.py` | les deux pans : surprise, erreur, fluidité et effort par voix, cloche, activité ; îlot, m, silence, rappel, porte, garde | `python an_g2.py ref G0 Gs1 Gs3 Gs3p3` |
 | `run_ond.py`, `an_ond.py` | d'où vient l'ondulation de l'amplitude au repos : tolérance de l'enveloppe relative (k = 1.5, 3, 6) ou fixe | `python run_ond.py <k15\|k3\|k6\|statique> <1.5\|3\|6\|statique> [seed] [T]` puis `python an_ond.py` |
 | `run_ond2.py`, `an_ond2.py` | le frémissement sert-il à l'attention ? foyer calme ou épuisant puis silence, sous quatre tolérances d'enveloppe : îlot, part saillante, audibilité, m, silence, rappel | `python run_ond2.py <calme\|ep>_<k15\|k3\|k6\|stat> <1.5\|3\|6\|statique> <calme\|epuisant> [seed]` puis `python an_ond2.py` |
@@ -36,7 +37,8 @@ pour rejouer `Gx` et `Gx3`, à retirer ensuite.
 
 `drapeau_G_surprise.patch` : l'essai de l'étape 2, `regulation.G_input = 'surprise'` (G lit x_s sur sa propre
 lecture du présent, `update_self_memory` intact ; éteint par défaut, neutralité vérifiée bit à bit). Non appliqué :
-même usage, pour rejouer les bras `Gs` de `run_g2.py`.
+même usage, pour rejouer les bras `Gs` de `run_g2.py`. Il porte aussi la zone morte (`G_input_zone`, section 15
+de la note ; 0 par défaut).
 
 Les lectures `an*.py` s'exécutent depuis le dossier où sont les `.npz`. Un run T = 120 dure ~30 s, T = 230 ~1 min ;
 deux en parallèle au plus sur deux cœurs.
