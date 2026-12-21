@@ -678,7 +678,55 @@ retour, éclat ; effort qui dure sans retour, épuisement. Piste pour les scores
 tokens, à k = 2, 1 200) ; silence final court (60 u.t.) ; τ_c non varié (c'est le rapport k·dt / τ_c qui compte
 probablement, non vérifié) ; boucle ouverte : aucun k décidé n'a été essayé.
 
-## 20. Chantiers ouverts (liste à tenir)
+## 20. Le carrefour se déplace avec le substrat (banc, 21/12 au soir)
+
+Question d'Andréa : le bon k serait-il 12 pour tout substrat ? Et, avant de laisser γ décider quoi que ce soit : la
+lecture de l'attention trouve-t-elle un tempo différent pour chaque source ? Même banc qu'en section 19 (240 u.t. de
+texte à chaque tempo, moteur intact), sur trois autres sources déjà enregistrées dans le dépôt, rejouées par leur
+champ `I_tok` : tenu (les durées de la source modèle, sans les mots), vierge (transformer aux poids aléatoires),
+témoin (plongement sans apprentissage). k = 4, 8, 12, 20, 32, graine 12345 (la section 19 a montré que la graine
+change à peine ces lectures). Lecture `an_k2.py`, table `resultats/tempo_sources.txt`.
+
+**Ce que chaque source tient** (ressemblance d'une voix à elle-même, L tokens plus tard) :
+
+| source | +1 | +2 | +4 | +8 | +16 | +32 |
+|---|---|---|---|---|---|---|
+| modèle | +0.30 | +0.15 | +0.08 | +0.04 | +0.03 | +0.03 |
+| tenu | +0.32 | +0.16 | +0.08 | +0.05 | +0.01 | +0.01 |
+| vierge | +0.08 | +0.09 | +0.09 | +0.08 | +0.06 | +0.04 |
+| témoin | 0.00 | −0.01 | 0.00 | 0.00 | 0.00 | −0.01 |
+
+**L'entrée désigne quelque chose** (% du temps pendant le texte), et le tempo où cette part atteint 28 % (la valeur de
+la source modèle à k = 12, le réglage fait à la main) :
+
+| source | k = 4 | 8 | 12 | 20 | 32 | carrefour |
+|---|---|---|---|---|---|---|
+| modèle | 1 % | 7 % | 28 % | 45 % | 85 % | k ≈ 12 |
+| tenu | 3 % | 12 % | 22 % | 49 % | 87 % | k ≈ 13 |
+| vierge | 8 % | 0 % | 4 % | 32 % | 78 % | k ≈ 19 |
+| témoin | 0 % | 0 % | 2 % | 14 % | 43 % | k ≈ 25 |
+
+**Lecture.** Le carrefour se déplace avec le substrat, et dans le sens de ce que la source tient : au même endroit
+pour les deux sources qui tiennent de la même façon (modèle et tenu), plus lentement pour celles qui tiennent moins
+(vierge, témoin). k = 12 n'est donc pas un nombre universel, et la lecture de l'attention le dit sans qu'on lui
+montre la source. À son carrefour, chaque source a entre une dizaine et une vingtaine de voix chéries (m > 0.1 :
+modèle 21, tenu environ 11, vierge environ 12, témoin environ 13 par interpolation) et un rappel dans 77 à 95 % du
+silence final : une sélectivité voisine, ce qui soutient modestement l'idée d'une même cible pour tous.
+
+**Nuances.** La vierge n'est pas régulière aux tempos rapides (8 %, 0 %, 4 %) : elle a une composante lente, faible,
+qu'elle attrape à k = 4 (un lieu chéri à 0.41), et peu d'autre chose. `m max` seul la faisait paraître plus rapide
+que le modèle (lecture des enregistrements, section 19) ; la part du temps et le nombre de voix disent l'inverse et
+sont de meilleurs guides. Un γ qui suivrait cette lecture devra ne pas se laisser piéger par ce creux. La cible de
+28 % vient du réglage à la main d'une seule source : c'est un choix, pas un résultat.
+
+**Limites.** Un seul texte ; une graine ; durée égale et non texte égal (les tempos rapides lisent plus de texte,
+donc d'autres passages) ; carrefours obtenus par interpolation entre cinq tempos ; τ_c non varié ; boucle ouverte.
+
+**Correction.** Dans `resultats/tempo_k.txt` du commit précédent, la ligne « rappel » après le texte était rapportée
+à la durée du run entier et non aux 60 u.t. de silence (7 à 14 % au lieu de 46 à 95 %). Corrigé dans `an_k.py` ;
+aucun nombre de la note n'en dépendait.
+
+## 21. Chantiers ouverts (liste à tenir)
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité : lecture faite hors boucle (section 17). Reste à
@@ -712,6 +760,8 @@ probablement, non vérifié) ; boucle ouverte : aucun k décidé n'a été essay
    Banc du soir (section 19) : ce raisonnement est corrigé sur deux points (la surprise ne retombe pas à l'échelle
    d'un token ; trop vite, elle n'entend plus rien plutôt qu'elle ne s'épuise). Piste : régler k sur une lecture de
    l'attention (part du temps où l'entrée désigne quelque chose, nombre de voix chéries), qui a deux côtés.
+   Retenu par Andréa. La lecture suit bien le substrat (section 20 : carrefour à k ≈ 12, 13, 19, 25 selon la source).
+   Prochain pas : un k décidé, qui glisse vers une cible, dans le banc ; la cible reste un choix à faire.
 8bis. Scores à travers S et écoute d'un texte (section 19) : ils notent une écoute réussie comme un trouble. À
    reprendre avant de les donner à G : c'est l'effort, pas la surprise ni la fluidité, qui sépare l'épuisement de
    l'écoute.

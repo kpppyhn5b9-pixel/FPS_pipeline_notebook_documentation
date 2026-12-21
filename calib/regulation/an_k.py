@@ -23,7 +23,7 @@ def lire(k, s):
         pos=(np.round((t-T0)/dt).astype(int))%k; x=d['surprise']; pr=np.array([np.nanmean(x[tx&(pos==j)]) for j in range(k)]); prof=100*(pr.max()-pr.min())/pr.mean()
     return dict(ntok=int(tok[tx0].max()+1), sil=100*np.nanmean(sil[tx]>0), ilot_t=100*np.mean(nvoix[tx]>0), ilot_n=float(nvoix[tx].mean()), m=float(np.nanmax(d['m_max'][tx0])), mfin=float(np.nanmean(d['m_max'][(t>=T1-10)&(t<T1)])),
         act=float(np.nanmean(d['act_rel'][tx])), sur=float(np.nanmean(d['surprise'][tx])/np.nanmean(d['surprise'][rp])), cl=float(np.nanmean(d['disp'][tx])), w=float(np.nanmean(d['w'][tx])),
-        e=sc['erreur'], f=sc['fluidite'], a=sc['activite'], ts=float(ts), rap=100*float(np.mean(okr)), lieu=(float(np.nanmedian(rap[okr])) if okr.any() else np.nan), prof=float(prof),
+        e=sc['erreur'], f=sc['fluidite'], a=sc['activite'], ts=float(ts), rap=100*float(np.mean(np.isfinite(rap[ap]))), lieu=(float(np.nanmedian(rap[okr])) if okr.any() else np.nan), prof=float(prof),
         rapt=100*float(np.mean(np.isfinite(rap[tx]))), gam=100*float(np.mean(np.abs(d['gamma'][tx0]-0.1)>1e-9)), repos_act=float(np.nanmean(d['act_rel'][rp])))
 if __name__=='__main__':
     f3=lambda L,fm: ' / '.join((fm%x) if x is not None and np.isfinite(x) else '  -  ' for x in L)
@@ -38,7 +38,7 @@ if __name__=='__main__':
         ("cloche", lambda k,L: f3([x['cl'] if x else None for x in L],'%.4f')),
         ("surprise a l'interieur d'un token : variation (max - min) / moyenne", lambda k,L: f3([x['prof'] if x else None for x in L],'%.1f %%')),
         ("rappel pendant le texte ; gamma != 0.10 (% des pas)", lambda k,L: f3([x['rapt'] if x else None for x in L],'%.0f %%')+' ; '+f3([x['gam'] if x else None for x in L],'%.0f %%')),
-        ("APRES : silence au bout de (u.t.) ; rappel (% du temps) ; lieu", lambda k,L: f3([x['ts'] if x else None for x in L],'%.1f')+' ; '+f3([x['rap'] if x else None for x in L],'%.0f %%')+' ; '+f3([x['lieu'] if x else None for x in L],'%.0f')))
+        ("APRES : silence au bout de (u.t.) ; rappel (% des 60 u.t. de silence) ; lieu", lambda k,L: f3([x['ts'] if x else None for x in L],'%.1f')+' ; '+f3([x['rap'] if x else None for x in L],'%.0f %%')+' ; '+f3([x['lieu'] if x else None for x in L],'%.0f')))
     for k in KS:
         L=[lire(k,s) for s in seeds]
         if not any(L): continue

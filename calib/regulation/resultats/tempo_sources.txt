@@ -1,0 +1,68 @@
+CE QUE CHAQUE SOURCE TIENT : ressemblance d'une voix a elle-meme, L tokens plus tard (moyenne des 100 voix, 600 premiers tokens)
+  source  |  +1     +2     +4     +8     +16    +32
+  vierge  | +0.08  +0.09  +0.09  +0.08  +0.06  +0.04
+  modele  | +0.30  +0.15  +0.08  +0.04  +0.03  +0.03
+  tenu    | +0.32  +0.16  +0.08  +0.05  +0.01  +0.01
+  temoin  | +0.00  -0.01  -0.00  +0.00  +0.00  -0.01
+
+L'ENTREE DESIGNE QUELQUE CHOSE (% du temps, t = 140-340)
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    |    8 % |    0 % |    4 % |   32 % |   78 %
+  modele  |    0 % |    1 % |    7 % |   28 % |   45 % |   85 %
+  tenu    |   -    |    3 % |   12 % |   22 % |   49 % |   87 %
+  temoin  |   -    |    0 % |    0 % |    2 % |   14 % |   43 %
+
+VOIX CHERIES A LA FIN DU TEXTE (m > 0.1)
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    |    4   |    1   |    3   |   13   |   36  
+  modele  |    0   |    0   |    3   |   21   |   38   |   62  
+  tenu    |   -    |    1   |    3   |    9   |   30   |   50  
+  temoin  |   -    |    0   |    0   |    0   |    4   |   30  
+
+VOIX CHERIES A LA FIN DU TEXTE (m > 0.3)
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    |    1   |    1   |    2   |    6   |   18  
+  modele  |    0   |    0   |    0   |    1   |   12   |   34  
+  tenu    |   -    |    0   |    0   |    1   |    8   |   28  
+  temoin  |   -    |    0   |    0   |    0   |    0   |    4  
+
+m MAX A LA FIN DU TEXTE
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    |  0.41  |  0.41  |  0.68  |  0.76  |  0.89 
+  modele  |  0.00  |  0.04  |  0.15  |  0.32  |  0.71  |  0.89 
+  tenu    |   -    |  0.23  |  0.30  |  0.47  |  0.52  |  0.74 
+  temoin  |   -    |  0.00  |  0.00  |  0.10  |  0.27  |  0.49 
+
+BIEN-ETRE w PENDANT LE TEXTE
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    |  0.85  |  0.91  |  0.94  |  0.96  |  0.97 
+  modele  |  0.75  |  0.87  |  0.93  |  0.93  |  0.96  |  0.97 
+  tenu    |   -    |  0.87  |  0.95  |  0.96  |  0.99  |  0.96 
+  temoin  |   -    |  0.81  |  0.88  |  0.92  |  0.92  |  0.92 
+
+ACTIVITE DU MOTEUR PENDANT LE TEXTE (repos = 1)
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    |  1.15  |  1.09  |  1.06  |  1.03  |  1.03 
+  modele  |  1.25  |  1.13  |  1.07  |  1.07  |  1.03  |  1.02 
+  tenu    |   -    |  1.13  |  1.05  |  1.04  |  1.00  |  1.04 
+  temoin  |   -    |  1.19  |  1.12  |  1.08  |  1.07  |  1.04 
+
+SURPRISE DU CHOEUR (rapport au repos)
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    | x1.33  | x1.47  | x1.66  | x1.94  | x2.21 
+  modele  | x1.35  | x1.52  | x1.79  | x1.97  | x2.16  | x2.36 
+  tenu    |   -    | x1.55  | x1.80  | x1.98  | x2.24  | x2.46 
+  temoin  |   -    | x1.20  | x1.47  | x1.68  | x2.04  | x2.42 
+
+RAPPEL DANS LES 60 u.t. DE SILENCE (% du temps)
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    |   81 % |   50 % |   66 % |   95 % |   95 %
+  modele  |    0 % |   46 % |   83 % |   95 % |   94 % |   94 %
+  tenu    |   -    |   50 % |   78 % |   94 % |   94 % |   94 %
+  temoin  |   -    |    0 % |   50 % |   66 % |   77 % |  100 %
+
+LE CARREFOUR DE CHAQUE SOURCE : le tempo ou l'entree designe quelque chose 28 % du temps (la valeur de la source modele a k = 12, le reglage fait a la main)
+  vierge  : k = 19 environ
+  modele  : k = 12 environ
+  tenu    : k = 13 environ
+  temoin  : k = 25 environ

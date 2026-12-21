@@ -11,7 +11,7 @@ graines : 12345 / 7. Texte de t = 100 a 340 (240 u.t.) a chaque tempo ; lectures
   cloche                                                                                : 0.0194 / 0.0191
   surprise a l'interieur d'un token : variation (max - min) / moyenne                   :   -   /   -  
   rappel pendant le texte ; gamma != 0.10 (% des pas)                                   : 0 % / 0 % ; 0 % / 0 %
-  APRES : silence au bout de (u.t.) ; rappel (% du temps) ; lieu                        : 2.4 / 2.7 ; 0 % / 0 % ;   -   /   -  
+  APRES : silence au bout de (u.t.) ; rappel (% des 60 u.t. de silence) ; lieu          : 2.4 / 2.7 ; 0 % / 0 % ;   -   /   -  
 
 === k = 4 : 0.4 u.t. par token ===
   tokens lus ; ce qui compte comme present (tau_c = 5 u.t.) ; portee de la memoire longue: 600 tokens ; tenu 12.5 tokens ; 100 tokens
@@ -24,7 +24,7 @@ graines : 12345 / 7. Texte de t = 100 a 340 (240 u.t.) a chaque tempo ; lectures
   cloche                                                                                : 0.0194 / 0.0191
   surprise a l'interieur d'un token : variation (max - min) / moyenne                   : 0.2 % / 0.2 %
   rappel pendant le texte ; gamma != 0.10 (% des pas)                                   : 0 % / 0 % ; 8 % / 15 %
-  APRES : silence au bout de (u.t.) ; rappel (% du temps) ; lieu                        : 2.8 / 2.7 ; 7 % / 10 % ; 23 / 23
+  APRES : silence au bout de (u.t.) ; rappel (% des 60 u.t. de silence) ; lieu          : 2.8 / 2.7 ; 46 % / 66 % ; 23 / 23
 
 === k = 8 : 0.8 u.t. par token ===
   tokens lus ; ce qui compte comme present (tau_c = 5 u.t.) ; portee de la memoire longue: 300 tokens ; tenu 6.2 tokens ; 50 tokens
@@ -37,7 +37,7 @@ graines : 12345 / 7. Texte de t = 100 a 340 (240 u.t.) a chaque tempo ; lectures
   cloche                                                                                : 0.0190 / 0.0194
   surprise a l'interieur d'un token : variation (max - min) / moyenne                   : 0.8 % / 0.9 %
   rappel pendant le texte ; gamma != 0.10 (% des pas)                                   : 0 % / 0 % ; 13 % / 22 %
-  APRES : silence au bout de (u.t.) ; rappel (% du temps) ; lieu                        : 3.0 / 2.8 ; 12 % / 12 % ; 62 / 62
+  APRES : silence au bout de (u.t.) ; rappel (% des 60 u.t. de silence) ; lieu          : 3.0 / 2.8 ; 83 % / 83 % ; 62 / 62
 
 === k = 12 : 1.2 u.t. par token ===
   tokens lus ; ce qui compte comme present (tau_c = 5 u.t.) ; portee de la memoire longue: 200 tokens ; tenu 4.2 tokens ; 33 tokens
@@ -50,7 +50,7 @@ graines : 12345 / 7. Texte de t = 100 a 340 (240 u.t.) a chaque tempo ; lectures
   cloche                                                                                : 0.0197 / 0.0196
   surprise a l'interieur d'un token : variation (max - min) / moyenne                   : 2.3 % / 2.4 %
   rappel pendant le texte ; gamma != 0.10 (% des pas)                                   : 4 % / 2 % ; 8 % / 8 %
-  APRES : silence au bout de (u.t.) ; rappel (% du temps) ; lieu                        : 3.1 / 3.0 ; 14 % / 14 % ; 36 / 61
+  APRES : silence au bout de (u.t.) ; rappel (% des 60 u.t. de silence) ; lieu          : 3.1 / 3.0 ; 95 % / 95 % ; 36 / 61
 
 === k = 20 : 2.0 u.t. par token ===
   tokens lus ; ce qui compte comme present (tau_c = 5 u.t.) ; portee de la memoire longue: 120 tokens ; tenu 2.5 tokens ; 20 tokens
@@ -63,7 +63,7 @@ graines : 12345 / 7. Texte de t = 100 a 340 (240 u.t.) a chaque tempo ; lectures
   cloche                                                                                : 0.0201 / 0.0197
   surprise a l'interieur d'un token : variation (max - min) / moyenne                   : 5.0 % / 5.1 %
   rappel pendant le texte ; gamma != 0.10 (% des pas)                                   : 3 % / 3 % ; 8 % / 8 %
-  APRES : silence au bout de (u.t.) ; rappel (% du temps) ; lieu                        : 3.6 / 3.7 ; 14 % / 14 % ; 62 / 62
+  APRES : silence au bout de (u.t.) ; rappel (% des 60 u.t. de silence) ; lieu          : 3.6 / 3.7 ; 94 % / 94 % ; 62 / 62
 
 === k = 32 : 3.2 u.t. par token ===
   tokens lus ; ce qui compte comme present (tau_c = 5 u.t.) ; portee de la memoire longue: 75 tokens ; tenu 1.6 tokens ; 12 tokens
@@ -76,7 +76,7 @@ graines : 12345 / 7. Texte de t = 100 a 340 (240 u.t.) a chaque tempo ; lectures
   cloche                                                                                : 0.0202 / 0.0198
   surprise a l'interieur d'un token : variation (max - min) / moyenne                   : 8.2 % / 8.7 %
   rappel pendant le texte ; gamma != 0.10 (% des pas)                                   : 0 % / 0 % ; 8 % / 12 %
-  APRES : silence au bout de (u.t.) ; rappel (% du temps) ; lieu                        : 3.4 / 3.2 ; 14 % / 14 % ; 68 / 68
+  APRES : silence au bout de (u.t.) ; rappel (% des 60 u.t. de silence) ; lieu          : 3.4 / 3.2 ; 94 % / 95 % ; 68 / 68
 
 === CE QUI EST CHERI A LA FIN DU TEXTE (m par voix, moyenne sur t = 330-340) ===
    k  | voix avec m > 0.1 | voix avec m > 0.3 | somme des m | m max
