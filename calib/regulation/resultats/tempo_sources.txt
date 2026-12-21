@@ -66,3 +66,37 @@ LE CARREFOUR DE CHAQUE SOURCE : le tempo ou l'entree designe quelque chose 28 % 
   modele  : k = 12 environ
   tenu    : k = 13 environ
   temoin  : k = 25 environ
+
+CLOCHE PENDANT LE TEXTE (bande 0.0126-0.0197)
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    | 0.0199 | 0.0192 | 0.0197 | 0.0195 | 0.0206
+  modele  | 0.0194 | 0.0194 | 0.0190 | 0.0197 | 0.0201 | 0.0202
+  tenu    |   -    | 0.0195 | 0.0192 | 0.0197 | 0.0192 | 0.0201
+  temoin  |   -    | 0.0197 | 0.0196 | 0.0192 | 0.0198 | 0.0209
+
+CLOCHE PENDANT LE TEXTE / CLOCHE AU REPOS
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    | x1.15  | x1.11  | x1.14  | x1.13  | x1.19 
+  modele  | x1.12  | x1.12  | x1.10  | x1.14  | x1.17  | x1.17 
+  tenu    |   -    | x1.13  | x1.11  | x1.14  | x1.11  | x1.17 
+  temoin  |   -    | x1.14  | x1.13  | x1.11  | x1.15  | x1.21 
+
+CONTRASTE DE L'ATTACHEMENT (moyenne des 5 voix les plus cheries - mediane)
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    | 0.24   | 0.11   | 0.28   | 0.51   | 0.75  
+  modele  | 0.00   | 0.01   | 0.10   | 0.28   | 0.51   | 0.62  
+  tenu    |   -    | 0.05   | 0.16   | 0.27   | 0.40   | 0.55  
+  temoin  |   -    | 0.00   | 0.00   | 0.03   | 0.18   | 0.35  
+
+NOMBRE EFFECTIF DE VOIX CHERIES (exp de l'entropie de m)
+  source  | k=2    | k=4    | k=8    | k=12   | k=20   | k=32  
+  vierge  |   -    |    4   |    2   |    4   |   16   |   35  
+  modele  |   -    |    1   |   10   |   27   |   42   |   60  
+  tenu    |   -    |    1   |    6   |   12   |   32   |   51  
+  temoin  |   -    |   -    |    1   |    2   |   12   |   43  
+
+LE TEMPO OU LE RAPPEL DEVIENT PLEIN (premier k teste ou le rappel couvre au moins 90 % du silence final), a cote du carrefour a 28 %
+  vierge  : rappel plein a partir de k = 20
+  modele  : rappel plein a partir de k = 12
+  tenu    : rappel plein a partir de k = 12
+  temoin  : rappel plein a partir de k = 32

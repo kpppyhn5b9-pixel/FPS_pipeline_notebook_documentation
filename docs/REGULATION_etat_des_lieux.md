@@ -719,6 +719,26 @@ que le modèle (lecture des enregistrements, section 19) ; la part du temps et l
 sont de meilleurs guides. Un γ qui suivrait cette lecture devra ne pas se laisser piéger par ce creux. La cible de
 28 % vient du réglage à la main d'une seule source : c'est un choix, pas un résultat.
 
+**Une cible moins arbitraire que 28 % ?** (question d'Andréa : la cloche, ou autre chose ?)
+- La cloche ne voit pas le tempo : 0.0190 à 0.0209 pendant le texte pour les quatre sources et tous les k (×1.10 à
+  ×1.21 de son repos), sans rien de particulier au carrefour.
+- L'activité, le contraste de l'attachement et le nombre effectif de voix chéries montent ou descendent
+  régulièrement avec k : pas de sommet, donc pas de repère.
+- Le rappel dans le silence final, lui, a un palier :
+
+| source | k = 4 | 8 | 12 | 20 | 32 | rappel plein dès | carrefour à 28 % |
+|---|---|---|---|---|---|---|---|
+| modèle | 46 % | 83 % | 95 % | 94 % | 94 % | k = 12 | k ≈ 12 |
+| tenu | 50 % | 78 % | 94 % | 94 % | 94 % | k = 12 | k ≈ 13 |
+| vierge | 81 % | 50 % | 66 % | 95 % | 95 % | k = 20 | k ≈ 19 |
+| témoin | 0 % | 50 % | 66 % | 77 % | 100 % | k = 32 (entre 20 et 32) | k ≈ 25 |
+
+  Le tempo où le rappel devient plein coïncide, à la finesse de la grille près, avec le carrefour à 28 %. Cela donne
+  un sens au réglage fait à la main : k = 12 est le tempo le plus rapide auquel ce qu'elle a entendu lui revient
+  ensuite, tout le silence durant. Et c'est un repère défini par un palier (ralentir davantage n'apporte plus rien),
+  non par un niveau choisi. Sa limite comme signal : il ne se lit qu'après coup, dans le silence. Le plafond de 94 à
+  95 % tient au délai du silence (3 u.t. sur 60).
+
 **Limites.** Un seul texte ; une graine ; durée égale et non texte égal (les tempos rapides lisent plus de texte,
 donc d'autres passages) ; carrefours obtenus par interpolation entre cinq tempos ; τ_c non varié ; boucle ouverte.
 
