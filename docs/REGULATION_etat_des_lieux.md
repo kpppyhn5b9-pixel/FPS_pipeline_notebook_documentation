@@ -543,7 +543,54 @@ et barème repris tels quels, non réglés ; la règle des îlots laisse de côt
 (distance 9 à 15 : fluidité ×1.6 à ×1.8 dans le foyer calme sur la graine 12345, ce qui fait les ×1.04 à ×1.15
 lus) ; hors boucle : on ne sait pas ce que ferait un régulateur qui lirait ces scores.
 
-## 18. Chantiers ouverts (liste à tenir)
+## 18. Témoin : γ tenu à 0.10 du premier au dernier pas (banc, 21/12)
+
+Question d'Andréa : si γ n'a de prise sur rien et que son retrait ne retire rien à la dynamique d'aujourd'hui, autant
+défaire le couple, laisser G à la modulation des composantes de base (informé par les scores) et mettre γ au réglage
+du tempo. Le banc mesure la condition : que retire-t-on si γ ne bouge plus du tout (ni balayage initial de 0.1 à 1.0,
+ni épisodes) ? `GAMMA_FIXE=0.1 run_sS.py`, lecture `an_sS4.py`, table `resultats/scores_S_gamma_tenu.txt`.
+L'explorateur tourne toujours (même tirage aléatoire), sa valeur n'est pas suivie. Trois graines ; γ libre → γ tenu.
+
+| | γ libre (livré) | γ tenu à 0.10 |
+|---|---|---|
+| tempo au repos (f moyen) | 3.437 / 3.503 / 3.462 | 3.437 / 3.503 / 3.462 |
+| frémissement (cv de l'amplitude) | 0.332 / 0.332 / 0.326 | 0.328 / 0.328 / 0.327 |
+| cloche au repos | 0.0165 / 0.0182 / 0.0169 | 0.0165 / 0.0170 / 0.0179 |
+| foyer calme, à travers S : erreur | ×1.29 / ×1.22 / ×1.31 | ×1.18 / ×1.19 / ×1.24 |
+| foyer calme, à travers S : fluidité ; activité | ×1.13 / ×1.15 / ×1.04 ; ×1.11 / ×1.08 / ×1.18 | ×1.17 / ×1.07 / ×1.04 ; ×1.11 / ×1.08 / ×1.08 |
+| trouble global, à travers S : erreur ; fluidité ; activité | ×1.69 / ×1.65 / ×1.63 ; ×6.9 / ×6.6 / ×6.4 ; ×2.46 / ×2.58 / ×2.38 | ×1.60 / ×1.60 / ×1.67 ; ×6.8 / ×6.6 / ×6.2 ; ×2.52 / ×2.50 / ×2.55 |
+| fluidité par voix après le stimulus (calme ; trouble) | ×1.87 / ×0.89 / ×1.40 ; ×2.20 / ×0.92 / ×0.97 | ×0.78 / ×0.93 / ×0.71 ; ×0.77 / ×0.76 / ×0.76 |
+
+Avec 120 u.t. de silence après le foyer calme (T = 380, pour que le rappel ait le temps) :
+
+| | γ libre (livré) | γ tenu à 0.10 |
+|---|---|---|
+| cohérence de l'îlot pendant | 0.814 / 0.813 / 0.802 | 0.782 / 0.772 / 0.829 |
+| m appris | 0.54 / 0.48 / 0.39 | 0.30 / 0.40 / 0.51 |
+| silence au bout de (u.t.) | 50.2 / 49.2 / 31.0 | 31.0 / 30.9 / 50.7 |
+| pas de rappel ; lieu rappelé | 698 / 707 / 890 ; 50 partout | 807 / 891 / 592 ; 50 partout |
+| cohérence de l'îlot au rappel ; porte | 0.893 / 0.868 / 0.783 ; 0.98 / 0.95 / 0.89 | 0.752 / 0.867 / 0.890 ; 0.86 / 0.94 / 0.93 |
+| fluidité du moteur après, minimum | 0.790 / 0.794 / 0.678 | 0.865 / 0.865 / 0.865 |
+
+**Lecture.** Rien de systématique ne change : le tempo est identique à la troisième décimale, les écarts sur l'îlot,
+m, le silence et le rappel vont dans les deux sens selon la graine et sont de la taille de l'écart entre graines. Le
+seul effet constant est la disparition des creux de fluidité. Sur ce qui est mesuré ici, γ en mouvement ne porte donc
+rien de la dynamique d'aujourd'hui. L'archétype de G change beaucoup d'un bras et d'une graine à l'autre (`tanh` de
+19 à 1 635 pas sur 1 800 après t = 120) sans effet mesurable, ce qui recoupe la section 2.
+
+**Limites.** Trois graines : un petit effet sur m (moins de 0.1) ne se verrait pas. Pas de foyer épuisant, pas d'écoute
+de texte avec la source modèle, une seule tolérance d'enveloppe. « Tenu » n'est pas « retiré » : retirer l'explorateur
+change le tirage aléatoire, donc équivaut à changer de graine. Le premier banc (T = 300) coupait le rappel 9 u.t.
+après le silence et ne permettait pas de le juger ; c'est le second qui compte pour le rappel.
+
+**Ce que défaire le couple demande dans le code.** G choisit son archétype d'après la valeur de γ
+(`decide_G_adaptive_aware(t, gamma_t, …)`, « régimes de γ »). Si γ devient le tempo, G suivrait le réglage du tempo par
+accident : il lui faut son propre sélecteur, et les scores à travers S sont le candidat. Le rôle d'explorateur (essayer,
+noter avec les scores) passerait de γ à G. Pour γ au tempo, deux faits déjà mesurés : la fluidité lit la vitesse de
+ses pas (glisser à 0.004 par pas ne coûte rien, sauter coûte ; section 17), et la mémoire est calibrée sur le tempo
+actuel (γ = 1.0 pendant un foyer : m de 0.42 à 0.59, silence 10 à 20 u.t. plus tôt ; section 3).
+
+## 19. Chantiers ouverts (liste à tenir)
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité : lecture faite hors boucle (section 17). Reste à
@@ -557,8 +604,10 @@ lus) ; hors boucle : on ne sait pas ce que ferait un régulateur qui lirait ces 
    la rejouer sur une écoute avec la source modèle.
 5. Échelle relative pour le score de régulation, sur la lecture propre (sections 5 et 10).
 6. Nommer le frémissement, le protéger par un test, décider si k = 1.5 est gardé tel quel (sections 12 et 13).
-7. γ : le dégarer seulement quand on saura ce qu'il défend ; piste du tempo accordé à celui du monde (section 8).
-   Comprendre d'abord ses épisodes spontanés (0.10 → 0.12, section 17) : la fluidité lit la vitesse de ses pas.
+7. γ et G : proposition d'Andréa (21/12), à décider : défaire le couple ; G seul à la modulation des composantes de
+   base, informé par les scores à travers S ; γ au réglage du tempo, accordé à ce à quoi la FPS est connectée. Le
+   témoin γ tenu ne retire rien de mesurable (section 18). À faire dans l'ordre : donner à G son propre sélecteur
+   d'archétype ; définir l'entrée de γ (le tempo de l'hôte) ; faire suivre le tempo aux constantes de la mémoire.
 8. La cloche de dispersion en garde-fou de la régulation, pas en objectif ; bande à relire selon l'état (section 6).
 9. Bord du couplage : `W[0][N−1]` en spirale ouverte (section 1).
 10. Plus tard : le chemin de retour vers l'hôte.
