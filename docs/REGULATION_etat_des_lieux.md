@@ -52,7 +52,7 @@ Deux causes :
 - **Pourquoi garé.** Après le balayage initial, γ avance de 20 % vers le couple (γ, G) non testé le plus proche. En fin
   de run c'est (0.1, resonance), jamais testable : G choisit son archétype d'après le régime de γ, jamais d'après la
   suggestion. `communication_signals` est écrit, jamais lu. 14 couples sur 40 restent non testés ; le régime affiche
-  « exploration » tout le run.
+  « exploration » tout le run. (21/12 : garé n'est pas immobile, γ fait de brefs épisodes jusqu'à 0.12 ; section 17.)
 - **Niveau forcé** (0.1, 0.4, 0.7, 1.0) : tempo +27 %, moyenne des six scores entre 4.39 et 4.48 au repos (cinq
   graines), 3.81 à 3.89 sous trouble. Aucune valeur n'est meilleure.
 - **Mouvement** : lent (période 20) sans effet ; rapide (période 2) fluidité 5 → 1, innovation 4.5 → 3.
@@ -417,10 +417,112 @@ appris. La référence de σ_Rloc de la garde est prise dans la même fenêtre f
 À vérifier (hors sujet de cette section) : après un foyer épuisant, un lieu voisin de 50 est « rappelé » alors que
 m vaut 0.01 à 0.04 (îlot 0.60 à 0.66) ; à lire avec l'état du rappel, le rêve étant allumé par défaut.
 
-## 17. Chantiers ouverts (liste à tenir)
+## 17. Les trois scores locaux à travers S (banc, 21/12)
+
+Observation seulement : rien ici n'est lu par γ ni par G, et aucun patch n'est nécessaire (le moteur garde déjà tout
+ce qu'il faut à chaque pas). Mémoire mûre, repos jusqu'à t = 200, puis de 200 à 260 : rien (témoin), un foyer calme
+en 50, un foyer épuisant (bruit 1.5 sur la bosse), ou un trouble global (bruit 0.6) ; silence ensuite. Graines 12345,
+7, 777. Les douze bancs sont reproduits au bit près (deux passages, dont un depuis le script du dépôt).
+Scripts : `scores_S.py`, `run_sS.py`, `an_sS.py`, `an_sS2.py` ; tables : `resultats/scores_S_*.txt`.
+
+**La lecture.** Pour chacune des trois dimensions, la grandeur est lue voix par voix sur 5 u.t. ; le chœur est agrégé
+avec les poids de S du moment (captés à l'appel de `compute_S` : ceux du filtre que le switch a engagé, égaux au
+neutre) ; le résultat est rapporté à son repos, pris quand l'entrée est plate et le chœur stable sur trois respirations
+(la règle de la section 16) ; la note suit le barème de l'activité (5 sous ×1.1 du repos, 4 sous ×1.25, 3 sous ×1.5,
+2 sous ×2). Règle des îlots : pour la fluidité et l'activité, les voix que le moteur désigne lui-même comme tenues
+(`attention_ctx`, ou le lieu rappelé) sont laissées de côté ; l'erreur se lit sur toutes les voix.
+
+Les trois grandeurs par voix : l'erreur est |x_s|, la lecture propre de la section 10 ; la fluidité est
+`metrics.compute_fluidity` appliquée à fₙ ; l'activité est Σ|ΔA| / Σ|A| + Σ|Δf| / Σ|f| sur la fenêtre.
+
+**Résultat** (pendant le stimulus, t = 205 à 260 ; trois graines) :
+
+| | score actuel | à travers S, sans la règle des îlots | à travers S, avec |
+|---|---|---|---|
+| témoin, erreur | 5 / 5 / 5 | ×1.02 / ×0.94 / ×0.99 → 5 | |
+| témoin, fluidité | 5 / 5 / 5 | ×0.73 / ×1.08 / ×0.72 → 5 | idem |
+| témoin, activité | 4 / 5 / 4 | ×1.10 / ×1.10 / ×1.06 → 5 | idem |
+| foyer calme, erreur | 5 / 5 / 5 | ×1.29 / ×1.22 / ×1.31 → 3 / 4 / 3 | |
+| foyer calme, fluidité | 5 / 5 / 5 | ×2.03 / ×2.02 / ×1.97 → 1 / 1 / 2 | ×1.13 / ×1.15 / ×1.04 → 4 / 4 / 5 |
+| foyer calme, activité | 3 / 3 / 2 | ×1.28 / ×1.34 / ×1.35 → 3 | ×1.11 / ×1.08 / ×1.18 → 4 / 5 / 4 |
+| foyer épuisant, erreur | 5 / 5 / 5 | ×1.63 / ×1.58 / ×1.56 → 2 | |
+| foyer épuisant, fluidité | 5 / 5 / 5 | ×3.30 / ×3.14 / ×2.92 → 1 | ×2.61 / ×2.45 / ×2.41 → 1 |
+| foyer épuisant, activité | 2 / 2 / 2 | ×1.85 / ×1.95 / ×1.82 → 2 | ×1.62 / ×1.64 / ×1.59 → 2 |
+| trouble global, erreur | 5 / 5 / 5 | ×1.69 / ×1.65 / ×1.63 → 2 | |
+| trouble global, fluidité | 5 / 5 / 5 | ×6.88 / ×6.63 / ×6.42 → 1 | idem |
+| trouble global, activité | 1 / 1 / 1 | ×2.46 / ×2.58 / ×2.38 → 1 | idem |
+
+La fluidité et l'activité, lues ainsi, séparent le foyer calme (4 à 5) du foyer épuisant (1 à 2) sur les trois
+graines, et voient le trouble global ; l'erreur et la fluidité actuelles lisent 5 partout. Sans la règle des îlots, un
+foyer calme est lu comme une fluidité de 1 à 2 : dans l'îlot la fluidité par voix est à ×7 à ×9 du repos, calme ou
+épuisant (×9 à ×11), parce que c'est le geste d'attention qui déplace les fréquences. Après le stimulus les trois
+lectures reviennent entre ×0.90 et ×1.12, sauf la fluidité quand γ saute (plus bas).
+
+**D'où vient le gain.** Surtout de lire voix par voix : la moyenne simple du chœur donne déjà ×1.3 (erreur), ×2.3 à
+×2.5 (fluidité), ×1.5 (activité) pour le foyer épuisant. Les poids de S y ajoutent +0.2 à +0.8 en moyenne sur le
+stimulus ; le filtre effort n'est engagé que 30 u.t. sur 60 (anti-campement). Ils n'ajoutent rien en trouble global
+(tout le monde peine autant). Dans le foyer calme ils ajoutent aussi (+0.1 à +0.3) : le filtre effort éclaire les voix
+que l'attention fait bouger.
+
+**L'erreur et le foyer calme.** L'erreur lit l'arrivée d'un foyer calme comme une surprise, qui se résorbe : à
+travers S, ×1.42 / ×1.29 / ×1.33 sur les vingt premières u.t., ×1.13 / ×1.05 / ×1.22 sur les quinze dernières ; dans
+l'îlot seul, ×1.36 à ×1.54 au début, ×0.91 à ×1.15 à la fin (l'habitude longue a appris, τ = 40). Dans l'îlot d'un
+foyer épuisant elle reste entre ×2.1 et ×3.4 du début à la fin. Ce qui distingue les deux n'est donc pas le niveau au début
+mais le fait que la surprise passe ou non. À décider : une surprise d'arrivée compte-t-elle comme une dégradation ?
+Avec l'erreur native du moteur (|E−O|/A par voix) le foyer calme n'apparaît pas (×0.87 à ×0.90, comme le repos) et
+l'épuisant à peine (×1.06 à ×1.12) : sa moyenne est portée par ses pointes (1.5 % des pas au-dessus de 1, maximum
+19 à 72), que la lecture propre n'a pas.
+
+**Trois choses que le banc a corrigées dans le plan de départ.**
+- Le repère de l'îlot. La saillance au-dessus de 0.5 (le masque du geste) ne désigne qu'une à trois voix. Le moteur a
+  son propre repère, `attention_ctx` (11/12, « l'îlot tenu ») : 12 voix en moyenne pour le foyer calme (lieux 43 à
+  57), 7 pour l'épuisant (46 à 53, le bruit fait clignoter la persistance). C'est lui que la règle utilise.
+- Rapporter chaque voix à son propre repos ne tient pas au témoin : erreur ×1.19 à ×1.26 et activité ×1.17 à ×1.55
+  quand rien ne se passe (graine 12345). Le niveau d'une voix se promène au repos (qui ondule change lentement), et
+  une moyenne de rapports gonfle. La lecture retenue est un rapport de sommes : Σ wₙ·Xₙ / Σ wₙ·reposₙ.
+- L'effort par voix. Le filtre effort du moteur (`compute_perception_deficit`) moyenne |ΔA|/A pas par pas ; or
+  l'amplitude touche son plancher (10⁻⁶) sur 1.2 % des pas au repos, où ce rapport vaut ~3·10⁴ : moyenne 360, médiane
+  0.21. Ses poids restent bons (normalisés par la médiane et plafonnés par le gabarit ; corrélation +0.91 avec
+  l'effort robuste dans le foyer épuisant, +0.78 avec « a touché le plancher dans la fenêtre »), mais la grandeur ne
+  peut pas servir telle quelle à un score. D'où la forme en rapport de sommes, qui est aussi celle de l'effort global
+  du moteur (`compute_effort`). La part amplitude y pèse 99 % (0.39 à 0.45 contre 0.0045 pour les fréquences).
+
+**γ bouge parfois de lui-même, et la fluidité lit la vitesse de son pas.** γ n'est pas strictement immobile à 0.10 :
+il fait des épisodes jusqu'à 0.11 à 0.12, puis revient. Quatorze épisodes dans les douze bancs. Au témoin : aucun sur
+la graine 12345, deux sur la 7 (t = 216 et 226), un sur la 777 (t = 266). Dans huit des neuf bancs stimulés, un épisode
+commence entre t = 276.5 et 277.8, seize à dix-huit u.t. après la fin du stimulus (le neuvième à 293.6). Ils sont de
+deux sortes :
+
+| | durée | plus grand pas de γ | fluidité par voix (rapport au repos) | fluidité du moteur |
+|---|---|---|---|---|
+| γ glisse (7 épisodes) | 11 u.t. | 0.004 | ×0.90 à ×1.27 | 0.92 à 0.94 |
+| γ saute (7 épisodes) | 6 à 8 u.t. | 0.008 à 0.020 | ×1.74 à ×2.60 | 0.77 à 0.87 |
+
+Les lectures « après » dégradées de la fluidité (foyer calme ×1.87 et ×1.40, trouble ×2.20) tombent toutes sur des
+épisodes où γ saute ; c'est cohérent avec la section 3 (un γ mobile et rapide fait chuter la fluidité). Conséquence
+pour la suite : un γ qui lirait la fluidité y lirait d'abord ses propres pas, et un pas de 8 à 20 % de sa valeur
+suffit. La section 3 disait γ garé ; il l'est presque toujours (90 à 100 % des pas après t = 120), pas toujours. Le
+sommet à 0.12 ressemble à l'avancée de 20 % vers un couple non testé décrite section 3 (de 0.1 vers 0.2) ; ce n'est
+pas vérifié pas à pas, et ce qui déclenche un épisode n'a pas été cherché.
+
+**Le repos n'est pas tout à fait immobile.** Contre une référence figée à t ≈ 101 (première stabilité), le témoin lit
+ensuite : erreur ×0.89 à ×1.05, activité ×1.00 à ×1.18, fluidité ×0.72 à ×0.84 (hors épisodes de γ). La fluidité par
+voix continue de s'améliorer lentement jusque vers t = 220 (1 − fluidité de 0.075 à 0.054) : « stable à 10 % sur
+trois respirations » laisse passer une dérive de 4 % par respiration. Une référence prise trop tôt rend la lecture
+moins sensible (une dégradation de 30 % se lirait ×1.0). Et le premier barreau du barème (×1.1) est dans l'épaisseur
+du repos pour l'activité : le score actuel d'activité lit 4 / 4 / 3 à la fin du témoin sans que rien ne se soit passé.
+
+**Limites.** Un seul type de foyer (centre 50, largeur 6), un seul niveau de bruit par condition ; fenêtre de 5 u.t.
+et barème repris tels quels, non réglés ; la règle des îlots laisse de côté les voix tenues mais pas leur voisinage
+(distance 9 à 15 : fluidité ×1.6 à ×1.8 dans le foyer calme sur la graine 12345, ce qui fait les ×1.04 à ×1.15
+lus) ; hors boucle : on ne sait pas ce que ferait un régulateur qui lirait ces scores.
+
+## 18. Chantiers ouverts (liste à tenir)
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
-2. Scores par voix à travers S pour erreur, fluidité, activité (section 7), avec une règle pour les voix d'un îlot.
+2. Scores par voix à travers S pour erreur, fluidité, activité : lecture faite hors boucle (section 17). Reste à
+   décider : la surprise d'arrivée d'un foyer calme dans l'erreur ; le moment de la référence de repos pour la
+   fluidité ; le premier barreau du barème ; puis les brancher (un drapeau, éteint par défaut).
 3. G lit l'excès au-dessus du frémissement habituel de chaque voix : banc fait (section 15), bénéfice marginal,
    non fusionné. À rouvrir si l'amplitude reçoit un état où une correction peut s'accumuler.
 4. Référence d'activité : banc fait (section 16), la référence « stable » tient sous trois tolérances. Reste à
@@ -429,6 +531,7 @@ m vaut 0.01 à 0.04 (îlot 0.60 à 0.66) ; à lire avec l'état du rappel, le r�
 5. Échelle relative pour le score de régulation, sur la lecture propre (sections 5 et 10).
 6. Nommer le frémissement, le protéger par un test, décider si k = 1.5 est gardé tel quel (sections 12 et 13).
 7. γ : le dégarer seulement quand on saura ce qu'il défend ; piste du tempo accordé à celui du monde (section 8).
+   Comprendre d'abord ses épisodes spontanés (0.10 → 0.12, section 17) : la fluidité lit la vitesse de ses pas.
 8. La cloche de dispersion en garde-fou de la régulation, pas en objectif ; bande à relire selon l'état (section 6).
 9. Bord du couplage : `W[0][N−1]` en spirale ouverte (section 1).
 10. Plus tard : le chemin de retour vers l'hôte.
