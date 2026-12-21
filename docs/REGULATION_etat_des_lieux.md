@@ -614,9 +614,13 @@ actuel (γ = 1.0 pendant un foyer : m de 0.42 à 0.59, silence 10 à 20 u.t. plu
    la FPS entière, donc les proportions internes (fréquences, mémoire, attention) ne bougent pas, et la précaution
    « faire suivre le tempo aux constantes de la mémoire » tombe. Ce qui change avec k : le nombre de tokens que couvre
    la mémoire (τ = 40 u.t., soit 33 tokens à k = 12, 17 à k = 24). À observer d'abord : le même texte à plusieurs k,
-   puis un k décidé (token suivant quand la surprise est passée), dans le banc, moteur intact. Ne couvre que les
-   hôtes qui peuvent attendre la FPS ; quand le monde n'attend pas (réseau, essaim, marché), la question reste
-   entière.
+   puis un k décidé (token suivant quand la surprise est passée), dans le banc, moteur intact.
+   Au fil de l'eau (question d'Andréa, raisonnement non testé) : l'hôte n'a pas à attendre. Le monde envoie ses
+   échantillons à son rythme, la FPS fait k pas entre deux arrivées ; k peut varier d'une arrivée à l'autre tant
+   qu'elle a fini avant la suivante. La limite est un plafond (le nombre de pas calculables entre deux arrivées), pas
+   une attente : « quand je suis prête » devient « des pas jusqu'à être prête, dans la limite du plafond ». Si la
+   surprise s'accumule même au plafond, ce n'est plus k qui répond mais l'attention. Point ouvert : la référence de
+   repos demande une entrée plate (section 16), qu'un flux qui ne s'arrête jamais n'offre pas.
 8. La cloche de dispersion en garde-fou de la régulation, pas en objectif ; bande à relire selon l'état (section 6).
 9. Bord du couplage : `W[0][N−1]` en spirale ouverte (section 1).
 10. Plus tard : le chemin de retour vers l'hôte.
