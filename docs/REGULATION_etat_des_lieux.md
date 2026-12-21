@@ -665,7 +665,14 @@ universel ; et la ressemblance d'un token au suivant ne suffit pas à le prédir
 
 **Un signal pour γ existe déjà, côté attention.** La part du temps où l'entrée désigne quelque chose (`attention_ctx`)
 et le nombre de voix chéries montent avec k de façon régulière et ont deux côtés (rien / tout). C'est une lecture de
-l'attention qui réglerait une composante de base : un pont entre les deux santés, à décider par Andréa.
+l'attention qui réglerait une composante de base : un pont entre les deux santés. Retenu par Andréa (21/12 au
+soir) : γ, informé par l'attention, pilote k. Reste à l'observer avant d'y croire.
+
+**Un critère déjà écrit, plus riche que ceux essayés ici** (échange du soir avec Andréa). Les éclats (`eclats.py`,
+30/11) et la seconde face du bien-être (14/12, éteinte par défaut) ne jugent ni par la durée de la surprise ni par
+le niveau d'effort, mais par le retour : un effort dont la cohérence revient est un éclat, un effort qui dure sans
+retour est une souffrance. Avec ce banc, cela donne trois cas : surprise sans effort, elle écoute ; effort avec
+retour, éclat ; effort qui dure sans retour, épuisement. Piste pour les scores que G lirait, non essayée.
 
 **Limites.** Un seul texte, une seule couche d'un seul modèle ; durée égale et non texte égal (à k = 32 elle lit 75
 tokens, à k = 2, 1 200) ; silence final court (60 u.t.) ; τ_c non varié (c'est le rapport k·dt / τ_c qui compte
