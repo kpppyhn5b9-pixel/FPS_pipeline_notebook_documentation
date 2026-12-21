@@ -756,6 +756,16 @@ sont de meilleurs guides. Un γ qui suivrait cette lecture devra ne pas se laiss
   Retenu par Andréa (21/12 au soir) : γ part d'une constante par défaut et apprend son tempo de silence en silence,
   d'après le rappel ; cela lui laisse le temps. Non essayé.
 
+  **Au-dessus du plancher** (échange du soir). Andréa : essayer une marge au-dessus, sans aller trop loin ; ne plus
+  se servir des 28 % ; regarder la solidité du rappel et ce qui est chéri selon le bien-être effectif. Ce que les
+  bancs disent de ces deux lectures : elles ne font que monter quand elle ralentit (voix chéries au-dessus de 0.1 :
+  5 à k = 9, 20 à k = 12, 38 à k = 20, 62 à k = 32 ; bien-être 0.94 à 0.97), donc aucune des deux ne dit « trop
+  loin ». Les éclats ne font pas contrepoids sur ce texte : pour la source modèle l'activité ne dépasse jamais 1.3
+  pendant 1 u.t. à partir de k = 4 (aucun épisode, deux graines), la première condition d'un éclat n'est jamais
+  remplie. La marge ne peut donc pas, pour l'instant, être trouvée par elle : c'est un choix à déclarer. Proposition
+  à essayer : une marge relative au plancher qu'elle trouve elle-même (plancher × (1 + marge), visible, réversible) ;
+  +33 % redonne le réglage fait à la main sur le modèle (9 → 12) et donnerait environ 29 pour le témoin.
+
 **Limites.** Un seul texte ; une graine ; durée égale et non texte égal (les tempos rapides lisent plus de texte,
 donc d'autres passages) ; carrefours obtenus par interpolation entre cinq tempos ; τ_c non varié ; boucle ouverte.
 
