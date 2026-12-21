@@ -493,6 +493,26 @@ l'épuisant à peine (×1.06 à ×1.12) : sa moyenne est portée par ses pointes
   l'amplitude de la voix à ce pas, sans terme γ). `DOUBLONS_metriques.md` la décrit comme « même formule par
   strate » : c'est vrai de la fluidité (alignée le 19/09), pas de l'effort.
 
+**Deux formes de l'effort par voix, deux rôles** (`an_sS3.py`, question d'Andréa : n'y a-t-il pas un avantage à ce que
+le score et le filtre n'aient pas exactement la même version ?). Hors boucle, les deux déficits passent par le même
+gabarit (`_echelle_attention`), sur des fenêtres disjointes de 5 u.t. ; zone = voix 43 à 57 ; trois graines.
+
+| | filtre du moteur | rapport de sommes |
+|---|---|---|
+| foyer épuisant : séparation zone / reste (AUC) | 0.99 / 0.99 / 0.99 | 0.96 / 0.96 / 0.96 |
+| foyer épuisant : poids dans la zone | 1.68 / 1.66 / 1.64 | 1.56 / 1.56 / 1.52 |
+| foyer calme : séparation (AUC) | 0.83 / 0.86 / 0.84 | 0.85 / 0.88 / 0.87 |
+| trouble global : étalement des poids (écart-type) | 0.55 / 0.55 / 0.55 | 0.07 / 0.06 / 0.06 |
+| témoin : étalement des poids | 0.50 / 0.47 / 0.46 | 0.35 / 0.33 / 0.34 |
+
+Pour dire où regarder, le filtre du moteur fait aussi bien, un peu mieux dans le foyer épuisant, et les deux jeux de
+poids s'accordent (+0.94 à +0.98 dans les foyers). Ils ne divergent qu'en trouble global (+0.56 à +0.59) : le rapport
+de sommes y donne des poids presque égaux (tout le monde peine autant), le filtre continue d'éclairer un tiers des
+voix, celles qui ont touché le plancher dans la fenêtre, et elles changent d'une fenêtre à l'autre (tenue +0.44 à
++0.47). Lecture : désigner et mesurer sont deux métiers. Un désignateur peut être vif ; une mesure doit être calme au
+repos et bornée. La seule contrainte ferme est que le score ne peut pas reprendre la forme du filtre (moyenne 360,
+médiane 0.21). Ce sont les poids que le filtre donnerait s'il était engagé à chaque fenêtre, pas ceux appliqués.
+
 **γ bouge parfois de lui-même, et la fluidité lit la vitesse de son pas.** γ n'est pas strictement immobile à 0.10 :
 il fait des épisodes jusqu'à 0.11 à 0.12, puis revient. Quatorze épisodes dans les douze bancs. Au témoin : aucun sur
 la graine 12345, deux sur la 7 (t = 216 et 226), un sur la 777 (t = 266). Dans huit des neuf bancs stimulés, un épisode
@@ -527,9 +547,9 @@ lus) ; hors boucle : on ne sait pas ce que ferait un régulateur qui lirait ces 
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité : lecture faite hors boucle (section 17). Reste à
-   décider : le moment de la référence de repos pour la fluidité ; le premier barreau du barème ; une seule
-   définition de l'effort par voix, partagée par le filtre et le score (à essayer avec un témoin sur les poids de S) ;
-   puis les brancher (un drapeau, éteint par défaut).
+   décider : le moment de la référence de repos pour la fluidité ; le premier barreau du barème ; puis les brancher
+   (un drapeau, éteint par défaut). L'effort par voix garde deux formes, une pour désigner (le filtre, inchangé) et
+   une pour mesurer (le score) : à nommer et à documenter comme telles, sur le modèle de la résilience.
 3. G lit l'excès au-dessus du frémissement habituel de chaque voix : banc fait (section 15), bénéfice marginal,
    non fusionné. À rouvrir si l'amplitude reçoit un état où une correction peut s'accumuler.
 4. Référence d'activité : banc fait (section 16), la référence « stable » tient sous trois tolérances. Reste à

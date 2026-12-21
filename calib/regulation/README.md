@@ -33,6 +33,7 @@ chiffrés de la session sont dans `resultats/`.
 | `run_sS.py` | les trois scores locaux à travers S : capture brute (poids de S, mémoire longue, entrée par voix, lieu rappelé, γ) en enveloppant quatre fonctions de `dynamics` ; repos jusqu'à 200, puis témoin, foyer calme, foyer épuisant ou trouble global de 200 à 260 | `python run_sS.py <cond>_s<seed> <repos\|calme\|epuisant\|trouble> <seed>` |
 | `scores_S.py` | les fonctions : lecture propre de l'erreur, grandeurs par voix, repos stable, agrégation par les poids de S avec la règle des îlots, barème | module |
 | `an_sS.py`, `an_sS2.py` | chaque score en quatre lectures (actuel, par voix, + poids de S, + règle des îlots), trois graines ; puis la surprise d'un foyer calme dans le temps, et ce que lit la fluidité quand γ bouge | `python an_sS.py [graines]`, `python an_sS2.py [graines]` |
+| `an_sS3.py` | le filtre effort du moteur contre la forme en rapport de sommes, passés par le même gabarit : séparation zone / reste, étalement et tenue des poids | `python an_sS3.py [graines]` |
 | `run_dt.py`, `an_dt.py` | le même repos à dt = 0.1 et 0.05 : ondulation de l'amplitude par bande de fréquence, part de l'excès des voix rapides due à l'échantillonnage | `python run_dt.py <d010\|d005> <dt> <T>` puis `python an_dt.py` |
 | `lire_ecoutes_cloche.py` | la cloche hors bande pendant les écoutes de textes enregistrées : activité et bien-être dans / hors bande | `python lire_ecoutes_cloche.py [fichiers .npz]` |
 
