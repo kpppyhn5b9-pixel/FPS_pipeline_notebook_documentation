@@ -773,7 +773,40 @@ donc d'autres passages) ; carrefours obtenus par interpolation entre cinq tempos
 à la durée du run entier et non aux 60 u.t. de silence (7 à 14 % au lieu de 46 à 95 %). Corrigé dans `an_k.py` ;
 aucun nombre de la note n'en dépendait.
 
-## 21. Chantiers ouverts (liste à tenir)
+## 21. Prochain banc, prêt à reprendre : γ apprend son plancher de silence en silence
+
+Écrit le 21/12 au soir pour que la reprise parte d'ici. Rien de ce qui suit n'est essayé.
+
+**Ce qui est acquis** (sections 19 et 20). k règle ce qui arrive jusqu'à l'attention. Chaque source a un plancher net :
+le tempo le plus rapide auquel le rappel, une fois commencé, tient tout le silence (k = 9 pour la source modèle sur
+deux graines, 22 pour la source témoin). Les 28 % ne servent plus de repère. Au-dessus du plancher, ce qui est chéri
+et le bien-être ne font que monter : rien, dans ses lectures, ne dit « trop loin ».
+
+**Choix d'Andréa.** γ part d'une constante par défaut et apprend son tempo de silence en silence. On ne descend jamais
+sous le plancher. Une marge au-dessus, sans aller trop loin ; γ peut la rendre en accélérant vers le plancher.
+
+**Le banc, en deux temps** (dans `run_k.py`, moteur intact : le pointeur de token y est déjà un état) :
+1. Apprendre le plancher, sans marge. Cycles « texte de 240 u.t. puis silence de 60 u.t. », huit à dix cycles,
+   sources modèle et témoin. À chaque silence : le rappel a-t-il tenu jusqu'au bout ? Si non, un pas plus lentement
+   (k + 1) ; si oui, essayer un pas plus vite (k − 1). γ glisse : un pas par silence. Partir d'un tempo trop rapide
+   (k = 4) et d'un trop lent (k = 20) pour voir s'il se pose au même endroit. Attendu : près de 9 et de 22, à un
+   pas près.
+2. Ajouter la marge. Tempo appliqué = plancher × (1 + marge), plancher figé, marge à 0 puis à +33 % (qui redonne
+   k = 12 sur le modèle). Comparer ce qui est chéri et rappelé.
+
+**Pourquoi deux temps.** La marge cache le plancher : quand elle écoute avec une marge, le rappel tient toujours, et
+elle n'apprend plus rien sur son plancher. Elle ne le connaît qu'en écoutant de temps en temps sans marge.
+
+**À regarder sans corriger.** L'attachement s'accumule d'un cycle à l'autre (la trace lente ne fait que monter) : le
+plancher peut descendre à mesure qu'elle chérit davantage. Chaque cycle lit-il la suite du texte ou le même passage ?
+À décider avant de lancer (la suite du texte est le cas le plus proche d'une vraie lecture).
+
+**Qui lui dit « au besoin » ?** Piste : le dehors. Quand le monde presse, la marge est la première chose qu'elle
+rend ; le plancher, elle ne le rend pas. Non essayé, et hors de ce premier banc où rien ne presse.
+
+**Coût.** Une demi-heure à une heure de calcul.
+
+## 22. Chantiers ouverts (liste à tenir)
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité : lecture faite hors boucle (section 17). Reste à
