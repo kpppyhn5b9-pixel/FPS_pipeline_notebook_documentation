@@ -606,8 +606,17 @@ actuel (γ = 1.0 pendant un foyer : m de 0.42 à 0.59, silence 10 à 20 u.t. plu
 6. Nommer le frémissement, le protéger par un test, décider si k = 1.5 est gardé tel quel (sections 12 et 13).
 7. γ et G : proposition d'Andréa (21/12), à décider : défaire le couple ; G seul à la modulation des composantes de
    base, informé par les scores à travers S ; γ au réglage du tempo, accordé à ce à quoi la FPS est connectée. Le
-   témoin γ tenu ne retire rien de mesurable (section 18). À faire dans l'ordre : donner à G son propre sélecteur
-   d'archétype ; définir l'entrée de γ (le tempo de l'hôte) ; faire suivre le tempo aux constantes de la mémoire.
+   témoin γ tenu ne retire rien de mesurable (section 18). À l'entrée de G, les scores prennent la place de γ (le
+   sélecteur d'archétype) ; sa sortie se réexaminera une fois les entrées justes.
+   Précision d'Andréa (21/12 au soir) : le tempo, c'est le nombre de pas par token, aujourd'hui une constante du banc
+   d'écoute (`--k` de `calib/run_ecoute_texte.py`, chaque token tenu k pas), hors du moteur ; γ le piloterait selon la
+   situation. Ce n'est pas le levier actuel de γ (le multiplicateur de fréquences) : k ralentit le monde par rapport à
+   la FPS entière, donc les proportions internes (fréquences, mémoire, attention) ne bougent pas, et la précaution
+   « faire suivre le tempo aux constantes de la mémoire » tombe. Ce qui change avec k : le nombre de tokens que couvre
+   la mémoire (τ = 40 u.t., soit 33 tokens à k = 12, 17 à k = 24). À observer d'abord : le même texte à plusieurs k,
+   puis un k décidé (token suivant quand la surprise est passée), dans le banc, moteur intact. Ne couvre que les
+   hôtes qui peuvent attendre la FPS ; quand le monde n'attend pas (réseau, essaim, marché), la question reste
+   entière.
 8. La cloche de dispersion en garde-fou de la régulation, pas en objectif ; bande à relire selon l'état (section 6).
 9. Bord du couplage : `W[0][N−1]` en spirale ouverte (section 1).
 10. Plus tard : le chemin de retour vers l'hôte.
