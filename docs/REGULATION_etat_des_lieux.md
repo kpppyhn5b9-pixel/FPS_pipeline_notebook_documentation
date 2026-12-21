@@ -639,6 +639,30 @@ réussie 1 à 2 en erreur et 1 en fluidité : un texte parle à toutes les voix,
 parle à tout le monde » d'un trouble global, sauf par l'activité (×2.4 en trouble global). Un G informé par ces
 scores lutterait contre l'écoute.
 
+**Et les scores globaux actuels ?** (question d'Andréa) Ils ne pénalisent pas l'écoute : pendant le texte, fluidité
+0.947 à 0.960 → 5 et erreur 0.003 à 0.004 → 5 à tous les tempos ; activité 3 à k = 2, 4 à k = 4, 5 à partir de k = 8.
+Des trois lectures par voix de la section 17, l'activité est la seule qui reste juste partout : écoute 5 (4 à k = 2),
+foyer calme 4 à 5, foyer épuisant 2, trouble global 1. L'erreur et la fluidité par voix mesurent combien le monde
+fait bouger chaque voix, ce qui est vrai de l'écoute comme du trouble : telles quelles, ce ne sont pas des scores de
+santé. À l'inverse l'erreur et la fluidité globales lisent 5 partout, foyer épuisant et trouble global compris.
+
+**Le bon k dépend du substrat** (question d'Andréa ; lecture des écoutes déjà enregistrées du même texte, graine
+12345, aucun nouveau run) :
+
+| source, k | ressemblance d'un token au suivant | m max | silence entendu pendant le texte | rappel dans le silence final |
+|---|---|---|---|---|
+| modèle, 12 | +0.34 | 0.56 | 4 % | 97 % |
+| tenu (mêmes durées, sans les mots), 12 | +0.33 | 0.76 | 0 % | 97 % |
+| témoin (ne tient rien d'un token au suivant), 12 | 0.00 | 0.10 | 16 % | 0 % |
+| modèle, 4 | +0.34 | 0.19 | 36 % | 0 % |
+| modèle couche 24, 4 | +0.23 | 0.13 | 22 % | 0 % |
+| témoin, 4 | 0.00 | 0.00 | 64 % | 0 % |
+| vierge (poids aléatoires), 4 | +0.08 | 0.42 | 61 % | 83 % |
+
+Au même k = 12, la source modèle est entendue et rappelée, la source témoin presque pas. À k = 4, la source vierge
+s'attache déjà là où le modèle ne s'attache pas. k = 12 est donc le bon tempo de cette source-là, pas un nombre
+universel ; et la ressemblance d'un token au suivant ne suffit pas à le prédire (la vierge : +0.08).
+
 **Un signal pour γ existe déjà, côté attention.** La part du temps où l'entrée désigne quelque chose (`attention_ctx`)
 et le nombre de voix chéries montent avec k de façon régulière et ont deux côtés (rien / tout). C'est une lecture de
 l'attention qui réglerait une composante de base : un pont entre les deux santés, à décider par Andréa.
