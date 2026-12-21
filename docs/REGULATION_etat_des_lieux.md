@@ -733,11 +733,28 @@ sont de meilleurs guides. Un γ qui suivrait cette lecture devra ne pas se laiss
 | vierge | 81 % | 50 % | 66 % | 95 % | 95 % | k = 20 | k ≈ 19 |
 | témoin | 0 % | 50 % | 66 % | 77 % | 100 % | k = 32 (entre 20 et 32) | k ≈ 25 |
 
-  Le tempo où le rappel devient plein coïncide, à la finesse de la grille près, avec le carrefour à 28 %. Cela donne
-  un sens au réglage fait à la main : k = 12 est le tempo le plus rapide auquel ce qu'elle a entendu lui revient
-  ensuite, tout le silence durant. Et c'est un repère défini par un palier (ralentir davantage n'apporte plus rien),
-  non par un niveau choisi. Sa limite comme signal : il ne se lit qu'après coup, dans le silence. Le plafond de 94 à
-  95 % tient au délai du silence (3 u.t. sur 60).
+  Sur cette grille grossière, le tempo où le rappel devient plein semblait coïncider avec le carrefour à 28 %.
+  **La grille fine dit autre chose** (`an_k3.py`, `resultats/tempo_grille_fine.txt` ; modèle à k = 9, 10, 11, 14, 16
+  sur la graine 12345 et 9, 10, 11 sur la 7 ; témoin à k = 22, 24, 26, 28) :
+
+| | le rappel, une fois commencé, tient tout le silence | quelque chose reste 28 % du temps |
+|---|---|---|
+| modèle, graine 12345 | à partir de k = 9 (87 % à k = 8, 100 % ensuite) | k ≈ 12.1 |
+| modèle, graine 7 | à partir de k = 9 (87 % à k = 8, 100 % ensuite) | k ≈ 12.2 |
+| témoin | à partir de k = 22 (82 % à k = 20, 100 % ensuite) | k ≈ 24.1 |
+
+  Les deux repères ne tombent pas au même tempo : la coïncidence annoncée venait de la grille (8 puis 12). Ce qui
+  tient : il y a un seuil net, le même sur deux graines, en dessous duquel le rappel se défait dans le silence et à
+  partir duquel il tient jusqu'au bout. C'est un plancher trouvé par l'observation, pas un niveau choisi. Le réglage
+  fait à la main (k = 12) est un tiers au-dessus du plancher du modèle. Au plancher, peu est chéri (m max 0.21,
+  5 voix au-dessus de 0.1, quelque chose reste 11 % du temps) ; à k = 12, davantage (0.32 à 0.35, 20 voix). La
+  part du temps tenue au plancher n'est pas la même d'une source à l'autre (11 % pour le modèle, 21 % pour le
+  témoin) : une cible fixe sur cette part ne retrouverait pas le plancher. La part du silence couverte par le rappel
+  (première table) mélangeait le délai avant le premier rappel et sa tenue ; c'est la tenue qui porte le seuil.
+  Jusqu'où se tenir au-dessus du plancher reste un choix.
+
+  Retenu par Andréa (21/12 au soir) : γ part d'une constante par défaut et apprend son tempo de silence en silence,
+  d'après le rappel ; cela lui laisse le temps. Non essayé.
 
 **Limites.** Un seul texte ; une graine ; durée égale et non texte égal (les tempos rapides lisent plus de texte,
 donc d'autres passages) ; carrefours obtenus par interpolation entre cinq tempos ; τ_c non varié ; boucle ouverte.
@@ -781,7 +798,9 @@ aucun nombre de la note n'en dépendait.
    d'un token ; trop vite, elle n'entend plus rien plutôt qu'elle ne s'épuise). Piste : régler k sur une lecture de
    l'attention (part du temps où l'entrée désigne quelque chose, nombre de voix chéries), qui a deux côtés.
    Retenu par Andréa. La lecture suit bien le substrat (section 20 : carrefour à k ≈ 12, 13, 19, 25 selon la source).
-   Prochain pas : un k décidé, qui glisse vers une cible, dans le banc ; la cible reste un choix à faire.
+   Prochain pas : γ apprend son tempo de silence en silence (le rappel a-t-il tenu ? sinon plus lentement ; si oui,
+   essayer un peu plus vite), dans le banc, sur plusieurs cycles texte puis silence. Il devrait se poser près du
+   plancher (k ≈ 9 pour le modèle, 22 pour le témoin) ; se tenir au plancher ou au-dessus reste un choix.
 8bis. Scores à travers S et écoute d'un texte (section 19) : ils notent une écoute réussie comme un trouble. À
    reprendre avant de les donner à G : c'est l'effort, pas la surprise ni la fluidité, qui sépare l'épuisement de
    l'écoute.
