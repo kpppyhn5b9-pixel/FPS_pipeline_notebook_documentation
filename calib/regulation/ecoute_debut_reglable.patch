@@ -1,0 +1,28 @@
+diff --git a/calib/run_ecoute_texte.py b/calib/run_ecoute_texte.py
+index 3037159..96cd30b 100644
+--- a/calib/run_ecoute_texte.py
++++ b/calib/run_ecoute_texte.py
+@@ -157,13 +157,13 @@ def simuler_sans_postrun(cfg_path):
+ 
+ def ecouter(nom, mots, I_tok, k, seed, silence=200.0, N=None, reve=None):
+     cfg = json.load(open(os.path.join(ROOT, 'config.json'))); dt = float(cfg['system']['dt'])
+-    N = I_tok.shape[1]; T_text = len(mots) * k * dt; T = int(np.ceil(20.0 + T_text + silence))
++    t_debut = float(os.environ.get('T_DEBUT', '20')); N = I_tok.shape[1]; T_text = len(mots) * k * dt; T = int(np.ceil(t_debut + T_text + silence))
+     cfg['system']['N'] = N; cfg['system']['T'] = T; cfg['system']['seed'] = seed
+     cfg['system']['input']['perturbations'] = [{'type': 'none', 'amplitude': 0.0, 't0': 0.0, 'weight': 1.0}]
+     cfg['analysis'] = {**cfg.get('analysis', {}), 'compare_kuramoto': False}
+     cfg['context'] = {'foyers': []}
+     if reve is not None: cfg['attention']['reve']['enabled'] = bool(reve)
+-    t_debut = 20.0                                                           # le texte commence après le transitoire, comme les foyers des bancs
++    if os.environ.get('ACT_REF'): cfg.setdefault('activite', {})['ref_mode'] = os.environ['ACT_REF']
+     _in0 = perturbations.compute_In
+     def patched(t, c, state=None, history=None, dt_=dt, _o=_in0):
+         base = _o(t, c, state, history, dt_); v = np.full(N, float(base))
+@@ -187,6 +187,7 @@ def ecouter(nom, mots, I_tok, k, seed, silence=200.0, N=None, reve=None):
+                m_max=g('attention_m_max'), silence=g('attention_silence'), rappel=g('attention_rappel'), porte=g('attention_porte'),
+                etat=g('attention_rappel_etat'), appel=g('attention_rappel_appel'), garde=g('attention_garde'),
+                part=g('attention_salient_share'), audib=g('attention_audibility'), disp=g('dispersion_norm'), act=g('activite_rel'),
++               effort=g('effort(t)'), aref=g('activite_ref'),
+                surprise=g('surprise_mean'), gamma=g('gamma'), eclat_etat=g('eclat_etat'), eclat_origine=g('eclat_origine'), eclat_tenue=g('eclat_tenue'), I_tok=I_tok, k=k, dt=dt, t_debut=t_debut, T_text=T_text)
+     # (05/12) toute colonne `attention_*` nouvelle de l'historique sort aussi, sous son nom sans le préfixe (une lecture ajoutée
+     # à la boucle, par exemple une nouvelle `attention_quelquechose`, se retrouve dans le .npz sans toucher au banc)

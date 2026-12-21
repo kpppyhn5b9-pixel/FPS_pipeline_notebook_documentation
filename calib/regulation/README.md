@@ -28,6 +28,8 @@ chiffrés de la session sont dans `resultats/`.
 | `an_g2.py`, `an_g2_s7.py` | les deux pans : surprise, erreur, fluidité et effort par voix, cloche, activité ; îlot, m, silence, rappel, porte, garde | `python an_g2.py ref G0 Gs1 Gs3 Gs3p3` |
 | `run_ond.py`, `an_ond.py` | d'où vient l'ondulation de l'amplitude au repos : tolérance de l'enveloppe relative (k = 1.5, 3, 6) ou fixe | `python run_ond.py <k15\|k3\|k6\|statique> <1.5\|3\|6\|statique> [seed] [T]` puis `python an_ond.py` |
 | `run_ond2.py`, `an_ond2.py` | le frémissement sert-il à l'attention ? foyer calme ou épuisant puis silence, sous quatre tolérances d'enveloppe : îlot, part saillante, audibilité, m, silence, rappel | `python run_ond2.py <calme\|ep>_<k15\|k3\|k6\|stat> <1.5\|3\|6\|statique> <calme\|epuisant> [seed]` puis `python an_ond2.py` |
+| `run_ref.py` | la référence de repos de l'activité : foyer calme ou épuisant de t = 150 à 210 sous une tolérance d'enveloppe donnée ; `ACT_REF=stable` demande `drapeau_reference_activite.patch` | `[ACT_REF=stable] python run_ref.py <calme\|ep>_<k15\|k3\|k6>[_st][_s7] <1.5\|3\|6> <calme\|epuisant\|repos> [seed] [T]` |
+| `an_ref.py`, `an_ref2.py` | quatre références essayées hors boucle sur l'effort enregistré ; puis figée contre stable dans la boucle (m, rappel) | `python an_ref.py`, `python an_ref2.py` |
 | `run_dt.py`, `an_dt.py` | le même repos à dt = 0.1 et 0.05 : ondulation de l'amplitude par bande de fréquence, part de l'excès des voix rapides due à l'échantillonnage | `python run_dt.py <d010\|d005> <dt> <T>` puis `python an_dt.py` |
 | `lire_ecoutes_cloche.py` | la cloche hors bande pendant les écoutes de textes enregistrées : activité et bien-être dans / hors bande | `python lire_ecoutes_cloche.py [fichiers .npz]` |
 
@@ -42,3 +44,9 @@ de la note ; 0 par défaut).
 
 Les lectures `an*.py` s'exécutent depuis le dossier où sont les `.npz`. Un run T = 120 dure ~30 s, T = 230 ~1 min ;
 deux en parallèle au plus sur deux cœurs.
+
+`drapeau_reference_activite.patch` : l'essai `activite.ref_mode = 'stable'` sur `simulate.py` (section 16 de la note ;
+`'figee'` par défaut, neutralité vérifiée bit à bit). Non appliqué.
+
+`ecoute_debut_reglable.patch` : trois lignes sur `calib/run_ecoute_texte.py` pour régler le début du texte
+(`T_DEBUT`, 20 par défaut) et le mode de référence (`ACT_REF`), et garder l'effort brut dans le `.npz`. Non appliqué.

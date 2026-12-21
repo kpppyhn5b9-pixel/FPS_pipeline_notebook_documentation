@@ -370,14 +370,62 @@ Ce qui le limite n'est plus son entrée, c'est le peu qu'il y a à réguler de d
 Recommandation : ne pas fusionner dans le moteur pour l'instant ; garder le patch et le banc comme témoin. Zone 1 n'a
 pas tourné sur la graine 777.
 
-## 16. Chantiers ouverts (liste à tenir)
+## 16. Une référence de repos qui attend la stabilité (banc, 21/12)
+
+Patch d'essai `calib/regulation/drapeau_reference_activite.patch` (non appliqué) : `activite.ref_mode`, `'figee'` par
+défaut (rien ne change, vérifié bit à bit). En mode `'stable'`, le repos de référence est pris au premier moment où
+l'entrée est plate depuis trois respirations (aucun contexte : ni foyer, ni texte, ni trouble) **et** où le niveau
+d'activité est le même à 10 % près sur trois respirations de suite ; puis il est figé comme aujourd'hui. Avant, il
+n'y a pas de référence : activité relative et bien-être indéfinis, rien n'est chéri.
+
+Choix fait hors boucle d'abord (`an_ref.py`, sur l'effort enregistré) : parmi quatre références, celle-ci est la seule
+à ramener l'activité de repos à 1 sous les trois tolérances (« le plus calme des 100 dernières u.t. » traîne, « suit
+lentement » ne rattrape pas). Puis dans la boucle (`run_ref.py`, `an_ref2.py`) : foyer en 50 de t = 150 à 210.
+
+| tolérance de l'enveloppe | référence | prête à t = | activité au repos | m appris, foyer calme | m appris, foyer épuisant | lieu rappelé après le foyer calme |
+|---|---|---|---|---|---|---|
+| 1.5 (livrée) | figée 40-60 | 60 | 0.99 / 1.07 | 0.52 / 0.42 | 0.01 / · | 50 / 50 |
+| 1.5 (livrée) | stable | 82 / 84 | 1.03 / 1.06 | 0.42 / 0.41 | 0.01 / 0.00 | 50 / 50 |
+| 3 | figée 40-60 | 60 | 1.76 / 1.64 | 0.00 / 0.00 | 0.00 / · | aucun / aucun |
+| 3 | stable | 141 / 125 | 1.00 / 1.01 | 0.45 / 0.12 | 0.04 / 0.01 | 50 / 50 |
+| 6 | figée 40-60 | 60 | 1.92 | 0.00 | 0.00 | aucun |
+| 6 | stable | 146 | 1.20 | 0.77 | 0.00 | 50 |
+
+(graines 12345 / 7 ; une seule graine à 6.)
+
+- Au point livré, les deux références se valent ; la stable arrive une vingtaine d'u.t. plus tard.
+- Aux autres tolérances, la mémoire refonctionne : le foyer calme est chéri et rappelé, le foyer épuisant ne l'est
+  pas. Sur la graine 7 à k = 3 l'attachement reste faible (0.12).
+
+**Sur une écoute de texte** (`ecoute_debut_reglable.patch`, non appliqué : `T_DEBUT` et `ACT_REF` pour
+`run_ecoute_texte.py` ; source témoin, extrait de 150 mots, k = 12, graine 12345) :
+
+| | référence | activité lue pendant le texte | rapportée au vrai repos | silence final, lue |
+|---|---|---|---|---|
+| protocole actuel (texte à t = 20) | figée 40-60, prise pendant le texte | 0.92 | 1.09 | 0.84 |
+| texte à t = 100, référence stable | prise au repos, prête à t = 81.5 | 1.13 | 1.13 | 1.02 |
+
+Dans le protocole actuel la référence est 20 % trop haute sur cet extrait : elle paraît plus calme en écoutant qu'au
+repos, et le silence final se lit à 0.84 (c'est aussi ce qu'on voit sur les écoutes témoin enregistrées, 0.86 à 0.90).
+Rien n'est chéri dans cet extrait court, donc l'effet sur les attachements n'est pas mesuré ; pour la source modèle,
+ni la taille ni le sens du biais ne sont connus (pas de modèle disponible sur ce banc).
+
+**Ce que le mode stable demande** : un vrai repos avant tout stimulus (au moins 85 u.t. au point livré), donc des
+bancs dont le foyer ou le texte commence plus tard qu'aujourd'hui ; sinon il n'y a pas de référence et rien n'est
+appris. La référence de σ_Rloc de la garde est prise dans la même fenêtre fixe ; elle n'en souffre pas (0.31 partout).
+
+À vérifier (hors sujet de cette section) : après un foyer épuisant, un lieu voisin de 50 est « rappelé » alors que
+m vaut 0.01 à 0.04 (îlot 0.60 à 0.66) ; à lire avec l'état du rappel, le rêve étant allumé par défaut.
+
+## 17. Chantiers ouverts (liste à tenir)
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité (section 7), avec une règle pour les voix d'un îlot.
 3. G lit l'excès au-dessus du frémissement habituel de chaque voix : banc fait (section 15), bénéfice marginal,
    non fusionné. À rouvrir si l'amplitude reçoit un état où une correction peut s'accumuler.
-4. Référence d'activité : la rendre relative au temps (stationnarité ou suivi lent) avant tout portage (section 13) ;
-   en attendant, fenêtre de l'écoute de texte (section 14).
+4. Référence d'activité : banc fait (section 16), la référence « stable » tient sous trois tolérances. Reste à
+   décider de l'adopter, ce qui demande de faire commencer foyers et textes plus tard (≥ 85 u.t. au point livré), et à
+   la rejouer sur une écoute avec la source modèle.
 5. Échelle relative pour le score de régulation, sur la lecture propre (sections 5 et 10).
 6. Nommer le frémissement, le protéger par un test, décider si k = 1.5 est gardé tel quel (sections 12 et 13).
 7. γ : le dégarer seulement quand on saura ce qu'il défend ; piste du tempo accordé à celui du monde (section 8).
