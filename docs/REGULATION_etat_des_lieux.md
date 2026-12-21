@@ -468,7 +468,8 @@ que l'attention fait bouger.
 travers S, ×1.42 / ×1.29 / ×1.33 sur les vingt premières u.t., ×1.13 / ×1.05 / ×1.22 sur les quinze dernières ; dans
 l'îlot seul, ×1.36 à ×1.54 au début, ×0.91 à ×1.15 à la fin (l'habitude longue a appris, τ = 40). Dans l'îlot d'un
 foyer épuisant elle reste entre ×2.1 et ×3.4 du début à la fin. Ce qui distingue les deux n'est donc pas le niveau au début
-mais le fait que la surprise passe ou non. À décider : une surprise d'arrivée compte-t-elle comme une dégradation ?
+mais le fait que la surprise passe ou non. Décidé avec Andréa (21/12) : la lecture reste telle quelle ; une surprise
+qui passe n'est pas une dégradation, c'est le fait qu'elle dure qui fait l'épuisement.
 Avec l'erreur native du moteur (|E−O|/A par voix) le foyer calme n'apparaît pas (×0.87 à ×0.90, comme le repos) et
 l'épuisant à peine (×1.06 à ×1.12) : sa moyenne est portée par ses pointes (1.5 % des pas au-dessus de 1, maximum
 19 à 72), que la lecture propre n'a pas.
@@ -486,6 +487,11 @@ l'épuisant à peine (×1.06 à ×1.12) : sa moyenne est portée par ses pointes
   l'effort robuste dans le foyer épuisant, +0.78 avec « a touché le plancher dans la fenêtre »), mais la grandeur ne
   peut pas servir telle quelle à un score. D'où la forme en rapport de sommes, qui est aussi celle de l'effort global
   du moteur (`compute_effort`). La part amplitude y pèse 99 % (0.39 à 0.45 contre 0.0045 pour les fréquences).
+  Où vit l'effort dans le moteur : une seule source pour le score, les statuts, les logs, les graphes et l'analyse
+  (`compute_effort` → `effort(t)`, chaque mouvement rapporté à l'amplitude moyenne du chœur, avec un terme γ) ; et la
+  version par voix du filtre, qui n'est pas cette formule regardée voix par voix (chaque mouvement rapporté à
+  l'amplitude de la voix à ce pas, sans terme γ). `DOUBLONS_metriques.md` la décrit comme « même formule par
+  strate » : c'est vrai de la fluidité (alignée le 19/09), pas de l'effort.
 
 **γ bouge parfois de lui-même, et la fluidité lit la vitesse de son pas.** γ n'est pas strictement immobile à 0.10 :
 il fait des épisodes jusqu'à 0.11 à 0.12, puis revient. Quatorze épisodes dans les douze bancs. Au témoin : aucun sur
@@ -521,8 +527,9 @@ lus) ; hors boucle : on ne sait pas ce que ferait un régulateur qui lirait ces 
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité : lecture faite hors boucle (section 17). Reste à
-   décider : la surprise d'arrivée d'un foyer calme dans l'erreur ; le moment de la référence de repos pour la
-   fluidité ; le premier barreau du barème ; puis les brancher (un drapeau, éteint par défaut).
+   décider : le moment de la référence de repos pour la fluidité ; le premier barreau du barème ; une seule
+   définition de l'effort par voix, partagée par le filtre et le score (à essayer avec un témoin sur les poids de S) ;
+   puis les brancher (un drapeau, éteint par défaut).
 3. G lit l'excès au-dessus du frémissement habituel de chaque voix : banc fait (section 15), bénéfice marginal,
    non fusionné. À rouvrir si l'amplitude reçoit un état où une correction peut s'accumuler.
 4. Référence d'activité : banc fait (section 16), la référence « stable » tient sous trois tolérances. Reste à
