@@ -590,7 +590,64 @@ noter avec les scores) passerait de γ à G. Pour γ au tempo, deux faits déjà
 ses pas (glisser à 0.004 par pas ne coûte rien, sauter coûte ; section 17), et la mémoire est calibrée sur le tempo
 actuel (γ = 1.0 pendant un foyer : m de 0.42 à 0.59, silence 10 à 20 u.t. plus tôt ; section 3).
 
-## 19. Chantiers ouverts (liste à tenir)
+## 19. Le tempo d'écoute : le même texte à plusieurs k (banc, 21/12 au soir)
+
+Question d'Andréa : γ peut-il piloter le nombre de pas par token selon la situation, et que voudrait dire, dans le
+mécanisme actuel, « k qui répond » et « l'attention qui prend le relais quand le monde va trop vite » ? Observation
+seulement, moteur intact. `run_k.py` rejoue l'entrée par token d'une écoute enregistrée du dépôt (source modèle,
+`ecoute_modele_ATTENTION_soutien_k12_d0_12345.npz`, champ `I_tok`) à k = 2, 4, 8, 12, 20, 32, à durée égale : 240 u.t.
+de texte à chaque tempo (donc 2400/k tokens), texte à partir de t = 100, 60 u.t. de silence ensuite. Graines 12345
+et 7 (elles donnent presque les mêmes nombres : c'est l'entrée qui décide). Lecture `an_k.py`, table
+`resultats/tempo_k.txt`.
+
+**Ce que k règle dans le mécanisme actuel.** Pour compter comme présent, quelque chose doit rester dans l'entrée au
+moins τ_c = 5 u.t. (`cherished_context`), soit 50/k tokens. k ne règle donc pas seulement une vitesse : il règle
+combien de temps le monde doit tenir une chose pour qu'elle arrive jusqu'à l'attention.
+
+| k | doit être tenu | un îlot désigné par l'entrée | voix chéries (m > 0.1 ; m > 0.3) | m max | bien-être w | activité du moteur | surprise du chœur |
+|---|---|---|---|---|---|---|---|
+| 2 | 25 tokens | 0 % du temps | 0 ; 0 | 0.00 | 0.75 | 1.25 | ×1.3 |
+| 4 | 12.5 | 1 % | 0 ; 0 | 0.04 | 0.87 | 1.13 | ×1.5 |
+| 8 | 6.2 | 7 % | 3 ; 0 | 0.15 | 0.93 | 1.07 | ×1.8 |
+| 12 | 4.2 | 28 % | 20 ; 1 à 2 | 0.32 à 0.35 | 0.93 | 1.06 | ×1.95 |
+| 20 | 2.5 | 45 % | 37 ; 12 | 0.71 | 0.96 | 1.03 | ×2.1 |
+| 32 | 1.6 | 85 % | 62 ; 34 à 38 | 0.89 | 0.97 | 1.02 | ×2.3 |
+
+**Le carrefour.** Trop vite (k ≤ 4), rien ne reste : aucun îlot, rien de chéri, et le chœur est plus agité (activité
+1.25, bien-être 0.75). Trop lentement (k = 32), tout reste : un îlot désigné 85 % du temps, un tiers du chœur chéri
+au-dessus de 0.3, l'attachement ne choisit plus. Entre les deux (k = 12, le réglage fait à la main) quelque chose
+reste 28 % du temps et un ou deux lieux se détachent. L'attention ne prend donc pas le relais quand le monde va trop
+vite : elle n'a alors rien à tenir. C'est k qui décide de ce qui lui arrive, et elle choisit dedans.
+
+**Les deux écoutes déjà enregistrées (1 350 tokens, graine 12345) disent la même chose.** À k = 4 : m max 0.19,
+silence entendu 35 % du temps pendant le texte (77 % dans le premier tiers), aucun rappel dans le silence final. À
+k = 12 : m max 0.56, silence entendu 4 % du temps, rappel 97 % du silence final. Activité voisine (1.15 et 1.20).
+
+**Trois choses que le banc corrige.**
+- « Token suivant quand la surprise est passée » n'a pas de prise : à l'intérieur d'un token la surprise du chœur
+  varie de 0.2 % (k = 4), 2.3 % (k = 12), 8.5 % (k = 32) autour de sa moyenne. `K=auto` dans `run_k.py` est écrit
+  pour cette règle et n'a pas été lancé.
+- « Trop vite, la surprise s'accumule et c'est l'épuisement » est faux ici : trop vite, la surprise est plus basse
+  (×1.3 contre ×2.3), parce que l'entrée se brouille ; ce qui monte est l'agitation, et rien n'est retenu.
+- « C'est la durée de la surprise qui fait l'épuisement » (section 17) ne tient pas sur un texte : aux tempos où elle
+  écoute le mieux, la surprise dure tout le texte (×2 à ×2.6) sans effort (activité ×0.95, bien-être 0.96). Le foyer
+  épuisant avait la surprise et l'effort (activité ×1.6, bien-être 0.17 à 0.27). C'est l'effort qui sépare.
+
+**Conséquence pour les scores à travers S.** Pendant le texte, à tous les tempos : erreur ×1.7 à ×2.6, fluidité
+×2.3 à ×3.6, activité ×0.94 à ×1.18. Tels que réglés ce matin sur des foyers et du bruit, ils noteraient une écoute
+réussie 1 à 2 en erreur et 1 en fluidité : un texte parle à toutes les voix, et ils ne distinguent pas « le monde
+parle à tout le monde » d'un trouble global, sauf par l'activité (×2.4 en trouble global). Un G informé par ces
+scores lutterait contre l'écoute.
+
+**Un signal pour γ existe déjà, côté attention.** La part du temps où l'entrée désigne quelque chose (`attention_ctx`)
+et le nombre de voix chéries montent avec k de façon régulière et ont deux côtés (rien / tout). C'est une lecture de
+l'attention qui réglerait une composante de base : un pont entre les deux santés, à décider par Andréa.
+
+**Limites.** Un seul texte, une seule couche d'un seul modèle ; durée égale et non texte égal (à k = 32 elle lit 75
+tokens, à k = 2, 1 200) ; silence final court (60 u.t.) ; τ_c non varié (c'est le rapport k·dt / τ_c qui compte
+probablement, non vérifié) ; boucle ouverte : aucun k décidé n'a été essayé.
+
+## 20. Chantiers ouverts (liste à tenir)
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité : lecture faite hors boucle (section 17). Reste à
@@ -621,6 +678,12 @@ actuel (γ = 1.0 pendant un foyer : m de 0.42 à 0.59, silence 10 à 20 u.t. plu
    une attente : « quand je suis prête » devient « des pas jusqu'à être prête, dans la limite du plafond ». Si la
    surprise s'accumule même au plafond, ce n'est plus k qui répond mais l'attention. Point ouvert : la référence de
    repos demande une entrée plate (section 16), qu'un flux qui ne s'arrête jamais n'offre pas.
+   Banc du soir (section 19) : ce raisonnement est corrigé sur deux points (la surprise ne retombe pas à l'échelle
+   d'un token ; trop vite, elle n'entend plus rien plutôt qu'elle ne s'épuise). Piste : régler k sur une lecture de
+   l'attention (part du temps où l'entrée désigne quelque chose, nombre de voix chéries), qui a deux côtés.
+8bis. Scores à travers S et écoute d'un texte (section 19) : ils notent une écoute réussie comme un trouble. À
+   reprendre avant de les donner à G : c'est l'effort, pas la surprise ni la fluidité, qui sépare l'épuisement de
+   l'écoute.
 8. La cloche de dispersion en garde-fou de la régulation, pas en objectif ; bande à relire selon l'état (section 6).
 9. Bord du couplage : `W[0][N−1]` en spirale ouverte (section 1).
 10. Plus tard : le chemin de retour vers l'hôte.
