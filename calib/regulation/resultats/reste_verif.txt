@@ -1,0 +1,7 @@
+parametres lus dans la config : {'tau_c': 5.0, 'saliency_scale': 0.5, 'seuil': 0.5, 'seuil_relatif': 0.0}
+  k =  4 : 4000 pas ; hors boucle identique au moteur, voix par voix et pas par pas : True (ecarts : 0) ; quelque chose reste 0.5 % (moteur 0.5 %)
+  k =  9 : 4000 pas ; hors boucle identique au moteur, voix par voix et pas par pas : True (ecarts : 0) ; quelque chose reste 10.8 % (moteur 10.8 %)
+  k = 12 : 4000 pas ; hors boucle identique au moteur, voix par voix et pas par pas : True (ecarts : 0) ; quelque chose reste 27.6 % (moteur 27.6 %)
+  k = 20 : 4000 pas ; hors boucle identique au moteur, voix par voix et pas par pas : True (ecarts : 0) ; quelque chose reste 44.8 % (moteur 44.8 %)
+  k = 32 : 4000 pas ; hors boucle identique au moteur, voix par voix et pas par pas : True (ecarts : 0) ; quelque chose reste 85.4 % (moteur 85.4 %)
+TOUT IDENTIQUE

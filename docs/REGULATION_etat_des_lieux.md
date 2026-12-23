@@ -860,7 +860,66 @@ banc, `activity_level` est remplacée par une lecture équivalente depuis la fin
 neutre au bit près contre `RAPIDE=0` sur 3 210 pas et 37 champs ; cela ne suffit pas à enlever le ralentissement.
 Par ailleurs `compute_phi_n` prend environ un cinquième du temps de chaque pas (double boucle sur les strates).
 
-## 23. Chantiers ouverts (liste à tenir)
+## 23. γ garde son habitude de « ce qui reste » (essai hors boucle, 23/12)
+
+Après la section 22 : juger le passage en cours plutôt que le rappel. Retenu avec Andréa : ce qui reste pendant le
+texte, relatif à elle-même, et deux passages d'accord avant de bouger.
+
+**Pourquoi hors boucle.** `dynamics.cherished_context` (« ce qui reste dans l'entrée ») ne lit que l'entrée et son
+propre état. `reste.py` fait tourner cette fonction du moteur seule, sur le flux de tokens, à n'importe quel tempo.
+Témoin (`reste_verif.py`) : contre les bancs complets de la section 19 (source modèle, k = 4, 9, 12, 20, 32, 4 000 pas
+chacun), le contexte est identique voix par voix et pas par pas, aucun écart. Pour cette règle, où le tempo ne dépend
+que de ce contexte, l'essai hors boucle n'est donc pas une approximation ; il prend quelques secondes.
+
+**Ce qui reste selon le tempo** (`reste_courbes.py`, passages de 240 u.t. lus à la suite ; moyenne et écart-type d'un
+passage à l'autre) :
+
+| k | modèle | tenu | vierge | témoin |
+|---|---|---|---|---|
+| 8 | 9.8 % (6.6) | 12.2 % (5.2) | 10.6 % (1.8) | 0.0 % |
+| 12 | 24.3 % (7.7) | 30.7 % (6.5) | 13.1 % (9.6) | 0.3 % |
+| 16 | 38.7 % (9.4) | 47.7 % (7.2) | 15.6 % (14.4) | 1.3 % |
+| 20 | 53.1 % (9.5) | 63.1 % (7.9) | 22.1 % (18.9) | 4.2 % |
+| 32 | 77.7 % (7.0) | 88.0 % (6.4) | 49.2 % (18.4) | 24.7 % |
+
+D'un passage à l'autre, à tempo égal, ce qui reste varie d'environ un tiers pour la source modèle : c'est le contenu.
+(Les valeurs du témoin sont plus basses qu'en section 20 : ici le texte entier et sa version mélangée, là ses
+premiers tokens seulement.)
+
+**La règle** (`habitude.py`). Son habitude est la moyenne de ce qui reste sur ses trois premiers passages, au tempo
+de départ (figée ensuite, pour ce premier essai). À chaque passage : « moins » sous (1 − b) × l'habitude, « plus »
+au-dessus de (1 + b) ×, sinon « pareil ». Elle ne bouge que si deux passages de suite sont d'accord : deux « moins »,
+un pas plus lentement ; deux « plus », un pas plus vite.
+
+**Résultats** (bande b = 25 %, un pas à la fois, sauf mention) :
+
+| essai | habitude | ce qu'elle fait | où elle se pose |
+|---|---|---|---|
+| même source tout du long (modèle, départ 12), 60 passages | 21.9 % | reste entre 11 et 13 (10 à 13) | k moyen 11.6 |
+| idem, bande 10 % ; bande 50 % | 21.9 % | 11 à 13 ; ne bouge pas | 11.8 ; 12 |
+| modèle → tenu | 21.9 % | descend | 9 à 10 (courbe : 10.6) |
+| modèle → vierge | 21.9 % | monte en 35 passages | 16 à 17 (courbe : 21 ; elle s'arrête au bord de sa bande) |
+| modèle → témoin | 21.9 % | monte en 60 passages | 30 (courbe : 31.8) |
+| témoin (départ 32) → modèle | 26.8 % | descend en 40 passages | 12 à 13 |
+| modèle → témoin, pas de 20 % de k | 21.9 % | monte en 10 passages, dépasse (42), revient | 31 |
+
+**Lecture.** La règle tient une source constante à un pas près, malgré le contenu qui varie. Elle suit un changement
+de substrat dans les deux sens et se pose près du tempo que donnent les courbes. Elle ne s'emballe pas : ce qui reste
+répond au tempo dans les deux sens, et l'habitude sert d'ancre. Un pas à la fois est lent (un pas pour deux passages,
+soit 480 u.t.) ; des pas de 20 % vont six fois plus vite mais dépassent puis reviennent.
+
+**Ce que la règle ne fait pas : choisir le tempo.** Elle le garde. Sur la même source, partie de k = 6 elle reste à
+7 ou 8 (habitude 6.3 %), de 9 à 9 ou 10, de 12 à 11–13, de 20 à 19 ou 20 (habitude 48.7 %). C'est le tempo de départ,
+sur le premier substrat, qui fixe ce qu'elle tient pour normal ; ensuite elle emporte cette habitude d'un substrat à
+l'autre. Le choix déclaré est donc la constante de départ.
+
+**Limites.** Habitude figée après trois passages (un choix de ce premier essai ; une habitude qui suivrait lentement
+laisserait passer une dérive lente, comme en section 17). Les textes courts sont relus en boucle quand ils finissent
+(le témoin fait 1 360 tokens, la vierge 680) : permis pour ce qui reste, qui ne dépend pas de la mémoire, mais la
+statistique vient de peu de texte. Hors boucle, on ne voit pas ce que le reste de la FPS fait le long du chemin
+(attachement, rappel, bien-être). Rien n'est branché.
+
+## 24. Chantiers ouverts (liste à tenir)
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité : lecture faite hors boucle (section 17). Reste à
@@ -911,7 +970,8 @@ Par ailleurs `compute_phi_n` prend environ un cinquième du temps de chaque pas 
    comment. Une traduction, pas un déguisement. Sert aussi de témoin : un modèle travaille-t-il pareil dans la FPS
    en jargon ?
 12. γ de silence en silence (section 22) : le rappel seul ne peut pas guider le tempo une fois que quelque chose est
-   chéri. Choisir un critère qui porte sur le passage en cours (ce qu'il a laissé : part du temps où quelque chose
-   reste, voix nouvellement chéries), puis refaire le banc ; ensuite la marge, et la source témoin.
+   chéri. Critère retenu : ce qui reste pendant le texte, relatif à son habitude, deux passages d'accord (section
+   23, essai hors boucle concluant). Restent : la taille du pas (un à la fois, lent ; 20 %, rapide mais qui
+   dépasse), l'habitude figée ou lente, puis un témoin dans le moteur complet le long d'un changement de substrat.
 13. Vitesse du moteur sur les longs runs (section 22) : trois lectures de tout l'historique d'effort à chaque pas, et
    la double boucle de `compute_phi_n`. À reprendre dans le moteur, avec un témoin au bit près.
