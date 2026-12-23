@@ -1,0 +1,212 @@
+{
+ "scores": {
+  "dispersion": 5.0,
+  "regulation": 5.0,
+  "fluidity": 5.0,
+  "resilience": 3.0,
+  "innovation": 4.5,
+  "activite": 4.375
+ },
+ "raw": {
+  "dispersion": 0.01718143081392873,
+  "fluidity": 0.9642961783581278,
+  "innovation": 0.28459084916465616,
+  "regulation": 0.0015404303194038354
+ },
+ "gamma_mean": 0.10000000000000007,
+ "fn_mean": 3.545607965591128,
+ "G": {
+  "tanh": 800
+ },
+ "trace_debut": [
+  [
+   5.0,
+   0.9600000000000001,
+   "exploration",
+   19,
+   21,
+   0.8,
+   "tanh"
+  ],
+  [
+   5.1000000000000005,
+   0.9080000000000001,
+   "exploration",
+   19,
+   21,
+   0.7,
+   "adaptive"
+  ],
+  [
+   5.2,
+   0.8664000000000002,
+   "exploration",
+   20,
+   20,
+   0.7,
+   "adaptive"
+  ],
+  [
+   5.300000000000001,
+   0.8331200000000002,
+   "exploration",
+   20,
+   20,
+   0.7,
+   "adaptive"
+  ],
+  [
+   5.4,
+   0.8064960000000002,
+   "exploration",
+   21,
+   19,
+   0.7,
+   "adaptive"
+  ],
+  [
+   5.5,
+   0.7851968000000003,
+   "exploration",
+   21,
+   19,
+   0.7,
+   "adaptive"
+  ]
+ ],
+ "trace_fin": [
+  [
+   119.7,
+   0.10000000000000007,
+   "exploration",
+   26,
+   14,
+   0.1,
+   "resonance"
+  ],
+  [
+   119.80000000000001,
+   0.10000000000000007,
+   "exploration",
+   26,
+   14,
+   0.1,
+   "resonance"
+  ],
+  [
+   119.9,
+   0.10000000000000007,
+   "exploration",
+   26,
+   14,
+   0.1,
+   "resonance"
+  ]
+ ],
+ "testes_final": [
+  [
+   "0.1",
+   "adaptive"
+  ],
+  [
+   "0.1",
+   "tanh"
+  ],
+  [
+   "0.2",
+   "adaptive"
+  ],
+  [
+   "0.3",
+   "adaptive"
+  ],
+  [
+   "0.3",
+   "spiral_log"
+  ],
+  [
+   "0.4",
+   "adaptive"
+  ],
+  [
+   "0.4",
+   "resonance"
+  ],
+  [
+   "0.4",
+   "spiral_log"
+  ],
+  [
+   "0.4",
+   "tanh"
+  ],
+  [
+   "0.5",
+   "adaptive"
+  ],
+  [
+   "0.5",
+   "resonance"
+  ],
+  [
+   "0.5",
+   "spiral_log"
+  ],
+  [
+   "0.5",
+   "tanh"
+  ],
+  [
+   "0.6",
+   "adaptive"
+  ],
+  [
+   "0.6",
+   "resonance"
+  ],
+  [
+   "0.6",
+   "spiral_log"
+  ],
+  [
+   "0.6",
+   "tanh"
+  ],
+  [
+   "0.7",
+   "resonance"
+  ],
+  [
+   "0.7",
+   "spiral_log"
+  ],
+  [
+   "0.7",
+   "tanh"
+  ],
+  [
+   "0.8",
+   "resonance"
+  ],
+  [
+   "0.8",
+   "spiral_log"
+  ],
+  [
+   "0.9",
+   "resonance"
+  ],
+  [
+   "0.9",
+   "spiral_log"
+  ],
+  [
+   "1.0",
+   "resonance"
+  ],
+  [
+   "1.0",
+   "spiral_log"
+  ]
+ ]
+}

@@ -1,0 +1,9 @@
+Memoire mure (repos 150-200), trouble de 200 a 260. Deux graines : 12345 / 7.
+lecture                                  | REPOS rapides/lentes | TROUBLE GLOBAL pendant/repos : tout ; lentes ; rapides | delai || FOYER EPUISANT zone/dehors | delai zone | part |x|>1 au repos
+actuel : une periode propre              |    x3.69 / x3.46     | x1.75 / x1.78 ; x2.03 / x2.15 ; x1.42 / x1.47 | 0.4 / 0.5 ||   x2.29 / x2.33   | 1.3 / 3.0 | 3.47 % / 3.70 %
+actuel : une periode propre + habitude   |    x0.77 / x0.80     | x1.26 / x1.28 ; x1.21 / x1.27 ; x1.26 / x1.26 | 0.2 / 0.1 ||   x1.64 / x1.47   | 0.0 / 3.0 | 3.47 % / 3.70 %
+plancher 0.3 u.t.                        |    x1.93 / x1.88     | x1.86 / x1.87 ; x2.01 / x2.12 ; x1.49 / x1.51 | 0.0 / 0.1 ||   x2.28 / x2.30   | 0.1 / 0.9 | 1.86 % / 2.13 %
+plancher 0.5 u.t.                        |    x1.38 / x1.37     | x1.76 / x1.77 ; x1.82 / x1.93 ; x1.48 / x1.51 | 0.0 / 0.1 ||   x1.70 / x1.72   | 0.8 / 3.0 | 0.93 % / 1.12 %
+plancher 0.5 u.t. + habitude             |    x0.71 / x0.76     | x1.24 / x1.24 ; x1.17 / x1.22 ; x1.27 / x1.23 | 0.2 / 0.1 ||   x1.32 / x1.15   | 0.1 / None | 0.93 % / 1.12 %
+plancher 0.7 u.t.                        |    x1.18 / x1.17     | x1.62 / x1.63 ; x1.61 / x1.71 ; x1.45 / x1.48 | 0.2 / 0.3 ||   x1.42 / x1.43   | 0.8 / 35.4 | 0.40 % / 0.58 %
+plancher 1 u.t.                          |    x1.02 / x1.02     | x1.46 / x1.47 ; x1.39 / x1.47 ; x1.40 / x1.44 | 0.3 / 0.5 ||   x1.19 / x1.21   | 0.9 / 72.1 | 0.14 % / 0.23 %

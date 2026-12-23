@@ -1,0 +1,54 @@
+graines : 12345 / 7 / 777. Chaque ligne : gamma libre (livre)  ->  gamma tenu a 0.10
+
+=== FOYER CALME (200-260) ===
+  gamma pendant les 5 premieres u.t.      : 0.10-1.00 / 0.10-1.00 / 0.10-1.00  ->  0.10-0.10 / 0.10-0.10 / 0.10-0.10
+  part des pas ou gamma != 0.10 ensuite   : 8.6 % / 7.2 % / 5.8 %  ->  0.0 % / 0.0 % / 0.0 %
+  REPOS (150-200)
+    tempo (f moyen)                       : 3.437 / 3.503 / 3.462  ->  3.437 / 3.503 / 3.462
+    amplitude moyenne                     : 0.02342 / 0.02355 / 0.02384  ->  0.02346 / 0.02361 / 0.02387
+    fremissement (cv de l'amplitude)      : 0.332 / 0.332 / 0.326  ->  0.328 / 0.328 / 0.327
+    cloche                                : 0.0165 / 0.0182 / 0.0169  ->  0.0165 / 0.0170 / 0.0179
+    activite (rapport au repos du moteur) : 1.09 / 1.04 / 1.18  ->  1.15 / 1.05 / 1.02
+    fluidite du moteur                    : 0.962 / 0.962 / 0.962  ->  0.962 / 0.962 / 0.962
+    erreur du moteur                      : 0.00151 / 0.00150 / 0.00154  ->  0.00153 / 0.00151 / 0.00152
+  PENDANT (210-260)
+    erreur / fluidite / activite a travers S : x1.29 / x1.22 / x1.31  ->  x1.18 / x1.19 / x1.24  |  x1.13 / x1.15 / x1.04  ->  x1.17 / x1.07 / x1.04  |  x1.11 / x1.08 / x1.18  ->  x1.11 / x1.08 / x1.08
+    activite du moteur ; cloche              : 1.44 / 1.43 / 1.53  ->  1.49 / 1.46 / 1.38  |  0.0250 / 0.0225 / 0.0213  ->  0.0221 / 0.0235 / 0.0248
+    coherence de l'ilot ; dehors             : 0.790 / 0.762 / 0.768  ->  0.758 / 0.770 / 0.811  |  0.648 / 0.636 / 0.646  ->  0.638 / 0.640 / 0.644
+    bien-etre w ; m appris                   : 0.56 / 0.57 / 0.47  ->  0.51 / 0.54 / 0.62  |  0.44 / 0.42 / 0.30  ->  0.38 / 0.38 / 0.48
+  APRES
+    silence au bout de (u.t.)                : 30.9 /   -   / 31.3  ->  31.2 / 31.6 /   -  
+    lieu rappele ; pas de rappel ; porte     : 50 /   -   / 49  ->  50 / 50 /   -    |  49 / 0 / 87  ->  7 / 3 / 0  |  0.94 /   -   / 0.88  ->  0.95 / 0.94 /   -  
+    fluidite par voix apres (275-300)        : x1.87 / x0.89 / x1.40  ->  x0.78 / x0.93 / x0.71  ; fluidite du moteur apres 265 : 0.906 / 0.953 / 0.928  ->  0.963 / 0.963 / 0.963
+    archetypes de G apres t = 120 (pas)      : {'adaptive': 324, 'tanh': 1476} / {'adaptive': 1781, 'tanh': 19} / {'adaptive': 939, 'tanh': 861}
+                                              ->  {'adaptive': 516, 'tanh': 1284} / {'adaptive': 564, 'tanh': 1236} / {'adaptive': 908, 'tanh': 892}
+
+=== TROUBLE GLOBAL (200-260) ===
+  gamma pendant les 5 premieres u.t.      : 0.10-1.00 / 0.10-1.00 / 0.10-1.00  ->  0.10-0.10 / 0.10-0.10 / 0.10-0.10
+  part des pas ou gamma != 0.10 ensuite   : 8.8 % / 7.2 % / 7.4 %  ->  0.0 % / 0.0 % / 0.0 %
+  REPOS (150-200)
+    tempo (f moyen)                       : 3.437 / 3.503 / 3.462  ->  3.437 / 3.503 / 3.462
+    amplitude moyenne                     : 0.02342 / 0.02355 / 0.02384  ->  0.02346 / 0.02361 / 0.02387
+    fremissement (cv de l'amplitude)      : 0.332 / 0.332 / 0.326  ->  0.328 / 0.328 / 0.327
+    cloche                                : 0.0165 / 0.0182 / 0.0169  ->  0.0165 / 0.0170 / 0.0179
+    activite (rapport au repos du moteur) : 1.09 / 1.04 / 1.18  ->  1.15 / 1.05 / 1.02
+    fluidite du moteur                    : 0.962 / 0.962 / 0.962  ->  0.962 / 0.962 / 0.962
+    erreur du moteur                      : 0.00151 / 0.00150 / 0.00154  ->  0.00153 / 0.00151 / 0.00152
+  PENDANT (210-260)
+    erreur / fluidite / activite a travers S : x1.69 / x1.65 / x1.63  ->  x1.60 / x1.60 / x1.67  |  x6.88 / x6.63 / x6.42  ->  x6.84 / x6.62 / x6.22  |  x2.46 / x2.58 / x2.38  ->  x2.52 / x2.50 / x2.55
+    activite du moteur ; cloche              : 3.46 / 3.29 / 3.48  ->  3.52 / 3.33 / 3.22  |  0.0258 / 0.0233 / 0.0248  ->  0.0261 / 0.0246 / 0.0258
+    fluidite par voix apres (275-300)        : x2.20 / x0.92 / x0.97  ->  x0.77 / x0.76 / x0.76  ; fluidite du moteur apres 265 : 0.887 / 0.953 / 0.950  ->  0.963 / 0.963 / 0.963
+    archetypes de G apres t = 120 (pas)      : {'adaptive': 165, 'tanh': 1635} / {'adaptive': 1744, 'tanh': 56} / {'adaptive': 1129, 'tanh': 671}
+                                              ->  {'adaptive': 439, 'tanh': 1361} / {'adaptive': 197, 'tanh': 1603} / {'adaptive': 1391, 'tanh': 409}
+
+=== FOYER CALME (200-260) PUIS 120 u.t. DE SILENCE (T = 380) ===
+  part des pas ou gamma != 0.10 (apres t = 5)  : 5.8 % / 5.6 % / 11.9 %  ->  0.0 % / 0.0 % / 0.0 %
+  coherence de l'ilot pendant ; m appris        : 0.814 / 0.813 / 0.802  ->  0.782 / 0.772 / 0.829  |  0.54 / 0.48 / 0.39  ->  0.30 / 0.40 / 0.51
+  silence au bout de (u.t.) ; part du temps     : 50.2 / 49.2 / 31.0  ->  31.0 / 30.9 / 50.7  |  58 % / 59 % / 74 %  ->  74 % / 74 % / 58 %
+  pas de rappel ; lieu rappele                  : 698 / 707 / 890  ->  807 / 891 / 592  |  50 / 50 / 50  ->  50 / 50 / 50
+  coherence de l'ilot au rappel ; porte         : 0.893 / 0.868 / 0.783  ->  0.752 / 0.867 / 0.890  |  0.98 / 0.95 / 0.89  ->  0.86 / 0.94 / 0.93
+  m a la fin (t >= 370)                         : 0.55 / 0.48 / 0.40  ->  0.30 / 0.43 / 0.50
+  fluidite du moteur apres (moyenne ; minimum)  : 0.957 / 0.958 / 0.934  ->  0.960 / 0.960 / 0.960  |  0.790 / 0.794 / 0.678  ->  0.865 / 0.865 / 0.865
+  activite du moteur apres                      : 1.02 / 1.06 / 1.14  ->  1.16 / 1.08 / 1.09
+  etats du rappel apres 260, gamma libre : {'ext. parle': 33, 'pas de silence': 468, 'rappel monde': 346, 'tour substrat': 352} / {'ext. parle': 33, 'pas de silence': 458, 'refractaire': 1, 'rappel monde': 338, 'tour substrat': 369} / {'ext. parle': 33, 'pas de silence': 276, 'rappel monde': 401, 'tour substrat': 489}
+  etats du rappel apres 260, gamma tenu  : {'ext. parle': 33, 'pas de silence': 276, 'refractaire': 83, 'rappel monde': 407, 'tour substrat': 400} / {'ext. parle': 33, 'pas de silence': 275, 'rappel monde': 490, 'tour substrat': 401} / {'ext. parle': 33, 'pas de silence': 473, 'refractaire': 101, 'rappel monde': 336, 'tour substrat': 256}

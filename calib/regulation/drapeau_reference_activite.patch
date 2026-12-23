@@ -1,0 +1,36 @@
+diff --git a/simulate.py b/simulate.py
+index dcb00bc..b1ea6ec 100644
+--- a/simulate.py
++++ b/simulate.py
+@@ -981,7 +981,30 @@ def run_fps_simulation(config, state, loggers, strict=False):
+                 np.mean(An_t), np.mean(fn_t), gamma_t) / dt
+ 
+             effort_history.append(effort_t)
+-            if activite_state['ref'] is None and t >= activite_state['t_end']:
++            # BANC (21/12/2026, éteint par défaut : activite.ref_mode = 'figee'). En mode 'stable', le repos
++            # de référence n'est plus pris à heure fixe : il est pris au premier moment où (a) l'entrée est
++            # plate depuis trois respirations (aucun contexte présent : ni foyer, ni texte, ni trouble) et
++            # (b) le niveau d'activité est le même, à ref_tol près, sur trois respirations de suite. Tant
++            # que ce n'est pas le cas, il n'y a pas de référence : activité relative et bien-être restent
++            # indéfinis, et rien n'est chéri. Puis figé, comme aujourd'hui.
++            _ref_mode = str(config.get('activite', {}).get('ref_mode', 'figee'))
++            if _ref_mode == 'stable':
++                _in_arr = np.asarray(In_t, dtype=float)
++                _plat = float(np.ptp(_in_arr)) <= 1e-9 + 1e-6 * abs(float(np.mean(_in_arr)))
++                if not _plat:
++                    activite_state['plat_t0'] = None
++                elif activite_state.get('plat_t0') is None:
++                    activite_state['plat_t0'] = t
++                _W = activite_state['window_steps']
++                if (activite_state['ref'] is None and t >= activite_state['t_start'] + 2 * _W * dt
++                        and activite_state.get('plat_t0') is not None and (t - activite_state['plat_t0']) >= 3 * _W * dt
++                        and len(effort_history) >= 3 * _W):
++                    _e3 = np.asarray([np.nan if v is None else v for v in effort_history[-3 * _W:]], dtype=float)
++                    _a, _b, _c = (float(np.nanmedian(_e3[2 * _W:])), float(np.nanmedian(_e3[_W:2 * _W])), float(np.nanmedian(_e3[:_W])))
++                    _tol = float(config.get('activite', {}).get('ref_tol', 0.10))
++                    if _b > 0 and _c > 0 and abs(_a - _b) <= _tol * _b and abs(_b - _c) <= _tol * _c:
++                        activite_state['ref'] = float(np.nanmedian(_e3[_W:]))
++            elif activite_state['ref'] is None and t >= activite_state['t_end']:
+                 activite_state['ref'] = metrics.activity_reference(
+                     [h.get('t') for h in history] + [t], effort_history,
+                     activite_state['t_start'], activite_state['t_end'])  # calibré une fois, figé

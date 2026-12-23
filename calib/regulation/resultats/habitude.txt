@@ -1,0 +1,67 @@
+=== A. TEMOIN DE LA REGLE : la meme source tout du long (modele, depart k = 12). Elle ne devrait pas bouger. ===
+
+bande +/- 10 %, un pas a la fois
+  habitude : 21.9 % du temps ; tempos : 12 12 12 12 12 11 11 11 11 12 12 12 12 12 12 12 12 12 11 11 11 11 11 12 12 12 12 12 12 12 12 11 11 11 11 11 12 12 13 13 13 13 13 12 12 11 11 11 11 12 12 12 12 12 12 12 12 12 11 11
+  k moyen 11.8, de 11 a 13 ; ce qui reste en moyenne 23.4 %
+
+bande +/- 25 %, un pas a la fois
+  habitude : 21.9 % du temps ; tempos : 12 12 12 12 12 11 11 11 11 11 11 12 12 12 12 12 12 12 11 11 11 11 11 11 12 12 12 12 12 13 13 12 12 12 11 11 12 12 12 12 12 12 12 12 11 11 11 10 10 11 11 12 12 12 12 12 12 11 11 11
+  k moyen 11.6, de 10 a 13 ; ce qui reste en moyenne 22.9 %
+
+bande +/- 50 %, un pas a la fois
+  habitude : 21.9 % du temps ; tempos : 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12
+  k moyen 12.0, de 12 a 12 ; ce qui reste en moyenne 24.3 %
+
+=== B. CHANGEMENT DE SUBSTRAT : 4 passages sur la source modele a k = 12, puis une autre source ===
+
+modele -> tenu ; bande +/- 25 %, un pas a la fois
+  habitude : 21.9 % du temps ; tempos : 12 12 12 12 12 12 12 11 11 11 11 11 11 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 9 9
+  apres le changement de source : de k = 12 a k = 9 en 40 passages ; sur les 12 derniers : k moyen 9.8 (de 9 a 10), ce qui reste 20.6 % (habitude 21.9 %)
+
+modele -> tenu ; bande +/- 25 %, pas de 20 % de k
+  habitude : 21.9 % du temps ; tempos : 12 12 12 12 12 12 12 10 10 10 10 10 10 10 10 10 10 10 10 8 8 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 8 8 10
+  apres le changement de source : de k = 12 a k = 10 en 40 passages ; sur les 12 derniers : k moyen 9.7 (de 8 a 10), ce qui reste 19.4 % (habitude 21.9 %)
+
+modele -> vierge ; bande +/- 25 %, un pas a la fois
+  habitude : 21.9 % du temps ; tempos : 12 12 12 12 12 12 12 12 12 12 13 13 13 14 14 14 14 15 15 14 14 15 15 15 15 16 16 16 15 15 16 16 15 15 16 16 16 16 16 17 17 16 16 17 17 17 16 16 17 17 17 16 16 17 17 16 16 17 17 17 16 16 17 17
+  apres le changement de source : de k = 12 a k = 17 en 60 passages ; sur les 12 derniers : k moyen 16.6 (de 16 a 17), ce qui reste 17.2 % (habitude 21.9 %)
+
+modele -> vierge ; bande +/- 25 %, pas de 20 % de k
+  habitude : 21.9 % du temps ; tempos : 12 12 12 12 12 12 12 12 12 12 14 14 14 14 17 17 14 14 17 17 14 14 17 17 14 14 17 17 17 14 14 17 17 14 14 17 17 17 17 17 20 20 16 16 16 19 19 15 15 18 18 18 14 14 17 17 17 17 17 20 20 16 16 16
+  apres le changement de source : de k = 12 a k = 16 en 60 passages ; sur les 12 derniers : k moyen 16.8 (de 14 a 20), ce qui reste 15.0 % (habitude 21.9 %)
+
+modele -> temoin ; bande +/- 25 %, un pas a la fois
+  habitude : 21.9 % du temps ; tempos : 12 12 12 12 12 12 13 13 14 14 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24 24 25 25 26 26 27 27 27 27 28 28 28 28 28 28 28 28 28 28 28 28 28 28 28 28 29 29 29 29 29 29 29 29 29 29 29 29 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+  apres le changement de source : de k = 12 a k = 30 en 80 passages ; sur les 12 derniers : k moyen 30.0 (de 30 a 30), ce qui reste 21.2 % (habitude 21.9 %)
+
+modele -> temoin ; bande +/- 25 %, pas de 20 % de k
+  habitude : 21.9 % du temps ; tempos : 12 12 12 12 12 12 14 14 17 17 20 20 24 24 24 24 29 29 29 29 29 29 29 29 29 29 29 29 29 35 35 35 35 35 42 42 34 34 34 34 34 27 27 27 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 26 26 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31
+  apres le changement de source : de k = 12 a k = 31 en 80 passages ; sur les 12 derniers : k moyen 31.0 (de 31 a 31), ce qui reste 24.9 % (habitude 21.9 %)
+
+=== C. DANS L'AUTRE SENS : 4 passages sur la source temoin a k = 32, puis la source modele ===
+
+temoin -> modele ; bande +/- 25 %, un pas a la fois
+  habitude : 26.8 % du temps ; tempos : 32 32 32 32 32 32 31 31 30 30 29 29 28 28 27 27 26 26 25 25 24 24 23 23 22 22 21 21 20 20 19 19 18 18 17 17 16 16 15 15 14 14 13 13 13 13 13 13 13 13 13 13 13 13 12 12 12 12 12 13 13 13 13 13
+  apres le changement de source : de k = 32 a k = 13 en 60 passages ; sur les 12 derniers : k moyen 12.6 (de 12 a 13), ce qui reste 26.6 % (habitude 26.8 %)
+
+temoin -> modele ; bande +/- 25 %, pas de 20 % de k
+  habitude : 26.8 % du temps ; tempos : 32 32 32 32 32 32 26 26 21 21 17 17 14 14 14 14 11 11 13 13 13 13 13 13 13 13 13 10 10 10 10 12 12 12 12 12 12 12 12 12 12 12 12 12 12 14 14 14 14 14 14 14 14 14 14 11 11 11 11 13 13 13 13 13
+  apres le changement de source : de k = 32 a k = 13 en 60 passages ; sur les 12 derniers : k moyen 12.6 (de 11 a 14), ce qui reste 26.4 % (habitude 26.8 %)
+
+=== D. L'HABITUDE DEPEND DU DEPART : source modele tout du long, departs differents ===
+
+depart k = 6, bande +/- 25 %
+  habitude : 6.3 % du temps ; tempos : 6 6 6 6 6 6 7 7 8 8 7 7 7 7 8 8 8 8 8 8 8 7 7 8 8 8 8 7 7 7 7 8 8 8 8 8 7 7 7 7
+  k moyen 7.3, de 6 a 8 ; ce qui reste en moyenne 8.0 %
+
+depart k = 9, bande +/- 25 %
+  habitude : 15.9 % du temps ; tempos : 9 9 9 9 9 9 9 9 10 10 10 10 10 10 10 10 10 9 9 10 10 10 10 10 10 10 10 10 9 9 10 10 10 10 10 10 10 10 10 9
+  k moyen 9.7, de 9 a 10 ; ce qui reste en moyenne 16.1 %
+
+depart k = 12, bande +/- 25 %
+  habitude : 21.9 % du temps ; tempos : 12 12 12 12 12 11 11 11 11 11 11 12 12 12 12 12 12 12 11 11 11 11 11 11 12 12 12 12 12 13 13 12 12 12 11 11 12 12 12 12
+  k moyen 11.7, de 11 a 13 ; ce qui reste en moyenne 23.0 %
+
+depart k = 20, bande +/- 25 %
+  habitude : 48.7 % du temps ; tempos : 20 20 20 20 20 20 20 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19
+  k moyen 19.2, de 19 a 20 ; ce qui reste en moyenne 50.6 %

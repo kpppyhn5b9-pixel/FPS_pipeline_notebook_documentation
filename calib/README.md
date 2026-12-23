@@ -44,3 +44,9 @@ Convention de lecture : pas de lecture du radar avant une longueur de fenêtre
 après le premier verdict (la fenêtre qui se remplit est une montée pour lui).
 Un run T = 500 dure ~6 min ; les scripts multi-seeds sont séquentiels, lancer
 les conditions en parallèle.
+
+## Régulation endogène (20/12/2026)
+
+Les bancs de l'état des lieux de la régulation (témoin G = 0, garage de γ, leviers, scores par voix vus à travers
+S, cloche pendant les écoutes) vivent dans `calib/regulation/`, avec leur propre README ; note
+`docs/REGULATION_etat_des_lieux.md`.

@@ -1,0 +1,33 @@
+graines : 12345 / 7 / 777
+
+1. L'ERREUR A TRAVERS S (poids de S, toutes les voix), rapport au repos, par tranche
+  repos     | debut 205-225 : x1.03 / x0.94 / x1.01 | milieu 225-245 : x1.01 / x0.96 / x1.00 | fin 245-260 : x1.00 / x0.93 / x0.96 | depart 262-280 : x1.01 / x1.00 / x1.01 | ensuite 280-300 : x0.99 / x1.03 / x0.95
+  calme     | debut 205-225 : x1.42 / x1.29 / x1.33 | milieu 225-245 : x1.29 / x1.27 / x1.36 | fin 245-260 : x1.13 / x1.05 / x1.22 | depart 262-280 : x1.20 / x1.10 / x1.17 | ensuite 280-300 : x1.09 / x1.00 / x1.00
+  epuisant  | debut 205-225 : x1.83 / x1.50 / x1.70 | milieu 225-245 : x1.72 / x1.75 / x1.68 | fin 245-260 : x1.25 / x1.47 / x1.22 | depart 262-280 : x1.10 / x1.05 / x1.18 | ensuite 280-300 : x0.98 / x0.96 / x0.91
+  trouble   | debut 205-225 : x1.73 / x1.74 / x1.73 | milieu 225-245 : x1.64 / x1.57 / x1.55 | fin 245-260 : x1.69 / x1.62 / x1.59 | depart 262-280 : x1.14 / x1.08 / x1.02 | ensuite 280-300 : x1.02 / x0.88 / x0.91
+  et dans l'ilot seul (voix tenues) :
+  calme     | debut 205-225 : x1.36 / x1.54 / x1.36 | milieu 225-245 : x1.12 / x1.27 / x1.00 | fin 245-260 : x1.05 / x1.15 / x0.91
+  epuisant  | debut 205-225 : x2.12 / x2.56 / x3.37 | milieu 225-245 : x2.47 / x2.80 / x2.58 | fin 245-260 : x2.53 / x2.64 / x2.84
+
+2. QUAND GAMMA BOUGE : fenetres ou la latence a change d'au moins un cran, entree plate (hors 200-265 pour les bancs stimules)
+  banc      | part des fenetres ou gamma bouge      | etendue de gamma     | 1-fluidite par voix, rapport au repos : gamma immobile -> gamma bouge | fluidite du moteur : immobile -> bouge
+  repos     |    0 % /   14 % /    7 %             | 0.10-0.10 / 0.10-0.12 / 0.10-0.12 | x0.83 ->   -   / x0.83 -> x1.50 / x0.82 -> x2.20                      | 0.960 ->   -   / 0.959 -> 0.902 / 0.961 -> 0.851
+  calme     |   17 % /   13 % /    6 %             | 0.10-0.12 / 0.10-0.12 / 0.10-0.12 | x0.90 -> x2.13 / x0.83 -> x1.08 / x0.86 -> x2.85                      | 0.958 -> 0.881 / 0.958 -> 0.944 / 0.959 -> 0.831
+  epuisant  |   13 % /   13 % /   13 %             | 0.10-0.12 / 0.10-0.12 / 0.10-0.12 | x0.85 -> x1.13 / x0.83 -> x1.08 / x0.84 -> x1.08                      | 0.959 -> 0.943 / 0.958 -> 0.944 / 0.958 -> 0.944
+  trouble   |   17 % /   13 % /   13 %             | 0.10-0.12 / 0.10-0.12 / 0.10-0.12 | x0.90 -> x2.50 / x0.84 -> x1.11 / x0.84 -> x1.20                      | 0.958 -> 0.839 / 0.958 -> 0.944 / 0.958 -> 0.937
+
+3. CHAQUE EPISODE DE GAMMA : duree, sommet, plus grand pas, fluidite par voix (rapport au repos) juste avant -> pendant, fluidite du moteur
+  repos     s7      t  216.0- 221.9 ( 5.9 u.t.) sommet 0.119 | plus grand pas 0.0185 (saute) | x0.92 -> x2.60 | 0.765
+  repos     s7      t  226.2- 237.4 (11.2 u.t.) sommet 0.120 | plus grand pas 0.0038 (glisse) | x2.01 -> x0.90 | 0.940
+  repos     s777    t  266.3- 273.9 ( 7.6 u.t.) sommet 0.119 | plus grand pas 0.0187 (saute) | x0.78 -> x2.36 | 0.791
+  calme     s12345  t  276.5- 284.9 ( 8.4 u.t.) sommet 0.112 | plus grand pas 0.0076 (saute) | x1.21 -> x1.74 | 0.872
+  calme     s12345  t  293.6- 299.5 ( 5.9 u.t.) sommet 0.115 | plus grand pas 0.0151 (saute) | x1.57 -> x2.57 | 0.789
+  calme     s7      t  276.5- 287.4 (10.9 u.t.) sommet 0.120 | plus grand pas 0.0040 (glisse) | x1.16 -> x1.21 | 0.932
+  calme     s777    t  293.6- 299.5 ( 5.9 u.t.) sommet 0.115 | plus grand pas 0.0151 (saute) | x0.95 -> x2.07 | 0.792
+  epuisant  s12345  t  276.5- 287.4 (10.9 u.t.) sommet 0.120 | plus grand pas 0.0040 (glisse) | x1.26 -> x1.26 | 0.931
+  epuisant  s7      t  276.5- 287.4 (10.9 u.t.) sommet 0.120 | plus grand pas 0.0040 (glisse) | x1.15 -> x1.21 | 0.932
+  epuisant  s777    t  276.5- 287.4 (10.9 u.t.) sommet 0.120 | plus grand pas 0.0040 (glisse) | x1.18 -> x1.21 | 0.932
+  trouble   s12345  t  277.8- 285.2 ( 7.4 u.t.) sommet 0.113 | plus grand pas 0.0124 (saute) | x1.39 -> x1.97 | 0.807
+  trouble   s12345  t  292.3- 299.9 ( 7.6 u.t.) sommet 0.120 | plus grand pas 0.0200 (saute) | x1.94 -> x2.55 | 0.788
+  trouble   s7      t  276.5- 287.4 (10.9 u.t.) sommet 0.120 | plus grand pas 0.0040 (glisse) | x1.67 -> x1.23 | 0.932
+  trouble   s777    t  276.7- 287.4 (10.7 u.t.) sommet 0.120 | plus grand pas 0.0040 (glisse) | x1.68 -> x1.27 | 0.920

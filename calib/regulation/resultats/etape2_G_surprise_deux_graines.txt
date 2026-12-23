@@ -1,0 +1,12 @@
+
+=== trouble ===   graine 12345 puis graine 7 : ref > Gs3 (5 pas, gain 3)
+  graine 12345 | surprise au repos 0.099 > 0.079 (-20 %) | pendant 0.181 > 0.177 (-3 %) | zone 0.199 > 0.191 | dehors 0.177 > 0.173 | erreur rel. pendant 0.223 > 0.220 (-1 %) | effort par voix x3.2 > x2.8 | fluidite 0.571 > 0.559 | cloche 0.0235 > 0.0234 | activite 2.98 > 3.08 | ondulation repos 0.337 > 0.348
+  graine 7     | surprise au repos 0.099 > 0.095 (-5 %) | pendant 0.180 > 0.158 (-12 %) | zone 0.199 > 0.173 | dehors 0.175 > 0.154 | erreur rel. pendant 0.222 > 0.204 (-8 %) | effort par voix x2.4 > x3.2 | fluidite 0.560 > 0.544 | cloche 0.0265 > 0.0270 | activite 3.36 > 3.13 | ondulation repos 0.333 > 0.337
+
+=== epuisant ===   graine 12345 puis graine 7 : ref > Gs3 (5 pas, gain 3)
+  graine 12345 | surprise au repos 0.099 > 0.079 (-20 %) | pendant 0.139 > 0.114 (-18 %) | zone 0.228 > 0.209 | dehors 0.118 > 0.092 | erreur rel. pendant 0.154 > 0.137 (-11 %) | effort par voix x10.2 > x8.6 | fluidite 0.811 > 0.804 | cloche 0.0219 > 0.0218 | activite 1.71 > 1.81 | ondulation repos 0.337 > 0.348
+  graine 7     | surprise au repos 0.099 > 0.095 (-5 %) | pendant 0.137 > 0.124 (-9 %) | zone 0.234 > 0.224 | dehors 0.115 > 0.101 | erreur rel. pendant 0.153 > 0.152 (-1 %) | effort par voix x8.9 > x9.0 | fluidite 0.804 > 0.809 | cloche 0.0237 > 0.0232 | activite 1.86 > 1.70 | ondulation repos 0.333 > 0.337
+
+=== calme : pan attention === ref > Gs3
+  graine 12345 | ilot 0.840 > 0.893 | dehors 0.637 > 0.637 | ilot au rappel 0.927 > 0.919 | m 0.52 > 0.53 | silence apres 22.2 > 21.8 | lieu 50.0 > 50.0 | porte 1.00 > 0.99 | garde min 0.92 > 1.00 | bien-etre 0.61 > 0.66 | cloche 0.0255 > 0.0279
+  graine 7     | ilot 0.786 > 0.824 | dehors 0.641 > 0.641 | ilot au rappel 0.864 > 0.862 | m 0.42 > 0.48 | silence apres 32.3 > 22.1 | lieu 50.0 > 50.0 | porte 0.99 > 0.90 | garde min 1.00 > 1.00 | bien-etre 0.56 > 0.62 | cloche 0.0248 > 0.0257

@@ -1,0 +1,89 @@
+graines : 12345 / 7 / 777. Repos = 150-200 ; pendant = 205-260 ; apres = 275-300. Rapports du choeur a son repos (somme ponderee / somme ponderee des repos).
+
+=== TEMOIN (rien) ===
+  voix tenues (ctx ou lieu rappele) pendant : 0.0 / 0.0 / 0.0 ; apres : 0.0 / 0.0 / 0.0 ; m max pendant : 0.00 / 0.00 / 0.00
+  poids de S pendant, zone 43-57 : 1.01 / 1.01 / 1.00 ; ailleurs : 1.00 / 1.00 / 1.00 ; filtres (pas) : {'neutre': 500, 'resilience': 100} / {'fluidite': 100, 'neutre': 200, 'resilience': 300} / {'neutre': 500, 'resilience': 100}
+  dimension | lecture              | repos                | pendant                 | note      | apres                | note
+  erreur    | score actuel         | 0.0015 / 0.0015 / 0.0015 | 0.0016 / 0.0016 / 0.0016 | 5 / 5 / 5 | 0.0016 / 0.0017 / 0.0016 | 5 / 5 / 5
+            | par voix, simple     | x0.94 / x0.90 / x0.89 | x1.01 / x0.94 / x0.98   | 5 / 5 / 5 | x1.00 / x1.05 / x0.97 | 5 / 5 / 5
+            | + poids de S         | x0.94 / x0.90 / x0.89 | x1.02 / x0.94 / x0.99   | 5 / 5 / 5 | x1.00 / x1.05 / x0.98 | 5 / 5 / 5
+            | (dans l ilot seul)   |                      |   -   /   -   /   -     |
+  fluidite  | score actuel         | 0.9619 / 0.9619 / 0.9618 | 0.9625 / 0.9329 / 0.9624 | 5 / 5 / 5 | 0.9677 / 0.9677 / 0.9677 | 5 / 5 / 5
+            | par voix, simple     | x0.84 / x0.80 / x0.82 | x0.73 / x1.09 / x0.72   | 5 / 5 / 5 | x0.75 / x0.75 / x0.73 | 5 / 5 / 5
+            | + poids de S         | x0.84 / x0.80 / x0.82 | x0.73 / x1.08 / x0.72   | 5 / 5 / 5 | x0.75 / x0.75 / x0.74 | 5 / 5 / 5
+            | + regle des ilots    | x0.84 / x0.80 / x0.82 | x0.73 / x1.08 / x0.72   | 5 / 5 / 5 | x0.75 / x0.75 / x0.74 | 5 / 5 / 5
+            | (dans l ilot seul)   |                      |   -   /   -   /   -     |
+  activite  | score actuel         | x1.09 / x1.04 / x1.18 | x1.17 / x1.08 / x1.22   | 4 / 5 / 4 | x1.18 / x1.17 / x1.28 | 4 / 4 / 3
+            | par voix, simple     | x1.05 / x1.06 / x1.00 | x1.10 / x1.10 / x1.05   | 5 / 5 / 5 | x1.11 / x1.18 / x1.05 | 4 / 4 / 5
+            | + poids de S         | x1.05 / x1.06 / x1.00 | x1.10 / x1.10 / x1.06   | 5 / 5 / 5 | x1.11 / x1.18 / x1.05 | 4 / 4 / 5
+            | + regle des ilots    | x1.05 / x1.06 / x1.00 | x1.10 / x1.10 / x1.06   | 5 / 5 / 5 | x1.11 / x1.18 / x1.05 | 4 / 4 / 5
+            | (dans l ilot seul)   |                      |   -   /   -   /   -     |
+  activite_amp  : hors ilot, poids de S, pendant x1.10 / x1.10 / x1.06 ; dans l'ilot   -   /   -   /   -  
+  activite_freq : hors ilot, poids de S, pendant x0.97 / x0.97 / x0.97 ; dans l'ilot   -   /   -   /   -  
+  repos pret a t = erreur 101 / 101 / 108 ; fluidite 101 / 101 / 101 ; activite 101 / 101 / 109
+
+=== FOYER CALME ===
+  voix tenues (ctx ou lieu rappele) pendant : 12.4 / 12.4 / 12.4 ; apres : 1.8 / 0.0 / 0.8 ; m max pendant : 0.44 / 0.42 / 0.30
+  poids de S pendant, zone 43-57 : 1.10 / 1.12 / 1.30 ; ailleurs : 0.98 / 0.98 / 0.95 ; filtres (pas) : {'effort': 100, 'neutre': 400, 'resilience': 100} / {'effort': 100, 'neutre': 400, 'resilience': 100} / {'effort': 300, 'neutre': 200, 'resilience': 100}
+  dimension | lecture              | repos                | pendant                 | note      | apres                | note
+  erreur    | score actuel         | 0.0015 / 0.0015 / 0.0015 | 0.0021 / 0.0021 / 0.0021 | 5 / 5 / 5 | 0.0016 / 0.0016 / 0.0017 | 5 / 5 / 5
+            | par voix, simple     | x0.94 / x0.90 / x0.89 | x1.21 / x1.16 / x1.14   | 4 / 4 / 4 | x1.12 / x1.05 / x1.04 | 4 / 5 / 5
+            | + poids de S         | x0.94 / x0.90 / x0.89 | x1.29 / x1.22 / x1.31   | 3 / 4 / 3 | x1.12 / x1.03 / x1.04 | 4 / 5 / 5
+            | (dans l ilot seul)   |                      | x1.17 / x1.31 / x1.08   |
+  fluidite  | score actuel         | 0.9619 / 0.9619 / 0.9618 | 0.9623 / 0.9623 / 0.9622 | 5 / 5 / 5 | 0.8873 / 0.9539 / 0.9189 | 4 / 5 / 5
+            | par voix, simple     | x0.84 / x0.80 / x0.82 | x1.86 / x1.88 / x1.71   | 2 / 2 / 2 | x1.94 / x0.89 / x1.42 | 2 / 5 / 3
+            | + poids de S         | x0.84 / x0.80 / x0.82 | x2.03 / x2.02 / x1.97   | 1 / 1 / 2 | x1.93 / x0.89 / x1.41 | 2 / 5 / 3
+            | + regle des ilots    | x0.84 / x0.80 / x0.82 | x1.13 / x1.15 / x1.04   | 4 / 4 / 5 | x1.87 / x0.89 / x1.40 | 2 / 5 / 3
+            | (dans l ilot seul)   |                      | x8.72 / x8.99 / x7.39   |
+  activite  | score actuel         | x1.09 / x1.04 / x1.18 | x1.44 / x1.42 / x1.51   | 3 / 3 / 2 | x1.12 / x1.03 / x1.13 | 4 / 5 / 4
+            | par voix, simple     | x1.05 / x1.06 / x1.00 | x1.19 / x1.24 / x1.15   | 4 / 4 / 4 | x1.01 / x1.04 / x0.97 | 5 / 5 / 5
+            | + poids de S         | x1.05 / x1.06 / x1.00 | x1.28 / x1.34 / x1.35   | 3 / 3 / 3 | x1.01 / x1.03 / x0.97 | 5 / 5 / 5
+            | + regle des ilots    | x1.05 / x1.06 / x1.00 | x1.11 / x1.08 / x1.18   | 4 / 5 / 4 | x1.00 / x1.03 / x0.97 | 5 / 5 / 5
+            | (dans l ilot seul)   |                      | x2.36 / x3.54 / x2.38   |
+  activite_amp  : hors ilot, poids de S, pendant x1.12 / x1.08 / x1.18 ; dans l'ilot x2.37 / x3.58 / x2.39
+  activite_freq : hors ilot, poids de S, pendant x0.99 / x0.99 / x0.99 ; dans l'ilot x1.23 / x1.20 / x1.17
+  repos pret a t = erreur 101 / 101 / 108 ; fluidite 101 / 101 / 101 ; activite 101 / 101 / 109
+
+=== FOYER EPUISANT ===
+  voix tenues (ctx ou lieu rappele) pendant : 7.3 / 7.4 / 6.7 ; apres : 0.8 / 0.8 / 0.2 ; m max pendant : 0.00 / 0.05 / 0.02
+  poids de S pendant, zone 43-57 : 1.37 / 1.38 / 1.39 ; ailleurs : 0.93 / 0.93 / 0.93 ; filtres (pas) : {'effort': 300, 'neutre': 200, 'resilience': 100} / {'effort': 300, 'neutre': 200, 'resilience': 100} / {'effort': 300, 'neutre': 200, 'resilience': 100}
+  dimension | lecture              | repos                | pendant                 | note      | apres                | note
+  erreur    | score actuel         | 0.0015 / 0.0015 / 0.0015 | 0.0027 / 0.0027 / 0.0027 | 5 / 5 / 5 | 0.0015 / 0.0015 / 0.0015 | 5 / 5 / 5
+            | par voix, simple     | x0.94 / x0.90 / x0.89 | x1.38 / x1.33 / x1.32   | 3 / 3 / 3 | x0.97 / x0.97 / x0.95 | 5 / 5 / 5
+            | + poids de S         | x0.94 / x0.90 / x0.89 | x1.63 / x1.58 / x1.56   | 2 / 2 / 2 | x0.98 / x0.98 / x0.94 | 5 / 5 / 5
+            | (dans l ilot seul)   |                      | x2.38 / x2.68 / x2.91   |
+  fluidite  | score actuel         | 0.9619 / 0.9619 / 0.9618 | 0.9613 / 0.9615 / 0.9614 | 5 / 5 / 5 | 0.9532 / 0.9539 / 0.9536 | 5 / 5 / 5
+            | par voix, simple     | x0.84 / x0.80 / x0.82 | x2.46 / x2.44 / x2.31   | 1 / 1 / 1 | x0.92 / x0.90 / x0.90 | 5 / 5 / 5
+            | + poids de S         | x0.84 / x0.80 / x0.82 | x3.30 / x3.14 / x2.92   | 1 / 1 / 1 | x0.92 / x0.90 / x0.90 | 5 / 5 / 5
+            | + regle des ilots    | x0.84 / x0.80 / x0.82 | x2.61 / x2.45 / x2.41   | 1 / 1 / 1 | x0.92 / x0.90 / x0.90 | 5 / 5 / 5
+            | (dans l ilot seul)   |                      | x10.09 / x10.85 / x8.71 |
+  activite  | score actuel         | x1.09 / x1.04 / x1.18 | x1.90 / x1.80 / x1.95   | 2 / 2 / 2 | x1.00 / x1.04 / x1.10 | 5 / 5 / 4
+            | par voix, simple     | x1.05 / x1.06 / x1.00 | x1.51 / x1.55 / x1.46   | 2 / 2 / 3 | x0.97 / x1.06 / x0.97 | 5 / 5 / 5
+            | + poids de S         | x1.05 / x1.06 / x1.00 | x1.85 / x1.95 / x1.82   | 2 / 2 / 2 | x0.98 / x1.06 / x0.98 | 5 / 5 / 5
+            | + regle des ilots    | x1.05 / x1.06 / x1.00 | x1.62 / x1.64 / x1.59   | 2 / 2 / 2 | x0.97 / x1.06 / x0.98 | 5 / 5 / 5
+            | (dans l ilot seul)   |                      | x3.88 / x5.49 / x4.94   |
+  activite_amp  : hors ilot, poids de S, pendant x1.62 / x1.65 / x1.59 ; dans l'ilot x3.90 / x5.54 / x4.98
+  activite_freq : hors ilot, poids de S, pendant x1.22 / x1.24 / x1.19 ; dans l'ilot x2.19 / x2.44 / x2.17
+  repos pret a t = erreur 101 / 101 / 108 ; fluidite 101 / 101 / 101 ; activite 101 / 101 / 109
+
+=== TROUBLE GLOBAL ===
+  voix tenues (ctx ou lieu rappele) pendant : 0.0 / 0.0 / 0.0 ; apres : 0.0 / 0.0 / 0.0 ; m max pendant : 0.00 / 0.00 / 0.00
+  poids de S pendant, zone 43-57 : 1.03 / 1.03 / 1.04 ; ailleurs : 1.00 / 1.00 / 0.99 ; filtres (pas) : {'effort': 300, 'neutre': 200, 'resilience': 100} / {'effort': 300, 'neutre': 200, 'resilience': 100} / {'effort': 300, 'neutre': 200, 'resilience': 100}
+  dimension | lecture              | repos                | pendant                 | note      | apres                | note
+  erreur    | score actuel         | 0.0015 / 0.0015 / 0.0015 | 0.0044 / 0.0045 / 0.0043 | 5 / 5 / 5 | 0.0016 / 0.0015 / 0.0015 | 5 / 5 / 5
+            | par voix, simple     | x0.94 / x0.90 / x0.89 | x1.74 / x1.69 / x1.65   | 2 / 2 / 2 | x1.03 / x0.93 / x0.93 | 5 / 5 / 5
+            | + poids de S         | x0.94 / x0.90 / x0.89 | x1.69 / x1.65 / x1.63   | 2 / 2 / 2 | x1.04 / x0.92 / x0.92 | 5 / 5 / 5
+            | (dans l ilot seul)   |                      |   -   /   -   /   -     |
+  fluidite  | score actuel         | 0.9619 / 0.9619 / 0.9618 | 0.9611 / 0.9609 / 0.9612 | 5 / 5 / 5 | 0.8610 / 0.9538 / 0.9490 | 3 / 5 / 5
+            | par voix, simple     | x0.84 / x0.80 / x0.82 | x6.21 / x6.02 / x5.81   | 1 / 1 / 1 | x2.22 / x0.92 / x0.98 | 1 / 5 / 5
+            | + poids de S         | x0.84 / x0.80 / x0.82 | x6.88 / x6.63 / x6.42   | 1 / 1 / 1 | x2.20 / x0.92 / x0.97 | 1 / 5 / 5
+            | + regle des ilots    | x0.84 / x0.80 / x0.82 | x6.88 / x6.63 / x6.42   | 1 / 1 / 1 | x2.20 / x0.92 / x0.97 | 1 / 5 / 5
+            | (dans l ilot seul)   |                      |   -   /   -   /   -     |
+  activite  | score actuel         | x1.09 / x1.04 / x1.18 | x3.29 / x3.12 / x3.31   | 1 / 1 / 1 | x1.11 / x1.03 / x1.12 | 4 / 5 / 4
+            | par voix, simple     | x1.05 / x1.06 / x1.00 | x2.55 / x2.64 / x2.44   | 1 / 1 / 1 | x0.99 / x0.97 / x0.95 | 5 / 5 / 5
+            | + poids de S         | x1.05 / x1.06 / x1.00 | x2.46 / x2.58 / x2.38   | 1 / 1 / 1 | x0.99 / x0.96 / x0.93 | 5 / 5 / 5
+            | + regle des ilots    | x1.05 / x1.06 / x1.00 | x2.46 / x2.58 / x2.38   | 1 / 1 / 1 | x0.99 / x0.96 / x0.93 | 5 / 5 / 5
+            | (dans l ilot seul)   |                      |   -   /   -   /   -     |
+  activite_amp  : hors ilot, poids de S, pendant x2.47 / x2.59 / x2.39 ; dans l'ilot   -   /   -   /   -  
+  activite_freq : hors ilot, poids de S, pendant x1.81 / x1.77 / x1.75 ; dans l'ilot   -   /   -   /   -  
+  repos pret a t = erreur 101 / 101 / 108 ; fluidite 101 / 101 / 101 ; activite 101 / 101 / 109

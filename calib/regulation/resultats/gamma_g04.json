@@ -1,0 +1,21 @@
+{
+ "scores": {
+  "dispersion": 5.0,
+  "regulation": 5.0,
+  "fluidity": 5.0,
+  "resilience": 3.0,
+  "innovation": 4.5,
+  "activite": 4.0625
+ },
+ "raw": {
+  "dispersion": 0.017627819081426625,
+  "fluidity": 0.9643551984238405,
+  "innovation": 0.28435853069508066,
+  "regulation": 0.0017007940888142505
+ },
+ "gamma_mean": 0.4,
+ "fn_mean": 3.8600817164220724,
+ "G": {
+  "tanh": 800
+ }
+}
