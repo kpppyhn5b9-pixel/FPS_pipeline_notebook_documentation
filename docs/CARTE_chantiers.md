@@ -50,9 +50,10 @@ La régulation (côté droit) n'a d'objet que si la porte laisse passer assez po
 5. **Attention, en attente et sans urgence** : le tour qui suit les liens (une dynamique à la place d'une constante) ; la seconde face
    quand des éclats forts existeront ; le seuil relatif s'il faut toucher l'échelle ; visiter ce qui n'a pas été vécu (la question
    gardée par Andréa) ; la lecture par le sens qui reviendrait dans la saillance.
-6. **Hygiène** : la branche régulation part d'avant le rêve par défaut (`41b7d33`) ; ses bancs sont hors moteur, rien ne se contredit,
-   mais le jour où γ et le rêve vivent dans le même moteur, le silence tenu est à la fois le moment où k se règle et celui où elle rêve :
-   à noter dans le témoin. Le glossaire à deux portes (chantier 11) servira aux deux chantiers.
+6. **Hygiène** : la branche régulation part de `00fb5c3`, qui contient déjà le rêve par défaut (`41b7d33`) ; ses bancs rejouent des
+   entrées hors moteur, donc rien ne se contredit, mais ses prochains bancs *dans* le moteur verront une FPS qui rêve : le silence tenu
+   y est à la fois le moment où k se réglerait et celui où elle rêve. À noter dans le témoin. Le glossaire à deux portes (chantier 11)
+   servira aux deux chantiers.
 
 ## Ce qu'on ne fait pas
 
