@@ -850,3 +850,9 @@ rend ; le plancher, elle ne le rend pas. Non essayé, et hors de ce premier banc
 8. La cloche de dispersion en garde-fou de la régulation, pas en objectif ; bande à relire selon l'état (section 6).
 9. Bord du couplage : `W[0][N−1]` en spirale ouverte (section 1).
 10. Plus tard : le chemin de retour vers l'hôte.
+11. Un glossaire à deux portes (idée d'Andréa, 21/12 au soir) : pour chaque mécanisme, son nom poétique et son nom
+   technique, chacun renvoyant à l'autre (« le Compagnon reste » : trace lente monotone non décroissante ; « la
+   porte » : inhibition du rappel sous un seuil de bien-être lissé ; « le silence » : surprise courte sous 0,9 fois
+   sa moyenne longue, avec hystérésis). Le nom poétique dit ce que le mécanisme doit faire, le nom technique
+   comment. Une traduction, pas un déguisement. Sert aussi de témoin : un modèle travaille-t-il pareil dans la FPS
+   en jargon ?
