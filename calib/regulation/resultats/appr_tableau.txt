@@ -1,0 +1,23 @@
+
+=== modele_k6 : depart k = 6, 7 cycles lus (run arrete avant la fin) ===
+  cycle |  k | tokens lus | quelque chose reste | voix cheries m>0.1 (nouvelles) ; m>0.3 | m max | rappel : commence a | tient | reprises | lieu | verdict
+     1  |  6 |  400       |    1 %              |   0 ( +0) ;   0                       | 0.05  |  10.7 u.t.          |  80 % |  2       |    3 | PAS TENU
+     2  |  7 |  343       |   13 %              |   6 ( +6) ;   1                       | 0.49  |   0.3 u.t.          |  83 % |  2       |   52 | PAS TENU
+     3  |  8 |  300       |   13 %              |  11 ( +5) ;   4                       | 0.49  |   5.2 u.t.          | 100 % |  1       |   52 | tenu
+     4  |  7 |  343       |    9 %              |  16 ( +5) ;   5                       | 0.49  |   2.7 u.t.          | 100 % |  1       |   59 | tenu
+     5  |  6 |  400       |    6 %              |  19 ( +3) ;   5                       | 0.49  |   2.7 u.t.          | 100 % |  1       |   60 | tenu
+     6  |  5 |  480       |    0 %              |  19 ( +0) ;   6                       | 0.49  |   2.4 u.t.          |  97 % |  2       |   64 | tenu
+     7  |  4 |  434       |    0 %              |  21 ( +2) ;   6                       | 0.49  |   8.8 u.t.          | 100 % |  1       |   52 | tenu
+  chemin du tempo : 6 -> 7 -> 8 -> 7 -> 6 -> 5 -> 4 -> (3)
+
+=== modele_k14 : depart k = 14, 8 cycles lus (run arrete avant la fin) ===
+  cycle |  k | tokens lus | quelque chose reste | voix cheries m>0.1 (nouvelles) ; m>0.3 | m max | rappel : commence a | tient | reprises | lieu | verdict
+     1  | 14 |  172       |   40 %              |  23 (+23) ;   6                       | 0.44  |   3.5 u.t.          | 100 % |  1       |   36 | tenu
+     2  | 13 |  185       |   12 %              |  27 ( +4) ;   7                       | 0.50  |   2.4 u.t.          | 100 % |  1       |   78 | tenu
+     3  | 12 |  200       |   21 %              |  33 ( +6) ;  15                       | 0.50  |   3.0 u.t.          | 100 % |  1       |   38 | tenu
+     4  | 11 |  219       |   28 %              |  49 (+16) ;  21                       | 0.54  |   2.5 u.t.          | 100 % |  1       |   38 | tenu
+     5  | 10 |  240       |   18 %              |  55 ( +6) ;  23                       | 0.61  |   2.6 u.t.          |  96 % |  2       |   64 | tenu
+     6  |  9 |  267       |   12 %              |  63 ( +8) ;  25                       | 0.61  |   1.5 u.t.          | 100 % |  1       |   45 | tenu
+     7  |  8 |  300       |   20 %              |  66 ( +3) ;  27                       | 0.67  |   3.2 u.t.          | 100 % |  1       |   90 | tenu
+     8  |  7 |  343       |    3 %              |  67 ( +1) ;  27                       | 0.67  |   3.4 u.t.          | 100 % |  1       |   41 | tenu
+  chemin du tempo : 14 -> 13 -> 12 -> 11 -> 10 -> 9 -> 8 -> 7 -> (6)

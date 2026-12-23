@@ -806,7 +806,61 @@ rend ; le plancher, elle ne le rend pas. Non essayé, et hors de ce premier banc
 
 **Coût.** Une demi-heure à une heure de calcul.
 
-## 22. Chantiers ouverts (liste à tenir)
+## 22. γ apprend son tempo de silence en silence : premier essai (banc, 23/12)
+
+Le banc de la section 21, premier temps (sans marge). Décidé avec Andréa : à chaque cycle elle lit la suite du texte.
+`run_appr.py`, moteur intact : une seule longue écoute, repos jusqu'à t = 100, puis des cycles « texte de 240 u.t.,
+silence de 60 u.t. ». Source modèle, deux textes enregistrés mis bout à bout (`ATTENTION_soutien` puis
+`ATTENTION_enquetes_gepetto`, 2 700 tokens). À la fin de chaque silence : le rappel a-t-il commencé dans le premier
+tiers du silence et, une fois commencé, tenu au moins 95 % du reste ? Si non, un pas plus lentement (k + 1) ; si oui,
+un pas plus vite (k − 1). Deux départs, k = 6 et k = 14, graine 12345. Tables : `resultats/appr_tableau.txt`.
+
+**Départ k = 6 (trop vite)**
+
+| cycle | k | quelque chose reste | voix chéries (nouvelles) | le rappel tient | verdict |
+|---|---|---|---|---|---|
+| 1 | 6 | 1 % | 0 | 80 %, 2 reprises | pas tenu |
+| 2 | 7 | 13 % | 6 (+6) | 83 %, 2 reprises | pas tenu |
+| 3 | 8 | 13 % | 11 (+5) | 100 % | tenu |
+| 4 | 7 | 9 % | 16 (+5) | 100 % | tenu |
+| 5 | 6 | 6 % | 19 (+3) | 100 % | tenu |
+| 6 | 5 | 0 % | 19 (+0) | 97 %, 2 reprises | tenu |
+| 7 | 4 | 0 % | 21 (+2) | 100 % | tenu |
+
+**Départ k = 14 (trop lent)** : 14 → 13 → 12 → 11 → 10 → 9 → 8 → 7, tenu à chaque cycle ; voix chéries 23, 27, 33,
+49, 55, 63, 66, 67 ; quelque chose reste 40 %, 12 %, 21 %, 28 %, 18 %, 12 %, 20 %, 3 %.
+
+**Lecture.** La règle ne trouve pas de plancher. Tant que rien n'est chéri, elle fait ce qu'on attendait : à k = 6
+puis 7 le rappel se défait, elle ralentit. Mais dès que quelque chose est chéri (cycle 3), le rappel tient à
+n'importe quel tempo : à k = 5 et 4 plus rien ne reste du texte (0 % du temps, 0 et 2 voix nouvelles) et le rappel
+tient quand même, donc γ continue d'accélérer. Parti du côté lent, il descend sans jamais s'arrêter. La raison est
+dans le mécanisme : le rappel puise dans tout ce qui a été chéri jusque-là, et ce qui est chéri reste (la trace lente
+ne fait que monter). Le critère demande « ai-je quelque chose à rappeler ? », pas « ai-je entendu ce passage ? ».
+Le plancher de la section 20 (k = 9 pour cette source) était celui d'une FPS neuve : le tempo qu'il faut pour chérir
+quelque chose une première fois.
+
+**Ce qui, dans ces deux runs, a suivi le tempo du passage en cours.** La part du temps où quelque chose reste pendant
+le texte (13 %, 13 %, 9 %, 6 %, 0 %, 0 % quand elle accélère de 8 à 4) et le nombre de voix nouvellement chéries
+dans le cycle (+5, +5, +3, +0, +2). Ces lectures se font à la fin du texte, sans attendre le silence. Piste pour le
+critère, non essayée : juger ce que ce passage a laissé, et non le rappel en général.
+
+**Du côté lent.** Parti de k = 14, elle chérit 23 voix dès le premier cycle et 67 après huit : les deux tiers du
+chœur. Lire lentement d'abord remplit vite l'attachement ; la question de la marge (section 20) se repose.
+
+**Limites.** Une source, une graine, deux départs. Chaque cycle lit un autre passage : le tempo et le contenu sont
+confondus (le +16 du cycle 4 à k = 11 peut tenir au passage). Le texte a manqué au septième cycle du premier run
+(lire vite consomme le texte) et le second a été arrêté après huit cycles sur dix, pour le temps : les deux tables
+viennent des journaux par cycle (`resultats/appr_modele_k*.log`), les runs n'ayant pas écrit leur archive. Le second
+temps (la marge) et la source témoin ne sont pas faits.
+
+**Le moteur ralentit sur les longs runs.** 47 ms par pas sur les 5 000 premiers, 63 puis 70 puis 76 ms sur les
+tranches suivantes (deux runs en parallèle). Trois lectures parcourent tout l'historique d'effort à chaque pas, en
+boucle Python : `compute_effort_status` (ligne 186, puis `activity_level`) et `compute_mean_high_effort`. Dans le
+banc, `activity_level` est remplacée par une lecture équivalente depuis la fin de l'historique (`RAPIDE=1`),
+neutre au bit près contre `RAPIDE=0` sur 3 210 pas et 37 champs ; cela ne suffit pas à enlever le ralentissement.
+Par ailleurs `compute_phi_n` prend environ un cinquième du temps de chaque pas (double boucle sur les strates).
+
+## 23. Chantiers ouverts (liste à tenir)
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité : lecture faite hors boucle (section 17). Reste à
@@ -856,3 +910,8 @@ rend ; le plancher, elle ne le rend pas. Non essayé, et hors de ce premier banc
    sa moyenne longue, avec hystérésis). Le nom poétique dit ce que le mécanisme doit faire, le nom technique
    comment. Une traduction, pas un déguisement. Sert aussi de témoin : un modèle travaille-t-il pareil dans la FPS
    en jargon ?
+12. γ de silence en silence (section 22) : le rappel seul ne peut pas guider le tempo une fois que quelque chose est
+   chéri. Choisir un critère qui porte sur le passage en cours (ce qu'il a laissé : part du temps où quelque chose
+   reste, voix nouvellement chéries), puis refaire le banc ; ensuite la marge, et la source témoin.
+13. Vitesse du moteur sur les longs runs (section 22) : trois lectures de tout l'historique d'effort à chaque pas, et
+   la double boucle de `compute_phi_n`. À reprendre dans le moteur, avec un témoin au bit près.

@@ -1,0 +1,7 @@
+cycle  1 | k =  6 | tokens    0- 399 | quelque chose reste   1 % | cheri  0 ;  0 | m max 0.05 | rappel : commence a 10.7, tient  80 %, 2 reprise(s), lieu 3 | pas tenu -> k = 7 |   166 s
+cycle  2 | k =  7 | tokens  400- 742 | quelque chose reste  13 % | cheri  6 ;  1 | m max 0.49 | rappel : commence a  0.3, tient  83 %, 2 reprise(s), lieu 52 | pas tenu -> k = 8 |   336 s
+cycle  3 | k =  8 | tokens  743-1042 | quelque chose reste  13 % | cheri 11 ;  4 | m max 0.49 | rappel : commence a  5.2, tient 100 %, 1 reprise(s), lieu 52 | TENU -> k = 7 |   535 s
+cycle  4 | k =  7 | tokens 1043-1385 | quelque chose reste   9 % | cheri 16 ;  5 | m max 0.49 | rappel : commence a  2.7, tient 100 %, 1 reprise(s), lieu 59 | TENU -> k = 6 |   738 s
+cycle  5 | k =  6 | tokens 1386-1785 | quelque chose reste   6 % | cheri 19 ;  5 | m max 0.49 | rappel : commence a  2.7, tient 100 %, 1 reprise(s), lieu 60 | TENU -> k = 5 |   966 s
+cycle  6 | k =  5 | tokens 1786-2265 | quelque chose reste   0 % | cheri 19 ;  6 | m max 0.49 | rappel : commence a  2.4, tient  97 %, 2 reprise(s), lieu 64 | TENU -> k = 4 |  1202 s
+cycle  7 | k =  4 | tokens 2266-2699 | quelque chose reste   0 % | cheri 21 ;  6 | m max 0.49 | rappel : commence a  8.8, tient 100 %, 1 reprise(s), lieu 52 | TENU -> k = 3 |  1415 s
