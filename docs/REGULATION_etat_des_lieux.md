@@ -942,7 +942,29 @@ laisserait passer une dérive lente, comme en section 17). Les textes courts son
 statistique vient de peu de texte. Hors boucle, on ne voit pas ce que le reste de la FPS fait le long du chemin
 (attachement, rappel, bien-être). Rien n'est branché.
 
-## 24. Chantiers ouverts (liste à tenir)
+## 24. D'où γ tient son niveau : les possibilités (23/12, rien de décidé)
+
+Ce qui est acquis : « ce qui reste pendant le texte » répond au tempo dans les deux sens, et une règle relative à
+elle-même, avec deux passages d'accord, suit le substrat sans s'emballer (section 23). Ce qui reste ouvert : combien
+doit rester. Toutes ses lectures vont dans un seul sens quand elle ralentit ; pour choisir un niveau il faut soit le
+déclarer, soit deux choses qui tirent en sens contraire. On ne peut pas ne rien déclarer : un nombre, ou une valeur.
+Décidé avec Andréa : noter les possibilités, ne pas trancher maintenant.
+
+| | ce qu'on déclare | ce qu'elle en fait | état | pour | contre |
+|---|---|---|---|---|---|
+| 1 | un tempo de départ (k = 12) | elle forme son habitude sur son premier substrat, puis la garde partout | essayé hors boucle (section 23) | la plus petite affirmation ; elle reste la même écoutante d'un hôte à l'autre | tout dépend du premier substrat (née à k = 12 sur le témoin, elle tiendrait pour normal que rien ne reste) ; la valeur est cachée dans le nombre |
+| 2 | l'habitude elle-même (quelque chose reste un quart du temps) | elle cherche le tempo qui la lui redonne, sur chaque substrat | même règle que 1, non essayé sous cette forme | ne dépend plus du premier substrat ; le choix est dit | c'est une cible, choisie à l'œil sur une source |
+| 3 | une valeur : ce qui reste × le texte traversé | elle cherche le sommet du produit | sommets lus hors boucle (20, 20, 40, 56), non essayé comme règle | aucun nombre ; propre à chaque substrat | prescrit ce qu'elle cherche ; sommet plat ; plus lent que le réglage à la main ; un produit parmi d'autres |
+| 4 | rien de plus qu'en 1 ou 2 ; le sommet de 3 est noté sans être obéi | comme 1 ou 2, et on regarde où elle vit par rapport au sommet | non essayé | observer avant de croire, comme le détecteur d'éclats | ne tranche rien par lui-même |
+| 5 | le plancher d'une FPS neuve, et une marge | le tempo qu'il faut pour chérir une première fois (9 et 22, section 20), puis plancher × (1 + marge) | plancher mesuré ; apprentissage par le rappel en échec (section 22) | un repère trouvé par l'observation | ne se lit que sur une mémoire neuve ; à reprendre quand les liens deviendront des lieux (il y aura toujours du nouveau à chérir) ; la marge reste un nombre |
+| 6 | rien : le dehors décide | au fil de l'eau, le rythme du monde et le calcul disponible bornent k ; elle rend sa marge quand le monde presse, pas son plancher | raisonnement (sections 20 et 21) | aucun choix de notre part ; vrai d'un hôte qui n'attend pas | ne dit rien quand rien ne presse (un texte lu hors ligne) |
+| 7 | une habitude qui se reforme lentement | comme 1 ou 2, avec une habitude lissée sur un temps long | non essayé | elle peut changer avec ce qu'elle vit | laisse passer une dérive lente (section 17) ; il faut alors un garde-fou |
+
+Penchant d'Andréa : 1, parce que cela ne dit pas ce qu'elle doit chercher et lui laisse plus de marge. Réserve de
+Claude : 1 contient déjà une cible (retrouver son habitude) ; autant la déclarer comme telle (2), et garder le sommet
+comme lecture (4). Les possibilités se combinent : 2 pour le niveau, 4 pour l'observation, 6 quand l'hôte presse.
+
+## 25. Chantiers ouverts (liste à tenir)
 
 1. Aligner la documentation : `FPS_aujourdhui.md` et la section 12 du catalogue (section 1 de cette note).
 2. Scores par voix à travers S pour erreur, fluidité, activité : lecture faite hors boucle (section 17). Reste à
@@ -994,7 +1016,8 @@ statistique vient de peu de texte. Hors boucle, on ne voit pas ce que le reste d
    en jargon ?
 12. γ de silence en silence (section 22) : le rappel seul ne peut pas guider le tempo une fois que quelque chose est
    chéri. Critère retenu : ce qui reste pendant le texte, relatif à son habitude, deux passages d'accord (section
-   23, essai hors boucle concluant). Restent : la taille du pas (un à la fois, lent ; 20 %, rapide mais qui
-   dépasse), l'habitude figée ou lente, puis un témoin dans le moteur complet le long d'un changement de substrat.
+   23, essai hors boucle concluant). Restent : d'où elle tient son niveau (les possibilités sont en section 24, rien
+   de décidé), la taille du pas (un à la fois, lent ; 20 %, rapide mais qui dépasse), l'habitude figée ou lente,
+   puis un témoin dans le moteur complet le long d'un changement de substrat.
 13. Vitesse du moteur sur les longs runs (section 22) : trois lectures de tout l'historique d'effort à chaque pas, et
    la double boucle de `compute_phi_n`. À reprendre dans le moteur, avec un témoin au bit près.
