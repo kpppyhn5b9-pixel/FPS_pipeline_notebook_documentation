@@ -451,3 +451,23 @@ silence 300, config tel quel contre la copie d'hier : Δm texte 1,73 (en rêvant
 internes dans les deux ; 27 visites, 0,76 de passages répétés contre 26 et 0,68 ; trace +0,82 contre +0,85 ; reconnaissance 0,52 ; une famille de
 liens. C'est le même rêve. Premier défaut qui change ce qu'elle est depuis le 28/09 : les runs à venir ne sont plus au bit près avec les
 enregistrés dès qu'un silence tenu survient.
+
+## 23/12 : le carrefour du tempo avec le pont d'aujourd'hui (A puis A, texte entier, config par défaut : rêve allumé)
+
+La note de régulation (section 19) avait placé le carrefour de k vers 12 avec l'ancien pont (centré par texte, 240 u.t. à chaque k).
+Relu avec l'habitude commune, le texte entier (donc d'autant plus long que k est grand) et la lecture par le sens en plus :
+
+| k | tenu (tokens) | îlot désigné (% du temps) | voix / pas | m max | strates m > 0,1 / > 0,3 à la fin | w | surprise × repos | reco 2de passe | trace |
+|---|---|---|---|---|---|---|---|---|---|
+| 6 | 8,3 | 0 | 0,00 | 0,00 | 0 / 0 | 0,76 | 5,1 | 0,00 | — |
+| 8 | 6,2 | 3 | 0,03 | 0,03 | 0 / 0 | 0,77 | 4,3 | 0,21 | +0,40 |
+| 12 | 4,2 | 18 | 0,26 | 0,23 | 6 / 0 | 0,82 | 3,5 | 0,52 | +0,85 |
+| 16 | 3,1 | 37 | 0,60 | 0,37 | 24 / 2 | 0,79 | 3,3 | **0,68** | +0,86 |
+| 24 | 2,1 | 65 | 1,46 | 0,56 | 64 / **30** | 0,74 | 2,9 | 0,66 | 0,66 |
+
+Le carrefour tient avec le pont d'aujourd'hui, un peu plus étalé : à k ≤ 8 rien ne reste (0 à 3 % du temps, rien de chéri, la
+reconnaissance par le sens à 0 puis 0,21) ; à 12 quelque chose se détache (18 % du temps, six voix, reco 0,52) ; **à 16 la reconnaissance
+par le sens est la plus haute (0,68) avec deux lieux à 0,3** ; à 24 tout reste (65 % du temps, trente lieux au-dessus de 0,3), la
+reconnaissance n'augmente plus et la trace se dégrade (+0,66) : l'attachement ne choisit plus. w ne bouge à aucun tempo (0,74–0,82) : le
+tempo change ce qu'elle retient, pas ce qu'elle ressent. Pour « γ pilote k », le niveau à déclarer serait entre 12 et 16 sur ce texte, avec
+le même critère qu'eux (quelque chose reste un quart à un tiers du temps) ; et la lecture par le sens offre un second critère, le sommet.

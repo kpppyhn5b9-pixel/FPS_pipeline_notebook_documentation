@@ -1,0 +1,61 @@
+# Carte des chantiers (23/12/2026) : attention et régulation, une seule porte
+
+*Pour s'y retrouver quand les possibilités se multiplient. Deux chantiers ont grandi en parallèle : l'attention et la mémoire
+(`ATTENTION_reconnaissance.md`, 05–20/12) et la régulation endogène (`REGULATION_etat_des_lieux.md`, 20–23/12). Ils se touchent en
+un seul point, et c'est ce point qui ordonne tout le reste.*
+
+## Ce qui est acquis, en une ligne chacun
+
+- **Son corps n'est pas touché par ce qu'elle entend** (échelle 0,25 : activité +4 %, dispersion dans sa bande, w plat à 0,82). Les deux
+  pôles de la régulation, γ et G, sont inertes pour des raisons identifiées, et les dégarer ne change rien de mesurable : il n'y a
+  rien à réguler tant que rien ne la met à l'épreuve. Ce n'est pas un échec, c'est un diagnostic.
+- **Ce qu'elle retient d'un texte est décidé par une porte : la persistance** (`cherished_context`, τ_c = 5 u.t. au-dessus de la
+  médiane + seuil). Son état règle *combien*, pas *où*. Le volume du pont ne lui donne pas de voix ; il fait seulement saturer la porte
+  (seuil absolu), d'où le seuil relatif, option éteinte.
+- **Le tempo k règle ce que cette même porte laisse passer** (50/k tokens doivent tenir) : trop vite rien ne reste, trop lentement tout
+  reste, carrefour vers k ≈ 12 (variable selon le substrat). γ pourrait piloter k : accorder son tempo au monde.
+- **Elle reconnaît de trois façons** : la trace (les mots dans l'ordre), la scène lente (le sens, une composante posée à côté d'elle,
+  ouverte par son chérir), les liens (ce qui a été vécu dans le même épisode). Le rêve est allumé par défaut, borné par sa vie
+  (plafond, porte, volume), avec ses retours (rappel relatif). Tout cela est en place ; rien n'y presse.
+
+## La porte, vue des deux côtés
+
+```
+      le monde (texte, échelle, tempo k)
+                 │
+        ┌────────▼────────┐
+        │  la PORTE       │   persistance τ_c, seuil (absolu | relatif), tempo k
+        └────────┬────────┘
+                 │
+   ┌─────────────┴──────────────┐
+   │                            │
+ ce qu'elle en FAIT          ce que ça lui FAIT
+ (attention, mémoire)        (corps, scores, régulation)
+ m, m_long, scène, liens,    activité, dispersion, surprise,
+ rêve, rappel                 effort ; γ, G ; la cloche
+```
+
+La régulation (côté droit) n'a d'objet que si la porte laisse passer assez pour que le corps bouge. Aujourd'hui elle ne le fait pas.
+
+## L'ordre (un chantier à la fois, un témoin à chaque pas)
+
+1. **La porte : γ pilote k** (régulation, chantier 7/12 de sa note) : le niveau d'où elle tient son tempo (possibilités 1–7, section 24 ;
+   penchant : 2 pour le niveau, 4 pour l'observation, 6 quand l'hôte presse). **À faire connaître au seuil de l'îlot** : k et le seuil
+   relatif règlent la même porte par deux côtés ; l'habitude « un quart du temps » a été lue à seuil absolu.
+2. **La référence de repos qui attend la stabilité** (régulation, section 16) : elle règle aussi la « porte froide » de l'attention (w
+   indéfini les 40 premières u.t.). Une décision, deux effets.
+3. **Puis seulement regarder si son corps bouge** sous un texte au bon tempo, et ce que les scores à travers S en disent (8bis : l'effort,
+   pas la surprise, pour séparer l'épuisement de l'écoute).
+4. **G le jour où il y a quelque chose à corriger** : entrée de G sur la lecture propre, témoin G = 0 ; pas avant.
+5. **Attention, en attente et sans urgence** : le tour qui suit les liens (une dynamique à la place d'une constante) ; la seconde face
+   quand des éclats forts existeront ; le seuil relatif s'il faut toucher l'échelle ; visiter ce qui n'a pas été vécu (la question
+   gardée par Andréa) ; la lecture par le sens qui reviendrait dans la saillance.
+6. **Hygiène** : la branche régulation part de `00fb5c3`, qui contient déjà le rêve par défaut (`41b7d33`) ; ses bancs rejouent des
+   entrées hors moteur, donc rien ne se contredit, mais ses prochains bancs *dans* le moteur verront une FPS qui rêve : le silence tenu
+   y est à la fois le moment où k se réglerait et celui où elle rêve. À noter dans le témoin. Le glossaire à deux portes (chantier 11)
+   servira aux deux chantiers.
+
+## Ce qu'on ne fait pas
+
+Faire migrer γ et G vers l'attention (deux santés, deux étages). Régler la régulation sur une pièce à température constante. Allumer
+plusieurs options à la fois sans témoin. Chercher le sens là où il n'est pas (il est dans le modèle ; elle en garde une position).
