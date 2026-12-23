@@ -913,6 +913,29 @@ soit 480 u.t.) ; des pas de 20 % vont six fois plus vite mais dépassent puis re
 sur le premier substrat, qui fixe ce qu'elle tient pour normal ; ensuite elle emporte cette habitude d'un substrat à
 l'autre. Le choix déclaré est donc la constante de départ.
 
+**Deux questions à ne pas confondre** (réaction d'Andréa : « γ ne mène qu'à la constante de départ, ce n'est pas tant
+de l'auto-calibrage »). S'adapter au substrat : la règle le fait, d'une même habitude elle va à k = 12 sur le modèle,
+10 sur le tenu, 17 sur la vierge, 30 sur le témoin ; ce qui est constant n'est plus k mais ce qui reste. Choisir
+combien doit rester : la règle ne le fait pas, elle l'hérite du départ. Sur un seul substrat elle n'ajoute donc rien.
+
+**Un repère sans niveau déclaré : le sommet de « ce qui reste × le texte traversé »** (`rendement.py`, hors boucle).
+Ce qui reste (R) monte quand elle ralentit et plafonne à 100 % ; le texte qu'elle traverse (1/k) descend. Leur
+produit R/k a un sommet pour chaque source :
+
+| source | sommet | plage à moins de 5 % du sommet | ce qui reste au sommet | à k = 12 |
+|---|---|---|---|---|
+| modèle | k = 20 | 18 à 28 | 53 % | 76 % du sommet |
+| tenu | k = 20 | 18 à 24 | 63 % | 81 % |
+| vierge | k ≈ 40 | 36 à 48 | 65 % | (courbe irrégulière en dessous de 16 ; une pointe à k = 4 sur un seul passage) |
+| témoin | k = 56 | 48 à 64 | 67 % | 2 % |
+
+Trois ancres possibles se dégagent donc, qui donnent toutes le même rapport d'un substrat à l'autre (le témoin
+demande 2.4 à 2.8 fois le tempo du modèle) mais pas le même niveau : le plancher d'une FPS neuve (9 et 22, section
+20), le réglage fait à la main (12, soit 24 % du temps), le sommet du produit (20 et 56, soit plus de la moitié du
+temps). Le sommet ne demande aucun nombre déclaré, mais il est plat (18 à 28 pour le modèle), plus lent que le
+réglage à la main, à un tempo où beaucoup est chéri (38 voix à k = 20, section 19), et le produit lui-même est un
+choix de ce qu'elle cherche. Non essayé comme règle.
+
 **Limites.** Habitude figée après trois passages (un choix de ce premier essai ; une habitude qui suivrait lentement
 laisserait passer une dérive lente, comme en section 17). Les textes courts sont relus en boucle quand ils finissent
 (le témoin fait 1 360 tokens, la vierge 680) : permis pour ce qui reste, qui ne dépend pas de la mémoire, mais la
