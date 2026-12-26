@@ -56,3 +56,8 @@ S, cloche pendant les écoutes) vivent dans `calib/regulation/`, avec leur propr
 Les bancs de l'observation « son corps met-il de lui dans le où ? » (carte de sa tenue au repos, même foyer sur un lieu tenu et un
 lieu dispersé, balayage par rythme, effort recomposé) vivent dans `calib/resonance/`, avec leur propre README ; note
 `docs/ATTENTION_resonance_du_corps.md`.
+
+## Le retour vers le modèle (26/12/2026)
+
+L'étalon « elle rend des passages, le modèle ouvert prédit la suite » (états du modèle, mesure, porte seule à plusieurs tempos,
+contrôle du début) vit dans `calib/retour/`, avec son propre README ; note `docs/ATTENTION_retour_passages.md`.

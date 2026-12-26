@@ -68,3 +68,8 @@ Ce qui pèse aujourd'hui dans le « combien selon le où » est le rythme des vo
 (la même entrée est chérie deux fois plus sur les voix lentes). La seconde face du bien-être, allumée sur ces bancs, est le fil qui
 porte la tenue jusqu'à la mémoire, mais telle quelle elle fait aussi chérir un foyer épuisant (3 graines sur 3). Rien de décidé ; cela touche la troisième réparation de la porte (point
 5) et l'activité qui nourrit w (point 3).
+
+Le même jour, un **étalon** : la boucle fermée une fois (`ATTENTION_retour_passages.md`, bancs `calib/retour/`). Elle rend 20 % d'un
+texte en passages, le modèle ouvert prédit la suite. Sur un premier texte : la porte seule est le meilleur des bras (surtout parce
+qu'elle garde l'ouverture), avec un plateau de k = 8 à 14 ; sa mémoire, telle qu'on la lit, n'aide pas encore. Chaque mécanisme peut
+désormais se juger d'une question : éteint, le résultat change-t-il ?

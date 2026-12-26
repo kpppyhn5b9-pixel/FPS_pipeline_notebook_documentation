@@ -1,0 +1,19 @@
+ecoute_modele_ATTENTION_soutien_k12_d0_12345 : 1350 tokens, k 12 ; passe = 1080 premiers tokens en 45 blocs de 24 ; budget 9 blocs (216 tokens, 20 %)
+par token : elle ecrit (>0) sur 31 % des tokens ; la porte designe sur 33 % ; Spearman elle ~ porte +0.95, elle ~ relief brut +0.06
+par bloc : Spearman elle ~ porte +0.88, elle ~ relief brut +0.39 ; blocs communs elle/porte 8 sur 9 (au hasard on en attend 1.8) ; elle/relief brut 4 sur 9
+blocs choisis par elle : [7, 17, 26, 29, 32, 35, 41, 42, 43] | par la porte seule : [0, 7, 17, 26, 29, 32, 41, 42, 43]
+  elle, bloc 29 (tokens 696-720, dans la porte : oui) : « (rien de chéri) | 0.00 · 0.66 | | soulagement | »
+  elle, bloc 26 (tokens 624-648, dans la porte : oui) : « |---|---|---|---|---| | niveau | 12345 | 0. »
+  elle, bloc 43 (tokens 1032-1056, dans la porte : oui) : « Une chose qu'on n'avait pas prévue et qui est juste.** m(20) monte surtout »
+  elle, bloc 32 (tokens 768-792, dans la porte : oui) : « **0.30** / 0.01 | **96 %** du silence reconnu | »
+  porte seule, bloc 0 : « # Le soutien dans un moment difficile : chérir ce qui était là quand ça allait mieux *26 »
+ecoute_modele_ATTENTION_enquetes_gepetto_k12_d0_12345 : 1350 tokens, k 12 ; passe = 1080 premiers tokens en 45 blocs de 24 ; budget 9 blocs (216 tokens, 20 %)
+par token : elle ecrit (>0) sur 27 % des tokens ; la porte designe sur 29 % ; Spearman elle ~ porte +0.94, elle ~ relief brut -0.01
+par bloc : Spearman elle ~ porte +0.87, elle ~ relief brut +0.33 ; blocs communs elle/porte 6 sur 9 (au hasard on en attend 1.8) ; elle/relief brut 6 sur 9
+blocs choisis par elle : [2, 3, 4, 5, 9, 21, 32, 40, 42] | par la porte seule : [0, 1, 2, 3, 4, 21, 31, 32, 42]
+  elle, bloc 3 (tokens 72-96, dans la porte : oui) : « , deux s'observent. Banc `calib/run_insitu_memoire.py` (modes `bref »
+  elle, bloc 21 (tokens 504-528, dans la porte : oui) : « ement bref est vu à l'instant, mais pas obéi : la coexistence, à ce pas, »
+  elle, bloc 42 (tokens 1008-1032, dans la porte : oui) : « porte la trace de la dernière fois. C'est ce que Gepetto demandait de nommer : cette représentation »
+  elle, bloc 4 (tokens 96-120, dans la porte : oui) : « `, `forme`, `meme_lieu`, `contigus`), sorties `calib/attention_sources »
+  porte seule, bloc 1 : « 6, après-midi. Gepetto a relu le câblage de la mémoire des moments chéris »
+  porte seule, bloc 31 : « .81 · 0.949 · 72 % | À profil égal, présence et rapp »

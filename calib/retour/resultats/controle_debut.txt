@@ -1,0 +1,3 @@
+hasard 4.676 (ecart-type 0.050) | porte 4.532 (0 % des tirages font mieux) | debut (blocs 0 a 8) 4.623 (18 % des tirages font mieux) | les deux premiers blocs seuls 4.648
+porte sans les blocs 0 et 1 (remplaces par ses deux suivants) : [10, 13, 21, 25, 28, 38, 39, 41, 42] → 4.672 (35 % des tirages font mieux)
+blocs 0 et 1 + 7 au hasard (20 tirages) : 4.578 (ecart-type 0.026, de 4.517 a 4.616) ; part de ces tirages qui font mieux que la porte : 10 %

@@ -1,0 +1,9 @@
+1341 tokens ; passe 1056 tokens en 44 blocs de 24 ; budget 9 blocs (216 tokens) ; suite 285 tokens dont 277 notes
+elle ecrit sur 64 % des tokens du passe ; la porte designe sur 69 % ; blocs communs elle / porte : 2 sur 9
+blocs ou elle ecrit : [2, 4, 5, 6, 9, 10, 11, 38, 42] | de la porte : [0, 1, 10, 21, 25, 28, 39, 41, 42] | de ce qu'elle cherit a la fin : [20, 21, 25, 27, 28, 37, 39, 41, 42] (communs avec la porte : 6 sur 9)
+bits par token sur la suite (plus bas = mieux)
+  rien 4.785 | tout le passe 4.462
+  a budget egal (9 blocs) : hasard 4.676 (ecart-type 0.050, de 4.548 a 4.745) | recents 4.710 | porte seule 4.532 | elle (ce qu'elle ecrit) 4.714 | elle (ce qu'elle cherit a la fin) 4.657
+     part des tirages au hasard qui font MIEUX : que la porte 0 %, qu'elle-ecrit 80 %, qu'elle-cherit 28 %, que les recents 70 %
+  avec les recents (18 blocs) : recents + hasard 4.631 (ecart-type 0.035) | les 18 plus recents 4.641 | recents + porte 4.501 | recents + elle-ecrit 4.666 | recents + elle-cherit 4.615
+     part des tirages qui font MIEUX : que recents + porte 0 %, que recents + elle-ecrit 90 %, que recents + elle-cherit 28 %, que les 18 recents 50 %
