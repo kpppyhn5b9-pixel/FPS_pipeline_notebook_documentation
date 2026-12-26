@@ -186,6 +186,55 @@ Limites de cette section : balayage allumé sur une seule graine ; contraste ép
 0,5. À l'échelle des textes (0,25) la seconde face n'est lisible que 1 % du temps (18/12) : rien de tout cela ne se voit dans une
 écoute aujourd'hui.
 
+## 7. Changer le compte de l'activité ? Regardé hors moteur (`compte_res.py`, 26/12 au soir)
+
+Premier des « ajustements candidats » : donner à l'activité une référence par voix, pour effacer le penchant de la section 4. Avant
+de toucher au moteur, les mêmes runs sont relus avec d'autres façons d'additionner les voix. **Rien n'est rejoué** : c'est une
+relecture à dynamique inchangée (dans la boucle, un autre w changerait m, donc la suite). Trois critères : tenir près de 1 au repos,
+ne pas dépendre du rythme du lieu, séparer encore le foyer calme de l'épuisant.
+
+Les lectures : `moteur` (une somme, une référence) ; `tour_a` (la même somme, chaque voix divisée par son rythme à la puissance a :
+a = 0 est le moteur, a = 1 compte le changement par tour de la voix) ; `poids_soi` (la même somme, chaque voix pesée par l'inverse de
+son propre repos : « chaque voix relative à elle-même » sans perdre de vue un foyer local) ; `voix_géo` et `voix_méd` (rapport de
+chaque voix à son propre repos, puis moyenne géométrique ou médiane sur les voix) ; `surprise` (ce qu'elle a déjà : la surprise de sa
+mémoire de soi, chaque voix contre sa propre habitude lente, moyennée).
+
+| lecture | repos, 200–340, trois graines | penchant sur les huit lieux (Spearman · max/min) | épuisant / calme (centre 50) |
+|---|---|---|---|
+| moteur | 1,12 · 1,03 · 1,15 | +1,00 · 1,19 | 1,29 |
+| tour 0,25 | 1,02 · 1,01 · 1,10 | +0,83 · 1,05 | 1,25 |
+| tour 0,5 | 0,95 · 1,00 · 1,11 | −0,88 · 1,08 | 1,21 |
+| tour 1 (par tour) | 0,82 · 0,95 · 1,10 | −1,00 · 1,31 | 1,15 |
+| poids_soi (repos des voix pris sur 100–200) | 1,12 · 1,09 · 1,16 | −0,43 · 1,23 | 1,20 |
+| voix_géo (idem) | 1,04 · 1,04 · 1,04 | −0,52 · 1,22 | 1,02 |
+| voix_méd (idem) | 0,97 · 1,04 · 1,04 | +0,98 · 1,39 | 0,98 |
+| surprise (idem) | 1,06 · 1,01 · 1,04 | +0,21 · 1,09 | 0,98 |
+
+Ce que ça dit :
+
+- **La référence par voix, telle que je l'avais proposée, ne tient pas ses promesses.** Pesée par son propre repos (`poids_soi`),
+  le penchant ne disparaît pas : il se retourne (−0,43) et l'écart entre lieux n'est pas plus petit (1,23 contre 1,19).
+  `voix_géo` ne voit presque plus un foyer posé sur douze voix (0,98 à 1,19, contre 1,06 au témoin) ; `voix_méd` lit même moins qu'au
+  témoin (0,69 à 0,96 contre 0,98 : le reste du corps se calme) ; aucune des deux ne distingue le calme de l'épuisant (1,02 et 0,98).
+- **Le penchant est une affaire d'unité.** Compté par pas de temps (le moteur), une voix rapide pèse plus ; compté par tour de
+  chaque voix, c'est l'inverse et en plus fort (1,31). Entre les deux le penchant s'aplatit (1,05 à 1,08 pour a entre 0,25 et 0,5),
+  mais l'exposant qui l'annule est un nombre réglé sur un balayage d'une seule graine, sans sens propre. Sur les six foyers des trois
+  graines le lien passe de +0,89 (moteur) à +0,60 (a = 0,25) et −0,31 (a = 0,5) : six points, rien de sûr.
+- **La surprise** voit le foyer presque sans penchant sur le balayage (1,09) mais pas sur les six foyers (+0,77), et elle ne sépare
+  pas le calme de l'épuisant. Elle ne remplace pas l'activité.
+- **Un fait nouveau, au repos.** Entre 40 et 60 (la fenêtre où le moteur prend sa référence), l'effort d'une voix ne dépend pas de son
+  rythme (pente 0,06 à 0,38 ; la moitié rapide du chœur porte 42 à 46 % de l'effort). Après 100, il en dépend (pente 0,78 à 0,93 ;
+  64 à 72 %). Le total bouge peu (activité au repos 1,03 à 1,15), mais sa composition glisse vers les voix rapides après la capture.
+  Cause non cherchée. Conséquences : une référence par voix prise sur 40–60 est fausse ensuite (`poids_soi` lit alors 1,34 à 1,60 au
+  repos) ; et sur la graine 777 l'activité au repos monte jusqu'à 1,285, tout près du seuil des éclats (1,3).
+
+**Mon avis, pour décision d'Andréa : ne pas changer le compte.** Aucune lecture ne fait mieux que celle du moteur sur les trois
+critères à la fois, et la seule qui aplatit le penchant le fait avec un nombre réglé. Le penchant (w de 0,72 à 0,48 du lieu le plus
+lent au plus rapide) reste donc un trait connu : un foyer sur des voix rapides lui coûte plus, au sens où son moteur compte le coût.
+Ce qui reste ouvert de ce côté tient dans un réglage qui existe déjà (`activite.calib_start_t`) : **le moment où la référence est
+prise**, puisqu'elle est capturée avant que le chœur ait fini de s'installer. Pas essayé. À garder en tête : dans les écoutes de texte
+le texte commence à t = 20 (`run_ecoute_texte.py`), donc la fenêtre 40–60 y tombe déjà dans le texte, pas dans un repos.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.
@@ -216,6 +265,7 @@ Limites de cette section : balayage allumé sur une seule graine ; contraste ép
 
 Quatre questions ouvertes, sans urgence : (1) le penchant vers les voix lentes est-il voulu ? (2) si non, quelle addition pour
 l'activité qui nourrit w (par pas, par période propre, chaque voix relative à elle-même) ; la troisième est celle des scores par voix
-de la note de régulation (section 17) ; (3) par quel fil la tenue de son corps pourrait compter dans ce qui fait un îlot, sans perdre
+de la note de régulation (section 17) ; regardé hors moteur en section 7 : aucune ne fait mieux que le compte actuel, avis = ne pas
+le changer ; (3) par quel fil la tenue de son corps pourrait compter dans ce qui fait un îlot, sans perdre
 l'ancrage au monde ; (4) ce que la seconde face devrait demander de plus pour rester fidèle à « un effort qui dure devient
 souffrance » (une durée, le verdict, une tenue que le geste ne fabrique pas lui-même) : à décider par Andréa, rien n'est écrit.
