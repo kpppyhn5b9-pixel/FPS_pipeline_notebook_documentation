@@ -1,0 +1,34 @@
+(1) la borne, selon le tempo (porte seule, ne lit que l'entree : ce que le moteur designerait, exactement)
+  k | borne | temps designe % | voix par pas | max | voix distinctes | blocs | bits si en cache
+ 12 | None  |  61.1 | 1.08 |  8 |  71 | [0, 1, 10, 21, 25, 28, 39, 41, 42] | 4.532 (0 %)
+ 12 | 3     |  61.1 | 1.02 |  3 |  68 | [0, 1, 10, 21, 25, 28, 39, 41, 42] | 4.532 (0 %)
+ 12 | 2     |  61.1 | 0.89 |  2 |  63 | [0, 1, 10, 13, 21, 25, 39, 41, 42] | 4.538 (0 %)
+ 12 | 1     |  61.1 | 0.61 |  1 |  55 | [0, 10, 13, 21, 25, 26, 39, 42, 43] | 4.635 (20 %)
+ 24 | None  |  87.7 | 2.53 | 14 |  96 | [0, 10, 21, 24, 25, 37, 38, 41, 42] | 4.669 (30 %)
+ 24 | 3     |  87.7 | 1.98 |  3 |  95 | [0, 21, 24, 25, 27, 28, 38, 41, 42] | 
+ 24 | 2     |  87.7 | 1.53 |  2 |  93 | [0, 10, 21, 24, 25, 27, 28, 38, 41] | 
+ 24 | 1     |  87.7 | 0.88 |  1 |  84 | [6, 7, 9, 21, 24, 28, 36, 38, 42] | 
+
+temoin de la relecture de la memoire de soi (run sans entree) : ecart max entre la surprise rejouee et la surprise enregistree, t >= 100 : 3.46e-08 (valeurs jusqu'a 0.54) -> PASS (a 1e-3 : A et f sont ranges en simple precision)
+
+(2) la surprise des voix designees pendant le foyer (230-260) : part des amplitudes (le monde) et part des rythmes (que le geste deplace)
+ centre | voix designees | surprise : amplitudes · rythmes (meme voix dans le temoin) | part des rythmes | nu lu par la saillance | nu si l'on ne lisait que les amplitudes | nu des memes voix dans le temoin
+   14   | 15 | 0.088 · 0.059  (0.106 · 0.022) | 40.1 % | 0.62 | 0.30 | 0.36
+   26   | 15 | 0.069 · 0.043  (0.071 · 0.008) | 38.4 % | 0.37 | 0.19 | 0.13
+   38   | 15 | 0.051 · 0.025  (0.089 · 0.003) | 33.0 % | 0.16 | 0.07 | 0.19
+   44   | 15 | 0.055 · 0.018  (0.078 · 0.003) | 24.9 % | 0.10 | 0.07 | 0.14
+   50   | 15 | 0.073 · 0.016  (0.069 · 0.003) | 17.6 % | 0.14 | 0.12 | 0.11
+   61   | 15 | 0.086 · 0.011  (0.065 · 0.003) | 11.4 % | 0.17 | 0.18 | 0.13
+   72   | 15 | 0.092 · 0.008  (0.057 · 0.004) |  8.4 % | 0.18 | 0.20 | 0.12
+   83   | 15 | 0.101 · 0.009  (0.059 · 0.004) |  8.0 % | 0.25 | 0.29 | 0.15
+
+(3) la tenue vive des voix du foyer (accrochage glissant de leurs paires, tau = 5), et ce qu'une porte qui la lirait designerait
+ centre | voix | tenue avant (150-200) | pendant, SANS foyer (temoin) | pendant, AVEC foyer et geste | part des voix accrochees (> 0.8) : avec · sans | voix designees par pas : porte d'aujourd'hui · porte lisant la tenue du temoin · porte lisant la tenue du run (avec le geste) | temoin porte hors boucle (cases differentes)
+   14   | 15 | 0.76 | 0.75 | 0.91 |  82 % ·  57 % | 15.00 · 14.00 · 12.98 | 0 -> PASS
+   26   | 15 | 0.77 | 0.77 | 0.90 |  82 % ·  71 % | 15.00 · 14.00 · 12.74 | 0 -> PASS
+   38   | 15 | 0.65 | 0.65 | 0.76 |  60 % ·  47 % | 15.00 · 13.00 · 12.06 | 0 -> PASS
+   44   | 15 | 0.61 | 0.61 | 0.77 |  63 % ·  30 % | 15.00 · 13.00 · 12.52 | 0 -> PASS
+   50   | 15 | 0.65 | 0.65 | 0.79 |  65 % ·  38 % | 15.00 · 11.41 · 11.15 | 0 -> PASS
+   61   | 15 | 0.77 | 0.76 | 0.77 |  60 % ·  63 % | 15.00 · 12.78 · 12.55 | 0 -> PASS
+   72   | 15 | 0.70 | 0.69 | 0.70 |  46 % ·  43 % | 15.00 · 13.05 · 12.03 | 0 -> PASS
+   83   | 15 | 0.56 | 0.56 | 0.70 |  45 % ·  16 % | 15.00 · 12.49 · 11.19 | 0 -> PASS

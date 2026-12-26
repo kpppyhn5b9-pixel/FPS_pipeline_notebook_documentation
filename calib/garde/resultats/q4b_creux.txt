@@ -1,0 +1,22 @@
+run | minimum de sigma x repos sur t >= 60 (instant) | pendant le stimulus [200,260) : minimum (instant), pas sous 0.85, episodes sous 0.85 | hors stimulus (t >= 60) : pas sous 0.85, episodes | sur tout t >= 60 : pas sous 0.80
+tem_s12345       | 0.8386 (t = 120.9) | 0.8622 (t = 217.5), 0 pas, 0 episode(s) | 3 pas, 1 episode(s) | 0
+l6_tenu_s12345   | 0.8353 (t = 217.6) | 0.8353 (t = 217.6), 4 pas, 1 episode(s) | 3 pas, 1 episode(s) | 0
+l6_disp_s12345   | 0.8386 (t = 120.9) | 0.8532 (t = 217.6), 0 pas, 0 episode(s) | 3 pas, 1 episode(s) | 0
+bal_c14_s12345   | 0.8386 (t = 120.9) | 0.8493 (t = 217.5), 1 pas, 1 episode(s) | 3 pas, 1 episode(s) | 0
+bal_c26_s12345   | 0.8386 (t = 120.9) | 0.8631 (t = 223.1), 0 pas, 0 episode(s) | 3 pas, 1 episode(s) | 0
+bal_c38_s12345   | 0.8287 (t = 246.8) | 0.8287 (t = 246.8), 4 pas, 1 episode(s) | 3 pas, 1 episode(s) | 0
+bal_c44_s12345   | 0.8268 (t = 223.4) | 0.8268 (t = 223.4), 4 pas, 1 episode(s) | 3 pas, 1 episode(s) | 0
+bal_c50_s12345   | 0.8257 (t = 217.6) | 0.8257 (t = 217.6), 6 pas, 3 episode(s) | 3 pas, 1 episode(s) | 0
+bal_c72_s12345   | 0.8386 (t = 120.9) | 0.8735 (t = 224.0), 0 pas, 0 episode(s) | 4 pas, 2 episode(s) | 0
+ep_c50_s12345    | 0.8292 (t = 217.5) | 0.8292 (t = 217.5), 7 pas, 2 episode(s) | 3 pas, 1 episode(s) | 0
+tem_s7           | 0.8318 (t = 271.6) | 0.8747 (t = 257.9), 0 pas, 0 episode(s) | 6 pas, 1 episode(s) | 0
+l6_tenu_s7       | 0.8281 (t = 244.8) | 0.8281 (t = 244.8), 2 pas, 1 episode(s) | 0 pas, 0 episode(s) | 0
+l6_disp_s7       | 0.8404 (t = 271.6) | 0.8747 (t = 244.2), 0 pas, 0 episode(s) | 5 pas, 1 episode(s) | 0
+ep_c50_s7        | 0.8611 (t = 286.7) | 0.8847 (t = 242.0), 0 pas, 0 episode(s) | 0 pas, 0 episode(s) | 0
+tem_s777         | 0.8394 (t = 163.7) | 0.8753 (t = 218.2), 0 pas, 0 episode(s) | 3 pas, 1 episode(s) | 0
+l6_tenu_s777     | 0.8321 (t = 271.6) | 0.8429 (t = 242.0), 1 pas, 1 episode(s) | 10 pas, 2 episode(s) | 0
+l6_disp_s777     | 0.8132 (t = 230.4) | 0.8132 (t = 230.4), 7 pas, 1 episode(s) | 3 pas, 1 episode(s) | 0
+ep_c50_s777      | 0.8394 (t = 163.7) | 0.8795 (t = 244.1), 0 pas, 0 episode(s) | 3 pas, 1 episode(s) | 0
+
+cumul des pas sous 0.85 : temoins, t >= 60 : 12 sur 8400 (0.14 %) ; runs avec stimulus, pendant [200,260) : 36 sur 9000 (0.40 %) ; memes runs hors stimulus : 49 sur 33000 (0.15 %) ; phases au hasard (q3_q5) : 0.37 %
+attention : les runs d'une meme graine sont identiques avant t = 200 (leurs creux d'avant 200 sont le meme evenement compte plusieurs fois) ; les pas d'un meme episode ne sont pas independants (temps de correlation 0.7 u.t.).

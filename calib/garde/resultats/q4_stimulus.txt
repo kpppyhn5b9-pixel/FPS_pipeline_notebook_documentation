@@ -1,0 +1,51 @@
+Fenetre du stimulus : t dans [200, 260). 'x repos' = sigma_Rloc / reference de la garde (mediane sur [40,60) de la graine).
+TABLE 4a — sigma_Rloc et garde pendant le stimulus, contre le temoin de la meme graine sur les memes pas
+run | cond | centre | sigma x repos, moyenne : run / temoin | difference appariee run - temoin (moyenne ± ecart-type sur les 600 pas) | sigma x repos, minimum : run / temoin | pas sous 0.85 : run / temoin | garde minimum : rejouee / journalisee | sigma x repos sur [230,260) : run / temoin
+l6_tenu_s12345   | foyer    |   61 | 0.9802 / 0.9771 | +0.0031 ± 0.0270 | 0.8353 / 0.8622 | 4 / 0 | 1.000 / 1.000 | 0.9791 / 0.9731
+l6_disp_s12345   | foyer    |   83 | 0.9804 / 0.9771 | +0.0033 ± 0.0312 | 0.8532 / 0.8622 | 0 / 0 | 1.000 / 1.000 | 0.9792 / 0.9731
+bal_c14_s12345   | foyer    |   14 | 0.9880 / 0.9771 | +0.0109 ± 0.0338 | 0.8493 / 0.8622 | 1 / 0 | 1.000 / 1.000 | 0.9869 / 0.9731
+bal_c26_s12345   | foyer    |   26 | 0.9850 / 0.9771 | +0.0079 ± 0.0293 | 0.8631 / 0.8622 | 0 / 0 | 1.000 / 1.000 | 0.9785 / 0.9731
+bal_c38_s12345   | foyer    |   38 | 0.9778 / 0.9771 | +0.0007 ± 0.0295 | 0.8287 / 0.8622 | 4 / 0 | 1.000 / 1.000 | 0.9698 / 0.9731
+bal_c44_s12345   | foyer    |   44 | 0.9758 / 0.9771 | -0.0013 ± 0.0274 | 0.8268 / 0.8622 | 4 / 0 | 1.000 / 1.000 | 0.9718 / 0.9731
+bal_c50_s12345   | foyer    |   50 | 0.9751 / 0.9771 | -0.0020 ± 0.0338 | 0.8257 / 0.8622 | 6 / 0 | 1.000 / 1.000 | 0.9818 / 0.9731
+bal_c72_s12345   | foyer    |   72 | 0.9862 / 0.9771 | +0.0091 ± 0.0278 | 0.8735 / 0.8622 | 0 / 0 | 1.000 / 1.000 | 0.9861 / 0.9731
+ep_c50_s12345    | epuisant |   50 | 0.9750 / 0.9771 | -0.0021 ± 0.0358 | 0.8292 / 0.8622 | 7 / 0 | 1.000 / 1.000 | 0.9782 / 0.9731
+l6_tenu_s7       | foyer    |   14 | 0.9880 / 0.9874 | +0.0006 ± 0.0313 | 0.8281 / 0.8747 | 2 / 0 | 1.000 / 1.000 | 0.9844 / 0.9801
+l6_disp_s7       | foyer    |   32 | 0.9901 / 0.9874 | +0.0027 ± 0.0319 | 0.8747 / 0.8747 | 0 / 0 | 1.000 / 1.000 | 0.9774 / 0.9801
+ep_c50_s7        | epuisant |   50 | 0.9937 / 0.9874 | +0.0063 ± 0.0331 | 0.8847 / 0.8747 | 0 / 0 | 1.000 / 1.000 | 0.9852 / 0.9801
+l6_tenu_s777     | foyer    |   80 | 0.9851 / 0.9866 | -0.0015 ± 0.0347 | 0.8429 / 0.8753 | 1 / 0 | 1.000 / 1.000 | 0.9878 / 0.9919
+l6_disp_s777     | foyer    |   58 | 0.9838 / 0.9866 | -0.0028 ± 0.0296 | 0.8132 / 0.8753 | 7 / 0 | 1.000 / 1.000 | 0.9885 / 0.9919
+ep_c50_s777      | epuisant |   50 | 0.9824 / 0.9866 | -0.0043 ± 0.0276 | 0.8795 / 0.8753 | 0 / 0 | 1.000 / 1.000 | 0.9858 / 0.9919
+
+TABLE 4b — ce que le geste fait la ou il agit, et ce que sigma en voit (fenetre [230, 260) pour les accrochages)
+run | centre | voix designees (s > 0.05, moyenne) | voix a s > 0.5 (moyenne) | paires de voisines accrochees (PLV > 0.8) dans tout le choeur : run / temoin | voix dont les deux voisines restent alignees (Rloc moyen > 0.9) : run / temoin | Rloc moyen des voix designees plus de la moitie du temps (nombre) : run / temoin | Rloc moyen du lieu (centre ± 6) : run / temoin | mu_Rloc du choeur [200,260) : run / temoin | difference appariee de sigma x repos | apres le stimulus [260,340) sigma x repos moyenne run / temoin, minimum run
+l6_tenu_s12345   |   61 |  14.9 |  3.4 | 13 / 13 |  6 /  1 | 0.790 (15) / 0.637 | 0.811 / 0.644 | 0.667 / 0.644 | +0.0031 | 1.0101 / 0.9956, min 0.8847
+l6_disp_s12345   |   83 |  16.7 |  5.7 | 14 / 13 |  2 /  1 | 0.731 (16) / 0.638 | 0.754 / 0.626 | 0.667 / 0.644 | +0.0033 | 0.9997 / 0.9956, min 0.8639
+bal_c14_s12345   |   14 |  20.3 | 11.5 | 23 / 13 | 11 /  1 | 0.830 (21) / 0.652 | 0.939 / 0.661 | 0.677 / 0.644 | +0.0109 | 0.9929 / 0.9956, min 0.8708
+bal_c26_s12345   |   26 |  16.6 |  7.5 | 22 / 13 | 10 /  1 | 0.859 (17) / 0.617 | 0.925 / 0.609 | 0.671 / 0.644 | +0.0079 | 0.9886 / 0.9956, min 0.8649
+bal_c38_s12345   |   38 |  14.0 |  2.6 | 18 / 13 |  1 /  1 | 0.754 (15) / 0.683 | 0.773 / 0.654 | 0.648 / 0.644 | +0.0007 | 0.9940 / 0.9956, min 0.8712
+bal_c44_s12345   |   44 |  13.4 |  2.1 | 16 / 13 |  3 /  1 | 0.777 (14) / 0.673 | 0.793 / 0.659 | 0.657 / 0.644 | -0.0013 | 0.9970 / 0.9956, min 0.8798
+bal_c50_s12345   |   50 |  15.3 |  1.5 | 18 / 13 |  6 /  1 | 0.820 (15) / 0.657 | 0.845 / 0.659 | 0.663 / 0.644 | -0.0020 | 0.9981 / 0.9956, min 0.8784
+bal_c72_s12345   |   72 |  15.4 |  3.4 | 17 / 13 |  4 /  1 | 0.735 (15) / 0.647 | 0.785 / 0.652 | 0.657 / 0.644 | +0.0091 | 1.0003 / 0.9956, min 0.8477
+ep_c50_s12345    |   50 |   8.5 |  3.1 | 13 / 13 |  1 /  1 | nan (0) / nan | 0.669 / 0.659 | 0.648 / 0.644 | -0.0021 | 0.9952 / 0.9956, min 0.8761
+l6_tenu_s7       |   14 |  21.1 | 12.0 | 17 /  7 | 13 /  2 | 0.833 (22) / 0.653 | 0.962 / 0.667 | 0.688 / 0.648 | +0.0006 | 0.9859 / 0.9836, min 0.8648
+l6_disp_s7       |   32 |  14.8 |  6.5 | 15 /  7 | 11 /  2 | 0.866 (16) / 0.649 | 0.917 / 0.641 | 0.678 / 0.648 | +0.0027 | 0.9809 / 0.9836, min 0.8404
+ep_c50_s7        |   50 |   8.9 |  3.4 |  8 /  7 |  2 /  2 | 0.625 (1) / 0.632 | 0.691 / 0.694 | 0.644 / 0.648 | +0.0063 | 0.9873 / 0.9836, min 0.8611
+l6_tenu_s777     |   80 |  16.2 |  3.6 | 15 / 11 |  6 /  2 | 0.793 (14) / 0.611 | 0.808 / 0.611 | 0.671 / 0.643 | -0.0015 | 0.9868 / 0.9827, min 0.8321
+l6_disp_s777     |   58 |  15.1 |  1.8 | 15 / 11 |  4 /  2 | 0.734 (15) / 0.597 | 0.741 / 0.584 | 0.657 / 0.643 | -0.0028 | 0.9895 / 0.9827, min 0.8519
+ep_c50_s777      |   50 |   7.5 |  2.6 | 13 / 11 |  1 /  2 | 0.598 (1) / 0.668 | 0.649 / 0.658 | 0.643 / 0.643 | -0.0043 | 0.9899 / 0.9827, min 0.8528
+
+identite au temoin avant t = 200 (ecart max de theta, tous runs) : 0.000e+00
+
+Sur les 8 foyers calmes de la graine 12345 (centres 61, 83, 14, 26, 38, 44, 50, 72) — Spearman, petit echantillon, a lire comme une indication :
+   difference appariee de sigma ~ centre : -0.17   (valeurs : 61.00, 83.00, 14.00, 26.00, 38.00, 44.00, 50.00, 72.00)
+   difference appariee de sigma ~ voix designees : +0.76   (valeurs : 14.86, 16.74, 20.31, 16.56, 14.00, 13.43, 15.33, 15.40)
+   difference appariee de sigma ~ paires accrochees (run - temoin) : +0.31   (valeurs : 0, 1, 10, 9, 5, 3, 5, 4)
+   difference appariee de sigma ~ voix a deux voisines alignees (run - temoin) : +0.40   (valeurs : 5, 1, 10, 9, 0, 2, 5, 3)
+   difference appariee de sigma ~ gain de Rloc des voix designees : +0.19   (valeurs : 0.15, 0.09, 0.18, 0.24, 0.07, 0.10, 0.16, 0.09)
+Sur les 15 runs (3 graines, foyers calmes et epuisants) : difference appariee de sigma x repos : moyenne +0.0020, de -0.0043 a +0.0109 ; Spearman avec les paires accrochees en plus : +0.21 ; avec les voix a deux voisines alignees en plus : +0.40
+
+Bruit de fond du temoin : moyenne de sigma x repos par fenetre de 60 u.t. (600 pas), et ecart-type entre ces fenetres
+   graine 12345 : [60,120) 0.9964 · [100,160) 0.9881 · [140,200) 1.0005 · [200,260) 0.9771 · [260,320) 0.9919 · [280,340) 0.9963  | ecart-type entre fenetres 0.0076 | ecart-type pas a pas sur t >= 60 : 0.0435 | minimum 0.8386 a t = 120.9
+   graine 7 : [60,120) 0.9996 · [100,160) 0.9943 · [140,200) 0.9875 · [200,260) 0.9874 · [260,320) 0.9833 · [280,340) 0.9841  | ecart-type entre fenetres 0.0058 | ecart-type pas a pas sur t >= 60 : 0.0465 | minimum 0.8318 a t = 271.6
+   graine 777 : [60,120) 0.9970 · [100,160) 0.9978 · [140,200) 0.9788 · [200,260) 0.9866 · [260,320) 0.9811 · [280,340) 0.9860  | ecart-type entre fenetres 0.0072 | ecart-type pas a pas sur t >= 60 : 0.0477 | minimum 0.8394 a t = 163.7

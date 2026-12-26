@@ -73,3 +73,10 @@ Le même jour, un **étalon** : la boucle fermée une fois (`ATTENTION_retour_pa
 texte en passages, le modèle ouvert prédit la suite. Sur un premier texte : la porte seule est le meilleur des bras (surtout parce
 qu'elle garde l'ouverture), avec un plateau de k = 8 à 14 ; sa mémoire, telle qu'on la lit, n'aide pas encore. Chaque mécanisme peut
 désormais se juger d'une question : éteint, le résultat change-t-il ?
+
+### Ajout du 26/12 au soir : les ajustements candidats
+
+Cinq ajustements candidats sont sortis du rapport du jour. Trois ont été regardés, tous hors moteur : le compte de l'activité (non
+confirmé, avis : ne pas le changer), ce que la garde lit vraiment, et les façons de laisser entrer son état dans la porte. Deux ne
+sont pas commencés : faire lire aux éclats ce que leur nom dit, réveiller γ au tempo. L'état de chacun et ce qui tient ensemble ou
+non : `AJUSTEMENTS_candidats_relecture.md`. Rien n'est décidé, rien n'est entré dans le moteur.

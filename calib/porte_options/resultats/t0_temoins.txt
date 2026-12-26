@@ -1,0 +1,19 @@
+horloge du moteur (int) vs colonne tok enregistree (floor) : 1 pas different(s) : [199] (t = [19.900000000000002]) : le moteur donne deja le token 0 a ce pas
+T1 fonction du moteur seule vs porte enregistree : 0 cases differentes sur 1680000 -> PASS
+T2 recopie sans prise vs fonction du moteur : 0 cases differentes -> PASS
+T3 f_seuil=1 (scalaire)    : 0 cases differentes -> PASS
+T3 f_seuil=1 (par voix)    : 0 cases differentes -> PASS
+T3 f_tau=1 (scalaire)      : 0 cases differentes -> PASS
+T3 f_tau=1 (par voix)      : 0 cases differentes -> PASS
+T3 phi=1                   : 0 cases differentes -> PASS
+T3 borne=N                 : 0 cases differentes -> PASS
+T3 borne=None              : 0 cases differentes -> PASS
+T4 demi-boucle (porte + cherished_attach du moteur + w enregistre) : ecart max sur m 0.000e+00, sur m_long 0.000e+00 -> PASS (exact) / PASS (a 1e-12)
+T5 blocs de l'etalon : [0, 1, 10, 21, 25, 28, 39, 41, 42] ; ceux de calib/retour : [0, 1, 10, 21, 25, 28, 39, 41, 42] -> PASS
+T6 s <= c partout pendant le texte : FAIL ; cases c > 0 : 50.0 % ; phi relu min 0.000 max 8.736
+   hors texte : s > 0 sur 67.2 % des pas (rappel / reve : contexte interne) ; etats pendant le texte : {np.float64(1.0): np.int64(15611), np.float64(2.0): np.int64(466), np.float64(3.0): np.int64(1), np.float64(6.0): np.int64(15)}
+   nu relu : min -0.0000 max 15.2844 ; part de nu = 0 parmi les cases lues 46.9 %, nu = 1 : 2.3 % ; moyenne 0.162
+   cases au-dessus du seuil de la porte (above) : 63746 ; dont c instantane > 0 (phi lisible) : 91.4 %
+   cases avec relief lisse > 0 : 804650 ; dont phi lisible : 69.2 %
+etat pendant le texte : w moyen 0.821, ecart-type 0.061, min 0.579, max 1.000 ; w - w_habituel : ecart-type 0.054, min -0.247, max +0.154
+   w indefini sur 601 pas (jusqu'a t = 60.1) ; garde < 1 sur 0.1 % du texte (min 0.80) ; eclat en cours 2.6 % ; tenue > 0 1.2 % ; soi max 0.00

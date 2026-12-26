@@ -1,0 +1,7 @@
+graine 12345 · 650 pas rejoues (t = 0 .. 64.9)
+(i)   theta vu par le moteur ici  vs  theta enregistre dans res_tem_s12345.npz : ecart max 0.000e+00  -> PASS
+(ii)  sigma passe a attention_guard par le moteur  vs  std(local_coherence(theta enregistre)) : ecart max 0.000e+00  -> PASS
+(iii) reference : None jusqu'au pas 599 (t = 59.9), posee au pas 600 (t = 60.0) ; moteur 0.310357380471  vs  hors ligne 0.310357380471 (mediane de 200 valeurs, t dans [40, 60)) : ecart 0.000e+00  -> PASS
+      reference constante ensuite : True
+(iv)  garde renvoyee par le moteur vs rejouee : ecart max 0.000e+00 ; garde journalisee (res) sur ces pas : ecart max 0.000e+00  -> PASS
+      sigma sur [40,60) : min 0.2610  mediane 0.3104  max 0.3422 ; sigma sur [0,40) : min 0.0000 max 0.3524

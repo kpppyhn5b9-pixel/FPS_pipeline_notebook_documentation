@@ -61,3 +61,9 @@ lieu dispersé, balayage par rythme, effort recomposé) vivent dans `calib/reson
 
 L'étalon « elle rend des passages, le modèle ouvert prédit la suite » (états du modèle, mesure, porte seule à plusieurs tempos,
 contrôle du début) vit dans `calib/retour/`, avec son propre README ; note `docs/ATTENTION_retour_passages.md`.
+
+## Ce que la garde lit, et les options de la porte (26/12/2026)
+
+`calib/garde/` et `calib/porte_options/` : deux lectures hors moteur faites par des agents, relancées et vérifiées par Claude.
+Notes : `docs/ATTENTION_garde_ce_qu_elle_lit.md`, `docs/ATTENTION_porte_options.md` ; relecture d'ensemble :
+`docs/AJUSTEMENTS_candidats_relecture.md`. `calib/resonance/compte_res.py` : le compte de l'activité relu hors moteur.

@@ -1,0 +1,31 @@
+(1) Repos, t dans [100, 200) : la dispersion de Rloc vient-elle d'une carte fixe (des voix toujours coherentes, d'autres jamais) ou d'un battement (chaque voix passe de 0 a 1) ?
+graine | variance totale de Rloc(t, n) | part 'carte fixe' = variance entre voix des moyennes dans le temps | part 'battement' = moyenne sur les voix de la variance dans le temps | Rloc moyen dans le temps, par voix : min, centiles 10 50 90, max | voix a moyenne > 0.9 | voix a moyenne < 0.3 | sigma_Rloc instantane moyen | sigma des moyennes par voix (ce que lirait une garde lissee sur 100 u.t.)
+ 12345 | 0.0957 |  3.9 % | 96.1 % | 0.22, 0.60 0.64 0.65, 0.85 | 0 | 1 | 0.3081 | 0.0711
+     7 | 0.0955 |  1.1 % | 98.9 % | 0.45, 0.62 0.64 0.65, 0.72 | 0 | 0 | 0.3072 | 0.0492
+   777 | 0.0950 |  2.2 % | 97.8 % | 0.48, 0.61 0.64 0.66, 0.93 | 1 | 0 | 0.3068 | 0.0580
+
+(2) Les accrochages du repos, t dans [100, 200) : paires de voisines (n, n+1), et paires (n-1, n+1) — les seules que Rloc_n lit
+graine | paires (n, n+1) a PLV > 0.8 (sur 99) | paires (n-1, n+1) a PLV > 0.8 (sur 98) | voix n dont (n-1,n) ET (n,n+1) sont accrochees | pour les voix dans une paire accrochee : Rloc moyen, variance dans le temps | pour les autres voix : Rloc moyen, variance dans le temps | sigma_Rloc instantane moyen : toutes les voix / seulement les voix d'une paire accrochee / seulement les autres
+ 12345 | 8 | 2 | 2 | 0.592, 0.0877 (14 voix) | 0.632, 0.0927 (85 voix) | 0.3081 / 0.3053 / 0.3053
+         (graine 12345 : paires accrochees n = [6, 16, 51, 59, 60, 62, 95, 96] ; voix au centre d'un triplet accroche : [60, 96] ; Rloc moyen de ces voix : 0.64, 0.22)
+     7 | 1 | 1 | 0 | 0.635, 0.0952 (2 voix) | 0.633, 0.0944 (97 voix) | 0.3072 / 0.1450 / 0.3065
+   777 | 2 | 1 | 0 | 0.628, 0.0936 (4 voix) | 0.639, 0.0929 (95 voix) | 0.3068 / 0.2473 / 0.3062
+
+(3) Substitut : chaque voix garde sa propre trajectoire de phase mais est decalee dans le temps d'un delai tire au hasard (0 a 100 u.t., circulaire sur [100, 200)) ;
+    toutes les relations entre voix (paires accrochees comprises) sont detruites, les rythmes propres restent. 20 substituts par graine.
+graine | paires (n, n+1) a PLV > 0.8 : reel / substitut | sigma_Rloc moyen : reel / substitut (moyenne ± ecart-type entre substituts) | sigma x repos : reel / substitut | mu_Rloc : reel / substitut | garde moyenne : reel / substitut
+ 12345 | 8 / 0.1 | 0.3081 / 0.3064 ± 0.0011 | 0.993 / 0.987 | 0.630 / 0.640 | 1.0000 / 1.0000
+     7 | 1 / 0.1 | 0.3072 / 0.3064 ± 0.0009 | 0.992 / 0.989 | 0.636 / 0.641 | 1.0000 / 1.0000
+   777 | 2 / 0.0 | 0.3068 / 0.3063 ± 0.0009 | 0.988 / 0.986 | 0.642 / 0.640 | 1.0000 / 1.0000
+
+(4) Excursions spontanees du temoin (aucun stimulus), t >= 60 (2800 pas) : sigma x repos
+graine | moyenne | ecart-type | centiles 0.1 1 5 | minimum (t) | pas sous 0.85 | pas sous 0.80 | distance du seuil 0.8 en ecarts-types | temps de correlation de sigma (autocorrelation tombee a 1/e), en u.t.
+ 12345 | 0.9913 | 0.0435 | 0.850 0.881 0.918 | 0.8386 (120.9) | 3 | 0 | 4.40 | 0.7
+     7 | 0.9899 | 0.0465 | 0.841 0.880 0.910 | 0.8318 (271.6) | 6 | 0 | 4.08 | 0.7
+   777 | 0.9862 | 0.0477 | 0.851 0.869 0.902 | 0.8394 (163.7) | 3 | 0 | 3.90 | 0.7
+   depart (graine 12345) : sigma = 0.0000 a t = 0 (toutes les phases egales), passe 0.8 x repos pour la premiere fois a t = 1.0 ; sur [0, 40) : moyenne 0.3077 ; sur [20, 40) : moyenne 0.3097, min 0.2784 ; la reference est prise sur [40, 60) : min 0.2610, mediane 0.3104, max 0.3422
+
+(5) Phases tirees au hasard (aucune structure), voisinages du moteur : part des tirages ou la garde lirait moins de 1, selon N (reference = mediane des tirages)
+N | sigma_Rloc : moyenne, ecart-type | sigma / mediane : centile 1, minimum | tirages sous 0.8 (garde < 1) | tirages sous 0.65 (garde < 0.5)
+100 | 0.3065, 0.0151 | 0.878, 0.756 | 0.017 % | 0.0000 %
+ 30 | 0.3031, 0.0287 | 0.750, 0.492 | 2.707 % | 0.0830 %

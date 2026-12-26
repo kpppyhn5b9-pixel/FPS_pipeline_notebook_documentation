@@ -1,0 +1,90 @@
+reference de repos de la garde (mediane de sigma_Rloc sur t dans [40, 60), rejouee = moteur) : graine 12345 0.3104 · graine 7 0.3098 · graine 777 0.3106
+les rapports et la garde ci-dessous sont calcules contre 0.3104 (graine 12345) ; 4000 tirages par etat aleatoire
+
+TABLE 3 — ce que la garde lit
+etat | Rloc moyen | Rloc : centiles 5 25 50 75 95 | voix a Rloc > 0.95 | voix a Rloc < 0.30 | sigma_Rloc (moyenne ± ecart-type entre tirages) | sigma / repos [5 % ; 95 %] | garde moyenne | tirages garde = 0 | tirages garde = 1
+(a) unisson                                  | 1.000 | 1.00 1.00 1.00 1.00 1.00 | 100 % |   0 % | 0.0000 ± 0.0000 | 0.000 [0.00 ; 0.00] | 0.000 | 100 % |   0 %
+(a') phases integrees egales + signatures    | 0.316 | 0.31 0.31 0.31 0.31 0.31 |   1 % |   0 % | 0.0688 ± 0.0000 | 0.222 [0.22 ; 0.22] | 0.000 | 100 % |   0 %
+(b) 2 amas contigus de 50                    | 0.989 | 1.00 1.00 1.00 1.00 1.00 |  98 % |   1 % | 0.0611 ± 0.0524 | 0.197 [0.00 ; 0.51] | 0.005 |  94 % |   0 %
+(b) 4 amas contigus de 25                    | 0.975 | 0.90 1.00 1.00 1.00 1.00 |  94 % |   1 % | 0.1144 ± 0.0430 | 0.369 [0.11 ; 0.57] | 0.032 |  83 % |   0 %
+(b) 10 amas contigus de 10                   | 0.931 | 0.40 1.00 1.00 1.00 1.00 |  85 % |   4 % | 0.1907 ± 0.0396 | 0.615 [0.39 ; 0.82] | 0.421 |  18 % |   7 %
+(b) 10 amas de 10, bruit interne 0.2 rad     | 0.923 | 0.40 0.97 0.99 1.00 1.00 |  83 % |   4 % | 0.1883 ± 0.0376 | 0.607 [0.39 ; 0.80] | 0.396 |  18 % |   5 %
+(b) 2 amas alternes (pairs / impairs)        | 1.000 | 1.00 1.00 1.00 1.00 1.00 | 100 % |   0 % | 0.0000 ± 0.0000 | 0.000 [0.00 ; 0.00] | 0.000 | 100 % |   0 %
+(b) 4 amas, appartenance au hasard           | 0.727 | 0.10 0.50 0.87 1.00 1.00 |  41 % |  15 % | 0.2814 ± 0.0892 | 0.907 [0.31 ; 1.29] | 0.819 |  12 % |  74 %
+(c) chimere : 50 coherentes + 50 au hasard   | 0.815 | 0.15 0.70 1.00 1.00 1.00 |  59 % |  10 % | 0.2834 ± 0.0222 | 0.913 [0.79 ; 1.03] | 0.993 |   0 % |  94 %
+(d) phases au hasard                         | 0.641 | 0.08 0.39 0.71 0.93 1.00 |  21 % |  19 % | 0.3062 ± 0.0148 | 0.987 [0.91 ; 1.06] | 1.000 |   0 % | 100 %
+(+) gradient constant 1 rad / voix           | 0.543 | 0.54 0.54 0.54 0.54 0.54 |   1 % |   0 % | 0.0518 ± 0.0000 | 0.167 [0.17 ; 0.17] | 0.000 | 100 % |   0 %
+(e) repos reel, graine 12345, t 100-200      | 0.630 | 0.08 0.37 0.70 0.92 1.00 |  20 % |  20 % | 0.3081 ± 0.0127 | 0.993 [0.92 ; 1.06] | 1.000 |   0 % | 100 %
+(e) repos reel, graine 7, t 100-200          | 0.636 | 0.08 0.38 0.71 0.93 1.00 |  21 % |  20 % | 0.3072 ± 0.0151 | 0.992 [0.91 ; 1.07] | 1.000 |   0 % | 100 %
+(e) repos reel, graine 777, t 100-200        | 0.642 | 0.08 0.39 0.72 0.93 1.00 |  21 % |  19 % | 0.3068 ± 0.0157 | 0.988 [0.90 ; 1.07] | 1.000 |   0 % | 100 %
+
+TABLE 5 — les memes etats, d'autres lectures a cote de sigma_Rloc (moyennes sur les tirages)
+etat | sigma_Rloc | garde | mu_Rloc | R global [5 % ; 95 %] | amas de phase (>= 3 voix, largeur <= 1 rad) | part des voix dans le plus gros amas | parois (voisines a plus de 0.5 rad) | rho moyen par blocs de 10 | indice de chimere blocs de 10 (variance entre blocs) | rho moyen blocs de 5 | indice de chimere blocs de 5
+(a) unisson                                  | 0.000 | 0.00 | 1.000 | 1.000 [1.00 ; 1.00] |   1.0 | 100 % |   0.0 | 1.000 | 0.0000 | 1.000 | 0.0000
+(a') phases integrees egales + signatures    | 0.069 | 0.00 | 0.316 | 0.000 [0.00 ; 0.00] |   5.0 |  20 % |  99.0 | 0.000 | 0.0000 | 0.000 | 0.0000
+(b) 2 amas contigus de 50                    | 0.061 | 0.00 | 0.989 | 0.642 [0.08 ; 1.00] |   1.9 |  53 % |   0.8 | 1.000 | 0.0000 | 1.000 | 0.0000
+(b) 4 amas contigus de 25                    | 0.114 | 0.03 | 0.975 | 0.454 [0.12 ; 0.84] |   3.6 |  34 % |   2.5 | 0.927 | 0.0424 | 1.000 | 0.0000
+(b) 10 amas contigus de 10                   | 0.191 | 0.42 | 0.931 | 0.279 [0.07 ; 0.54] |   7.5 |  25 % |   7.6 | 1.000 | 0.0000 | 1.000 | 0.0000
+(b) 10 amas de 10, bruit interne 0.2 rad     | 0.188 | 0.40 | 0.923 | 0.278 [0.07 ; 0.53] |   2.1 |  17 % |  14.5 | 0.982 | 0.0001 | 0.984 | 0.0001
+(b) 2 amas alternes (pairs / impairs)        | 0.000 | 0.00 | 1.000 | 0.636 [0.08 ; 1.00] |   1.9 |  53 % |  84.1 | 0.636 | 0.0000 | 0.668 | 0.0000
+(b) 4 amas, appartenance au hasard           | 0.281 | 0.82 | 0.727 | 0.453 [0.12 ; 0.84] |   3.6 |  37 % |  62.5 | 0.517 | 0.0225 | 0.580 | 0.0388
+(c) chimere : 50 coherentes + 50 au hasard   | 0.283 | 0.99 | 0.815 | 0.503 [0.42 ; 0.58] |   6.3 |  49 % |  42.1 | 0.642 | 0.1530 | 0.701 | 0.1138
+(d) phases au hasard                         | 0.306 | 1.00 | 0.641 | 0.089 [0.02 ; 0.17] |   1.8 |  11 % |  83.3 | 0.283 | 0.0204 | 0.402 | 0.0387
+(+) gradient constant 1 rad / voix           | 0.052 | 0.00 | 0.543 | 0.005 [0.01 ; 0.01] |   0.0 |   0 % |  99.0 | 0.200 | 0.0000 | 0.250 | 0.0000
+(e) repos reel, graine 12345, t 100-200      | 0.308 | 1.00 | 0.630 | 0.087 [0.02 ; 0.17] |   1.9 |  11 % |  82.7 | 0.281 | 0.0210 | 0.402 | 0.0396
+(e) repos reel, graine 7, t 100-200          | 0.307 | 1.00 | 0.636 | 0.091 [0.02 ; 0.17] |   1.9 |  11 % |  82.8 | 0.285 | 0.0208 | 0.394 | 0.0394
+(e) repos reel, graine 777, t 100-200        | 0.307 | 1.00 | 0.642 | 0.089 [0.02 ; 0.17] |   1.8 |  11 % |  83.8 | 0.285 | 0.0212 | 0.405 | 0.0382
+
+TABLE 3b — amas contigus coherents couvrant tout le choeur, decalages au hasard : taille de l'amas contre voisinage (2 voisines, n-1 et n+1)
+taille L | nombre d'amas | part des voix dont le voisinage enjambe une frontiere (mesuree : Rloc < 0.999) | sigma_Rloc | sigma / repos | garde moyenne | tirages garde = 0 | tirages garde = 1 | R global moyen
+   1 | 100 |  96 % | 0.3062 | 0.986 | 1.000 |   0 % | 100 % | 0.089
+   2 |  50 |  96 % | 0.3045 | 0.981 | 0.999 |   0 % |  99 % | 0.126
+   3 |  34 |  64 % | 0.3005 | 0.968 | 0.995 |   0 % |  97 % | 0.154
+   4 |  25 |  48 % | 0.2785 | 0.897 | 0.962 |   0 % |  82 % | 0.177
+   5 |  20 |  38 % | 0.2569 | 0.828 | 0.893 |   0 % |  62 % | 0.201
+   6 |  17 |  32 % | 0.2419 | 0.779 | 0.817 |   1 % |  45 % | 0.216
+   7 |  15 |  28 % | 0.2299 | 0.741 | 0.733 |   2 % |  31 % | 0.230
+   8 |  13 |  24 % | 0.2153 | 0.694 | 0.620 |   6 % |  20 % | 0.250
+  10 |  10 |  18 % | 0.1902 | 0.613 | 0.413 |  17 % |   6 % | 0.284
+  12 |   9 |  16 % | 0.1814 | 0.584 | 0.345 |  24 % |   4 % | 0.303
+  15 |   7 |  13 % | 0.1606 | 0.518 | 0.202 |  43 % |   1 % | 0.340
+  17 |   6 |  11 % | 0.1461 | 0.471 | 0.132 |  56 % |   0 % | 0.376
+  20 |   5 |   9 % | 0.1320 | 0.425 | 0.077 |  71 % |   0 % | 0.395
+  25 |   4 |   7 % | 0.1158 | 0.373 | 0.031 |  84 % |   0 % | 0.453
+  34 |   3 |   5 % | 0.0949 | 0.306 | 0.006 |  94 % |   0 % | 0.517
+  50 |   2 |   3 % | 0.0639 | 0.206 | 0.005 |  94 % |   0 % | 0.626
+ 100 |   1 |   0 % | 0.0000 | 0.000 | 0.000 | 100 % |   0 % | 1.000
+
+TABLE 3c — un seul bloc coherent de n voix (0..n-1), les autres au hasard : a partir de quelle part coherente la garde freine
+voix coherentes | sigma_Rloc | sigma / repos | garde moyenne | tirages garde = 0 | tirages garde = 1 | R global moyen | mu_Rloc
+   0 | 0.3067 | 0.988 | 1.000 |   0 % | 100 % | 0.089 | 0.640
+   6 | 0.3088 | 0.995 | 1.000 |   0 % | 100 % | 0.104 | 0.656
+  12 | 0.3099 | 0.998 | 1.000 |   0 % | 100 % | 0.140 | 0.677
+  14 | 0.3101 | 0.999 | 1.000 |   0 % | 100 % | 0.158 | 0.684
+  20 | 0.3098 | 0.998 | 1.000 |   0 % | 100 % | 0.209 | 0.705
+  30 | 0.3061 | 0.986 | 1.000 |   0 % | 100 % | 0.303 | 0.742
+  40 | 0.2970 | 0.957 | 0.999 |   0 % |  99 % | 0.405 | 0.778
+  50 | 0.2831 | 0.912 | 0.992 |   0 % |  94 % | 0.501 | 0.815
+  60 | 0.2641 | 0.851 | 0.959 |   0 % |  75 % | 0.601 | 0.851
+  66 | 0.2503 | 0.806 | 0.902 |   0 % |  55 % | 0.660 | 0.872
+  70 | 0.2382 | 0.767 | 0.828 |   0 % |  35 % | 0.702 | 0.887
+  75 | 0.2220 | 0.715 | 0.696 |   1 % |  16 % | 0.751 | 0.905
+  80 | 0.2011 | 0.648 | 0.498 |   5 % |   3 % | 0.800 | 0.924
+  85 | 0.1796 | 0.579 | 0.298 |  19 % |   1 % | 0.851 | 0.941
+  90 | 0.1501 | 0.484 | 0.096 |  56 % |   0 % | 0.900 | 0.960
+  95 | 0.1099 | 0.354 | 0.007 |  94 % |   0 % | 0.950 | 0.978
+ 100 | 0.0000 | 0.000 | 0.000 | 100 % |   0 % | 1.000 | 1.000
+
+controle analytique : pour une difference de phase uniforme, |cos(d/2)| a pour moyenne 2/pi = 0.6366 et ecart-type sqrt(1/2 - 4/pi^2) = 0.3078 ;
+si une part p des voix lit une difference au hasard et le reste lit 1 : sigma^2 = p·v + p(1-p)(1-m)^2
+   p = 1.000 -> sigma = 0.3078, sigma / repos = 0.992, garde = 1.000
+   p = 0.990 -> sigma = 0.3083, sigma / repos = 0.994, garde = 1.000
+   p = 0.860 -> sigma = 0.3120, sigma / repos = 1.005, garde = 1.000
+   p = 0.500 -> sigma = 0.2835, sigma / repos = 0.913, garde = 1.000
+   p = 0.340 -> sigma = 0.2487, sigma / repos = 0.801, garde = 1.000
+   p = 0.190 -> sigma = 0.1957, sigma / repos = 0.631, garde = 0.436
+   p = 0.113 -> sigma = 0.1547, sigma / repos = 0.499, garde = 0.000
+   p = 0.070 -> sigma = 0.1234, sigma / repos = 0.398, garde = 0.000
+   p = 0.030 -> sigma = 0.0818, sigma / repos = 0.263, garde = 0.000
+
+phases au hasard, 100 000 tirages : sigma / repos moyenne 0.9874, ecart-type 0.0486, min 0.7640 ; part des tirages sous 0.8 : 0.0210 % ; sous 0.85 : 0.373 %

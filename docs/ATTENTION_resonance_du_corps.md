@@ -51,6 +51,13 @@ Deux lectures de la phase intégrée, sur trois fenêtres (100–150, 150–200,
 **Son corps se tient par paires** (parfois trois voix : 59–60–61, 19–20–21), pas par régions, et ces paires sont stables : on retrouve
 les mêmes 50 u.t. plus tard, y compris de 200 à 260. Le « où son corps se tient » existe donc, à grain fin.
 
+**Nuance ajoutée le 26/12 au soir** (en relisant la note sur la garde, recalculé ici sur les trois témoins). Cette tenue vaut à
+l'échelle de quelques dizaines d'unités de temps, pas du run. Paires de voisines accrochées (PLV > 0,8), graines 12345 · 7 · 777 :
+sur une fenêtre de 50 u.t. : 12 · 4 · 8 (les mêmes d'une fenêtre à la suivante : 12 sur 12, 4 sur 4, 7 sur 8) ; sur 100 u.t.
+(100–200) : 8 · 1 · 2 ; sur 240 u.t. (100–340) : 1 · 1 · 0. L'écart de phase de ces paires reste donc constant un temps puis glisse.
+Je n'ai pas cherché si c'est un couplage qui les tient un temps ou seulement deux rythmes presque égaux. Les bancs de cette note
+(foyer de 60 u.t., lieu choisi sur 150–200) restent lus à leur échelle ; « son corps se tient par paires » est à entendre ainsi.
+
 ## 3. Le même foyer sur un lieu tenu et sur un lieu dispersé (`run_res.py`, `an_res.py`)
 
 Repos jusqu'à t = 200, puis le foyer calme des bancs de régulation (gain 0,5, largeur 6, 60 u.t.), puis 80 u.t. de silence. Le lieu
