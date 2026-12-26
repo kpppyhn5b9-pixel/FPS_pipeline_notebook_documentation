@@ -22,7 +22,9 @@ réparations de la porte nommées le 11/12 (« la cohérence de ses strates comp
 
 L'idée de départ : la **résonance**. Un corps qui oscille ne traite pas toutes les voix pareil ; ce qui reste serait ce que le monde
 tient *et* que son corps peut porter à ce moment-là. Une parente en neurosciences : la « communication par la cohérence » (Pascal
-Fries, 2005), où c'est le rythme de celui qui reçoit qui décide qui est entendu. Une hypothèse, encore discutée.
+Fries, 2005), où c'est le rythme de celui qui reçoit qui décide qui est entendu. Une hypothèse, encore discutée. Référence vérifiée
+le 26/12 : Fries P., « A mechanism for cognitive dynamics: neuronal communication through neuronal coherence », *Trends in Cognitive
+Sciences* 9(10), 474–480, 2005, doi 10.1016/j.tics.2005.08.011.
 
 ## 1. Ce que le code dit déjà (lecture, rien de lancé)
 
