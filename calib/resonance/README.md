@@ -1,0 +1,18 @@
+# calib/resonance/ — son corps met-il de lui dans le « où » ? (26/12/2026)
+
+Bancs autonomes de la note `docs/ATTENTION_resonance_du_corps.md`. Rien ici n'est appelé par le pipeline et le moteur n'est pas
+modifié : chaque run charge `config.json` à la racine, enveloppe quatre fonctions de `dynamics` en mémoire pour LIRE ce qu'elles
+voient passer, appelle la boucle seule (`init` + `run_fps_simulation`) et écrit un `.npz` brut ; toute l'analyse se fait hors
+ligne. Deux variables d'environnement : `FPS_ROOT` (racine du dépôt, par défaut deux dossiers au-dessus) et `FPS_OUT` (dossier de
+sortie). Les `.npz` (~6 Mo chacun) ne sont pas déposés ; les résumés chiffrés de la session sont dans `resultats/`.
+
+| script | ce qu'il fait | usage |
+|---|---|---|
+| `run_res.py` | repos jusqu'à t = 200, puis de 200 à 260 rien (`temoin`) ou un foyer calme (gain 0,5, largeur 6) centré où on veut, puis silence ; garde par pas et par voix la phase intégrée, la surprise, l'entrée, le lieu rappelé, et les colonnes du pipeline | `python run_res.py <nom> <temoin\|foyer> [centre] [seed]` (T = 340 par défaut, `T_RUN`) |
+| `carte_res.py` | la carte de sa tenue au repos, lue sur un témoin : cohérence de groupe d'un lieu large et accrochage entre voisines (PLV), sur trois fenêtres ; choisit le lieu le plus tenu et, à 15–25 voix de lui, le plus dispersé | `python carte_res.py <largeur> <res_tem_s*.npz> [...]` |
+| `an_res.py` | le même foyer sur le lieu tenu et sur le lieu dispersé, chacun comparé au même lieu dans le témoin : neutralité avant le foyer (au bit près), ce que le geste fait au lieu, ce que ça fait au corps entier, ce qu'elle en retient, l'après | `python an_res.py <dossier> <largeur> <graine:centre_tenu:centre_disperse> [...]` |
+| `balayage_res.py` | le même foyer à plusieurs endroits d'une même graine : ce qu'elle retient suit-il le rythme du lieu ou son accrochage ? l'effort du moteur recomposé en quatre parts (amplitudes / rythmes, lieu / reste), et une lecture « par période propre » | `python balayage_res.py <dossier> <graine> <largeur> <fichier:centre> [...]` |
+| `table6_res.py` | les six runs tenu / dispersé rangés par le rythme du lieu : rythme, accrochage au repos, activité, bien-être, m, et leurs corrélations de rang | `python table6_res.py <dossier> <largeur> <graine:centre_tenu:centre_disperse> [...]` |
+
+Session du 26/12 : témoins `tem_s<graine>` (trois graines), foyers `l6_tenu_s<graine>` / `l6_disp_s<graine>` (centres 61 / 83, 14 / 32, 80 / 58), balayage
+`bal_c<centre>_s12345` (centres 14, 26, 38, 44, 50, 72). Un run de 340 u.t. dure environ deux minutes.

@@ -1,0 +1,56 @@
+"""Resonance du corps (26/12/2026) : la meme entree, posee la ou son corps se tient deja ensemble ou la ou il est disperse.
+Capture BRUTE, toute l'analyse se fait hors ligne (carte_res.py, an_res.py).
+Repos jusqu'a t = 200 (memoire mure, reference de repos prise), puis de 200 a 260 : rien (temoin) ou un foyer calme
+(bosse gaussienne, gain 0.5, largeur 6 : le foyer calme des bancs de regulation) centre sur la strate demandee ; silence ensuite.
+Le moteur n'est pas modifie. Quatre fonctions de dynamics sont enveloppees en memoire pour LIRE ce qu'elles voient passer :
+  local_coherence (la phase integree par voix), update_self_memory (la surprise par voix), cherished_context (l'entree par voix,
+  le lieu rappele), compute_S (un point de capture par pas).
+usage: run_res.py <nom> <temoin|foyer> [centre] [seed]      (T_RUN, FPS_OUT, FPS_ROOT en variables d'environnement)"""
+import sys, os, json, io, contextlib, tempfile, shutil, random, numpy as np
+ROOT=os.environ.get('FPS_ROOT', os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); sys.path.insert(0, ROOT)
+import simulate, init, dynamics
+name, cond = sys.argv[1], sys.argv[2]; centre=float(sys.argv[3]) if len(sys.argv)>3 else 50.0; seed=int(sys.argv[4]) if len(sys.argv)>4 else 12345
+N=100; T=int(os.environ.get('T_RUN',340)); T0,T1=200.0,260.0
+cfg=json.load(open(os.path.join(ROOT,'config.json'))); cfg['system']['T']=T; cfg['system']['seed']=seed
+cfg['analysis']={**cfg.get('analysis',{}),'compare_kuramoto':False}
+if cond=='foyer': cfg['context']['foyers']=[{'center':centre,'width':6,'gain':0.5,'t0':T0,'t1':T1}]
+C={'th':[], 'u':[], 'In':[], 'rc':[], 'theta':None, 'su':None, 'ch':None, 'in':None}
+_lc=dynamics.local_coherence
+def lc(theta, neigh):
+    C['theta']=np.asarray(theta,dtype=float).copy(); return _lc(theta, neigh)
+dynamics.local_coherence=lc
+_mem=dynamics.update_self_memory
+def mem(m, *a, **k):
+    r=_mem(m, *a, **k); C['su']=np.asarray(r['u'],dtype=float).copy(); return r
+dynamics.update_self_memory=mem
+_ctx=dynamics.cherished_context
+def ctx(st, In_t, *a, **k):
+    C['ch']=st; C['in']=np.asarray(In_t,dtype=float).copy(); return _ctx(st, In_t, *a, **k)
+dynamics.cherished_context=ctx
+_cS=dynamics.compute_S
+def capte(t, An, fn, phi, ph, conf, **k):
+    r=_cS(t, An, fn, phi, ph, conf, **k)
+    if 'perception_weights' not in conf: return r                      # appels internes (mode simple) : pas un pas
+    C['th'].append(C['theta'].copy() if C['theta'] is not None else np.full(N,np.nan))
+    C['u'].append(C['su'].copy() if C['su'] is not None else np.full(N,np.nan))
+    C['In'].append(C['in'].copy() if C['in'] is not None else np.full(N,np.nan))
+    rc=np.zeros(N,dtype=bool); ch=C['ch']
+    if ch is not None and ch.get('recall_comp') is not None: rc[np.asarray(ch['recall_comp'])]=True
+    C['rc'].append(rc); return r
+dynamics.compute_S=capte
+tmp=tempfile.mkdtemp(); cwd=os.getcwd(); os.chdir(tmp); json.dump(cfg,open('cfg.json','w'))
+np.random.seed(seed); random.seed(seed)
+c=init.load_config('cfg.json'); st=init.init_strates(c); lg=init.setup_logging(c,mode_suffix='FPS')
+with contextlib.redirect_stdout(io.StringIO()): res=simulate.run_fps_simulation(c,st,lg,False)
+os.chdir(cwd); shutil.rmtree(tmp,ignore_errors=True)
+H=res['history']; n=len(H)
+V=lambda k: np.array([np.asarray(h[k],dtype=float) if h.get(k) is not None else np.full(N,np.nan) for h in H],dtype=np.float32)
+g=lambda k: np.array([float(h[k]) if isinstance(h.get(k),(int,float,np.floating,np.integer,bool,np.bool_)) else np.nan for h in H],dtype=float)
+assert len(C['th'])==n, (len(C['th']), n)
+out=os.environ.get('FPS_OUT', os.path.dirname(os.path.abspath(__file__)))
+np.savez_compressed(out+f'/res_{name}.npz', t=g('t'), A=V('An'), F=V('fn'), theta=np.asarray(C['th'],dtype=np.float64), u=np.asarray(C['u'],dtype=np.float32),
+    In=np.asarray(C['In'],dtype=np.float32), rc=np.asarray(C['rc'],dtype=bool), s=V('attention_s'), ctx=V('attention_ctx'), m=V('attention_m'), m_long=V('attention_m_long'),
+    soi=V('attention_soi'), act_rel=g('activite_rel'), w=g('attention_w'), effort=g('effort(t)'), fluid=g('fluidity'), err=g('mean_abs_error'), disp=g('dispersion_norm'),
+    gamma=g('gamma'), garde=g('attention_garde'), m_max=g('attention_m_max'), silence=g('attention_silence'), rappel=g('attention_rappel'), porte=g('attention_porte'),
+    etat=g('attention_rappel_etat'), surprise=g('surprise_mean'), T0=T0, T1=T1, dt=float(cfg['system']['dt']), cond=cond, centre=centre, seed=seed)
+print('DONE',name,cond,centre,seed,'pas',n)

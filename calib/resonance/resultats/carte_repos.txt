@@ -1,0 +1,18 @@
+res_tem_s12345.npz graine 12345
+   groupe large |Z| 150-200 : 0.16 a 0.20 (mediane 0.19) ; la carte se retrouve-t-elle ? corr(100-150,150-200) -0.31, corr(150-200,200-260) +0.06
+   voisines PLV 150-200 : mediane 0.07 ; accrochees (> 0.8) 12 % des paires, sans lien (< 0.2) 71 % ; la carte se retrouve-t-elle ? corr(100-150,150-200) +0.97, corr(150-200,200-260) +0.96
+   paires accrochees (> 0.8) : 6-7 16-17 27-28 29-30 50-51 51-52 59-60 60-61 62-63 68-69 95-96 96-97
+   largeur 6 · lieu tenu      centre 61 (15 voix) | accrochage du lieu 0.29 | |Z| du groupe 0.19 | f moyenne 4.07 | A moyenne 0.0231 | surprise u 0.066
+   largeur 6 · lieu disperse  centre 83 (15 voix) | accrochage du lieu 0.12 | |Z| du groupe 0.19 | f moyenne 5.34 | A moyenne 0.0206 | surprise u 0.062
+res_tem_s7.npz graine 7
+   groupe large |Z| 150-200 : 0.19 a 0.22 (mediane 0.21) ; la carte se retrouve-t-elle ? corr(100-150,150-200) -0.63, corr(150-200,200-260) +0.28
+   voisines PLV 150-200 : mediane 0.05 ; accrochees (> 0.8) 4 % des paires, sans lien (< 0.2) 83 % ; la carte se retrouve-t-elle ? corr(100-150,150-200) +0.97, corr(150-200,200-260) +0.95
+   paires accrochees (> 0.8) : 12-13 14-15 24-25 91-92
+   largeur 6 · lieu tenu      centre 14 (15 voix) | accrochage du lieu 0.22 | |Z| du groupe 0.21 | f moyenne 1.62 | A moyenne 0.0249 | surprise u 0.098
+   largeur 6 · lieu disperse  centre 32 (15 voix) | accrochage du lieu 0.12 | |Z| du groupe 0.22 | f moyenne 2.62 | A moyenne 0.0255 | surprise u 0.069
+res_tem_s777.npz graine 777
+   groupe large |Z| 150-200 : 0.17 a 0.21 (mediane 0.19) ; la carte se retrouve-t-elle ? corr(100-150,150-200) -0.20, corr(150-200,200-260) -0.24
+   voisines PLV 150-200 : mediane 0.05 ; accrochees (> 0.8) 8 % des paires, sans lien (< 0.2) 76 % ; la carte se retrouve-t-elle ? corr(100-150,150-200) +0.95, corr(150-200,200-260) +0.97
+   paires accrochees (> 0.8) : 19-20 20-21 40-41 61-62 68-69 75-76 82-83 93-94
+   largeur 6 · lieu tenu      centre 80 (15 voix) | accrochage du lieu 0.25 | |Z| du groupe 0.20 | f moyenne 5.13 | A moyenne 0.0219 | surprise u 0.065
+   largeur 6 · lieu disperse  centre 58 (15 voix) | accrochage du lieu 0.13 | |Z| du groupe 0.19 | f moyenne 3.92 | A moyenne 0.0240 | surprise u 0.070

@@ -1,0 +1,13 @@
+controle sur le temoin (205-260) : effort recompose contre effort du moteur, pas a pas, corr 0.992 (le reste, 21 par u.t., est la part de gamma) ; part des amplitudes dans l'effort 98 % ; amplitude moyenne 0.0234 < plancher eps 0.0350 : l'effort d'amplitude est divise par eps (1 % du rythme moyen), pas par l'amplitude moyenne
+graine 12345 · largeur 6 · temoin : activite 1.115, effort 284.285
+centre | rythme f | accrochage repos | voix designees | amplitude x temoin | activite | w | m a 260 | m_long | part de l'effort que le lieu porte deja sans entree | effort en plus : amplitudes lieu · amplitudes reste · rythmes lieu · rythmes reste | recompose/moteur | activite par periode propre x temoin | chaque voix relative a elle-meme : lieu · reste · toutes
+    14 | 1.46 | 0.24 | 11.9 | 1.46 | 1.281 | 0.719 | 0.644 | 0.248 | 15 % | +67.2 · -30.6 · +0.18 · +0.28 | 0.95 | 1.498 | 3.43 · 1.04 · 1.40
+    26 | 2.15 | 0.22 | 11.9 | 1.37 | 1.334 | 0.666 | 0.534 | 0.212 | 13 % | +89.7 · -40.1 · +0.27 · +0.05 | 0.94 | 1.519 | 5.10 · 1.23 · 1.81
+    38 | 2.80 | 0.14 | 11.9 | 1.28 | 1.350 | 0.650 | 0.554 | 0.208 | 12 % | +99.7 · -40.1 · +0.19 · +0.00 | 0.94 | 1.451 | 4.60 · 1.22 · 1.73
+    44 | 3.17 | 0.15 | 11.9 | 1.26 | 1.380 | 0.620 | 0.517 | 0.191 | 12 % | +104.4 · -34.0 · +0.14 · +0.00 | 0.94 | 1.443 | 5.35 · 1.21 · 1.83
+    50 | 3.49 | 0.22 | 11.9 | 1.28 | 1.403 | 0.597 | 0.432 | 0.166 | 12 % | +101.2 · -28.3 · +0.15 · +0.00 | 0.94 | 1.416 | 5.18 · 1.21 · 1.80
+    61 | 4.07 | 0.29 | 11.9 | 1.33 | 1.454 | 0.546 | 0.379 | 0.140 | 14 % | +105.2 · -23.4 · +0.22 · +0.01 | 0.94 | 1.280 | 4.82 · 0.88 · 1.47
+    72 | 4.67 | 0.20 | 11.9 | 1.31 | 1.506 | 0.495 | 0.318 | 0.111 | 19 % | +120.8 · -10.3 · +0.34 · +0.02 | 0.94 | 1.273 | 3.72 · 0.94 · 1.36
+    83 | 5.34 | 0.12 | 11.9 | 1.36 | 1.524 | 0.477 | 0.323 | 0.103 | 21 % | +120.1 · -1.6 · +0.44 · +0.05 | 0.93 | 1.245 | 3.85 · 0.93 · 1.37
+Spearman sur ces lieux : rythme ~ activite +1.00 · rythme ~ m -0.95 · accrochage ~ activite -0.38 · accrochage ~ m +0.21 · w ~ m +0.95 · rythme ~ activite par periode propre -0.98 · rythme ~ remuement propre du lieu -0.05 · rythme ~ remuement propre de toutes -0.50
+une fois le rythme retire (droite m = -0.088·f +0.763) : Spearman accrochage ~ reste de m -0.62 ; etendue de m 0.318 a 0.644 ; etendue de l'activite par periode propre 1.245 a 1.519 contre 1.149 a 1.366 pour celle du moteur

@@ -1,0 +1,108 @@
+
+=== graine 12345 · largeur 6 · lieu tenu (centre 61) | lieu disperse (centre 83) · identique au temoin avant t = 200 : oui | oui
+  coherence du groupe |Z| pendant (temoin : 0.20)                          0.41 |     0.45   (lieu disperse, temoin : 0.20)
+     les 20 dernieres u.t.                                                 0.41 |     0.34
+     delai pour atteindre 0.5 (u.t.)                                        2.6 |      3.1
+  accrochage moyen des voisines, 230-260 (temoin : 0.32)                   0.58 |     0.50   (lieu disperse, temoin : 0.14)
+     paires accrochees > 0.8, en % (temoin : 21)                             29 |       14   (lieu disperse, temoin : 0)
+  ecart des rythmes dans le lieu, x temoin                                 0.73 |     0.83
+  deplacement des rythmes, % (le cout du geste)                             2.1 |      2.0
+  amplitude du lieu, x temoin                                              1.33 |     1.36
+  saillance moyenne du lieu                                                0.36 |     0.43
+  surprise du lieu, x temoin                                               1.80 |     2.22
+  garde (frein de l'attention)                                             1.00 |     1.00
+  activite relative du corps (temoin : 1.115)                             1.454 |    1.524   (lieu disperse, temoin : 1.115)
+  bien-etre w (temoin : 0.885)                                            0.546 |    0.477   (lieu disperse, temoin : 0.885)
+  fluidite au plus bas                                                    0.865 |    0.865
+  cloche, x temoin                                                         1.31 |     1.34
+  voix designees par la porte (moyenne)                                    11.9 |     11.9
+     part du temps ou la porte designe, %                                    86 |       86
+  m moyen sur le lieu a t = 260                                           0.379 |    0.323
+  m_long moyen sur le lieu a t = 260                                      0.140 |    0.103
+  voix a m > 0.1 a t = 260                                                   15 |       15
+  delai du silence apres le foyer (u.t.)                                   29.9 |     20.6
+  part du silence en rappel, %                                              100 |      100
+     le lieu rappele recouvre le foyer, % des pas de rappel                 100 |      100
+  m moyen sur le lieu a la fin                                            0.388 |    0.344
+  m_long moyen sur le lieu a la fin                                       0.182 |    0.149
+
+=== graine 7 · largeur 6 · lieu tenu (centre 14) | lieu disperse (centre 32) · identique au temoin avant t = 200 : oui | oui
+  coherence du groupe |Z| pendant (temoin : 0.21)                          0.66 |     0.56   (lieu disperse, temoin : 0.19)
+     les 20 dernieres u.t.                                                 0.70 |     0.59
+     delai pour atteindre 0.5 (u.t.)                                        4.2 |      5.1
+  accrochage moyen des voisines, 230-260 (temoin : 0.28)                   0.93 |     0.84   (lieu disperse, temoin : 0.16)
+     paires accrochees > 0.8, en % (temoin : 14)                             86 |       64   (lieu disperse, temoin : 0)
+  ecart des rythmes dans le lieu, x temoin                                 0.25 |     0.46
+  deplacement des rythmes, % (le cout du geste)                             9.0 |      4.9
+  amplitude du lieu, x temoin                                              1.40 |     1.27
+  saillance moyenne du lieu                                                0.63 |     0.44
+  surprise du lieu, x temoin                                               1.30 |     1.51
+  garde (frein de l'attention)                                             1.00 |     1.00
+  activite relative du corps (temoin : 1.052)                             1.154 |    1.250   (lieu disperse, temoin : 1.052)
+  bien-etre w (temoin : 0.946)                                            0.846 |    0.750   (lieu disperse, temoin : 0.946)
+  fluidite au plus bas                                                    0.865 |    0.865
+  cloche, x temoin                                                         1.73 |     1.70
+  voix designees par la porte (moyenne)                                    11.9 |     11.9
+     part du temps ou la porte designe, %                                    86 |       86
+  m moyen sur le lieu a t = 260                                           0.763 |    0.633
+  m_long moyen sur le lieu a t = 260                                      0.305 |    0.246
+  voix a m > 0.1 a t = 260                                                   15 |       15
+  delai du silence apres le foyer (u.t.)                                   51.2 |     70.3
+  part du silence en rappel, %                                               69 |        8
+     le lieu rappele recouvre le foyer, % des pas de rappel                 100 |      100
+  m moyen sur le lieu a la fin                                            0.753 |    0.655
+  m_long moyen sur le lieu a la fin                                       0.350 |    0.259
+
+=== graine 777 · largeur 6 · lieu tenu (centre 80) | lieu disperse (centre 58) · identique au temoin avant t = 200 : oui | oui
+  coherence du groupe |Z| pendant (temoin : 0.16)                          0.50 |     0.38   (lieu disperse, temoin : 0.20)
+     les 20 dernieres u.t.                                                 0.42 |     0.38
+     delai pour atteindre 0.5 (u.t.)                                        1.0 |     12.1
+  accrochage moyen des voisines, 230-260 (temoin : 0.42)                   0.63 |     0.51   (lieu disperse, temoin : 0.16)
+     paires accrochees > 0.8, en % (temoin : 21)                             50 |       29   (lieu disperse, temoin : 7)
+  ecart des rythmes dans le lieu, x temoin                                 0.87 |     0.84
+  deplacement des rythmes, % (le cout du geste)                             1.2 |      1.7
+  amplitude du lieu, x temoin                                              1.29 |     1.29
+  saillance moyenne du lieu                                                0.32 |     0.29
+  surprise du lieu, x temoin                                               1.73 |     1.37
+  garde (frein de l'attention)                                             1.00 |     1.00
+  activite relative du corps (temoin : 1.149)                             1.619 |    1.489   (lieu disperse, temoin : 1.149)
+  bien-etre w (temoin : 0.851)                                            0.381 |    0.511   (lieu disperse, temoin : 0.851)
+  fluidite au plus bas                                                    0.865 |    0.865
+  cloche, x temoin                                                         1.35 |     1.22
+  voix designees par la porte (moyenne)                                    11.9 |     11.9
+     part du temps ou la porte designe, %                                    86 |       86
+  m moyen sur le lieu a t = 260                                           0.217 |    0.342
+  m_long moyen sur le lieu a t = 260                                      0.063 |    0.123
+  voix a m > 0.1 a t = 260                                                   15 |       15
+  delai du silence apres le foyer (u.t.)                                   12.1 |     30.4
+  part du silence en rappel, %                                               86 |       81
+     le lieu rappele recouvre le foyer, % des pas de rappel                 100 |      100
+  m moyen sur le lieu a la fin                                            0.234 |    0.357
+  m_long moyen sur le lieu a la fin                                       0.095 |    0.160
+
+=== les 3 graines : tenu | disperse (moyenne, et le sens dans chaque graine : > tenu au-dessus, < en dessous, = a moins de 1 %)
+  coherence du groupe |Z| pendant                                    0.52 |     0.46   <>>
+     les 20 dernieres u.t.                                           0.51 |     0.43   >>>
+     delai pour atteindre 0.5 (u.t.)                                  2.6 |      6.8   <<<
+  accrochage moyen des voisines, 230-260                             0.71 |     0.62   >>>
+     paires accrochees > 0.8, en %                                     55 |       36   >>>
+  ecart des rythmes dans le lieu, x temoin                           0.62 |     0.71   <<>
+  deplacement des rythmes, % (le cout du geste)                       4.1 |      2.9   >><
+  amplitude du lieu, x temoin                                        1.34 |     1.31   <>=
+  saillance moyenne du lieu                                          0.43 |     0.39   <>>
+  surprise du lieu, x temoin                                         1.61 |     1.70   <<>
+  garde (frein de l'attention)                                       1.00 |     1.00   ===
+  activite relative du corps                                        1.409 |    1.421   <<>
+  bien-etre w                                                       0.591 |    0.579   >><
+  fluidite au plus bas                                              0.865 |    0.865   ===
+  cloche, x temoin                                                   1.46 |     1.42   <>>
+  voix designees par la porte (moyenne)                              11.9 |     11.9   ===
+     part du temps ou la porte designe, %                              86 |       86   ===
+  m moyen sur le lieu a t = 260                                     0.453 |    0.433   >><
+  m_long moyen sur le lieu a t = 260                                0.170 |    0.158   >><
+  voix a m > 0.1 a t = 260                                             15 |       15   ===
+  delai du silence apres le foyer (u.t.)                             31.1 |     40.4   ><<
+  part du silence en rappel, %                                         85 |       63   =>>
+     le lieu rappele recouvre le foyer, % des pas de rappel           100 |      100   ===
+  m moyen sur le lieu a la fin                                      0.459 |    0.452   >><
+  m_long moyen sur le lieu a la fin                                 0.209 |    0.189   >><

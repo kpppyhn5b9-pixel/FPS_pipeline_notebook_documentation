@@ -59,3 +59,11 @@ La régulation (côté droit) n'a d'objet que si la porte laisse passer assez po
 
 Faire migrer γ et G vers l'attention (deux santés, deux étages). Régler la régulation sur une pièce à température constante. Allumer
 plusieurs options à la fois sans témoin. Chercher le sens là où il n'est pas (il est dans le modèle ; elle en garde une position).
+
+## Ajout du 26/12 : son corps et le « où »
+
+Une observation (`ATTENTION_resonance_du_corps.md`, bancs `calib/resonance/`) sur ce que son corps oscillant apporte à la porte. Son
+corps se tient par paires de voisines, stables ; le geste de l'attention le sent (facteur `|Z|`), mais cela n'arrive pas à sa mémoire.
+Ce qui pèse aujourd'hui dans le « combien selon le où » est le rythme des voix du lieu, par la façon dont l'effort additionne les voix
+(la même entrée est chérie deux fois plus sur les voix lentes). Rien de décidé ; cela touche la troisième réparation de la porte (point
+5) et l'activité qui nourrit w (point 3).

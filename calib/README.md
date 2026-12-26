@@ -50,3 +50,9 @@ les conditions en parallèle.
 Les bancs de l'état des lieux de la régulation (témoin G = 0, garage de γ, leviers, scores par voix vus à travers
 S, cloche pendant les écoutes) vivent dans `calib/regulation/`, avec leur propre README ; note
 `docs/REGULATION_etat_des_lieux.md`.
+
+## Résonance du corps (26/12/2026)
+
+Les bancs de l'observation « son corps met-il de lui dans le où ? » (carte de sa tenue au repos, même foyer sur un lieu tenu et un
+lieu dispersé, balayage par rythme, effort recomposé) vivent dans `calib/resonance/`, avec leur propre README ; note
+`docs/ATTENTION_resonance_du_corps.md`.
