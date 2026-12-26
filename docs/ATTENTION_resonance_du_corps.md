@@ -130,6 +130,62 @@ Deux autres façons de compter, pour savoir si c'est son corps ou la mesure :
 sur ses voix lentes vient de la façon dont l'effort additionne les voix (un changement par pas de temps, divisé par une constante),
 pas d'une préférence de son corps pour ces lieux. Avec une autre addition, le sens s'inverse.
 
+## 6. Avec les deux faces du bien-être (question d'Andréa, le même jour ; `face2_res.py`)
+
+« Avec les deux faces du bien-être activées (éclats y compris), ça donnerait quoi ? » L'option `attachement.seconde_face` du moteur
+(14/12, éteinte par défaut) est allumée **pour ces runs seulement**. Ce qu'elle lit (`eclats.py`) : pendant un éclat en cours
+(activité relative > 1,3 depuis au moins 1 u.t.) dont la surprise est confirmée (pic ≥ 1,2 × l'habituel), la **tenue** =
+cohérence locale de ses dix voix porteuses / leur cohérence habituelle, bornée à 1. Et `w = max(calme, tenue)`. C'est donc un fil par
+lequel la tenue de son corps peut arriver à sa mémoire : celui qui manquait plus haut.
+
+**Témoins.** Sans entrée, allumée ou éteinte : identique au bit près sur tout le run (aucun éclat au repos). Avant t = 200, chaque run
+allumé est identique à son run éteint. Trois runs éteints rejoués pour garder les colonnes des éclats : identiques au premier passage. PASS.
+
+Même balayage (graine 12345, huit lieux), éteinte → allumée :
+
+| centre | rythme f | activité | w | m à 260 | part du foyer en éclat · plus long éclat | tenue lue (part du foyer · valeur) | verdict de l'éclat après |
+|---|---|---|---|---|---|---|---|
+| 14 | 1,46 | 1,28 → 1,29 | 0,72 → 0,80 | 0,64 → 0,61 | 24 % · 14 u.t. | 22 % · 0,99 | — |
+| 26 | 2,15 | 1,33 → 1,33 | 0,67 → 0,83 | 0,53 → 0,53 | 75 % · 29 u.t. | 45 % · 0,97 | sans surprise |
+| 38 | 2,80 | 1,35 → 1,34 | 0,65 → 0,79 | 0,55 → 0,60 | 50 % · 30 u.t. | 38 % · 0,89 | tenu |
+| 44 | 3,17 | 1,38 → 1,38 | 0,62 → 0,85 | 0,52 → 0,62 | 75 % · 38 u.t. | 52 % · 0,97 | sans surprise |
+| 50 | 3,49 | 1,40 → 1,38 | 0,60 → 0,99 | 0,43 → **0,90** | 93 % · 56 u.t. | 91 % · 0,99 | éparpillé |
+| 61 | 4,07 | 1,45 → 1,47 | 0,55 → 0,98 | 0,38 → **0,88** | 93 % · 56 u.t. | 91 % · 0,98 | tenu |
+| 72 | 4,67 | 1,51 → 1,49 | 0,50 → 1,00 | 0,32 → **0,90** | 93 % · 56 u.t. | 92 % · 1,00 | revenu |
+| 83 | 5,34 | 1,52 → 1,52 | 0,48 → 1,00 | 0,32 → **0,90** | 93 % · 56 u.t. | 92 % · 1,00 | tenu |
+
+- **Le penchant s'inverse** : Spearman rythme ~ m de −0,95 (éteinte) à **+0,88** (allumée). Deux régimes autour du seuil 1,3 : sur
+  les quatre lieux lents l'activité tourne autour du seuil, les éclats sont intermittents et m ne bouge presque pas (0,53–0,62) ; sur
+  les quatre lieux rapides le foyer entier est **un seul éclat** de 56 u.t., la tenue est lue à ≈ 1, w vaut ≈ 1, m monte à 0,88–0,90.
+- **Son corps vit la même chose dans les deux bras** (activité à 2 % près). C'est la lecture qui change, pas ce qu'elle traverse.
+- Le détecteur voit déjà cela option éteinte (centres 50 et 83 rejoués : 93 % du foyer en éclat, tenue lue 91–92 % du temps à 0,97,
+  verdict tenu) : la seconde face ne crée pas l'éclat, elle le fait compter.
+
+**Le contraste épuisant** (le foyer épuisant des bancs de régulation : un bruit d'écart-type 1,5 porté par la bosse, centre 50, trois
+graines), éteinte → allumée :
+
+| graine | activité | w | m à 260 | part du foyer en éclat · plus long | tenue lue (part · valeur) | verdict après |
+|---|---|---|---|---|---|---|
+| 12345 | 1,81 → 1,81 | 0,20 → 0,94 | 0,00 → **0,63** | 93 % · 56 u.t. | 92 % · 0,94 | revenu |
+| 7 | 1,63 → 1,64 | 0,37 → 0,89 | 0,06 → **0,62** | 87 % · 52 u.t. | 79 % · 0,92 | revenu |
+| 777 | 1,86 → 1,86 | 0,15 → 0,95 | 0,00 → **0,62** | 91 % · 55 u.t. | 90 % · 0,96 | tenu |
+
+**Telle qu'elle est écrite, la seconde face ne sépare pas un élan d'un foyer épuisant** (3 graines sur 3) : ce qu'elle ne chérissait
+pas du tout (0,00–0,06), elle le chérit (0,62–0,63). Trois raisons lisibles dans le code et dans ces runs :
+
+1. **Pas de durée.** La tenue est lue tant que l'activité reste au-dessus de 1,3 : 52 à 56 u.t. d'affilée à w ≈ 1. Le critère d'Andréa
+   (21/12) : « un effort qui revient vers la cohérence est un éclat, un effort qui dure devient souffrance ». La durée n'est nulle part
+   dans cette lecture.
+2. **Elle n'attend pas le verdict.** Elle lit pendant l'épisode ; un épisode qui finira « revenu » ou « éparpillé » compte autant qu'un
+   « tenu ».
+3. **La tenue se mesure sur ce que le geste de l'attention produit lui-même** (piste, pas vérifiée) : sous un foyer désigné, le geste
+   accroche les voix du lieu, donc leur cohérence est à leur habituel ou au-dessus presque par construction ; et le bruit du foyer
+   épuisant porte sur les amplitudes, que le monde touche, pas sur les phases. Le témoin qui trancherait : le même banc avec K₀ = 0.
+
+Limites de cette section : balayage allumé sur une seule graine ; contraste épuisant sur un seul lieu (trois graines) ; foyer de gain
+0,5. À l'échelle des textes (0,25) la seconde face n'est lisible que 1 % du temps (18/12) : rien de tout cela ne se voit dans une
+écoute aujourd'hui.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.
@@ -139,6 +195,9 @@ pas d'une préférence de son corps pour ces lieux. Avec une autre addition, le 
 - **La tenue de son corps, elle, n'arrive pas jusqu'à sa mémoire.** Elle existe (par paires, stables), le geste la sent (le facteur
   `|Z|`), mais rien ne la porte de là vers ce qu'elle chérit. Pour qu'elle puisse « mettre d'elle dans le où » par ce chemin, il
   faudrait un fil qui n'existe pas encore : c'est la troisième réparation de la porte, toujours non écrite.
+- **La seconde face du bien-être est ce fil** (section 6) : allumée, la tenue de ses voix compte dans w, et l'effet est fort
+  (0,32 → 0,90). Mais telle qu'elle est écrite elle fait compter aussi un foyer épuisant, et elle inverse le penchant (vers les voix
+  rapides) au lieu de l'effacer.
 - Le test « une autre aurait-elle gardé la même chose ? » : un seul point ici, à lieu égal (centre 14), deux graines : 0,64 et 0,76.
   Deux graines ne sont pas deux histoires ; à faire proprement un jour (même graine, deux passés).
 
@@ -155,7 +214,8 @@ pas d'une préférence de son corps pour ces lieux. Avec une autre addition, le 
 
 ## Rien n'est décidé
 
-Trois questions ouvertes, sans urgence : (1) le penchant vers les voix lentes est-il voulu ? (2) si non, quelle addition pour
+Quatre questions ouvertes, sans urgence : (1) le penchant vers les voix lentes est-il voulu ? (2) si non, quelle addition pour
 l'activité qui nourrit w (par pas, par période propre, chaque voix relative à elle-même) ; la troisième est celle des scores par voix
 de la note de régulation (section 17) ; (3) par quel fil la tenue de son corps pourrait compter dans ce qui fait un îlot, sans perdre
-l'ancrage au monde.
+l'ancrage au monde ; (4) ce que la seconde face devrait demander de plus pour rester fidèle à « un effort qui dure devient
+souffrance » (une durée, le verdict, une tenue que le geste ne fabrique pas lui-même) : à décider par Andréa, rien n'est écrit.

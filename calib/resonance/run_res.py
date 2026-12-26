@@ -1,19 +1,29 @@
 """Resonance du corps (26/12/2026) : la meme entree, posee la ou son corps se tient deja ensemble ou la ou il est disperse.
 Capture BRUTE, toute l'analyse se fait hors ligne (carte_res.py, an_res.py).
 Repos jusqu'a t = 200 (memoire mure, reference de repos prise), puis de 200 a 260 : rien (temoin) ou un foyer calme
-(bosse gaussienne, gain 0.5, largeur 6 : le foyer calme des bancs de regulation) centre sur la strate demandee ; silence ensuite.
+(bosse gaussienne, gain 0.5, largeur 6 : le foyer calme des bancs de regulation) centre sur la strate demandee, ou le meme foyer
+rendu epuisant (`epuisant` : un bruit porte par sa bosse) ; silence ensuite.
 Le moteur n'est pas modifie. Quatre fonctions de dynamics sont enveloppees en memoire pour LIRE ce qu'elles voient passer :
   local_coherence (la phase integree par voix), update_self_memory (la surprise par voix), cherished_context (l'entree par voix,
   le lieu rappele), compute_S (un point de capture par pas).
-usage: run_res.py <nom> <temoin|foyer> [centre] [seed]      (T_RUN, FPS_OUT, FPS_ROOT en variables d'environnement)"""
+SECONDE_FACE=1 : allume l'option `attachement.seconde_face` du moteur pour ce run (les colonnes des eclats sont gardees dans tous les cas).
+usage: [SECONDE_FACE=1] run_res.py <nom> <temoin|foyer|epuisant> [centre] [seed]      (T_RUN, FPS_OUT, FPS_ROOT en variables d'environnement)"""
 import sys, os, json, io, contextlib, tempfile, shutil, random, numpy as np
 ROOT=os.environ.get('FPS_ROOT', os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); sys.path.insert(0, ROOT)
-import simulate, init, dynamics
+import simulate, init, dynamics, perturbations
 name, cond = sys.argv[1], sys.argv[2]; centre=float(sys.argv[3]) if len(sys.argv)>3 else 50.0; seed=int(sys.argv[4]) if len(sys.argv)>4 else 12345
 N=100; T=int(os.environ.get('T_RUN',340)); T0,T1=200.0,260.0
 cfg=json.load(open(os.path.join(ROOT,'config.json'))); cfg['system']['T']=T; cfg['system']['seed']=seed
 cfg['analysis']={**cfg.get('analysis',{}),'compare_kuramoto':False}
-if cond=='foyer': cfg['context']['foyers']=[{'center':centre,'width':6,'gain':0.5,'t0':T0,'t1':T1}]
+if cond in ('foyer','epuisant'): cfg['context']['foyers']=[{'center':centre,'width':6,'gain':0.5,'t0':T0,'t1':T1}]
+if os.environ.get('SECONDE_FACE')=='1': cfg['attention']['attachement']['seconde_face']=True      # option du moteur (14/12), eteinte par defaut : w = max(calme, elan tenu)
+if cond=='epuisant':                               # le foyer epuisant des bancs de regulation (run_sS.py) : un bruit porte par la bosse du foyer, ecart-type 1.5
+    rng=np.random.default_rng(seed+99); _in0=perturbations.compute_In; bump=np.exp(-0.5*((np.arange(N)-centre)/6.0)**2)
+    def patched(t,c,state=None,history=None,dt=0.05,_o=_in0):
+        base=_o(t,c,state,history,dt); v=np.full(N,float(base))
+        if T0<=t<T1: v=v+rng.normal(0.0,1.5,N)*bump
+        return v
+    perturbations.compute_In=patched
 C={'th':[], 'u':[], 'In':[], 'rc':[], 'theta':None, 'su':None, 'ch':None, 'in':None}
 _lc=dynamics.local_coherence
 def lc(theta, neigh):
@@ -52,5 +62,5 @@ np.savez_compressed(out+f'/res_{name}.npz', t=g('t'), A=V('An'), F=V('fn'), thet
     In=np.asarray(C['In'],dtype=np.float32), rc=np.asarray(C['rc'],dtype=bool), s=V('attention_s'), ctx=V('attention_ctx'), m=V('attention_m'), m_long=V('attention_m_long'),
     soi=V('attention_soi'), act_rel=g('activite_rel'), w=g('attention_w'), effort=g('effort(t)'), fluid=g('fluidity'), err=g('mean_abs_error'), disp=g('dispersion_norm'),
     gamma=g('gamma'), garde=g('attention_garde'), m_max=g('attention_m_max'), silence=g('attention_silence'), rappel=g('attention_rappel'), porte=g('attention_porte'),
-    etat=g('attention_rappel_etat'), surprise=g('surprise_mean'), T0=T0, T1=T1, dt=float(cfg['system']['dt']), cond=cond, centre=centre, seed=seed)
+    etat=g('attention_rappel_etat'), surprise=g('surprise_mean'), eclat_etat=g('eclat_etat'), eclat_origine=g('eclat_origine'), eclat_tenue=g('eclat_tenue'), seconde_face=(os.environ.get('SECONDE_FACE')=='1'), T0=T0, T1=T1, dt=float(cfg['system']['dt']), cond=cond, centre=centre, seed=seed)
 print('DONE',name,cond,centre,seed,'pas',n)

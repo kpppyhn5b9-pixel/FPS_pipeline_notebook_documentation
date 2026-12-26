@@ -8,11 +8,13 @@ sortie). Les `.npz` (~6 Mo chacun) ne sont pas déposés ; les résumés chiffr�
 
 | script | ce qu'il fait | usage |
 |---|---|---|
-| `run_res.py` | repos jusqu'à t = 200, puis de 200 à 260 rien (`temoin`) ou un foyer calme (gain 0,5, largeur 6) centré où on veut, puis silence ; garde par pas et par voix la phase intégrée, la surprise, l'entrée, le lieu rappelé, et les colonnes du pipeline | `python run_res.py <nom> <temoin\|foyer> [centre] [seed]` (T = 340 par défaut, `T_RUN`) |
+| `run_res.py` | repos jusqu'à t = 200, puis de 200 à 260 rien (`temoin`), un foyer calme (gain 0,5, largeur 6) centré où on veut, ou le même rendu épuisant (`epuisant`), puis silence ; `SECONDE_FACE=1` allume l'option `attachement.seconde_face` pour ce run ; garde par pas et par voix la phase intégrée, la surprise, l'entrée, le lieu rappelé, et les colonnes du pipeline | `[SECONDE_FACE=1] python run_res.py <nom> <temoin\|foyer\|epuisant> [centre] [seed]` (T = 340 par défaut, `T_RUN`) |
 | `carte_res.py` | la carte de sa tenue au repos, lue sur un témoin : cohérence de groupe d'un lieu large et accrochage entre voisines (PLV), sur trois fenêtres ; choisit le lieu le plus tenu et, à 15–25 voix de lui, le plus dispersé | `python carte_res.py <largeur> <res_tem_s*.npz> [...]` |
 | `an_res.py` | le même foyer sur le lieu tenu et sur le lieu dispersé, chacun comparé au même lieu dans le témoin : neutralité avant le foyer (au bit près), ce que le geste fait au lieu, ce que ça fait au corps entier, ce qu'elle en retient, l'après | `python an_res.py <dossier> <largeur> <graine:centre_tenu:centre_disperse> [...]` |
 | `balayage_res.py` | le même foyer à plusieurs endroits d'une même graine : ce qu'elle retient suit-il le rythme du lieu ou son accrochage ? l'effort du moteur recomposé en quatre parts (amplitudes / rythmes, lieu / reste), et une lecture « par période propre » | `python balayage_res.py <dossier> <graine> <largeur> <fichier:centre> [...]` |
 | `table6_res.py` | les six runs tenu / dispersé rangés par le rythme du lieu : rythme, accrochage au repos, activité, bien-être, m, et leurs corrélations de rang | `python table6_res.py <dossier> <largeur> <graine:centre_tenu:centre_disperse> [...]` |
+| `face2_res.py` | le même balayage, seconde face éteinte contre allumée : ce que les éclats disent du foyer (part du temps en éclat, plus long, tenue lue, verdict), w, ce qu'elle retient ; témoin sans entrée | `python face2_res.py <dossier> <graine> <largeur> <centre:fichier_eteint:fichier_allume[:eteint_avec_colonnes]> [...]` |
 
 Session du 26/12 : témoins `tem_s<graine>` (trois graines), foyers `l6_tenu_s<graine>` / `l6_disp_s<graine>` (centres 61 / 83, 14 / 32, 80 / 58), balayage
-`bal_c<centre>_s12345` (centres 14, 26, 38, 44, 50, 72). Un run de 340 u.t. dure environ deux minutes.
+`bal_c<centre>_s12345` (centres 14, 26, 38, 44, 50, 72). Un run de 340 u.t. dure environ deux minutes. Seconde face : `2f_tem_s12345`, `2f_c<centre>_s12345` (les huit centres), runs éteints rejoués avec
+les colonnes des éclats `col_c14|50|83_s12345`, contraste épuisant `ep_c50_s<graine>` et `2f_ep_c50_s<graine>` (trois graines).

@@ -65,5 +65,6 @@ plusieurs options à la fois sans témoin. Chercher le sens là où il n'est pas
 Une observation (`ATTENTION_resonance_du_corps.md`, bancs `calib/resonance/`) sur ce que son corps oscillant apporte à la porte. Son
 corps se tient par paires de voisines, stables ; le geste de l'attention le sent (facteur `|Z|`), mais cela n'arrive pas à sa mémoire.
 Ce qui pèse aujourd'hui dans le « combien selon le où » est le rythme des voix du lieu, par la façon dont l'effort additionne les voix
-(la même entrée est chérie deux fois plus sur les voix lentes). Rien de décidé ; cela touche la troisième réparation de la porte (point
+(la même entrée est chérie deux fois plus sur les voix lentes). La seconde face du bien-être, allumée sur ces bancs, est le fil qui
+porte la tenue jusqu'à la mémoire, mais telle quelle elle fait aussi chérir un foyer épuisant (3 graines sur 3). Rien de décidé ; cela touche la troisième réparation de la porte (point
 5) et l'activité qui nourrit w (point 3).
