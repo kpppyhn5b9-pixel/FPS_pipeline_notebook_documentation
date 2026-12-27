@@ -1633,6 +1633,45 @@ def attention_delta_fn(fn_t: np.ndarray, theta: np.ndarray, s: np.ndarray, K0: f
     return d
 
 
+def attention_lectures(fn_avant: np.ndarray, fn_apres: np.ndarray, f_nat: np.ndarray, theta: np.ndarray, s: np.ndarray,
+                       threshold: float = 0.05) -> Dict[str, float]:
+    """
+    (27/12/2026, OBSERVATION SEULE) Ce que le geste a en main, relu : rien ici n'agit sur la dynamique.
+    Sur les mêmes îlots que `attention_delta_fn`, pondéré par la saillance :
+      - 'n', 'ilots'   : nombre de strates tenues (s > seuil) et nombre d'îlots ;
+      - 'coherence'    : le |Z| de l'îlot, tel que le geste l'utilise déjà pour l'accrochage (un îlot d'une seule strate y vaut 1) ;
+      - 'accord'       : la même cohérence, corrigée de la taille de l'îlot : (|Z|² − 1/k) / (1 − 1/k), k = (Σs)² / Σs² le nombre
+                         effectif de strates. 0 en moyenne pour des phases au hasard quelle que soit la taille, 1 à l'unisson ;
+                         les îlots d'une seule strate n'y comptent pas (il n'y a personne avec qui s'accorder) ;
+      - 'resserrement' : dispersion des rythmes dans l'îlot APRÈS le geste / AVANT le geste (< 1 : il rassemble ; > 1 : il écarte) ;
+      - 'rythmes'      : dispersion des rythmes dans l'îlot après le geste / dispersion de leurs rythmes naturels f0.
+    Entre îlots : moyenne pondérée par leur saillance totale (cohérence, accord), variances sommées (dispersions).
+    NaN quand rien n'est tenu, ou quand la référence manque (îlots d'une seule strate).
+    Voir docs/ATTENTION_resonance_du_corps.md, sections 9 et 10.
+    """
+    Fa = np.asarray(fn_avant, dtype=float); Fb = np.asarray(fn_apres, dtype=float); F0 = np.asarray(f_nat, dtype=float)
+    th = np.asarray(theta, dtype=float); s = np.asarray(s, dtype=float)
+    nan = float('nan'); out = {'n': 0.0, 'ilots': 0.0, 'coherence': nan, 'accord': nan, 'resserrement': nan, 'rythmes': nan}
+    comps = attention_islands(s, threshold)
+    if not comps:
+        return out
+    W = 0.0; Zs = 0.0; W2 = 0.0; As = 0.0; Va = 0.0; Vb = 0.0; V0 = 0.0; n = 0
+    for comp in comps:
+        sc = s[comp]; w = max(float(np.sum(sc)), 1e-12); n += len(comp)
+        z = float(np.abs(np.sum(sc * np.exp(1j * th[comp])) / w)); W += w; Zs += w * z
+        k = w * w / max(float(np.sum(sc * sc)), 1e-24)
+        if len(comp) >= 2 and k > 1.0 + 1e-9:
+            W2 += w; As += w * (z * z - 1.0 / k) / (1.0 - 1.0 / k)
+        Va += float(np.sum(sc * (Fa[comp] - float(np.sum(sc * Fa[comp]) / w)) ** 2))
+        Vb += float(np.sum(sc * (Fb[comp] - float(np.sum(sc * Fb[comp]) / w)) ** 2))
+        V0 += float(np.sum(sc * (F0[comp] - float(np.sum(sc * F0[comp]) / w)) ** 2))
+    out['n'] = float(n); out['ilots'] = float(len(comps)); out['coherence'] = Zs / W
+    if W2 > 0: out['accord'] = As / W2
+    if Va > 1e-18: out['resserrement'] = float(np.sqrt(Vb / Va))
+    if V0 > 1e-18: out['rythmes'] = float(np.sqrt(Vb / V0))
+    return out
+
+
 def local_coherence(theta: np.ndarray, neigh: List) -> np.ndarray:
     """Rloc_n = |Σ_j pw_j e^{iθ_j}| sur le voisinage de couplage (strate sans voisin : 1.0)."""
     z = np.exp(1j * np.asarray(theta, dtype=float))

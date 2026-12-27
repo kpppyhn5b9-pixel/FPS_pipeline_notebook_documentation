@@ -94,3 +94,10 @@ Que lit-elle de son propre corps, et cette lecture peut-elle échouer ? Treize l
 (`ATTENTION_resonance_du_corps.md`, section 9). Les lectures de phase lisent son geste et rien d'autre, et peuvent échouer ; mais
 aucune de ses décisions ne les lit, et les deux qu'elle utilise (la garde, la tenue des éclats) ne lisent rien. La tenue du lieu
 fait écho à ce qu'elle chérit ; le resserrement des rythmes du lieu y résiste. Rien n'est proposé ni branché.
+
+### Ajout du 27/12, nuit : les lectures dans le moteur
+
+Première modification du moteur sur la branche `claude/resonance-du-corps`, en observation seule : l'interrupteur
+`attention.lectures` (éteint par défaut) fait relire au moteur ce que son geste a en main (`ATTENTION_resonance_du_corps.md`,
+section 10). Éteint : identique au bit près au moteur d'avant, 87 tests passent. Allumé : sous un foyer calme son geste rassemble
+les rythmes presque tout le temps, sous un foyer épuisant il les écarte les trois quarts du temps, qu'elle le chérisse ou non.

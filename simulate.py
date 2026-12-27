@@ -286,6 +286,7 @@ def run_fps_simulation(config, state, loggers, strict=False):
         'foyers': list(_ctxcfg.get('foyers', [])),
         'ref_t0': activite_state['t_start'], 'ref_t1': activite_state['t_end'], 'sigma_ref': [], 'sigma_ref_value': None,
         's': np.zeros(N), 'garde': 1.0, 'cost': 0.0,
+        'lectures': bool(_atcfg.get('lectures', False)), 'lect': None,   # (27/12, observation seule, éteint par défaut) ce que le geste a en main, relu : dynamics.attention_lectures
     }
     # LA MÉMOIRE DES MOMENTS CHÉRIS (25/09/2026, décision d'Andréa) : attachement par strate
     # (m suit le bien-être du soi pendant la présence d'un îlot), silence (« ce qui se passait
@@ -612,7 +613,11 @@ def run_fps_simulation(config, state, loggers, strict=False):
                                                        attention_state['garde'], attention_state['island_threshold'])
                     _sal = attention_state['s'] > 0.5
                     attention_state['cost'] = float(np.mean(np.abs(_dfn[_sal]) / np.maximum(fn_t[_sal], 1e-9))) if _sal.any() else 0.0
+                    _fn_avant_geste = fn_t
                     fn_t = np.maximum(fn_t + _dfn, 1e-6)
+                    if attention_state['lectures']:   # (27/12) observation seule : rien de ce qui suit n'est relu par la dynamique
+                        attention_state['lect'] = dynamics.attention_lectures(_fn_avant_geste, fn_t, np.array([_st['f0'] for _st in state], dtype=float),
+                                                                              _theta_att, attention_state['s'], attention_state['island_threshold'])
                 fn_history.append(fn_t.copy())
                 # Calculer et stocker delta_fn pour l'historique
                 delta_fn_t = np.zeros(N)
@@ -1384,6 +1389,8 @@ def run_fps_simulation(config, state, loggers, strict=False):
                 'attention_g': (None if not attention_state['enabled'] or cherished_state.get('g') is None else np.asarray(cherished_state['g'], dtype=float).copy()),   # et l'état présent
                 'attention_present': (bool(dynamics.cherished_self_present(cherished_state, cherished_state.get('recall_comp'))) if attention_state['enabled'] and cherished_state.get('recall_comp') is not None else None),   # le lieu visité est-il là ?
                 **({'attention_reconnaissance': float(reco_state['valeur'])} if reco_cfg['enabled'] else {}),
+                **({**{'attention_lect_' + _k: float((attention_state['lect'] or {}).get(_k, float('nan'))) for _k in ('n', 'ilots', 'coherence', 'accord', 'resserrement', 'rythmes')},
+                    'attention_cout_geste': float(attention_state['cost'])} if attention_state['enabled'] and attention_state['lectures'] else {}),   # (27/12, observation) lectures du lieu tenu ; le coût du geste existait déjà, jamais journalisé
                 **({'attention_liens_n': float(liens_state['n_liens']), 'attention_familles_n': float(liens_state['n_familles']), 'attention_famille': liens_state['famille'].copy()} if liens_cfg['enabled'] else {}),   # (20/12) les liens : combien de rappelables, combien de familles, la famille de chaque strate
                 'attention_w': (float(cherished_cfg['w']) if attention_state['enabled'] and cherished_cfg['w'] is not None else None),   # (11/12, observation) le bien-être que l'attachement voit à ce pas
                 'attention_ctx': (cherished_state['ctx'].astype(float).copy() if attention_state['enabled'] else None),              # (11/12, observation) les strates du contexte allumées (l'îlot tenu)   # (10/12) entend-elle à nouveau ce qu'elle a chéri ? [0, 1] ; 0 en silence ; absente si éteinte

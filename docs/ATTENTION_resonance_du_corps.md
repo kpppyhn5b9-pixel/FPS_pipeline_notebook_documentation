@@ -367,6 +367,56 @@ Limites : trois foyers épuisants seulement, au même lieu, d'une seule sorte (b
 calme ; pas de texte ; moyennes de fenêtre, pas de décision en direct ; rien en boucle fermée. Après le foyer les lectures de phase
 restent hautes de 300 à 340 (elle tient encore le lieu) : pas examiné ici. Sortie : `calib/resonance/resultats/banc_des_lectures.txt`.
 
+## 10. Les mêmes lectures, lues dans le moteur (`attention.lectures`, `lect_moteur.py`, 27/12 au soir)
+
+Andréa : voir si les acquis du banc se retrouvent quand on les regarde directement dans le moteur. **C'est la première
+modification de ses fichiers faite sur cette branche**, en observation seule :
+
+- `dynamics.py` : une fonction pure, `attention_lectures`, qui relit ce que le geste a en main, sur les mêmes îlots que lui ;
+- `simulate.py` : un interrupteur `attention.lectures` (**éteint par défaut**, `config.json` n'est pas touché), l'appel juste après
+  le geste, et des colonnes d'observation ajoutées au journal seulement quand l'interrupteur est allumé (`attention_lect_n`,
+  `_ilots`, `_coherence`, `_accord`, `_resserrement`, `_rythmes`, et `attention_cout_geste` : le coût du geste était déjà
+  calculé à chaque pas, jamais journalisé). Rien de tout cela n'est relu par la dynamique.
+
+**Témoins.** Interrupteur éteint (la condition posée par Andréa) : deux runs complets identiques au bit près à leurs jumeaux
+enregistrés avec le moteur d'avant (32 et 36 champs) ; ses 87 tests passent. Interrupteur allumé : 30 runs sur 30 identiques au bit
+près à leurs jumeaux, l'observation regarde sans toucher. La fonction, sur des cas connus : `verif_lectures.py`, tout passe.
+
+Ce que le moteur lit lui-même, pas à pas, moyenne sur 222–260 (médiane et étendue par cas) :
+
+| cas | îlots tenus | accord (cohérence de l'îlot, corrigée de sa taille) | resserrement (rythmes après / avant le geste), médiane dans le temps | part du temps où le geste écarte |
+|---|---|---|---|---|
+| foyer calme (12) | 1,8 (1,3–3,3) | +0,37 (0,14–0,67) | 0,74 (0,39–0,85) | 3 % (0–13) |
+| foyer calme, chéri (seconde face, 8) | 1,5 (1,3–2,2) | +0,68 (0,32–0,78) | 0,42 (0,34–0,61) | 0 % (0–2) |
+| foyer épuisant (3) | 5,6 (5,1–6,0) | +0,31 (0,30–0,33) | 1,83 (1,67–2,11) | 76 % (74–78) |
+| foyer épuisant, chéri (seconde face, 3) | 5,8 (5,7–6,2) | +0,41 (0,34–0,41) | 2,17 (1,95–2,18) | 89 % (89–91) |
+| geste éteint (4) | | +0,02 (0,02–0,05) | 1,000000 | 0 % |
+
+Ce que ça dit, acquis par acquis :
+
+1. **« Le resserrement des rythmes résiste à l'écho et sépare le calme de l'épuisant » : présent, et plus net.** Sous un foyer
+   calme son geste rassemble les rythmes presque tout le temps (il écarte 0 à 13 % du temps) ; sous le foyer épuisant il les écarte
+   les trois quarts du temps ou plus (74 à 91 %), qu'elle le chérisse ou non. Les 20 foyers calmes et les 6 épuisants ne se
+   recouvrent pas. La raison se lit dans la colonne des îlots : sous l'épuisant le lieu est en miettes (cinq à six îlots au lieu
+   d'un ou deux), et sur de petits îlots le geste tire les phases sans rassembler les rythmes.
+2. **« Ses lectures de phase lisent son geste et rien d'autre » : présent.** Geste éteint, l'accord vaut 0,02 (le hasard) ; geste
+   allumé, 0,14 à 0,78. Geste éteint, le resserrement vaut 1 exactement.
+3. **« Elles peuvent échouer » : pas pour l'accord lu îlot par îlot.** Sous le foyer épuisant, l'accord dans chaque miette reste
+   à 0,30–0,41, comme sous bien des foyers calmes : elle tient bien de petits morceaux. Ce qui échouait dans le banc, c'était la
+   cohérence du lieu entier, lu sur une respiration (section 9). Le moteur, lui, ne connaît que les îlots de l'instant.
+4. **« La tenue fait écho à ce qu'elle chérit » : présent.** Plus elle chérit, plus l'accord est haut (+0,66 sur les foyers
+   calmes) et plus le geste resserre (−0,78). Le signe du resserrement (sous ou au-dessus de 1), lui, ne dépend pas de ce
+   qu'elle chérit.
+
+Trois lectures à ne pas retenir, vues ici : la cohérence brute de l'îlot, telle que le geste l'utilise (un îlot d'une seule voix y
+vaut 1 : elle lit 0,79 à 0,89 sous l'épuisant, et 0,86 geste éteint) ; les rythmes rapportés aux rythmes naturels (geste éteint
+ils lisent déjà 1,1 à 2,1) ; le coût du geste (il suit ce qu'elle chérit et penche vers les voix lentes : 0,09 à 0,12 aux lieux
+les plus lents, 0,01 à 0,03 aux plus rapides).
+
+Limites : les mêmes que la section 9 (trois foyers épuisants d'une seule sorte, au même lieu ; pas de texte), et rien n'est branché
+sur une décision. Sortie : `calib/resonance/resultats/lectures_dans_le_moteur.txt`. Pour allumer : `"attention": {"lectures": true}`
+dans la config, ou `LECTURES=1 python run_res.py …`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.
