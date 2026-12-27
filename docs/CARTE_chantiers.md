@@ -80,3 +80,10 @@ Cinq ajustements candidats sont sortis du rapport du jour. Trois ont été regar
 confirmé, avis : ne pas le changer), ce que la garde lit vraiment, et les façons de laisser entrer son état dans la porte. Deux ne
 sont pas commencés : faire lire aux éclats ce que leur nom dit, réveiller γ au tempo. L'état de chacun et ce qui tient ensemble ou
 non : `AJUSTEMENTS_candidats_relecture.md`. Rien n'est décidé, rien n'est entré dans le moteur.
+
+### Ajout du 27/12 : le témoin, geste éteint
+
+Les mêmes foyers sans le geste d'attention (`ATTENTION_resonance_du_corps.md`, section 8 ; 26 runs, témoins de neutralité 26 sur
+26). La tenue d'un lieu sous un foyer vient entièrement du geste ; le coût, ce qu'elle chérit et le penchant lent / rapide n'en
+dépendent presque pas ; la cloche lit l'amplitude et la synchronisation, la garde ne lit rien ; la tenue des éclats vaut le hasard
+(0,94 par défaut), donc la seconde face, telle qu'écrite, revient à chérir l'activité au-dessus du seuil des éclats.

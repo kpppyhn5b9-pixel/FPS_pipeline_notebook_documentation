@@ -1,0 +1,179 @@
+GESTE ETEINT CONTRE GESTE ALLUME · foyer calme (gain 0.5, largeur 6, de 200 a 260), graine 12345, 8 lieux · fenetre lue : 205-260
+temoin de neutralite (avant le foyer, t < 200, 12 champs identiques au bit pres) : 8 sur 8 · champ geste_eteint ecrit dans les runs : True
+la porte designe-t-elle pareil ? cases de contexte differentes pendant le foyer (sur 550 pas x 100 voix) : 14: 0 · 26: 0 · 38: 0 · 44: 0 · 50: 0 · 61: 0 · 72: 0 · 83: 0
+
+1. ACCROCHAGE DU LIEU : part des paires de voisines du lieu accrochees (PLV > 0.8), en %
+  centre | rythme | temoin sans entree | geste eteint | geste allume
+    14 | 1.46 | 7 | 7 | 71
+    26 | 2.15 | 14 | 14 | 64
+    38 | 2.80 | 0 | 0 | 7
+    44 | 3.17 | 7 | 7 | 43
+    50 | 3.49 | 14 | 14 | 36
+    61 | 4.07 | 21 | 21 | 43
+    72 | 4.67 | 7 | 7 | 29
+    83 | 5.34 | 0 | 0 | 29
+
+   coherence de groupe |Z| du lieu (moyenne dans le temps)
+  centre | rythme | temoin sans entree | geste eteint | geste allume
+    14 | 1.46 | 0.24 | 0.24 | 0.75
+    26 | 2.15 | 0.24 | 0.24 | 0.67
+    38 | 2.80 | 0.25 | 0.25 | 0.34
+    44 | 3.17 | 0.24 | 0.24 | 0.43
+    50 | 3.49 | 0.23 | 0.23 | 0.48
+    61 | 4.07 | 0.24 | 0.24 | 0.46
+    72 | 4.67 | 0.25 | 0.25 | 0.45
+    83 | 5.34 | 0.23 | 0.23 | 0.51
+
+   dispersion des rythmes dans le lieu (ecart-type entre voix, moyenne dans le temps)
+  centre | rythme | temoin sans entree | geste eteint | geste allume
+    14 | 1.46 | 0.261 | 0.260 | 0.145
+    26 | 2.15 | 0.254 | 0.254 | 0.157
+    38 | 2.80 | 0.325 | 0.324 | 0.277
+    44 | 3.17 | 0.255 | 0.255 | 0.217
+    50 | 3.49 | 0.216 | 0.215 | 0.175
+    61 | 4.07 | 0.255 | 0.255 | 0.215
+    72 | 4.67 | 0.266 | 0.266 | 0.238
+    83 | 5.34 | 0.292 | 0.292 | 0.239
+
+2. LA CLOCHE : std(somme O)/racine(N), en multiples de son repos (moyenne pendant le foyer)
+  centre | rythme | temoin sans entree | geste eteint | geste allume
+    14 | 1.46 | 1.03 | 1.21 | 1.68
+    26 | 2.15 | 1.03 | 1.22 | 1.74
+    38 | 2.80 | 1.03 | 1.23 | 1.26
+    44 | 3.17 | 1.03 | 1.21 | 1.37
+    50 | 3.49 | 1.03 | 1.18 | 1.38
+    61 | 4.07 | 1.03 | 1.17 | 1.37
+    72 | 4.67 | 1.03 | 1.18 | 1.30
+    83 | 5.34 | 1.03 | 1.15 | 1.40
+
+   son maximum pendant le foyer
+  centre | rythme | temoin sans entree | geste eteint | geste allume
+    14 | 1.46 | 1.09 | 1.31 | 1.95
+    26 | 2.15 | 1.09 | 1.32 | 2.12
+    38 | 2.80 | 1.09 | 1.31 | 1.44
+    44 | 3.17 | 1.09 | 1.29 | 1.53
+    50 | 3.49 | 1.09 | 1.28 | 1.63
+    61 | 4.07 | 1.09 | 1.28 | 1.51
+    72 | 4.67 | 1.09 | 1.26 | 1.45
+    83 | 5.34 | 1.09 | 1.25 | 1.67
+
+   amplitude des voix du lieu / temoin
+  centre | rythme | geste eteint | geste allume
+    14 | 1.46 | 1.45 | 1.46
+    26 | 2.15 | 1.36 | 1.37
+    38 | 2.80 | 1.28 | 1.28
+    44 | 3.17 | 1.27 | 1.26
+    50 | 3.49 | 1.27 | 1.28
+    61 | 4.07 | 1.33 | 1.33
+    72 | 4.67 | 1.31 | 1.31
+    83 | 5.34 | 1.35 | 1.36
+
+   la garde (minimum pendant le foyer)
+  centre | rythme | temoin sans entree | geste eteint | geste allume
+    14 | 1.46 | 1.00 | 1.00 | 1.00
+    26 | 2.15 | 1.00 | 1.00 | 1.00
+    38 | 2.80 | 1.00 | 1.00 | 1.00
+    44 | 3.17 | 1.00 | 1.00 | 1.00
+    50 | 3.49 | 1.00 | 1.00 | 1.00
+    61 | 4.07 | 1.00 | 1.00 | 1.00
+    72 | 4.67 | 1.00 | 1.00 | 1.00
+    83 | 5.34 | 1.00 | 1.00 | 1.00
+
+3. LE COUT : activite relative (moyenne pendant le foyer)
+  centre | rythme | temoin sans entree | geste eteint | geste allume
+    14 | 1.46 | 1.115 | 1.269 | 1.281
+    26 | 2.15 | 1.115 | 1.322 | 1.334
+    38 | 2.80 | 1.115 | 1.392 | 1.350
+    44 | 3.17 | 1.115 | 1.407 | 1.380
+    50 | 3.49 | 1.115 | 1.394 | 1.403
+    61 | 4.07 | 1.115 | 1.425 | 1.454
+    72 | 4.67 | 1.115 | 1.472 | 1.506
+    83 | 5.34 | 1.115 | 1.534 | 1.524
+
+   bien-etre w
+  centre | rythme | temoin sans entree | geste eteint | geste allume
+    14 | 1.46 | 0.885 | 0.730 | 0.719
+    26 | 2.15 | 0.885 | 0.678 | 0.666
+    38 | 2.80 | 0.885 | 0.608 | 0.650
+    44 | 3.17 | 0.885 | 0.593 | 0.620
+    50 | 3.49 | 0.885 | 0.606 | 0.597
+    61 | 4.07 | 0.885 | 0.575 | 0.546
+    72 | 4.67 | 0.885 | 0.528 | 0.495
+    83 | 5.34 | 0.885 | 0.466 | 0.477
+
+   ce qu'elle cherit sur le lieu a t = 260 (m)
+  centre | rythme | geste eteint | geste allume
+    14 | 1.46 | 0.656 | 0.645
+    26 | 2.15 | 0.542 | 0.534
+    38 | 2.80 | 0.503 | 0.554
+    44 | 3.17 | 0.452 | 0.518
+    50 | 3.49 | 0.472 | 0.433
+    61 | 4.07 | 0.436 | 0.379
+    72 | 4.67 | 0.385 | 0.318
+    83 | 5.34 | 0.279 | 0.324
+
+4. CE QUI EST NEUF POUR ELLE : surprise u des voix du lieu (moyenne pendant le foyer)
+  centre | rythme | temoin sans entree | geste eteint | geste allume
+    14 | 1.46 | 0.141 | 0.126 | 0.170
+    26 | 2.15 | 0.097 | 0.091 | 0.125
+    38 | 2.80 | 0.078 | 0.069 | 0.083
+    44 | 3.17 | 0.071 | 0.076 | 0.084
+    50 | 3.49 | 0.065 | 0.089 | 0.102
+    61 | 4.07 | 0.066 | 0.105 | 0.118
+    72 | 4.67 | 0.061 | 0.107 | 0.114
+    83 | 5.34 | 0.062 | 0.121 | 0.136
+
+   saillance s des voix du lieu
+  centre | rythme | geste eteint | geste allume
+    14 | 1.46 | 0.507 | 0.627
+    26 | 2.15 | 0.368 | 0.480
+    38 | 2.80 | 0.223 | 0.300
+    44 | 3.17 | 0.255 | 0.285
+    50 | 3.49 | 0.279 | 0.298
+    61 | 4.07 | 0.335 | 0.346
+    72 | 4.67 | 0.312 | 0.321
+    83 | 5.34 | 0.375 | 0.419
+
+5. LE PENCHANT (Spearman avec le rythme du lieu · etendue max/min ou min-max), geste eteint → geste allume
+  activite          : +0.98 → +1.00 · 1.269–1.534 → 1.281–1.524
+  ce qu'elle cherit : -0.98 → -0.95 · 0.279–0.656 → 0.318–0.645
+  surprise du lieu  : +0.19 → -0.05 · 0.069–0.126 → 0.083–0.170
+  cloche            : -0.81 → -0.36 · 1.152–1.225 → 1.263–1.735
+  accrochage        : -0.10 → -0.59 · 0.000–21.429 → 7.143–71.429
+
+6. LA PART DU GESTE (allume moins eteint, moyenne sur les lieux · min · max)
+  accrochage, points de %       : +31.250 · +7.143 · +64.286   | part de l'entree seule (eteint moins temoin) : +0.000
+  cloche, en multiples du repos : +0.246 · +0.037 · +0.516   | part de l'entree seule (eteint moins temoin) : +0.166
+  activite                      : +0.002 · -0.042 · +0.033   | part de l'entree seule (eteint moins temoin) : +0.287
+  bien-etre                     : -0.002 · -0.033 · +0.042   | part de l'entree seule (eteint moins temoin) : -0.287
+  ce qu'elle cherit             : -0.003 · -0.067 · +0.066
+  surprise du lieu              : +0.018 · +0.007 · +0.044   | part de l'entree seule (eteint moins temoin) : +0.018
+
+7. FOYER EPUISANT au centre 50, seconde face ETEINTE   (chaque case : geste eteint → geste allume)
+  graine 12345 | activite 1.80 → 1.81 | w 0.20 → 0.20 | m a 260 0.00 → 0.00 | en eclat 100 % → 100 % | tenue lue 100 % → 100 % du foyer, valeur 0.96 → 0.94 | avant le foyer identiques : oui
+  graine     7 | activite 1.63 → 1.63 | w 0.37 → 0.37 | m a 260 0.07 → 0.06 | en eclat 93 % → 95 % | tenue lue 86 % → 86 % du foyer, valeur 0.96 → 0.92 | avant le foyer identiques : oui
+  graine   777 | activite 1.87 → 1.86 | w 0.13 → 0.15 | m a 260 0.00 → 0.00 | en eclat 100 % → 100 % | tenue lue 98 % → 98 % du foyer, valeur 0.91 → 0.91 | avant le foyer identiques : oui
+
+8. FOYER EPUISANT au centre 50, seconde face ALLUMEE   (chaque case : geste eteint → geste allume)
+  graine 12345 | activite 1.80 → 1.81 | w 0.96 → 0.94 | m a 260 0.67 → 0.64 | en eclat 100 % → 100 % | tenue lue 100 % → 100 % du foyer, valeur 0.96 → 0.94 | avant le foyer identiques : oui
+  graine     7 | activite 1.63 → 1.64 | w 0.92 → 0.89 | m a 260 0.65 → 0.62 | en eclat 93 % → 95 % | tenue lue 86 % → 86 % du foyer, valeur 0.96 → 0.92 | avant le foyer identiques : oui
+  graine   777 | activite 1.87 → 1.86 | w 0.91 → 0.95 | m a 260 0.58 → 0.62 | en eclat 100 % → 100 % | tenue lue 98 % → 98 % du foyer, valeur 0.91 → 0.96 | avant le foyer identiques : oui
+
+9. FOYER CALME, seconde face ALLUMEE, graine 12345   (chaque case : geste eteint → geste allume)
+  centre 14 | activite 1.27 → 1.29 | w 0.80 → 0.80 | m a 260 0.65 → 0.61 | en eclat 35 % → 26 % | tenue lue 19 % → 24 % du foyer, valeur 0.97 → 0.99 | avant le foyer identiques : oui
+  centre 26 | activite 1.32 → 1.33 | w 0.78 → 0.83 | m a 260 0.54 → 0.53 | en eclat 59 % → 81 % | tenue lue 34 % → 49 % du foyer, valeur 0.95 → 0.97 | avant le foyer identiques : oui
+  centre 38 | activite 1.39 → 1.34 | w 0.89 → 0.79 | m a 260 0.73 → 0.60 | en eclat 87 % → 53 % | tenue lue 77 % → 42 % du foyer, valeur 0.94 → 0.89 | avant le foyer identiques : oui
+  centre 44 | activite 1.41 → 1.38 | w 0.96 → 0.85 | m a 260 0.88 → 0.62 | en eclat 100 % → 80 % | tenue lue 99 % → 57 % du foyer, valeur 0.97 → 0.97 | avant le foyer identiques : oui
+  centre 50 | activite 1.39 → 1.38 | w 0.91 → 0.99 | m a 260 0.84 → 0.90 | en eclat 100 % → 100 % | tenue lue 88 % → 99 % du foyer, valeur 0.95 → 0.99 | avant le foyer identiques : oui
+  centre 61 | activite 1.42 → 1.47 | w 0.93 → 0.98 | m a 260 0.80 → 0.88 | en eclat 100 % → 100 % | tenue lue 100 % → 100 % du foyer, valeur 0.93 → 0.98 | avant le foyer identiques : oui
+  centre 72 | activite 1.47 → 1.49 | w 0.94 → 1.00 | m a 260 0.82 → 0.90 | en eclat 100 % → 100 % | tenue lue 100 % → 100 % du foyer, valeur 0.94 → 1.00 | avant le foyer identiques : oui
+  centre 83 | activite 1.53 → 1.52 | w 0.91 → 1.00 | m a 260 0.76 → 0.90 | en eclat 100 % → 100 % | tenue lue 100 % → 100 % du foyer, valeur 0.91 → 1.00 | avant le foyer identiques : oui
+
+10. LES AUTRES GRAINES, foyer calme (chaque case : geste eteint → geste allume)
+  graine   7 centre 14 | avant le foyer identiques : oui | cases de contexte differentes : 0 | accrochage % : temoin 14, 14 → 86 | cloche : temoin 0.99, 1.10 → 1.79 | activite 1.168 → 1.154 | m a 260 0.742 → 0.764 | surprise du lieu : temoin 0.119, 0.120 → 0.156
+  graine   7 centre 32 | avant le foyer identiques : oui | cases de contexte differentes : 0 | accrochage % : temoin 0, 0 → 64 | cloche : temoin 0.99, 1.14 → 1.76 | activite 1.269 → 1.250 | m a 260 0.575 → 0.634 | surprise du lieu : temoin 0.067, 0.076 → 0.103
+  graine 777 centre 80 | avant le foyer identiques : oui | cases de contexte differentes : 0 | accrochage % : temoin 14, 14 → 50 | cloche : temoin 1.03, 1.12 → 1.42 | activite 1.565 → 1.619 | m a 260 0.302 → 0.217 | surprise du lieu : temoin 0.060, 0.113 → 0.105
+  graine 777 centre 58 | avant le foyer identiques : oui | cases de contexte differentes : 0 | accrochage % : temoin 0, 0 → 21 | cloche : temoin 1.03, 1.12 → 1.28 | activite 1.462 → 1.489 | m a 260 0.392 → 0.343 | surprise du lieu : temoin 0.072, 0.095 → 0.101
+
+11. LA TENUE DES ECLATS PAR LE SEUL HASARD (tirage : dix porteuses aux voisines de phases independantes) : coherence 0.637 ± 0.097, habituel 0.640 → tenue attendue 0.937 en moyenne (mediane 1.00)
+    tenue lue pendant le foyer epuisant (geste eteint → geste allume) : graine 12345 : 0.960 → 0.935 · graine 7 : 0.958 → 0.924 · graine 777 : 0.915 → 0.910

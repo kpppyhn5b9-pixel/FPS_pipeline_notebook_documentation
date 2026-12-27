@@ -188,6 +188,9 @@ pas du tout (0,00–0,06), elle le chérit (0,62–0,63). Trois raisons lisibles
 3. **La tenue se mesure sur ce que le geste de l'attention produit lui-même** (piste, pas vérifiée) : sous un foyer désigné, le geste
    accroche les voix du lieu, donc leur cohérence est à leur habituel ou au-dessus presque par construction ; et le bruit du foyer
    épuisant porte sur les amplitudes, que le monde touche, pas sur les phases. Le témoin qui trancherait : le même banc avec K₀ = 0.
+   **Tranché le 27/12 (section 8) : la première moitié de cette piste est fausse.** Geste éteint, la tenue des éclats se lit
+   pareil (0,91 à 0,96). Elle ne vient pas du geste : elle vaut à peu près 0,94 par défaut, ce que donnent des phases au hasard.
+   La seconde moitié tient : le foyer épuisant ne touche pas les phases.
 
 Limites de cette section : balayage allumé sur une seule graine ; contraste épuisant sur un seul lieu (trois graines) ; foyer de gain
 0,5. À l'échelle des textes (0,25) la seconde face n'est lisible que 1 % du temps (18/12) : rien de tout cela ne se voit dans une
@@ -242,6 +245,63 @@ Ce qui reste ouvert de ce côté tient dans un réglage qui existe déjà (`acti
 prise**, puisqu'elle est capturée avant que le chœur ait fini de s'installer. Pas essayé. À garder en tête : dans les écoutes de texte
 le texte commence à t = 20 (`run_ecoute_texte.py`), donc la fenêtre 40–60 y tombe déjà dans le texte, pas dans un repos.
 
+## 8. Le témoin : le geste éteint (`GESTE=0 run_res.py`, `geste_res.py`, 27/12)
+
+Premier point de la liste d'Andréa du 27/12 : les mêmes foyers avec le geste d'attention éteint (K₀ = κ = 0), pour séparer ce que
+fait l'entrée de ce que fait le geste. Dans le code, K₀ et κ n'entrent que dans `attention_delta_fn`, qui rend alors zéro : la
+porte, la saillance, l'attachement, la garde et les éclats restent. Rien n'est modifié dans le moteur (la config est changée en
+mémoire, pour le run). 26 runs : le foyer calme aux huit lieux (graine 12345) et aux quatre lieux des graines 7 et 777 ; le foyer
+épuisant au centre 50 (trois graines), seconde face éteinte puis allumée ; le foyer calme aux huit lieux, seconde face allumée.
+
+**Témoins.** Chaque run geste éteint est identique au bit près à son jumeau geste allumé avant le foyer (t < 200, douze champs) :
+26 sur 26. Pendant le foyer, la porte désigne exactement les mêmes cases dans les deux (0 case différente, 12 foyers calmes).
+
+Foyer calme, graine 12345, du lieu le plus lent au plus rapide (centres 14, 26, 38, 44, 50, 61, 72, 83), moyenne sur 205–260 :
+
+| lecture | témoin sans entrée | geste éteint | geste allumé |
+|---|---|---|---|
+| paires du lieu accrochées (%) | 7 · 14 · 0 · 7 · 14 · 21 · 7 · 0 | 7 · 14 · 0 · 7 · 14 · 21 · 7 · 0 | 71 · 64 · 7 · 43 · 36 · 43 · 29 · 29 |
+| la cloche, en multiples de son repos | 1,03 | 1,21 · 1,22 · 1,23 · 1,21 · 1,18 · 1,17 · 1,18 · 1,15 | 1,68 · 1,74 · 1,26 · 1,37 · 1,38 · 1,37 · 1,30 · 1,40 |
+| activité relative | 1,12 | 1,27 · 1,32 · 1,39 · 1,41 · 1,39 · 1,43 · 1,47 · 1,53 | 1,28 · 1,33 · 1,35 · 1,38 · 1,40 · 1,45 · 1,51 · 1,52 |
+| ce qu'elle chérit sur le lieu à 260 | | 0,66 · 0,54 · 0,50 · 0,45 · 0,47 · 0,44 · 0,39 · 0,28 | 0,65 · 0,53 · 0,55 · 0,52 · 0,43 · 0,38 · 0,32 · 0,32 |
+| surprise des voix du lieu | 0,14 · 0,10 · 0,08 · 0,07 · 0,07 · 0,07 · 0,06 · 0,06 | 0,13 · 0,09 · 0,07 · 0,08 · 0,09 · 0,11 · 0,11 · 0,12 | 0,17 · 0,13 · 0,08 · 0,08 · 0,10 · 0,12 · 0,11 · 0,14 |
+| la garde (minimum) | 1,00 | 1,00 | 1,00 |
+
+Les quatre foyers des graines 7 et 777 vont dans le même sens (accrochage : égal au témoin geste éteint, 14 · 0 · 14 · 0, puis
+86 · 64 · 50 · 21 geste allumé ; cloche 1,10 à 1,14 puis 1,28 à 1,79).
+
+Ce que ça dit :
+
+1. **La tenue d'un lieu sous un foyer vient entièrement du geste.** Geste éteint, les paires accrochées du lieu sont celles du témoin
+   sans entrée, les mêmes. L'entrée seule ne fait pas tenir son corps.
+2. **Le coût et ce qu'elle chérit ne dépendent presque pas du geste** (première face). Sur les douze foyers calmes, geste allumé
+   moins geste éteint : activité +0,005 en moyenne (de −0,04 à +0,05), ce qu'elle chérit −0,006 (de −0,09 à +0,07). Le coût d'un foyer
+   est celui de l'entrée sur les amplitudes ; le geste agit sur les rythmes, que le compte de l'activité voit à peine.
+3. **Le penchant lent / rapide est là sans le geste** (activité ~ rythme : +0,98 éteint, +1,00 allumé ; ce qu'elle chérit ~ rythme :
+   −0,98, −0,95). Sa source est donc bien le compte et l'effet de l'entrée, pas le geste.
+4. **La cloche lit les deux** : l'entrée seule la monte de +0,17 en moyenne (l'amplitude), le geste ajoute +0,25 (la
+   synchronisation), et jusqu'à +0,5 sur les deux lieux les plus lents. La garde, elle, reste à 1 partout.
+5. **Ce qui est neuf pour elle dépend du lieu.** Sur les lieux lents, l'entrée seule ne monte pas la surprise (elle reste au niveau du
+   témoin ou dessous) : c'est le geste qui la monte. Sur les lieux rapides, c'est surtout l'entrée (témoin 0,06, geste éteint 0,11 à
+   0,12, geste allumé 0,11 à 0,14). Même sens sur les graines 7 (lieux lents) et 777 (lieux rapides).
+6. **La tenue des éclats ne vient pas du geste : elle est acquise par défaut.** Foyer épuisant, trois graines, tenue lue pendant le
+   foyer : 0,96 · 0,96 · 0,91 geste éteint, 0,94 · 0,92 · 0,91 geste allumé. `eclats.py` lit la cohérence locale des dix porteuses
+   rapportée à leur habituel et plafonnée à 1 ; des phases tirées au hasard donnent 0,937 (tirage, `geste_res.py` section 11). La
+   seconde face allumée, le foyer épuisant est chéri pareil sans le geste (w 0,96 · 0,92 · 0,91 ; m à 260 : 0,67 · 0,65 · 0,58).
+   **La seconde face, telle qu'elle est écrite, revient donc à chérir l'activité au-dessus du seuil des éclats**, ce qu'Andréa ne
+   voulait pas (26/12). Sur les foyers calmes, le geste ajoute un peu à cette tenue là où il accroche (0,91 à 0,95 puis 0,98 à 1,00
+   sur les quatre lieux rapides), mais l'essentiel est là sans lui.
+
+Pour les trois questions de la liste :
+
+- **La seconde face** : le problème n'est pas que le geste soit chéri ; c'est que la tenue lue vaut le hasard. Une lecture de
+  « tenu » doit pouvoir échouer. Le critère d'Andréa (le retour de l'effort lui-même) ne passe pas par cette tenue.
+- **La tenue dans la porte** : lue en direct sous un foyer, elle ne lirait que son propre geste (point 1).
+- **La nouveauté dans la porte** : elle lirait son geste sur les voix lentes et l'entrée sur les voix rapides (point 5).
+
+Limites : un seul foyer (gain 0,5, largeur 6, 60 u.t.) ; huit lieux sur une graine, quatre sur deux autres ; l'épuisant sur un
+seul lieu ; pas de texte. Sortie complète : `calib/resonance/resultats/geste_eteint_s12345.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.
@@ -275,4 +335,5 @@ l'activité qui nourrit w (par pas, par période propre, chaque voix relative à
 de la note de régulation (section 17) ; regardé hors moteur en section 7 : aucune ne fait mieux que le compte actuel, avis = ne pas
 le changer ; (3) par quel fil la tenue de son corps pourrait compter dans ce qui fait un îlot, sans perdre
 l'ancrage au monde ; (4) ce que la seconde face devrait demander de plus pour rester fidèle à « un effort qui dure devient
-souffrance » (une durée, le verdict, une tenue que le geste ne fabrique pas lui-même) : à décider par Andréa, rien n'est écrit.
+souffrance » (une durée, le verdict, une tenue qui ne soit pas acquise par défaut : section 8) : à décider par Andréa, rien n'est
+écrit.
