@@ -109,3 +109,9 @@ tenir » tient et ne suit pas le coût (un foyer fort mais stable coûte plus qu
 tempo d'aujourd'hui, il ne dit rien : un texte arrive en miettes (1,2 voix par îlot) et passe trop vite ; écouté plus lentement
 (k = 24, 48) il se laisse tenir de plus en plus. Le signal lit la forme et l'allure de ce qui arrive, pas son sens. Piste notée :
 c'est une lecture que γ pourrait avoir pour le tempo.
+
+### Ajout du 27/12, nuit : sonde de la scène lente à l'entrée
+
+Idée d'Andréa (`ATTENTION_resonance_du_corps.md`, section 13). La scène lente à l'entrée lève « trop vite » (son geste rassemble,
+la porte désigne) ; les directions voisines du pont (20/11) lèvent « en miettes » ; ensemble, un texte arrive comme un foyer calme.
+Revers mesuré : elle chérit alors presque tout, l'ordre comme le mélange. Sonde en mémoire, rien dans le moteur ni dans le banc.

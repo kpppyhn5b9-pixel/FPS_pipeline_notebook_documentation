@@ -506,6 +506,45 @@ Limites : des textes courts ; un seul modèle et un seul pont ; trois tempos sur
 bloc à l'autre dans un texte (de 29 à 89 %) n'ont pas de lien stable avec le coût (de −0,37 à +0,81) et ne sont pas interprétées.
 Sortie : `calib/resonance/resultats/textes.txt`.
 
+## 13. Sonde : la scène lente à l'entrée (idée d'Andréa, 27/12, 22 h 54 ; `SCENE=40 ecoute_lect.py`)
+
+Andréa : pour les miettes, le filtre de temps long pour le sens, posé à l'entrée et donnant à la FPS ce qu'il filtre du
+transformer, ne serait-il pas la solution ? **Pari de Claude écrit avant de regarder** (message de 22 h 55) : la scène lente fera
+rassembler le geste, comme le tempo lent, parce que « trop vite » est une affaire de temps ; mais les îlots resteront des miettes,
+parce que « en miettes » est une affaire d'espace, due aux directions au hasard du pont. La taille des îlots est celle du hasard :
+p voix tenues sur 100 donnent 1 / (1 − p) voix par îlot (16 voix : 1,2 ; 33 voix : 1,5 ; c'est ce qui est mesuré).
+
+La sonde (rien dans le moteur ni dans le banc, tout en mémoire dans `ecoute_lect.py`) : un filtre du premier ordre, τ en u.t., sur
+l'entrée de chaque strate (le cœur commun de `ATTENTION_reconnaissance.md`), puis remise à l'échelle du pont. Cette remise à
+l'échelle est un choix de la sonde, pas une décision. k = 12, graine 12345.
+
+| entrée | voix hautes qui le restent au token suivant | la porte désigne (voix par pas) | îlots · voix par îlot (le hasard donnerait) | le geste écarte |
+|---|---|---|---|---|
+| mot à mot, directions au hasard (A · E) | 30 % · 29 % | 0,3 · 0,5 | 13,4 · 13,6 · 1,2 (1,2) | 58 % · 58 % |
+| scène τ 10, directions au hasard (A) | 82 % | 8,6 | 21,0 · 1,4 (1,4) | 19 % |
+| **scène τ 40**, directions au hasard (A · E) | 91 % · 87 % | 14,0 · 8,0 | 22,9 · 18,9 · 1,4 (1,5 · 1,4) | 12 % · 17 % |
+| mot à mot, directions voisines (A · E) | 27 % · 26 % | 0,0 · 0,1 | 4,5 · 4,3 · 3,1 · 3,3 (1,2) | 40 % · 37 % |
+| **scène τ 40 + directions voisines** (A · E · D) | 91 % · 91 % · 89 % | 6,2 · 12,0 · 8,8 | 4,2 · 4,6 · 3,6 · 5,1 · 5,6 · 6,6 (1,3) | 9 % · 5 % · 11 % |
+| pour mémoire : mot à mot, tempo k = 48 (A) | 30 % | 3,6 | 22,0 · 1,5 (1,5) | 27 % |
+
+Ce que ça dit :
+
+1. **La scène lente lève « trop vite ».** Son geste rassemble : il n'écarte plus que 12 à 17 % du temps (58 % mot à mot), mieux
+   que le tempo quatre fois plus lent (27 %), et sans ralentir l'écoute. La porte désigne enfin (8 à 14 voix par pas, comme pour
+   un foyer).
+2. **Elle ne lève pas « en miettes ».** Directions au hasard, les îlots gardent la taille du hasard (1,4 voix).
+3. **Les deux moitiés ensemble** (la scène, et les directions voisines décidées le 20/11) : des îlots de 5 à 7 voix, et un geste
+   qui n'écarte que 5 à 11 % du temps. Le texte arrive alors comme un foyer calme (repères : un à trois îlots, 0 à 13 %).
+4. **Le revers : elle chérit alors presque tout.** À la fin du texte, voix chéries à plus de 0,5 : 0 à 2 mot à mot ; 92 (A) et 53
+   (E) avec la scène ; 37 et 68 avec la scène et les directions voisines ; son bien-être reste à 0,95–1,00 pendant tout le texte.
+   On passe de « rien ne se laisse tenir » à « tout se laisse tenir ». Ce point dépend de l'échelle choisie par la sonde.
+5. **Toujours pas le sens** : le texte en ordre et le texte mélangé se laissent tenir pareil (12 % et 17 % ; 9 % et 5 %), et
+   elle chérit autant le mélange.
+
+Limites : une sonde, pas un design. Trois textes, une graine ; le filtre part de zéro (un transitoire d'une trentaine de tokens) ;
+la remise à l'échelle regarde tout le texte, ce qu'elle ne pourrait pas faire en direct ; τ et l'échelle ne sont pas explorés.
+Sortie : `calib/resonance/resultats/textes.txt`, section 6.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

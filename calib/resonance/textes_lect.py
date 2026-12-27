@@ -67,3 +67,21 @@ for n,lab in (('A','A_base'),('E','E_melange'),('D','D_autre'),('H','H_theoreme'
     I=d['I_tok']; o=[f"lag {lag} : {np.mean([np.corrcoef(I[i],I[i+lag])[0,1] for i in range(len(I)-lag)]):+.2f}" for lag in (1,2,4,8)]; haut=I>0.25
     print(f"   {lab:10s} | {' · '.join(o)} | voix hautes qui le restent au token suivant : {100*(haut[:-1]&haut[1:]).sum()/max(haut[:-1].sum(),1):.0f} % (hasard {100*haut.mean():.0f} %)")
 print("   reperes : un token dure 1.2 u.t. a k = 12 ; la porte lisse l'entree sur 5 u.t. ; les foyers des bancs durent 60 u.t.")
+
+# --- (27/12) la sonde de l'idee d'Andrea : la scene lente a l'entree, seule puis avec les directions voisines du pont
+print("\n6. LA SCENE LENTE A L'ENTREE (sonde, k = 12) : au lieu du mot a mot, ce qui reste du texte (filtre tau en u.t.), remis a l'echelle du pont")
+print("   pari ecrit avant de lire (message a Andrea, 22:55) : la scene fait rassembler le geste (comme le tempo lent) ; les ilots restent des miettes tant que les directions du pont sont au hasard")
+def ligne(n, lab):
+    d=L(n)
+    if d is None or 'lect_resserrement' not in d.files: return None
+    te=(d['passe']==1); r=d['lect_resserrement'][te]; ok=np.isfinite(r); c=np.nan_to_num(d['ctx'][te])>0.5; I=d['I_tok']; haut=I>0.25
+    with np.errstate(invalid='ignore'):
+        v=float(np.nanmean(d['lect_n'][te])); il=float(np.nanmean(np.where(d['lect_n'][te]>0,d['lect_ilots'][te],np.nan)))
+        R=dict(voix=v, ilots=il, taille=v/max(il,1e-9), hasard=1.0/max(1.0-v/100.0,1e-9), accord=float(np.nanmean(d['lect_accord'][te])), res=float(np.nanmedian(r[ok])) if ok.any() else float('nan'),
+               ecarte=100*float(np.mean(r[ok]>1.0)) if ok.any() else float('nan'), porte=float(c.sum(1).mean()), reste=100*float((haut[:-1]&haut[1:]).sum()/max(haut[:-1].sum(),1)), act=float(np.nanmean(d['activite_rel'][te] if 'activite_rel' in d.files else d['act'][te])), m=float(np.nanmax(d['m'][np.nonzero(te)[0][-1]])))
+    print(f"   {lab:44s} | voix hautes qui le restent au token suivant {R['reste']:3.0f} % | porte {R['porte']:4.1f} voix par pas | tenues {R['voix']:4.1f} en {R['ilots']:4.1f} ilots : {R['taille']:.1f} voix par ilot (le hasard donnerait {R['hasard']:.1f}) | accord {R['accord']:+.2f} | resserrement {R['res']:.2f} | ECARTE {R['ecarte']:3.0f} % | activite {R['act']:.2f} | m max {R['m']:.2f}")
+    return R
+for n,lab in (('A','mot a mot, directions au hasard, A_base'),('E','mot a mot, directions au hasard, E_melange'),('A_sc10','scene tau 10, directions au hasard, A_base'),('A_sc40','SCENE tau 40, directions au hasard, A_base'),('E_sc40','SCENE tau 40, directions au hasard, E_melange'),
+              ('A_v6','mot a mot, directions VOISINES, A_base'),('E_v6','mot a mot, directions VOISINES, E_melange'),('A_sc40v6','SCENE tau 40 + directions VOISINES, A_base'),('E_sc40v6','SCENE tau 40 + directions VOISINES, E_melange'),('D_sc40v6','SCENE tau 40 + directions VOISINES, D_autre'),
+              ('A_k48','mot a mot, tempo k = 48, A_base')): ligne(n, lab)
+print("   reperes des foyers : calme 1 a 3 ilots, le geste ecarte 0 a 13 % ; epuisant 5 a 6 ilots, 74 a 91 %")
