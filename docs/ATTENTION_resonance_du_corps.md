@@ -302,6 +302,71 @@ Pour les trois questions de la liste :
 Limites : un seul foyer (gain 0,5, largeur 6, 60 u.t.) ; huit lieux sur une graine, quatre sur deux autres ; l'épuisant sur un
 seul lieu ; pas de texte. Sortie complète : `calib/resonance/resultats/geste_eteint_s12345.txt`.
 
+## 9. Le banc des lectures : que lit-elle de son propre corps ? (`lectures_res.py`, 27/12)
+
+La relecture d'ensemble ramène plusieurs lignes de la liste (la garde, les éclats, la seconde face, ce que γ lirait, « mettre
+d'elle » dans la porte) à une seule question : que lit-elle de son propre corps, et cette lecture peut-elle échouer ? Ce banc pose
+la question à treize lectures, **hors moteur, sur les runs déjà enregistrés** (rien n'est rejoué). Chaque lecture est calculée
+comme elle pourrait la tenir elle-même : causale, sur la dernière respiration. Les lectures « du lieu » portent sur les voix que sa
+porte désigne (au moins la moitié de la dernière respiration), sans rien supposer d'autre.
+
+Trois questions : reste-t-elle tranquille au repos ; bouge-t-elle quand son geste agit (geste allumé moins geste éteint) et pas
+seulement quand l'entrée monte les amplitudes (geste éteint moins témoin) ; peut-elle échouer (calme contre épuisant, plafond).
+12 foyers calmes et 3 épuisants, chacun avec son jumeau geste éteint et son témoin. « n/12 » : foyers où l'écart dépasse deux
+fois le bruit du témoin. « Dose » : la lecture suit-elle ce que le geste a réellement accroché (Spearman, 12 foyers).
+
+| lecture | repos | voit l'entrée seule | voit son geste | dose | foyer calme → épuisant (geste allumé, rapport au témoin) |
+|---|---|---|---|---|---|
+| activité | 1,11 | 11/12 | 0/12 | −0,12 | ×1,24 (1,07–1,40) → ×1,63 (1,59–1,67) |
+| surprise moyenne | 0,085 | 12/12 | 0/12 | +0,43 | ×1,31 → ×1,28 |
+| la garde (σ de la cohérence locale) | 0,303 | 0/12 | 0/12 | +0,31 | ×1,00 → ×1,00 |
+| tenue façon éclats | 0,95 | 0/12 | 10/12, mais ×1,05 | +0,38 | ×1,05 (1,03–1,10) → ×1,00 (0,96–1,03) |
+| la cloche | 1,04 | 12/12 | 12/12 | +0,95 | ×1,38 (1,26–1,96) → ×1,26 (1,24–1,29) |
+| cohérence globale | 0,091 | 0/12 | 12/12 | +0,87 | ×1,21 (1,04–1,57) → ×1,02 (1,00–1,05) |
+| indice par blocs | 0,134 | 0/12 | 12/12 | +0,95 | ×1,19 (1,06–1,77) → ×1,03 (0,98–1,10) |
+| paires accrochées du chœur | 0,19 | 0/12 | 12/12 | +0,84 | ×1,23 (1,10–1,81) → ×1,04 (0,95–1,09) |
+| accrochage du lieu | 0,33 | 0/12 | 12/12 | +0,76 | ×2,19 (1,51–3,12) → ×1,28 (1,16–1,47) |
+| cohérence du lieu | 0,26 | 0/12 | 12/12 | +0,92 | ×1,92 (1,46–3,27) → ×1,13 (1,04–1,18) |
+| resserrement des rythmes du lieu | 1,03 | non (×1,00) | 12/12 (à la baisse) | −0,67 | ×0,78 (0,24–0,90) → ×1,08 (1,03–1,15) |
+| surprise du lieu | 0,072 | 6/12 | 7/12 | +0,55 | ×1,45 (1,14–2,27) → ×1,71 (1,18–2,16) |
+
+Ce que ça dit :
+
+1. **Ses lectures se rangent en quatre familles.** Celles qui lisent ce que l'entrée lui coûte et pas son geste (l'activité, la
+   surprise moyenne). Celles qui ne lisent rien (la garde ; la tenue des éclats, à 0,95 de son plafond de 1). Celle qui lit les
+   deux sans les séparer (la cloche). Et celles qui lisent son geste et rien d'autre : toutes les lectures de phase.
+2. **Elle a donc de vraies lectures de son corps.** Les lectures de phase ne bougent pas avec l'entrée seule (0 foyer sur 12),
+   bougent avec son geste (12 sur 12) et suivent la quantité accrochée (dose +0,72 à +0,95). L'une d'elles existe déjà dans son
+   code : la cohérence du lieu est calculée à l'intérieur du geste (`attention_delta_fn`, le |Z| de l'îlot), puis jetée.
+3. **Aucune de ses décisions ne lit ces lectures-là.** Les deux lectures de phase qu'elle utilise (la garde, la tenue des éclats)
+   sont justement les deux qui ne lisent rien.
+4. **Elles peuvent échouer.** Sous le foyer épuisant, geste allumé, le lieu ne tient pas : cohérence du lieu ×1,04 à ×1,18 contre
+   ×1,46 à ×3,27 pour les foyers calmes ; les rythmes du lieu s'écartent (×1,03 à ×1,15) au lieu de se resserrer (×0,24 à ×0,90).
+5. **Mais la tenue du lieu est en bonne partie l'écho de ce qu'elle chérit** (le geste est d'autant plus fort que la saillance
+   est haute, et la saillance suit ce qu'elle chérit). Seconde face allumée, donc l'épuisant chéri (m de 0,00–0,07 à 0,75–0,80) :
+   son accrochage passe de ×1,16–1,47 à ×1,69–2,37. Sur les quatre lieux rapides du foyer calme (m de 0,32–0,43 à 0,88–0,90), la
+   cohérence du lieu passe de ×1,66–1,97 à ×2,95–3,39. L'accrochage du lieu dit donc surtout « chéri ou non ».
+6. **Une lecture résiste à cet écho : le resserrement des rythmes du lieu.** Sous 1 dans les 20 foyers calmes lus (12, plus 8
+   seconde face allumée : ×0,20 à ×0,90) ; au-dessus de 1 dans les 6 épuisants (3, plus 3 seconde face allumée : ×1,03 à ×1,38),
+   même quand elle chérit l'épuisant. Raison probable, mesurée mais pas isolée : sous le foyer épuisant la désignation est
+   instable (chaque voix désignée 47 à 56 % du temps contre 87 % ; 0 à 2 voix tenues en continu contre 9 ; quatre fois plus de
+   bascules), et le geste tire sur un lieu qui change. Cette lecture dit donc « ce que je tiens se laisse-t-il tenir ».
+7. **Le penchant des lectures de phase va dans l'autre sens**, et il est faible : les lieux lents se tiennent un peu plus
+   (−0,26 à −0,40), là où l'activité penche vers les rapides (+1,00).
+
+Pour la liste :
+
+- **La garde.** La cohérence globale et l'indice par blocs voient ce que le geste fait et rien d'autre ; la cloche le voit aussi
+  mais mêle l'amplitude. La garde actuelle ne voit rien.
+- **Les éclats.** Un « tenu » qui peut échouer existe : le resserrement des rythmes (ou la cohérence) du lieu qu'elle tient.
+- **« Plus d'elle ».** Ces lectures sont à elle, mais deux prudences : elles lisent l'effet de son propre geste, et elles font
+  écho à ce qu'elle chérit déjà. Les brancher sur ce qu'elle chérit fermerait une boucle qui s'entretient (tenir fait chérir,
+  chérir fait tenir). Rien n'est proposé ici.
+
+Limites : trois foyers épuisants seulement, au même lieu, d'une seule sorte (bruit sur les amplitudes) ; un seul type de foyer
+calme ; pas de texte ; moyennes de fenêtre, pas de décision en direct ; rien en boucle fermée. Après le foyer les lectures de phase
+restent hautes de 300 à 340 (elle tient encore le lieu) : pas examiné ici. Sortie : `calib/resonance/resultats/banc_des_lectures.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

@@ -1,0 +1,71 @@
+LE BANC DES LECTURES · 12 foyers calmes (8 lieux graine 12345, 2 graine 7, 2 graine 777), chacun geste allume / geste eteint / temoin sans entree ; 3 foyers epuisants (centre 50)
+fenetre lue : 222-260 (chaque lecture regarde la derniere respiration, donc tout entiere dans le foyer) · apres : 300-340 · bruit : ecart-type, dans le temoin, de moyennes de 38 u.t.
+ce que le geste a reellement accroche dans chaque lieu (points de % de paires, sur tout le foyer) : +64 +50 +7 +36 +21 +21 +21 +29 +71 +64 +36 +21
+
+lecture            | repos (niveau du temoin) | bruit  | ENTREE SEULE (eteint - temoin) / bruit | GESTE (allume - eteint) / bruit        | dose  | apres / bruit | penchant | calme → epuisant (allume, / temoin)
+cloche             | 1.038 (1.004–1.038)     | 0.0278 |   +6.4 (+3.4 a +8.4), 12/12 > 2 |   +8.9 (+2.7 a +30.1), 12/12 > 2, 0 < -2 | +0.95 |  +5.8         | -0.62    | x1.38 (1.26–1.96) → x1.26 (1.24–1.29)
+activite           | 1.108 (1.057–1.176)     | 0.0461 |   +6.0 (+1.9 a +9.5), 11/12 > 2 |   +0.2 (-1.3 a +1.6),  0/12 > 2, 0 < -2 | -0.12 |  -0.3         | +1.00    | x1.24 (1.07–1.40) → x1.63 (1.59–1.67)
+garde              | 0.303 (0.303–0.308)     | 0.0021 |   +0.1 (+0.1 a +0.1),  0/12 > 2 |   +0.3 (-0.7 a +2.0),  0/12 > 2, 0 < -2 | +0.31 |  +0.3         | -0.10    | x1.00 (1.00–1.01) → x1.00 (0.99–1.01)
+coh_globale        | 0.091 (0.091–0.091)     | 0.0018 |   -0.1 (-0.1 a +0.0),  0/12 > 2 |  +10.6 (+2.3 a +28.1), 12/12 > 2, 0 < -2 | +0.87 |  +9.1         | -0.26    | x1.21 (1.04–1.57) → x1.02 (1.00–1.05)
+blocs              | 0.134 (0.134–0.138)     | 0.0017 |   -0.1 (-0.1 a +0.4),  0/12 > 2 |  +14.9 (+5.1 a +61.5), 12/12 > 2, 0 < -2 | +0.95 | +16.8         | -0.40    | x1.19 (1.06–1.77) → x1.03 (0.98–1.10)
+paires             | 0.188 (0.129–0.188)     | 0.0016 |   +0.6 (-0.0 a +1.8),  0/12 > 2 |  +25.6 (+10.6 a +63.1), 12/12 > 2, 0 < -2 | +0.84 |  +5.1         | -0.40    | x1.23 (1.10–1.81) → x1.04 (0.95–1.09)
+accrochage         | 0.365 (0.293–0.365)     | 0.0021 |   +0.2 (+0.0 a +0.4),  0/12 > 2 |  +19.3 (+11.0 a +40.1), 12/12 > 2, 0 < -2 | +0.72 | +11.8         | -0.29    | x1.11 (1.07–1.30) → x1.04 (1.03–1.07)
+surprise           | 0.085 (0.081–0.090)     | 0.0039 |   +5.9 (+3.1 a +7.0), 12/12 > 2 |   +0.6 (-1.9 a +1.9),  0/12 > 2, 0 < -2 | +0.43 |  +2.1         | -0.14    | x1.31 (1.21–1.36) → x1.28 (1.26–1.30)
+lieu_accrochage    | 0.329 (0.204–0.537)     | 0.0019 |   +0.0 (-0.7 a +1.2),  0/12 > 2 | +168.6 (+102.2 a +312.6), 12/12 > 2, 0 < -2 | +0.76 |   s.o.         | -0.31    | x2.19 (1.51–3.12) → x1.28 (1.16–1.47)
+lieu_coherence     | 0.256 (0.223–0.271)     | 0.0092 |   -0.0 (-0.1 a +0.1),  0/12 > 2 |  +26.4 (+12.0 a +65.2), 12/12 > 2, 0 < -2 | +0.92 |   s.o.         | -0.40    | x1.92 (1.46–3.27) → x1.13 (1.04–1.18)
+lieu_rythmes       | 1.025 (1.019–1.029)     | 0.0002 |   -2.9 (-5.0 a +0.0),  8/12 > 2 | -1113.6 (-3937.7 a -532.5),  0/12 > 2, 12 < -2 | -0.67 |   s.o.         | +0.52    | x0.78 (0.24–0.90) → x1.08 (1.03–1.15)
+lieu_surprise      | 0.072 (0.055–0.125)     | 0.0054 |   +2.4 (-1.1 a +10.0),  6/12 > 2 |   +2.7 (-1.6 a +8.0),  7/12 > 2, 0 < -2 | +0.55 |   s.o.         | +0.31    | x1.45 (1.14–2.27) → x1.71 (1.18–2.16)
+lieu_tenue_eclats  | 0.948 (0.905–0.966)     | 0.0147 |   -0.0 (-0.3 a +0.1),  0/12 > 2 |   +3.3 (+1.8 a +6.0), 10/12 > 2, 0 < -2 | +0.38 |   s.o.         | -0.24    | x1.05 (1.03–1.10) → x1.00 (0.96–1.03)
+
+rapport au temoin (memes voix, sans entree), les 12 foyers calmes puis les 3 epuisants : mediane (min–max)
+  cloche             calme, geste eteint x1.17 (1.09–1.23) · geste allume x1.38 (1.26–1.96) || epuisant, geste eteint x1.20 (1.18–1.26) · geste allume x1.25 (1.24–1.29)
+  activite           calme, geste eteint x1.25 (1.08–1.40) · geste allume x1.24 (1.07–1.40) || epuisant, geste eteint x1.65 (1.59–1.66) · geste allume x1.63 (1.59–1.67)
+  garde              calme, geste eteint x1.00 (1.00–1.00) · geste allume x1.00 (1.00–1.01) || epuisant, geste eteint x1.00 (1.00–1.00) · geste allume x1.00 (0.99–1.01)
+  coh_globale        calme, geste eteint x1.00 (1.00–1.00) · geste allume x1.21 (1.04–1.57) || epuisant, geste eteint x1.00 (1.00–1.00) · geste allume x1.02 (1.00–1.05)
+  blocs              calme, geste eteint x1.00 (1.00–1.00) · geste allume x1.19 (1.06–1.77) || epuisant, geste eteint x1.00 (1.00–1.00) · geste allume x1.00 (0.98–1.10)
+  paires             calme, geste eteint x1.00 (1.00–1.02) · geste allume x1.23 (1.10–1.81) || epuisant, geste eteint x1.00 (1.00–1.02) · geste allume x1.08 (0.95–1.09)
+  accrochage         calme, geste eteint x1.00 (1.00–1.00) · geste allume x1.11 (1.07–1.30) || epuisant, geste eteint x1.00 (1.00–1.00) · geste allume x1.03 (1.03–1.07)
+  surprise           calme, geste eteint x1.27 (1.15–1.33) · geste allume x1.31 (1.21–1.36) || epuisant, geste eteint x1.31 (1.29–1.32) · geste allume x1.29 (1.26–1.30)
+  lieu_accrochage    calme, geste eteint x1.00 (0.99–1.01) · geste allume x2.19 (1.51–3.12) || epuisant, geste eteint x1.00 (1.00–1.00) · geste allume x1.20 (1.16–1.47)
+  lieu_coherence     calme, geste eteint x1.00 (1.00–1.00) · geste allume x1.92 (1.46–3.27) || epuisant, geste eteint x1.00 (1.00–1.00) · geste allume x1.17 (1.04–1.18)
+  lieu_rythmes       calme, geste eteint x1.00 (1.00–1.00) · geste allume x0.78 (0.24–0.90) || epuisant, geste eteint x1.00 (1.00–1.00) · geste allume x1.06 (1.03–1.15)
+  lieu_surprise      calme, geste eteint x1.17 (0.92–1.97) · geste allume x1.45 (1.14–2.27) || epuisant, geste eteint x1.77 (1.25–2.20) · geste allume x1.79 (1.18–2.16)
+  lieu_tenue_eclats  calme, geste eteint x1.00 (1.00–1.00) · geste allume x1.05 (1.03–1.10) || epuisant, geste eteint x1.00 (1.00–1.00) · geste allume x1.01 (0.96–1.03)
+
+le foyer epuisant, geste eteint → geste allume (valeur lue, trois graines) :
+  cloche             1.308 → 1.340 · 1.187 → 1.241 · 1.244 → 1.301
+  activite           1.842 → 1.847 · 1.686 → 1.678 · 1.941 → 1.913
+  garde              0.303 → 0.302 · 0.308 → 0.310 · 0.307 → 0.305
+  coh_globale        0.091 → 0.096 · 0.091 → 0.093 · 0.091 → 0.091
+  blocs              0.134 → 0.148 · 0.138 → 0.135 · 0.134 → 0.133
+  paires             0.189 → 0.203 · 0.131 → 0.123 · 0.183 → 0.199
+  accrochage         0.366 → 0.376 · 0.294 → 0.312 · 0.337 → 0.348
+  surprise           0.111 → 0.110 · 0.107 → 0.105 · 0.116 → 0.113
+  lieu_accrochage    0.417 → 0.484 · 0.337 → 0.497 · 0.431 → 0.517
+  lieu_coherence     0.326 → 0.384 · 0.347 → 0.360 · 0.328 → 0.385
+  lieu_rythmes       1.019 → 1.053 · 1.029 → 1.183 · 1.009 → 1.073
+  lieu_surprise      0.120 → 0.121 · 0.119 → 0.117 · 0.107 → 0.101
+  lieu_tenue_eclats  0.939 → 0.967 · 0.993 → 0.957 · 0.950 → 0.959
+
+valeurs lues foyer par foyer (temoin / geste eteint / geste allume), pour les lectures du lieu et les paires :
+  paires             0.19/0.19/0.26 · 0.19/0.19/0.23 · 0.19/0.19/0.21 · 0.19/0.19/0.23 · 0.19/0.19/0.21 · 0.19/0.19/0.21 · 0.19/0.19/0.21 · 0.19/0.19/0.24 · 0.13/0.13/0.23 · 0.13/0.13/0.21 · 0.18/0.18/0.22 · 0.18/0.18/0.23
+  accrochage         0.37/0.37/0.42 · 0.37/0.37/0.40 · 0.37/0.37/0.40 · 0.37/0.37/0.41 · 0.37/0.37/0.40 · 0.37/0.37/0.39 · 0.37/0.37/0.39 · 0.37/0.37/0.42 · 0.29/0.29/0.38 · 0.29/0.29/0.36 · 0.34/0.34/0.37 · 0.34/0.34/0.38
+  lieu_accrochage    0.35/0.35/0.85 · 0.54/0.54/0.82 · 0.29/0.29/0.52 · 0.24/0.24/0.60 · 0.33/0.33/0.65 · 0.39/0.39/0.60 · 0.34/0.35/0.54 · 0.20/0.20/0.64 · 0.33/0.33/0.93 · 0.27/0.27/0.81 · 0.44/0.44/0.69 · 0.21/0.21/0.54
+  lieu_coherence     0.25/0.25/0.83 · 0.25/0.24/0.80 · 0.24/0.24/0.35 · 0.26/0.26/0.45 · 0.26/0.26/0.51 · 0.26/0.26/0.46 · 0.27/0.27/0.45 · 0.27/0.27/0.50 · 0.27/0.27/0.87 · 0.26/0.26/0.73 · 0.22/0.22/0.57 · 0.25/0.25/0.43
+  lieu_rythmes       1.03/1.03/0.41 · 1.03/1.03/0.40 · 1.02/1.02/0.84 · 1.03/1.03/0.83 · 1.03/1.03/0.74 · 1.02/1.02/0.78 · 1.02/1.02/0.88 · 1.02/1.02/0.82 · 1.03/1.03/0.24 · 1.02/1.02/0.50 · 1.03/1.03/0.92 · 1.02/1.02/0.85
+  lieu_surprise      0.12/0.13/0.17 · 0.08/0.09/0.13 · 0.07/0.07/0.08 · 0.07/0.08/0.09 · 0.07/0.09/0.10 · 0.07/0.10/0.11 · 0.06/0.10/0.11 · 0.06/0.11/0.12 · 0.12/0.12/0.15 · 0.07/0.08/0.10 · 0.06/0.11/0.11 · 0.07/0.09/0.10
+  lieu_tenue_eclats  0.95/0.95/1.00 · 0.93/0.93/1.00 · 0.96/0.96/0.98 · 0.97/0.97/0.99 · 0.96/0.96/0.99 · 0.95/0.95/0.99 · 0.96/0.96/0.99 · 0.95/0.95/0.99 · 0.94/0.94/1.00 · 0.95/0.94/1.00 · 0.92/0.92/1.00 · 0.90/0.91/0.99
+  cloche             1.04/1.26/1.85 · 1.04/1.27/1.94 · 1.04/1.25/1.33 · 1.04/1.24/1.44 · 1.04/1.23/1.49 · 1.04/1.22/1.41 · 1.04/1.21/1.31 · 1.04/1.18/1.42 · 1.00/1.13/1.97 · 1.00/1.18/1.91 · 1.04/1.13/1.41 · 1.04/1.15/1.31
+
+LA TENUE DU LIEU DEPEND-ELLE DE CE QU'ELLE CHERIT ? geste allume, seconde face eteinte → allumee (voix designees par pas · bien-etre w · ce qu'elle cherit a 260 · saillance s des voix designees · coherence du lieu / temoin · accrochage / temoin · rythmes / temoin)
+  epuisant, centre 50, graine 12345 | voix 8.2 → 8.2 | w 0.15 → 0.94 | m 0.00 → 0.77 | s 0.17 → 0.39 | coherence x1.18 → x1.32 | accrochage x1.16 → x1.94 | rythmes x1.03 → x1.13
+  epuisant, centre 50, graine     7 | voix 8.9 → 8.9 | w 0.32 → 0.92 | m 0.07 → 0.75 | s 0.22 → 0.41 | coherence x1.04 → x1.28 | accrochage x1.47 → x2.37 | rythmes x1.15 → x1.38
+  epuisant, centre 50, graine   777 | voix 8.2 → 8.2 | w 0.09 → 0.96 | m 0.00 → 0.80 | s 0.15 → 0.37 | coherence x1.17 → x1.56 | accrochage x1.20 → x1.69 | rythmes x1.06 → x1.32
+  calme, centre 14, graine 12345 | voix 14.8 → 14.8 | w 0.74 → 0.75 | m 0.64 → 0.61 | s 0.65 → 0.65 | coherence x3.27 → x3.32 | accrochage x2.40 → x2.50 | rythmes x0.39 → x0.28
+  calme, centre 26, graine 12345 | voix 14.7 → 14.7 | w 0.69 → 0.79 | m 0.53 → 0.53 | s 0.53 → 0.61 | coherence x3.25 → x3.46 | accrochage x1.53 → x1.61 | rythmes x0.39 → x0.20
+  calme, centre 38, graine 12345 | voix 14.7 → 14.7 | w 0.68 → 0.76 | m 0.55 → 0.60 | s 0.38 → 0.50 | coherence x1.46 → x2.16 | accrochage x1.78 → x2.28 | rythmes x0.82 → x0.64
+  calme, centre 44, graine 12345 | voix 14.7 → 14.7 | w 0.65 → 0.85 | m 0.52 → 0.62 | s 0.33 → 0.56 | coherence x1.75 → x3.08 | accrochage x2.49 → x3.45 | rythmes x0.81 → x0.37
+  calme, centre 50, graine 12345 | voix 14.7 → 14.7 | w 0.60 → 1.00 | m 0.43 → 0.90 | s 0.33 → 0.63 | coherence x1.97 → x3.39 | accrochage x1.97 → x2.68 | rythmes x0.72 → x0.27
+  calme, centre 61, graine 12345 | voix 14.7 → 14.7 | w 0.55 → 0.98 | m 0.38 → 0.88 | s 0.34 → 0.64 | coherence x1.80 → x3.34 | accrochage x1.51 → x2.19 | rythmes x0.76 → x0.30
+  calme, centre 72, graine 12345 | voix 14.7 → 14.7 | w 0.49 → 1.00 | m 0.32 → 0.90 | s 0.30 → 0.66 | coherence x1.66 → x2.95 | accrochage x1.58 → x2.50 | rythmes x0.86 → x0.35
+  calme, centre 83, graine 12345 | voix 14.8 → 14.8 | w 0.47 → 1.00 | m 0.32 → 0.90 | s 0.33 → 0.67 | coherence x1.87 → x2.99 | accrochage x3.12 → x4.25 | rythmes x0.80 → x0.40

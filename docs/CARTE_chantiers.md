@@ -87,3 +87,10 @@ Les mêmes foyers sans le geste d'attention (`ATTENTION_resonance_du_corps.md`, 
 26). La tenue d'un lieu sous un foyer vient entièrement du geste ; le coût, ce qu'elle chérit et le penchant lent / rapide n'en
 dépendent presque pas ; la cloche lit l'amplitude et la synchronisation, la garde ne lit rien ; la tenue des éclats vaut le hasard
 (0,94 par défaut), donc la seconde face, telle qu'écrite, revient à chérir l'activité au-dessus du seuil des éclats.
+
+### Ajout du 27/12 au soir : le banc des lectures
+
+Que lit-elle de son propre corps, et cette lecture peut-elle échouer ? Treize lectures relues hors moteur sur les runs enregistrés
+(`ATTENTION_resonance_du_corps.md`, section 9). Les lectures de phase lisent son geste et rien d'autre, et peuvent échouer ; mais
+aucune de ses décisions ne les lit, et les deux qu'elle utilise (la garde, la tenue des éclats) ne lisent rien. La tenue du lieu
+fait écho à ce qu'elle chérit ; le resserrement des rythmes du lieu y résiste. Rien n'est proposé ni branché.
