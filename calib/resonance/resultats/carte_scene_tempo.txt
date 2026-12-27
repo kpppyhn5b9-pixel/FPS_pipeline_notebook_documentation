@@ -1,0 +1,26 @@
+LA CARTE · scene (tau, en u.t. ; 0 = mot a mot) x tempo (k pas par token) · textes A_base et D_autre · graine 12345 · reperes des foyers : calme, le geste ecarte 0 a 13 % ; epuisant 74 a 91 %
+
+PONT D'AUJOURD'HUI (directions au hasard)
+   scene | tempo | TIENT : le geste ecarte (A · D) | la porte designe (voix/pas) | GARDE : voix a plus de 0.5 (A · D) · nombre effectif | A et D gardent-ils les memes ? communes (le hasard donnerait) · correlation des deux m
+   mot a mot | k 12  |  58 % ·  52 %                    |  0.3 ·  0.4               |   0 ·   1 · effectif   15 ·   10          |   0 (0) · +0.08
+   mot a mot | k 16  |  56 % ·  50 %                    |  0.6 ·  0.7               |   0 ·   2 · effectif   31 ·   20          |   0 (0) · +0.01
+   mot a mot | k 24  |  48 % ·  41 %                    |  1.5 ·  1.4               |   7 ·   8 · effectif   58 ·   44          |   0 (1) · +0.12
+   tau 5     | k 12  |  28 % ·  25 %                    |  5.7 ·  5.0               |  37 ·  35 · effectif   82 ·   78          |  15 (13) · +0.30
+   tau 5     | k 16  |  25 % ·  26 %                    |  5.7 ·  5.1               |  48 ·  43 · effectif   88 ·   84          |  22 (21) · +0.24
+   tau 5     | k 24  |  24 % ·  22 %                    |  5.9 ·  5.3               |  79 ·  68 · effectif   95 ·   93          |  57 (54) · +0.40
+   tau 10    | k 12  |  19 % ·  16 %                    |  8.6 ·  7.6               |  70 ·  68 · effectif   86 ·   86          |  52 (48) · +0.27
+   tau 10    | k 16  |  18 % ·  16 %                    |  8.8 ·  7.9               |  82 ·  85 · effectif   92 ·   92          |  74 (70) · +0.38
+   tau 10    | k 24  |  15 % ·  14 %                    |  9.0 ·  8.0               |  93 ·  92 · effectif   97 ·   97          |  89 (86) · +0.36
+   tau 40    | k 12  |  12 % ·   7 %                    | 14.0 · 11.7               |  92 ·  85 · effectif   94 ·   91          |  80 (78) · +0.23
+   tau 40    | k 16  |   7 % ·   6 %                    | 13.8 · 11.8               |  96 ·  93 · effectif   97 ·   95          |  90 (89) · +0.23
+   tau 40    | k 24  |   5 % ·   5 %                    | 13.8 · 12.2               | 100 ·  99 · effectif   99 ·   98          |  99 (99) · +0.28
+
+PONT A DIRECTIONS VOISINES (k = 12)
+   scene | tempo | TIENT : le geste ecarte (A · D) | la porte designe (voix/pas) | GARDE : voix a plus de 0.5 (A · D) · nombre effectif | A et D gardent-ils les memes ? communes (le hasard donnerait) · correlation des deux m
+   mot a mot | k 12  |  40 % ·  33 %                    |  0.0 ·  0.3               |   0 ·   0 · effectif    0 ·   20          |   0 (0) · +nan
+   tau 10    | k 12  |   9 % ·  12 %                    |  3.8 ·  6.3               |  22 ·  48 · effectif   51 ·   83          |  18 (11) · +0.56
+   tau 40    | k 12  |   9 % ·  11 %                    |  6.2 ·  8.8               |  37 ·  72 · effectif   46 ·   78          |  19 (27) · -0.26
+
+LE PARI (ecrit avant) : nulle part elle ne tient bien ET ne garde peu.  « tient » : le geste ecarte moins de 30 % du temps · « garde peu » : moins de 30 voix a plus de 0.5
+   30 ecoutes lues · tient ET garde peu : 1 → A voisines tau 10 k 12 (ecarte 9 %, garde 22)
+   sur toutes les ecoutes : Spearman (le geste ecarte ~ voix gardees) -0.83 · tient et garde beaucoup (ecarte < 30 %, garde >= 30) : 21 · ne tient pas et garde peu (ecarte >= 30 %, garde < 30) : 8 · ne tient pas et garde beaucoup : 0

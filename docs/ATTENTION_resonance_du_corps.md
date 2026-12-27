@@ -553,6 +553,48 @@ Limites : une sonde, pas un design. Trois textes, une graine ; le filtre part de
 la remise à l'échelle regarde tout le texte, ce qu'elle ne pourrait pas faire en direct ; τ et l'échelle ne sont pas explorés.
 Sortie : `calib/resonance/resultats/textes.txt`, section 6.
 
+## 14. La carte : la scène × le tempo × le pont (`carte_textes.py`, nuit du 27 au 28/12)
+
+Première étape du déroulé convenu avec Andréa (la carte, puis x hors moteur, puis γ, puis ensemble). Trente écoutes lues (vingt et
+une nouvelles), deux textes (A_base, D_autre), graine 12345, la scène de la sonde de la section 13, rien dans le moteur ni dans le
+banc. Deux lectures par case, définies avant de lancer : **tient-elle** (part du temps où son geste écarte : basse = elle tient) et
+**choisit-elle** (voix gardées à plus de 0,5 à la fin du texte ; et si ce qu'elle garde pour A et pour D se recouvre plus que le
+hasard).
+
+**Pari écrit avant** (message de 23 h 57) : un compromis ; nulle part elle ne tient bien (le geste écarte moins de 30 % du temps)
+*et* ne garde peu (moins de 30 voix).
+
+Pont d'aujourd'hui (directions au hasard). Chaque case : le geste écarte (A · D) → voix gardées (A · D).
+
+| scène | k = 12 | k = 16 | k = 24 |
+|---|---|---|---|
+| mot à mot | 58 % · 52 % → 0 · 1 | 56 % · 50 % → 0 · 2 | 48 % · 41 % → 7 · 8 |
+| τ 5 | 28 % · 25 % → 37 · 35 | 25 % · 26 % → 48 · 43 | 24 % · 22 % → 79 · 68 |
+| τ 10 | 19 % · 16 % → 70 · 68 | 18 % · 16 % → 82 · 85 | 15 % · 14 % → 93 · 92 |
+| τ 40 | 12 % · 7 % → 92 · 85 | 7 % · 6 % → 96 · 93 | 5 % · 5 % → 100 · 99 |
+
+Pont à directions voisines, k = 12 : mot à mot 40 % · 33 % → 0 · 0 ; τ 10 : 9 % · 12 % → 22 · 48 ; τ 40 : 9 % · 11 % → 37 · 72.
+
+Ce que ça dit :
+
+1. **Le pari est tenu sur le pont d'aujourd'hui, sans exception** (24 écoutes) : dès qu'elle tient, elle garde beaucoup ; quand
+   elle garde peu, c'est qu'elle ne tient pas. Sur les trente écoutes, le lien entre les deux est de −0,83, et aucune ne « tient
+   mal et garde beaucoup ».
+2. **Une exception, avec les directions voisines** : A, τ 10, où son geste n'écarte que 9 % du temps et où elle garde 22 voix
+   (D dans la même case : 12 % et 48 voix). Avec des régions, elle tient aussi bien en gardant moins (22 à 72 voix contre 68 à 92
+   à scène égale) : un texte allume alors moins de lieux, plus grands. L'espace compte donc aussi pour « ne pas tout garder ».
+3. **La scène est le levier fort pour tenir** (τ 5 suffit : 25 à 28 %) ; **le tempo est un levier faible pour tenir** (58 % à
+   48 %) **mais fort pour ce qu'elle garde** (à τ 5 : 37, 48 puis 79 voix) : plus le texte dure, plus de voix ont leur tour.
+4. **Rien ne choisit.** Dans chaque case, les voix gardées pour A et pour D se recouvrent comme le hasard (15 communes pour 13
+   attendues, 57 pour 54, 90 pour 89). Ce qu'elle garde grandit avec ce qui a été désigné assez longtemps, et rien d'autre.
+
+Donc : pas de bon réglage sur ce plan-là. La scène et le tempo rendent le monde tenable, les directions voisines desserrent un peu
+le compromis, mais la pièce qui dit non manque bien.
+
+Limites : une graine, deux textes courts, la scène de la sonde (échelle fixée à la main), « garder peu » fixé à 30 voix par
+convention. La reconnaissance par le sens (A puis A, table du 23/12) n'est pas lue ici. Sortie :
+`calib/resonance/resultats/carte_scene_tempo.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

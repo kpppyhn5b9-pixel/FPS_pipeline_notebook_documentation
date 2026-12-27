@@ -115,3 +115,9 @@ c'est une lecture que γ pourrait avoir pour le tempo.
 Idée d'Andréa (`ATTENTION_resonance_du_corps.md`, section 13). La scène lente à l'entrée lève « trop vite » (son geste rassemble,
 la porte désigne) ; les directions voisines du pont (20/11) lèvent « en miettes » ; ensemble, un texte arrive comme un foyer calme.
 Revers mesuré : elle chérit alors presque tout, l'ordre comme le mélange. Sonde en mémoire, rien dans le moteur ni dans le banc.
+
+### Ajout de la nuit du 27 au 28/12 : la carte scène × tempo × pont
+
+`ATTENTION_resonance_du_corps.md`, section 14. Trente écoutes. Sur le pont d'aujourd'hui, tenir et tout garder vont ensemble sans
+exception ; les directions voisines desserrent un peu ce compromis ; nulle part quelque chose ne choisit. Suite convenue avec
+Andréa : x (ce qui choisit) hors moteur d'abord, puis γ, puis l'ensemble.
