@@ -417,6 +417,95 @@ Limites : les mêmes que la section 9 (trois foyers épuisants d'une seule sorte
 sur une décision. Sortie : `calib/resonance/resultats/lectures_dans_le_moteur.txt`. Pour allumer : `"attention": {"lectures": true}`
 dans la config, ou `LECTURES=1 python run_res.py …`.
 
+## 11. D'autres foyers difficiles (`difficiles_res.py`, 27/12, nuit)
+
+Andréa : vérifier si le signal de la section 10 (« ce que je tiens se laisse-t-il tenir » : son geste rassemble-t-il les rythmes ou
+les écarte-t-il) est présent avec d'autres foyers difficiles. Vingt runs, observation allumée, avec les foyers du moteur lui-même
+(`run_res.py` : `GAIN`, `LARGEUR`, `BRUIT`, et les conditions `mobile`, `clignote`, `saute`). Les deux foyers de contrôle rejoués
+sont identiques au bit près à leurs jumeaux : les ajouts au banc n'ont rien changé aux foyers existants.
+
+**Attente écrite avant de lire** (message à Andréa, 21 h 28) : le foyer fort mais stable doit rassembler malgré son coût ; sinon le
+signal ne fait que suivre le coût. Les foyers bruités, rapides, clignotants ou sautants doivent écarter plus que le foyer calme.
+
+| foyer (centre 50, graine 12345 sauf mention) | coût (activité) | ce qu'elle chérit à 260 | îlots | le geste écarte (part du temps) | resserrement (médiane) |
+|---|---|---|---|---|---|
+| calme (contrôle) | 1,40 | 0,44 | 2,0 | 1 % | 0,66 |
+| calme, large (15) | 1,43 | 0,41 | 3,1 | 2 % | 0,89 |
+| **fort et stable**, gain 1 | 1,77 | 0,08 | 3,6 | 8 % | 0,61 |
+| **fort et stable**, gain 2 (graines 12345 · 7 · 777) | 2,19 · 1,99 · 2,23 | 0,00 | 3,0 · 2,0 · 3,6 | 4 % · 4 % · 5 % | 0,41 · 0,35 · 0,52 |
+| bruit 0,25 | 1,50 | 0,35 | 3,3 | 19 % | 0,79 |
+| bruit 0,5 (graines 12345 · 7) | 1,61 · 1,48 | 0,18 · 0,32 | 5,2 · 4,4 | 55 % · 59 % | 1,06 · 1,08 |
+| bruit 1,0 | 1,70 | 0,08 | 5,6 | 70 % | 1,50 |
+| bruit 1,5 = épuisant (contrôle) | 1,85 | 0,01 | 5,6 | 74 % | 1,83 |
+| épuisant, lieu lent (14) · lieu rapide (83) | 1,96 · 1,81 | 0,00 · 0,05 | 6,6 · 6,1 | 81 % · 86 % | 1,54 · 2,05 |
+| mobile lent (0,1 voix par u.t.) | 1,36 | 0,52 | 1,7 | 0 % | 0,49 |
+| mobile rapide (0,5 ; graines 12345 · 7) | 1,43 · 1,33 | 0,33 · 0,37 | 2,1 · 2,0 | 4 % · 3 % | 0,71 · 0,68 |
+| clignote lent (5 u.t. allumé, 5 éteint) | 1,29 | 0,00 | 2,3 | 51 % (lisible 40 % du temps) | 1,01 |
+| clignote vite (1 / 1 ; graines 12345 · 7) | 1,22 · 1,14 | 0,00 | 2,2 · 2,0 | 61 % · 56 % (lisible 35 %) | 1,15 · 1,05 |
+| saute entre deux lieux (5 / 5) | 1,37 | 0,00 | 3,8 | 55 % | 1,11 |
+
+Ce que ça dit :
+
+1. **Le signal ne suit pas le coût : l'attente qui pouvait le faire tomber est tenue.** Le foyer fort et stable lui coûte autant ou
+   plus que l'épuisant (1,77 à 2,23 contre 1,85), elle ne le chérit pas (0,00 à 0,08), et son geste le rassemble : il n'écarte que
+   4 à 8 % du temps (4 runs, 3 graines). Sur les 20 foyers, le lien entre le signal et le coût est de +0,15.
+2. **Il est gradué.** Avec la dose de bruit : 1 %, 19 %, 55 %, 70 %, 74 %.
+3. **Il tient ailleurs dans le chœur** : l'épuisant au lieu lent, 81 % ; au lieu rapide, 86 %.
+4. **Les quatre cas existent** : cher et tenable (fort et stable), cher et intenable (épuisant), peu cher et tenable (calme), peu
+   cher et intenable (clignotant, sautant : 51 à 61 %, pour un coût de 1,14 à 1,37).
+5. **Une attente était fausse : le foyer qui se déplace se laisse tenir**, même vite (0 à 4 %). À chaque instant ce qu'elle tient
+   se rassemble. C'est le lieu regardé sur une respiration qui ne tient pas (cohérence du lieu entier ×1,19 à ×1,57 contre ×1,97
+   pour le calme) : le signal lu sur les îlots de l'instant ne le voit pas.
+6. Ce à quoi le signal tient le plus : le nombre d'îlots (+0,76), c'est-à-dire l'émiettement de ce qu'elle tient.
+
+Limites : une graine pour la plupart des foyers ; les foyers clignotants ne sont lisibles que 35 à 40 % du temps (elle ne tient
+quelque chose que par moments) ; tout est lu sur 222–260. Sortie : `calib/resonance/resultats/foyers_difficiles.txt`.
+
+## 12. Et sur des textes (`ecoute_lect.py`, `textes_lect.py`, 27/12, nuit)
+
+Le même signal pendant l'écoute de textes. Le banc d'écoute d'Andréa (`calib/relire_npz.py`) est lancé tel quel ; l'observation est
+allumée en mémoire, et rien n'est écrit dans le dépôt. Textes de `calib/textes_sens/` (247 à 314 tokens), k = 12, pont d'aujourd'hui.
+
+**Témoin sur le chemin des textes.** Une écoute complète d'A_base : moteur d'avant la modification contre moteur modifié,
+interrupteur éteint, 39 champs identiques au bit près ; interrupteur allumé contre éteint, identiques aussi.
+
+**Attente écrite avant de lire** : le texte mélangé (E_melange, les mots d'A_base en désordre) se laisse moins tenir que le texte en
+ordre.
+
+| écoute (k = 12, pont d'aujourd'hui) | îlots (voix par îlot) | accord | resserrement (médiane) | le geste écarte |
+|---|---|---|---|---|
+| A_base, le texte en ordre (graines 12345 · 7) | 13,4 · 13,2 (1,2) | +0,25 · +0,30 | 1,16 · 1,11 | 58 % · 55 % |
+| E_melange, les mêmes mots mélangés (12345 · 7) | 13,6 · 13,5 (1,2) | +0,22 · +0,26 | 1,13 · 1,05 | 58 % · 53 % |
+| B_paraphrase · C_retournement | 13,7 · 13,8 (1,2) | +0,22 · +0,24 | 1,14 · 1,07 | 59 % · 54 % |
+| D_autre (12345 · 7) · Dp_paraphrase_D | 13,5 · 13,3 · 13,5 (1,2) | +0,27 · +0,31 · +0,28 | 1,03 · 1,07 · 1,07 | 52 % · 55 % · 55 % |
+| H_theoreme | 15,2 (1,2) | +0,32 | 0,93 | 45 % |
+
+Ce que ça dit :
+
+1. **Sur un texte, au tempo d'aujourd'hui, le signal ne dit rien : l'attente n'est pas tenue.** Tous les textes se lisent au milieu
+   (45 à 59 %, entre le foyer calme et l'épuisant), et le texte en ordre comme le texte mélangé (58 % et 58 % ; 55 % et 53 %).
+2. **Pourquoi, première raison : un texte n'arrive pas comme un lieu.** Elle tient 16 à 19 voix en 13 à 15 îlots, soit 1,2 voix par
+   îlot (un foyer : un à trois îlots). C'est ce que la note du pont disait déjà le 20/11 : sous une projection au hasard, « ses
+   lieux font une strate ». Avec l'option `voisines` du pont (décidée ce jour-là, pas utilisée par `relire_npz.py`), les îlots
+   passent à 4 (3,1 à 3,6 voix par îlot) et le geste écarte moins : 33 à 40 % sur quatre textes. Mais l'ordre et le mélange restent
+   indiscernables (40 % et 37 %).
+3. **Deuxième raison : un texte passe trop vite pour son geste.** D'un token au suivant (1,2 u.t.), 30 % environ des voix hautes
+   le restent ; la porte lisse sur 5 u.t. et ne désigne que 0,3 à 1,4 voix par pas ; ses foyers duraient 60 u.t. À ce tempo, un
+   texte ressemble à un foyer qui saute.
+4. **Le tempo change le signal, de façon graduée.** Le même texte, écouté plus lentement : k = 12, 24, 48 → le geste écarte
+   58 %, 48 %, 27 % (A_base) et 58 %, 47 %, 28 % (E_melange) ; le resserrement passe de 1,16 à 0,97 puis 0,68 ; la porte désigne
+   0,3, puis 1,5, puis 3,6 voix par pas. Plus lentement, ce qu'elle entend se laisse tenir. Toujours sans différence entre l'ordre
+   et le mélange.
+5. **Donc le signal lit la forme et l'allure de ce qui arrive, pas son sens.** Il dit si ça se laisse tenir par son geste ; il ne
+   dit pas si un texte est cohérent.
+
+Une piste, pas un résultat : la liste d'Andréa demande ce que γ lirait pour régler le tempo. Ce signal dépend du tempo, de façon
+graduée, et il est lisible à chaque instant. Rien n'a été essayé dans ce sens.
+
+Limites : des textes courts ; un seul modèle et un seul pont ; trois tempos sur un seul texte et son mélange ; les variations d'un
+bloc à l'autre dans un texte (de 29 à 89 %) n'ont pas de lien stable avec le coût (de −0,37 à +0,81) et ne sont pas interprétées.
+Sortie : `calib/resonance/resultats/textes.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

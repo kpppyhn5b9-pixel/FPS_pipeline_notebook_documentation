@@ -11,7 +11,9 @@ GESTE=0 : eteint le geste d'attention pour ce run (attention.K0 = attention.kapp
           alors zero). La porte, la saillance, l'attachement, la garde et les eclats restent ; seul le geste sur les rythmes est retire (27/12).
 LECTURES=1 : allume l'observation `attention.lectures` du moteur (27/12, observation seule) : colonnes lect_n, lect_ilots, lect_coherence, lect_accord,
           lect_resserrement, lect_rythmes (dynamics.attention_lectures) et cout_geste. Sans LECTURES ces colonnes sont a NaN.
-usage: [SECONDE_FACE=1] [GESTE=0] [LECTURES=1] run_res.py <nom> <temoin|foyer|epuisant> [centre] [seed]      (T_RUN, FPS_OUT, FPS_ROOT en variables d'environnement)"""
+Autres foyers (27/12) : GAIN, LARGEUR (foyer, epuisant) · BRUIT (epuisant : ecart-type du bruit, 1.5 par defaut) · condition `mobile` (VITESSE voix par u.t.) ·
+          `clignote` (PERIODE : moitie allume, moitie eteint) · `saute` (ECART entre deux lieux, PERIODE/2 sur chacun). Sans ces variables, rien ne change.
+usage: [SECONDE_FACE=1] [GESTE=0] [LECTURES=1] run_res.py <nom> <temoin|foyer|epuisant|mobile|clignote|saute> [centre] [seed]      (T_RUN, FPS_OUT, FPS_ROOT en variables d'environnement)"""
 import sys, os, json, io, contextlib, tempfile, shutil, random, numpy as np
 ROOT=os.environ.get('FPS_ROOT', os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); sys.path.insert(0, ROOT)
 import simulate, init, dynamics, perturbations
@@ -19,17 +21,25 @@ name, cond = sys.argv[1], sys.argv[2]; centre=float(sys.argv[3]) if len(sys.argv
 N=100; T=int(os.environ.get('T_RUN',340)); T0,T1=200.0,260.0
 cfg=json.load(open(os.path.join(ROOT,'config.json'))); cfg['system']['T']=T; cfg['system']['seed']=seed
 cfg['analysis']={**cfg.get('analysis',{}),'compare_kuramoto':False}
-if cond in ('foyer','epuisant'): cfg['context']['foyers']=[{'center':centre,'width':6,'gain':0.5,'t0':T0,'t1':T1}]
+GAIN=float(os.environ.get('GAIN',0.5)); LARGEUR=float(os.environ.get('LARGEUR',6)); BRUIT=float(os.environ.get('BRUIT',1.5)); VITESSE=float(os.environ.get('VITESSE',0.5)); PERIODE=float(os.environ.get('PERIODE',10)); ECART=float(os.environ.get('ECART',20))
+if cond in ('foyer','epuisant'): cfg['context']['foyers']=[{'center':centre,'width':LARGEUR,'gain':GAIN,'t0':T0,'t1':T1}]
+# (27/12) d'autres foyers difficiles, faits avec les foyers du moteur lui-meme (une liste de bosses, chacune avec sa fenetre de temps) :
+elif cond=='mobile':    # le foyer se deplace de VITESSE voix par u.t. (par pas de 1 u.t.), centre au milieu du trajet
+    cfg['context']['foyers']=[{'center':centre+VITESSE*(k-(T1-T0)/2+0.5),'width':LARGEUR,'gain':GAIN,'t0':T0+k,'t1':T0+k+1} for k in range(int(T1-T0))]
+elif cond=='clignote':  # present la moitie du temps : PERIODE/2 allume, PERIODE/2 eteint
+    cfg['context']['foyers']=[{'center':centre,'width':LARGEUR,'gain':GAIN,'t0':T0+k*PERIODE,'t1':min(T0+k*PERIODE+PERIODE/2,T1)} for k in range(int(np.ceil((T1-T0)/PERIODE)))]
+elif cond=='saute':     # alterne entre deux lieux, centre - ECART/2 et centre + ECART/2, PERIODE/2 sur chacun
+    cfg['context']['foyers']=[{'center':centre+(ECART/2 if k%2 else -ECART/2),'width':LARGEUR,'gain':GAIN,'t0':T0+k*PERIODE/2,'t1':min(T0+(k+1)*PERIODE/2,T1)} for k in range(int(np.ceil((T1-T0)/(PERIODE/2))))]
 if os.environ.get('SECONDE_FACE')=='1': cfg['attention']['attachement']['seconde_face']=True      # option du moteur (14/12), eteinte par defaut : w = max(calme, elan tenu)
 GESTE_ETEINT=(os.environ.get('GESTE')=='0')
 LECTURES=(os.environ.get('LECTURES')=='1')
 if LECTURES: cfg['attention']['lectures']=True
 if GESTE_ETEINT: cfg['attention']['K0']=0.0; cfg['attention']['kappa']=0.0                         # le geste eteint : le temoin qui separe ce que fait l'entree de ce que fait le geste
 if cond=='epuisant':                               # le foyer epuisant des bancs de regulation (run_sS.py) : un bruit porte par la bosse du foyer, ecart-type 1.5
-    rng=np.random.default_rng(seed+99); _in0=perturbations.compute_In; bump=np.exp(-0.5*((np.arange(N)-centre)/6.0)**2)
+    rng=np.random.default_rng(seed+99); _in0=perturbations.compute_In; bump=np.exp(-0.5*((np.arange(N)-centre)/LARGEUR)**2)      # BRUIT : son ecart-type (1.5 par defaut)
     def patched(t,c,state=None,history=None,dt=0.05,_o=_in0):
         base=_o(t,c,state,history,dt); v=np.full(N,float(base))
-        if T0<=t<T1: v=v+rng.normal(0.0,1.5,N)*bump
+        if T0<=t<T1: v=v+rng.normal(0.0,BRUIT,N)*bump
         return v
     perturbations.compute_In=patched
 C={'th':[], 'u':[], 'In':[], 'rc':[], 'theta':None, 'su':None, 'ch':None, 'in':None}
@@ -70,6 +80,6 @@ np.savez_compressed(out+f'/res_{name}.npz', t=g('t'), A=V('An'), F=V('fn'), thet
     In=np.asarray(C['In'],dtype=np.float32), rc=np.asarray(C['rc'],dtype=bool), s=V('attention_s'), ctx=V('attention_ctx'), m=V('attention_m'), m_long=V('attention_m_long'),
     soi=V('attention_soi'), act_rel=g('activite_rel'), w=g('attention_w'), effort=g('effort(t)'), fluid=g('fluidity'), err=g('mean_abs_error'), disp=g('dispersion_norm'),
     gamma=g('gamma'), garde=g('attention_garde'), m_max=g('attention_m_max'), silence=g('attention_silence'), rappel=g('attention_rappel'), porte=g('attention_porte'),
-    etat=g('attention_rappel_etat'), surprise=g('surprise_mean'), eclat_etat=g('eclat_etat'), eclat_origine=g('eclat_origine'), eclat_tenue=g('eclat_tenue'), seconde_face=(os.environ.get('SECONDE_FACE')=='1'), geste_eteint=GESTE_ETEINT, lectures=LECTURES,
+    etat=g('attention_rappel_etat'), surprise=g('surprise_mean'), eclat_etat=g('eclat_etat'), eclat_origine=g('eclat_origine'), eclat_tenue=g('eclat_tenue'), seconde_face=(os.environ.get('SECONDE_FACE')=='1'), geste_eteint=GESTE_ETEINT, lectures=LECTURES, gain=GAIN, largeur=LARGEUR, bruit=(BRUIT if cond=='epuisant' else 0.0), vitesse=(VITESSE if cond=='mobile' else 0.0), periode=(PERIODE if cond in ('clignote','saute') else 0.0), ecart=(ECART if cond=='saute' else 0.0),
     lect_n=g('attention_lect_n'), lect_ilots=g('attention_lect_ilots'), lect_coherence=g('attention_lect_coherence'), lect_accord=g('attention_lect_accord'), lect_resserrement=g('attention_lect_resserrement'), lect_rythmes=g('attention_lect_rythmes'), cout_geste=g('attention_cout_geste'), T0=T0, T1=T1, dt=float(cfg['system']['dt']), cond=cond, centre=centre, seed=seed)
 print('DONE',name,cond,centre,seed,'pas',n)

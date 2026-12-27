@@ -1,0 +1,67 @@
+0. NEUTRALITE sur le chemin des textes (A_base, une ecoute complete)
+   moteur d'avant la modification contre moteur modifie, interrupteur eteint : 39 champs communs, differents : 0 [] → PASS
+   moteur modifie : interrupteur eteint contre interrupteur allume : 39 champs communs, differents : 0 [] → PASS
+
+1. PAR TEXTE, pendant le texte · « ecarte » : part du temps lisible ou le geste ecarte les rythmes (reperes des foyers : calme 0 a 13 %, epuisant 74 a 91 %)
+   ecoute                               | tokens | quelque chose est tenu | voix tenues | ilots (taille)           | accord | resserrement (mediane) | ECARTE | activite | w    | m max en fin de texte
+   pont d'origine, A_base               |  269   | 100 % du temps        | 15.2        | 12.9 (1.2 voix par ilot) | +0.27  | 1.09                   |  54 %  | 1.21     | 0.79 | 0.13
+   pont d'origine, E_melange            |  269   | 100 % du temps        | 15.3        | 12.8 (1.2 voix par ilot) | +0.19  | 1.16                   |  59 %  | 1.20     | 0.80 | 0.05
+   pont a directions VOISINES, A_base   |  269   | 100 % du temps        | 13.7        |  4.5 (3.1 voix par ilot) | +0.28  | 0.95                   |  40 %  | 1.21     | 0.79 | 0.00
+   pont a directions VOISINES, E_melange |  269   |  99 % du temps        | 14.5        |  4.3 (3.3 voix par ilot) | +0.27  | 0.94                   |  37 %  | 1.17     | 0.82 | 0.08
+   pont a directions VOISINES, D_autre  |  273   |  99 % du temps        | 14.2        |  3.9 (3.6 voix par ilot) | +0.23  | 0.92                   |  33 %  | 0.98     | 0.96 | 0.18
+   pont a directions VOISINES, H_theoreme |  247   |  98 % du temps        | 13.1        |  4.1 (3.2 voix par ilot) | +0.23  | 0.92                   |  33 %  | 1.33     | 0.67 | 0.04
+   tempo lent k = 24, A_base            |  269   | 100 % du temps        | 22.9        | 17.8 (1.3 voix par ilot) | +0.40  | 0.97                   |  48 %  | 1.26     | 0.74 | 0.57
+   tempo lent k = 24, E_melange         |  269   | 100 % du temps        | 20.3        | 16.2 (1.3 voix par ilot) | +0.38  | 0.96                   |  47 %  | 1.23     | 0.77 | 0.76
+   tempo tres lent k = 48, A_base       |  269   | 100 % du temps        | 33.1        | 22.0 (1.5 voix par ilot) | +0.62  | 0.68                   |  27 %  | 1.27     | 0.73 | 0.87
+   tempo tres lent k = 48, E_melange    |  269   | 100 % du temps        | 28.9        | 20.5 (1.4 voix par ilot) | +0.54  | 0.71                   |  28 %  | 1.34     | 0.66 | 0.77
+   A_base : le texte en ordre           |  269   | 100 % du temps        | 15.8        | 13.4 (1.2 voix par ilot) | +0.25  | 1.16                   |  58 %  | 1.18     | 0.82 | 0.22
+   E_melange : les memes mots melanges  |  269   | 100 % du temps        | 16.5        | 13.6 (1.2 voix par ilot) | +0.22  | 1.13                   |  58 %  | 1.26     | 0.74 | 0.64
+   B_paraphrase                         |  303   | 100 % du temps        | 16.4        | 13.7 (1.2 voix par ilot) | +0.22  | 1.14                   |  59 %  | 1.18     | 0.82 | 0.30
+   C_retournement                       |  290   | 100 % du temps        | 16.4        | 13.8 (1.2 voix par ilot) | +0.24  | 1.07                   |  54 %  | 1.18     | 0.82 | 0.50
+   D_autre                              |  273   | 100 % du temps        | 16.1        | 13.5 (1.2 voix par ilot) | +0.27  | 1.03                   |  52 %  | 1.16     | 0.84 | 0.56
+   Dp_paraphrase_D                      |  314   | 100 % du temps        | 16.3        | 13.5 (1.2 voix par ilot) | +0.28  | 1.07                   |  55 %  | 1.21     | 0.79 | 0.57
+   H_theoreme                           |  247   | 100 % du temps        | 18.7        | 15.2 (1.2 voix par ilot) | +0.32  | 0.93                   |  45 %  | 1.20     | 0.80 | 0.74
+   A_base, graine 7                     |  269   | 100 % du temps        | 15.5        | 13.2 (1.2 voix par ilot) | +0.30  | 1.11                   |  55 %  | 1.32     | 0.68 | 0.19
+   E_melange, graine 7                  |  269   | 100 % du temps        | 16.4        | 13.5 (1.2 voix par ilot) | +0.26  | 1.05                   |  53 %  | 1.25     | 0.75 | 0.63
+   D_autre, graine 7                    |  273   | 100 % du temps        | 16.0        | 13.3 (1.2 voix par ilot) | +0.31  | 1.07                   |  55 %  | 1.13     | 0.87 | 0.58
+
+2. DANS UN TEXTE, par blocs de 24 tokens : part du temps ou le geste ecarte, bloc par bloc · puis son lien avec le cout du bloc
+   pont d'origine, A_base               | ecarte :  41  42  56  59  61  81  54  49  48  70  35 | min–max 35–81 % | Spearman avec l'activite du bloc +0.43 (10 blocs) · avec le nombre d'ilots +0.08
+   pont d'origine, E_melange            | ecarte :  57  53  63  46  56  56  65  65  62  71  55 | min–max 46–71 % | Spearman avec l'activite du bloc +0.36 (10 blocs) · avec le nombre d'ilots -0.38
+   pont a directions VOISINES, A_base   | ecarte :  32  48  56  58  50  26  30  33  51  35  25 | min–max 25–58 % | Spearman avec l'activite du bloc -0.44 (10 blocs) · avec le nombre d'ilots +0.50
+   pont a directions VOISINES, E_melange | ecarte :  53  43  40  41  26  33  38  29  24  44  28 | min–max 24–53 % | Spearman avec l'activite du bloc -0.18 (10 blocs) · avec le nombre d'ilots +0.66
+   pont a directions VOISINES, D_autre  | ecarte :  21  51  44  50  33  33  29  29  36  33  20 | min–max 20–51 % | Spearman avec l'activite du bloc +0.03 (10 blocs) · avec le nombre d'ilots +0.81
+   pont a directions VOISINES, H_theoreme | ecarte :  38  29  42  33  42  33  33  12  39  22 | min–max 12–42 % | Spearman avec l'activite du bloc -0.07 (9 blocs) · avec le nombre d'ilots +0.42
+   tempo lent k = 24, A_base            | ecarte :  36  60  52  47  56  52  42  40  54  38  48 | min–max 36–60 % | Spearman avec l'activite du bloc +0.20 (11 blocs) · avec le nombre d'ilots -0.26
+   tempo lent k = 24, E_melange         | ecarte :  46  47  46  39  58  55  43  49  41  40  55 | min–max 39–58 % | Spearman avec l'activite du bloc +0.35 (11 blocs) · avec le nombre d'ilots +0.16
+   tempo tres lent k = 48, A_base       | ecarte :  26  29  24  29  27  28  23  32  23  28  26 | min–max 23–32 % | Spearman avec l'activite du bloc -0.02 (11 blocs) · avec le nombre d'ilots -0.39
+   tempo tres lent k = 48, E_melange    | ecarte :  42  33  37  33  29  25  23  21  19  21  22 | min–max 19–42 % | Spearman avec l'activite du bloc -0.23 (11 blocs) · avec le nombre d'ilots -0.74
+   A_base : le texte en ordre           | ecarte :  41  48  65  58  64  89  51  45  52  61  67 | min–max 41–89 % | Spearman avec l'activite du bloc +0.22 (10 blocs) · avec le nombre d'ilots -0.42
+   E_melange : les memes mots melanges  | ecarte :  53  55  54  43  66  68  68  60  59  55  58 | min–max 43–68 % | Spearman avec l'activite du bloc +0.81 (10 blocs) · avec le nombre d'ilots +0.19
+   B_paraphrase                         | ecarte :  36  55  62  67  43  63  49  63  65  70  73  63 | min–max 36–73 % | Spearman avec l'activite du bloc +0.31 (11 blocs) · avec le nombre d'ilots +0.33
+   C_retournement                       | ecarte :  41  48  61  52  51  57  65  44  56  55  59  64 | min–max 41–65 % | Spearman avec l'activite du bloc +0.38 (11 blocs) · avec le nombre d'ilots -0.04
+   D_autre                              | ecarte :  56  49  39  60  58  62  46  51  51  61  35 | min–max 35–62 % | Spearman avec l'activite du bloc +0.16 (10 blocs) · avec le nombre d'ilots +0.35
+   Dp_paraphrase_D                      | ecarte :  46  48  65  68  53  43  47  45  62  66  59  50  55 | min–max 43–68 % | Spearman avec l'activite du bloc -0.11 (12 blocs) · avec le nombre d'ilots -0.10
+   H_theoreme                           | ecarte :  34  44  43  44  51  53  51  33  55  46 | min–max 33–55 % | Spearman avec l'activite du bloc +0.72 (9 blocs) · avec le nombre d'ilots +0.30
+   A_base, graine 7                     | ecarte :  43  67  39  58  57  63  48  57  57  46  61 | min–max 39–67 % | Spearman avec l'activite du bloc -0.16 (10 blocs) · avec le nombre d'ilots -0.26
+   E_melange, graine 7                  | ecarte :  52  68  57  29  52  60  58  52  54  49  57 | min–max 29–68 % | Spearman avec l'activite du bloc -0.37 (10 blocs) · avec le nombre d'ilots +0.21
+   D_autre, graine 7                    | ecarte :  69  57  65  57  48  60  51  49  46  56  46 | min–max 46–69 % | Spearman avec l'activite du bloc -0.52 (10 blocs) · avec le nombre d'ilots -0.24
+
+3. LE MEME TEXTE, EN ORDRE ET MELANGE
+   A_base : le texte en ordre → melange : ecarte 58 % → 58 % · resserrement 1.16 → 1.13 · accord +0.25 → +0.22 · ilots 13.4 → 13.6 · tenu 100 % → 100 % du temps · activite 1.18 → 1.26 · w 0.82 → 0.74
+   A_base, graine 7           → melange : ecarte 55 % → 53 % · resserrement 1.11 → 1.05 · accord +0.30 → +0.26 · ilots 13.2 → 13.5 · tenu 100 % → 100 % du temps · activite 1.32 → 1.25 · w 0.68 → 0.75
+   pont d'origine, A_base     → melange : ecarte 54 % → 59 % · resserrement 1.09 → 1.16 · accord +0.27 → +0.19 · ilots 12.9 → 12.8 · tenu 100 % → 100 % du temps · activite 1.21 → 1.20 · w 0.79 → 0.80
+   pont a directions VOISINES, A_base → melange : ecarte 40 % → 37 % · resserrement 0.95 → 0.94 · accord +0.28 → +0.27 · ilots 4.5 → 4.3 · tenu 100 % → 99 % du temps · activite 1.21 → 1.17 · w 0.79 → 0.82
+   tempo lent k = 24, A_base  → melange : ecarte 48 % → 47 % · resserrement 0.97 → 0.96 · accord +0.40 → +0.38 · ilots 17.8 → 16.2 · tenu 100 % → 100 % du temps · activite 1.26 → 1.23 · w 0.74 → 0.77
+   tempo tres lent k = 48, A_base → melange : ecarte 27 % → 28 % · resserrement 0.68 → 0.71 · accord +0.62 → +0.54 · ilots 22.0 → 20.5 · tenu 100 % → 100 % du temps · activite 1.27 → 1.34 · w 0.73 → 0.66
+
+4. LE TEMPO (pas par token) : le meme texte ecoute plus lentement, pont d'aujourd'hui
+   A_base     | k = 12 : ecarte 58 %, resserrement 1.16, ilots 13.4, accord +0.25, activite 1.18, m max 0.22, voix designees par la porte 0.3 || k = 24 : ecarte 48 %, resserrement 0.97, ilots 17.8, accord +0.40, activite 1.26, m max 0.57, voix designees par la porte 1.5 || k = 48 : ecarte 27 %, resserrement 0.68, ilots 22.0, accord +0.62, activite 1.27, m max 0.87, voix designees par la porte 3.6
+   E_melange  | k = 12 : ecarte 58 %, resserrement 1.13, ilots 13.6, accord +0.22, activite 1.26, m max 0.64, voix designees par la porte 0.5 || k = 24 : ecarte 47 %, resserrement 0.96, ilots 16.2, accord +0.38, activite 1.23, m max 0.76, voix designees par la porte 1.3 || k = 48 : ecarte 28 %, resserrement 0.71, ilots 20.5, accord +0.54, activite 1.34, m max 0.77, voix designees par la porte 2.9
+
+5. CE QUE LE TEXTE DONNE AUX VOIX, d'un token au suivant (correlation entre l'entree d'un token et celle du token i + lag ; part des voix hautes qui le restent)
+   A_base     | lag 1 : +0.35 · lag 2 : +0.17 · lag 4 : +0.09 · lag 8 : +0.06 | voix hautes qui le restent au token suivant : 30 % (hasard 14 %)
+   E_melange  | lag 1 : +0.32 · lag 2 : +0.22 · lag 4 : +0.19 · lag 8 : +0.22 | voix hautes qui le restent au token suivant : 29 % (hasard 14 %)
+   D_autre    | lag 1 : +0.35 · lag 2 : +0.18 · lag 4 : +0.10 · lag 8 : +0.07 | voix hautes qui le restent au token suivant : 28 % (hasard 13 %)
+   H_theoreme | lag 1 : +0.42 · lag 2 : +0.28 · lag 4 : +0.17 · lag 8 : +0.11 | voix hautes qui le restent au token suivant : 35 % (hasard 15 %)
+   reperes : un token dure 1.2 u.t. a k = 12 ; la porte lisse l'entree sur 5 u.t. ; les foyers des bancs durent 60 u.t.

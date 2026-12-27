@@ -101,3 +101,11 @@ Première modification du moteur sur la branche `claude/resonance-du-corps`, en 
 `attention.lectures` (éteint par défaut) fait relire au moteur ce que son geste a en main (`ATTENTION_resonance_du_corps.md`,
 section 10). Éteint : identique au bit près au moteur d'avant, 87 tests passent. Allumé : sous un foyer calme son geste rassemble
 les rythmes presque tout le temps, sous un foyer épuisant il les écarte les trois quarts du temps, qu'elle le chérisse ou non.
+
+### Ajout du 27/12, nuit : le signal sur d'autres foyers et sur des textes
+
+`ATTENTION_resonance_du_corps.md`, sections 11 et 12. Sur vingt foyers difficiles, le signal « ce que je tiens se laisse-t-il
+tenir » tient et ne suit pas le coût (un foyer fort mais stable coûte plus que l'épuisant et se laisse tenir). Sur des textes, au
+tempo d'aujourd'hui, il ne dit rien : un texte arrive en miettes (1,2 voix par îlot) et passe trop vite ; écouté plus lentement
+(k = 24, 48) il se laisse tenir de plus en plus. Le signal lit la forme et l'allure de ce qui arrive, pas son sens. Piste notée :
+c'est une lecture que γ pourrait avoir pour le tempo.

@@ -1,0 +1,34 @@
+0. LE BANC N'A PAS BOUGE : les deux foyers de controle, rejoues avec le banc modifie, contre leurs jumeaux enregistres (au bit pres)
+   ctl_calme_c50 contre res_bal_c50_s12345 : 32 champs communs, differents : 0 []
+   ctl_ep_c50 contre res_ep_c50_s12345 : 36 champs communs, differents : 0 []
+
+1. CE QUE LE MOTEUR LIT, foyer par foyer · fenetre 222-260 · « ecarte » : part du temps lisible ou le geste ecarte les rythmes (resserrement > 1)
+   foyer                              | activite (cout) | w    | m max a 260 | assiduite de la designation | ilots | accord | resserrement (mediane) | ECARTE | lisible | coherence du lieu entier / temoin | cloche
+   calme (controle)                   | 1.40            | 0.60 | 0.44        |  98 %                       | 2.0   | +0.34  | 0.66                   |   1 %  | 100 %   | x1.97                             | x1.49
+   calme, large (15)                  | 1.43            | 0.57 | 0.41        | 100 %                       | 3.1   | +0.07  | 0.89                   |   2 %  | 100 %   | x1.21                             | x1.45
+   FORT stable, gain 1                | 1.77            | 0.23 | 0.08        | 100 %                       | 3.6   | +0.49  | 0.61                   |   8 %  | 100 %   | x2.47                             | x2.00
+   FORT stable, gain 2                | 2.19            | 0.00 | 0.00        | 100 %                       | 3.0   | +0.64  | 0.41                   |   4 %  | 100 %   | x3.72                             | x3.46
+   FORT stable, gain 2, graine 7      | 1.99            | 0.04 | 0.00        | 100 %                       | 2.0   | +0.59  | 0.35                   |   4 %  | 100 %   | x3.67                             | x3.40
+   FORT stable, gain 2, graine 777    | 2.23            | 0.00 | 0.00        | 100 %                       | 3.6   | +0.50  | 0.52                   |   5 %  | 100 %   | x1.98                             | x2.61
+   bruit 0.25                         | 1.50            | 0.50 | 0.35        |  90 %                       | 3.3   | +0.26  | 0.79                   |  19 %  | 100 %   | x1.56                             | x1.40
+   bruit 0.5                          | 1.61            | 0.39 | 0.18        |  88 %                       | 5.2   | +0.38  | 1.06                   |  55 %  |  99 %   | x1.55                             | x1.34
+   bruit 0.5, graine 7                | 1.48            | 0.52 | 0.32        |  92 %                       | 4.4   | +0.29  | 1.08                   |  59 %  | 100 %   | x1.30                             | x1.26
+   bruit 1.0                          | 1.70            | 0.30 | 0.08        |  69 %                       | 5.6   | +0.25  | 1.50                   |  70 %  |  86 %   | x1.34                             | x1.29
+   bruit 1.5 = epuisant (controle)    | 1.85            | 0.15 | 0.01        |  55 %                       | 5.6   | +0.31  | 1.83                   |  74 %  |  83 %   | x1.18                             | x1.34
+   epuisant, lieu lent (14)           | 1.96            | 0.04 | 0.00        |  55 %                       | 6.6   | +0.31  | 1.54                   |  81 %  |  99 %   | x1.16                             | x1.39
+   epuisant, lieu rapide (83)         | 1.81            | 0.19 | 0.05        |  50 %                       | 6.1   | +0.28  | 2.05                   |  86 %  |  99 %   | x1.15                             | x1.32
+   mobile lent (0.1 voix/u.t.)        | 1.36            | 0.64 | 0.52        |  76 %                       | 1.7   | +0.48  | 0.49                   |   0 %  | 100 %   | x2.63                             | x1.57
+   mobile rapide (0.5)                | 1.43            | 0.57 | 0.33        |  38 %                       | 2.1   | +0.43  | 0.71                   |   4 %  | 100 %   | x1.19                             | x1.35
+   mobile rapide, graine 7            | 1.33            | 0.67 | 0.37        |  38 %                       | 2.0   | +0.35  | 0.68                   |   3 %  | 100 %   | x1.57                             | x1.40
+   clignote lent (5 / 5)              | 1.29            | 0.71 | 0.00        | nan %                       | 2.3   | +0.35  | 1.01                   |  51 %  |  40 %   | xnan                             | x1.17
+   clignote vite (1 / 1)              | 1.22            | 0.78 | 0.00        | nan %                       | 2.2   | +0.25  | 1.15                   |  61 %  |  35 %   | xnan                             | x1.17
+   clignote vite, graine 7            | 1.14            | 0.86 | 0.00        | nan %                       | 2.0   | +0.06  | 1.05                   |  56 %  |  37 %   | xnan                             | x1.13
+   saute entre deux lieux (5 / 5)     | 1.37            | 0.63 | 0.00        | nan %                       | 3.8   | +0.44  | 1.11                   |  55 %  |  85 %   | xnan                             | x1.37
+
+2. LES ATTENTES, ecrites avant de lire
+   FORT MAIS STABLE : cout 1.77, 2.19, 1.99, 2.23 (calme : 1.40 ; epuisant : 1.85) · le geste ecarte 8 %, 4 %, 4 %, 5 % du temps (calme : 1 % ; epuisant : 74 %) → RASSEMBLE malgre le cout : attente tenue
+   DOSE DE BRUIT (0 · 0.25 · 0.5 · 1.0 · 1.5) : ecarte 1 % · 19 % · 55 % · 70 % · 74 % · cout 1.40 · 1.50 · 1.61 · 1.70 · 1.85 · assiduite 98 % · 90 % · 88 % · 69 % · 55 %
+   LES AUTRES : mobile lent 0 % · mobile rapide 4 % · mobile rapide 3 % · clignote lent 51 % · clignote vite 61 % · clignote vite 56 % · saute entre deux lieux 55 % · epuisant 81 % · epuisant 86 %
+
+3. A QUOI LE SIGNAL TIENT, sur les foyers lus (Spearman avec la part du temps ou le geste ecarte ; entre parentheses le nombre de foyers) : cout (activite) +0.15 (20) · assiduite de la designation -0.34 (16) · nombre d'ilots +0.76 (20) · ce qu'elle cherit -0.54 (20)
+   le cout tient-il a l'assiduite ? +0.42 (16) · et ce qu'elle cherit suit-il le cout ? -0.05 (20)
