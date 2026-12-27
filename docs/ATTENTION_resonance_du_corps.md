@@ -541,6 +541,14 @@ Ce que ça dit :
 5. **Toujours pas le sens** : le texte en ordre et le texte mélangé se laissent tenir pareil (12 % et 17 % ; 9 % et 5 %), et
    elle chérit autant le mélange.
 
+6. **Le tempo lent mène au même endroit** (question d'Andréa, 23 h 28 : le tempo réglé par γ ferait-il mieux pour « ne pas tout
+   chérir » ?). Voix chéries à plus de 0,5 à la fin du texte, A · E : k = 12 : 0 · 2 ; k = 24 : 7 · 9 ; k = 48 : 71 · 29 ; scène
+   τ 40 : 92 · 53. Dans toutes les écoutes, ce qu'elle chérit au moins un peu (plus de 0,1) est presque exactement ce que la porte
+   a désigné assez longtemps (au moins 5 u.t. en tout) : 63 et 63 voix, 28 et 27, 96 et 97, 67 et 77, 97 et 100, 82 et 85, 52 et
+   50. Et ça monte régulièrement au fil du texte. « Tout chérir » ne vient donc pas de la rigidité de la scène : sur la durée d'un
+   texte presque chaque voix a son tour, elle est bien tout du long (w de 0,66 à 1,00), et rien ne dit non. Il existe un régime
+   intermédiaire (k = 24 : 7 à 9 voix chéries, le geste écarte 47 à 48 % du temps).
+
 Limites : une sonde, pas un design. Trois textes, une graine ; le filtre part de zéro (un transitoire d'une trentaine de tokens) ;
 la remise à l'échelle regarde tout le texte, ce qu'elle ne pourrait pas faire en direct ; τ et l'échelle ne sont pas explorés.
 Sortie : `calib/resonance/resultats/textes.txt`, section 6.

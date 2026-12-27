@@ -85,3 +85,11 @@ for n,lab in (('A','mot a mot, directions au hasard, A_base'),('E','mot a mot, d
               ('A_v6','mot a mot, directions VOISINES, A_base'),('E_v6','mot a mot, directions VOISINES, E_melange'),('A_sc40v6','SCENE tau 40 + directions VOISINES, A_base'),('E_sc40v6','SCENE tau 40 + directions VOISINES, E_melange'),('D_sc40v6','SCENE tau 40 + directions VOISINES, D_autre'),
               ('A_k48','mot a mot, tempo k = 48, A_base')): ligne(n, lab)
 print("   reperes des foyers : calme 1 a 3 ilots, le geste ecarte 0 a 13 % ; epuisant 5 a 6 ilots, 74 a 91 %")
+
+# --- (27/12, 23 h 30) question d'Andrea : le tempo regle par gamma ferait-il mieux que la scene pour « ne pas tout cherir » ?
+print("\n7. CE QU'ELLE CHERIT A LA FIN DU TEXTE, selon le tempo et selon la scene · et ce que la porte a designe assez longtemps (au moins 5 u.t. en tout)")
+for n,lab in (('A','mot a mot k = 12, A'),('E','mot a mot k = 12, E'),('A_k24','k = 24, A'),('E_k24','k = 24, E'),('A_k48','k = 48, A'),('E_k48','k = 48, E'),('A_sc10','scene tau 10, A'),('A_sc40','scene tau 40, A'),('E_sc40','scene tau 40, E'),('A_sc40v6','scene + voisines, A'),('E_sc40v6','scene + voisines, E')):
+    d=L(n)
+    if d is None or 'ctx' not in d.files: continue
+    te=d['passe']==1; idx=np.nonzero(te)[0]; m=d['m'][idx[-1]]; c=np.nan_to_num(d['ctx'][te])>0.5; r=d['lect_resserrement'][te]; ok=np.isfinite(r); q=[int((d['m'][idx[int(x*len(idx))-1]]>0.5).sum()) for x in (0.25,0.5,0.75,1.0)]
+    print(f"   {lab:22s} | le geste ecarte {100*np.mean(r[ok]>1):3.0f} % | voix cheries a plus de 0.5 : {int((m>0.5).sum()):3d} (au fil du texte, par quarts : {q}) · a plus de 0.1 : {int((m>0.1).sum()):3d} | designees au moins 5 u.t. en tout : {int((c.sum(0)*float(d['dt'])>=5).sum()):3d} | w moyen {np.nanmean(d['w'][te]):.2f} | duree du texte {len(idx)*float(d['dt']):.0f} u.t.")
