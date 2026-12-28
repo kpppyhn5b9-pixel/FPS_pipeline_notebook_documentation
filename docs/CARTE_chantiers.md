@@ -154,3 +154,12 @@ durent existent et se transportent, mais ne suffisent pas pour que les choses re
 pas défait. Trouvé en chemin : la sonde de la scène du 27/12 effaçait ce qui reste du texte entier ; rendu, ce que la porte
 désigne suit le sujet, même avec le pont d'aujourd'hui. Lecture proposée : il manque la rareté, pas la lenteur. Parenthèse
 d'Andréa notée : le signal pour dire quoi peut être tenu par quelles voix.
+
+### Ajout du 28/12 (soir) : le signal dit « où », mais toujours le même endroit
+
+`ATTENTION_resonance_du_corps.md`, section 18. Parenthèse d'Andréa : le signal saurait-il dire quoi peut être tenu par quelles
+voix ? 72 runs (quatre endroits, trois graines, six allures). Pour tout ce qui bat, ses voix lentes tiennent (son geste écarte
+10 à 29 % du temps) et le reste du chœur non (31 à 81 %), dans les trois graines. Le meilleur endroit ne bouge pas avec
+l'allure : pas de résonance. Le signal ne dit donc pas « quoi va où ». Piste pour le penchant lent/rapide : l'écart entre
+voisines est le même partout en valeur absolue, le mouvement de chaque rythme est proportionnel à lui-même.
+Reste à faire, convenu : la rareté (ce que chaque voix écoute), hors moteur.

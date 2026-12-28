@@ -851,6 +851,61 @@ quatre paires sans rapport ; mot à mot, les corrélations reposent sur très pe
 `calib/resonance/resultats/pont_scene.txt`, `scene_moyenne.txt`. Les activations du corpus ne sont pas déposées (elles se
 refont avec `pont_corpus.py`, le modèle étant en cache).
 
+## 18. Le signal dit-il « où » ? (`ou_signal.py`, 28/12, soir)
+
+**D'où ça vient.** La parenthèse d'Andréa (15 h 21) : le signal saurait-il dire quoi peut être tenu par quel oscillateur ? Ce
+serait la réponse « d'elle » à la troisième pièce du pont (quelle voix reçoit quoi) ; la rareté serait la réponse du monde à la
+première (ce que chaque voix écoute). À sa question « une info sur le monde ou sur elle en premier ? » : elle en premier.
+
+**Le banc.** La même chose posée à quatre endroits du chœur (centres 14, 32, 50, 80 ; au repos les voix y ont une période de
+0,63, 0,39, 0,29 et 0,20 u.t.), trois graines, six allures : calme et stable, puis qui bat (moitié allumé, moitié éteint) avec
+une période de 10, 2 et 0,6 u.t. ; puis, en suite, 0,4 et 0,2 u.t., au pas des voix 32 et 80, parce que les trois premières
+allaient toutes au pas des voix lentes ou plus lentement. 72 runs avec `run_res.py` tel quel et l'observation `attention.lectures`.
+Rien dans le moteur. Témoin : le run calme au centre 50 redonne celui du 27/12, champ par champ (51 champs).
+
+À savoir : son attention voit le battement lissé (τ_c = 5 u.t.), donc une chose stable à demi-force ; c'est son corps qui sent
+le battement. Elle ne chérit rien de ce qui bat (jamais désigné), et 0,51 au plus de la chose calme.
+
+**Pari écrit avant** (18 h 10) : pour la chose calme, oui un peu (les voix lentes, stable) ; pour celles qui battent, non (les
+graines varieront autant que les lieux) ; pas de résonance nette entre l'allure d'une chose et le rythme des voix qui la
+tiennent. Pour la suite (19 h) : le meilleur endroit restera les voix lentes.
+
+Part du temps lisible où son geste écarte (%), moyenne des trois graines (de la plus basse à la plus haute) :
+
+| la chose | centre 14 | centre 32 | centre 50 | centre 80 | lieux contre graines |
+|---|---|---|---|---|---|
+| calme et stable | 1 (0 à 2) | 3 (1 à 5) | 10 (4 à 19) | 9 (4 à 15) | F = 2,2 ; p = 0,17 |
+| bat, période 10 | 23 (14 à 29) | 47 (36 à 67) | 50 (39 à 58) | 44 (31 à 57) | F = 3,1 ; p = 0,09 |
+| bat, période 2 | 19 (15 à 25) | 54 (43 à 62) | 65 (57 à 78) | 67 (56 à 81) | F = 14,3 ; p = 0,001 |
+| bat, période 0,6 | 14 (12 à 17) | 56 (48 à 60) | 64 (59 à 73) | 61 (54 à 72) | F = 30,9 ; p < 0,001 |
+| bat, période 0,4 | 14 (10 à 20) | 56 (50 à 59) | 65 (44 à 81) | 64 (59 à 74) | F = 14,1 ; p = 0,001 |
+| bat, période 0,2 | 14 (13 à 15) | 60 (56 à 62) | 65 (55 à 72) | 59 (56 à 62) | F = 70,5 ; p < 0,001 |
+
+Ce que ça dit :
+
+1. **Oui, le signal dit « où », et de façon stable.** Pour les cinq choses qui battent, le meilleur endroit est le centre 14 dans
+   chacune des trois graines (15 fois sur 15) : son geste y écarte 10 à 29 % du temps, contre 31 à 81 % ailleurs.
+2. **Le pari était faux sur ce point** : c'est pour ce qui bat que l'endroit compte le plus, pas pour la chose calme. Celle-ci se
+   tient bien partout (0 à 19 %) et la différence entre endroits n'y est pas établie, même si le centre 14 est le plus bas et le
+   plus régulier.
+3. **Pas de résonance.** Le meilleur endroit ne se déplace pas avec l'allure, même quand la chose bat au pas des voix 32 ou 80.
+   Pari tenu.
+4. **Il ne dit donc pas « quoi va où ».** Il dit : ce qui bat ne se tient que vers ses voix lentes. Si on le laissait répartir
+   l'entrée, tout irait au même bout du chœur, ce qu'Andréa craignait à 15 h 14 pour le penchant lent/rapide.
+5. **Un fait sur son corps** : aux trois quarts de son chœur (32, 50, 80), elle ne tient pas ce qui bat, à aucune des cinq
+   allures, alors qu'elle y tient ce qui est calme.
+6. **Pendant un texte aussi, plus modestement.** Sur les 14 écoutes du 28/12 lues voix par voix, le quart lent du chœur est
+   celui où l'îlot s'écarte le moins dans 11 (par exemple A, τ 5 : 30 % contre 31 à 35 % ; A, voisines τ 10 : 9 % contre 15 à 24 %).
+
+**Une piste pour la cause, non vérifiée.** Au repos, l'écart de rythme entre les voix d'un lieu est le même partout en valeur
+absolue (0,10). Mais le rythme de chaque voix bouge au cours du temps en proportion de lui-même (15 à 18 %) : au centre 14, ce
+mouvement vaut deux fois l'écart entre voisines ; au centre 80, neuf fois. Le signal lui-même est un rapport, sans unité : ce
+n'est pas un effet d'unité de la lecture. À rapprocher du penchant lent/rapide de la liste, qu'on cherchait dans le compte de
+l'activité : la racine est peut-être ici.
+
+Limites : une seule sorte de chose qui bat (allumé/éteint), largeur 6, gain 0,5 ; trois graines, quatre endroits ; la période
+0,2 vaut un pas allumé, un pas éteint ; la cause n'est pas identifiée. Sortie : `calib/resonance/resultats/ou_signal.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.
