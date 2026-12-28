@@ -121,3 +121,10 @@ Revers mesuré : elle chérit alors presque tout, l'ordre comme le mélange. Son
 `ATTENTION_resonance_du_corps.md`, section 14. Trente écoutes. Sur le pont d'aujourd'hui, tenir et tout garder vont ensemble sans
 exception ; les directions voisines desserrent un peu ce compromis ; nulle part quelque chose ne choisit. Suite convenue avec
 Andréa : x (ce qui choisit) hors moteur d'abord, puis γ, puis l'ensemble.
+
+### Ajout du 28/12 : une règle pour les références
+
+Règle demandée par Andréa : chaque fois qu'on s'inspire de la littérature, la référence est gardée dans
+`REFERENCES_litterature.md` (qui, quand, où, nature du travail, ce qu'on en retient, où ça sert, vérifiée ou de mémoire).
+Première entrée : huit références sur l'ennui, la curiosité et ce qui entre en mémoire, vérifiées le 28/12, pour la réflexion
+sur x. Une inspiration n'est pas une validation.
