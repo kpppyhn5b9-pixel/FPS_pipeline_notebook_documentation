@@ -105,3 +105,23 @@ une base bibliographique). Elles avaient d'abord été citées de mémoire dans 
 - Fait connu de son code, sans rapport avec ces papiers : où elle regarde ne lit que l'entrée. Un nouveau relief prend donc son
   regard quoi qu'elle tienne. La ligne de la liste d'Andréa « une option de la porte qui garde ce qu'elle chérit » touche au
   même endroit.
+
+---
+
+## 28/12/2026 (après-midi) : la scène pour répartir l'entrée sur les voix
+
+**Contexte.** Après le test de la porte (`ATTENTION_resonance_du_corps.md`, section 16) : sa porte lit ce qui dure dans l'entrée,
+mais ses règles dans le temps comptent des voix, et sur le pont d'aujourd'hui (directions au hasard) une voix reçoit un mélange
+de tout, donc toute voix revient. **Idée d'Andréa** : que la scène, ce qui dure, serve à *répartir* l'entrée sur les
+oscillateurs, au lieu du hasard ; les mécanismes restent les mêmes, mais chaque voix porterait une chose qui dure.
+
+**État dans la FPS : piste. Rien n'est mesuré, rien n'est décidé.** Le rapprochement ci-dessous a été fait après coup par Claude.
+
+9. **Wiskott, L. et Sejnowski, T. J. (2002).** Slow feature analysis: Unsupervised learning of invariances. *Neural
+   Computation*, 14(4), 715-770. DOI 10.1162/089976602317318938. **Vérifiée le 28/12/2026.**
+   - Nature : une méthode (un algorithme), montrée sur des exemples de vision simulée.
+   - Ce qu'on en retient : chercher, dans un signal qui varie vite, les combinaisons qui varient le plus lentement. Le principe
+     derrière (la lenteur) : ce qui compte dans le monde change plus lentement que ce que les capteurs reçoivent.
+   - Lien : c'est la forme la plus directe de l'idée d'Andréa. Les traits lents donneraient les directions du pont.
+   - Limites pour nous : l'article parle de vision, pas de texte. Et lent ne veut pas dire sens : la section 16 montre qu'une
+     partie de ce qui dure dans l'entrée vient du transformer lui-même, quel que soit le texte.
