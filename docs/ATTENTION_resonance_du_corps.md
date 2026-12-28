@@ -725,7 +725,7 @@ Ce que ça dit :
 
 1. **Sur les six textes en ordre, la porte désigne plus pour l'ordre que pour n'importe lequel de ses 200 mélanges**, à toutes
    les scènes (0 mélange sur 200 au moins aussi haut, sauf B à τ 40 : 1 sur 200). Le rapport diminue quand la scène s'allonge :
-   environ 2 à τ 5, 1,5 à τ 10, 1,2 à 1,35 à τ 40. Mot à mot l'écart existe aussi, mais sur presque rien (0,3 voix par pas).
+   environ 2 à τ 5, 1,5 à τ 10, 1,2 à 1,35 à τ 40. Mot à mot l'écart existe aussi, mais sur presque rien (0,3 à 0,4 voix par pas ; 1,4 pour H).
 2. **Ce qu'elle lit, c'est la persistance.** Dans un texte lu dans l'ordre, l'entrée d'un mot ressemble à celle du mot suivant
    (corrélation +0,29 à +0,33) ; mélangée, plus du tout (0,00). « Ce qui reste » attrape cette ressemblance.
 3. **Une partie de cette persistance vient du transformer, pas du texte.** Le texte E, mélangé avant d'être lu, garde une
