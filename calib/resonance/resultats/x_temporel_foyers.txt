@@ -1,0 +1,22 @@
+SONDE x DANS LE TEMPS · FOYERS · ce qu'elle garde = voix a m > 0.5, dix u.t. apres la fin du foyer (t = 270) · « lieu » = les voix designees plus de la moitie du foyer
+  run            | temoin (ecart max au m enregistre) | signal sur les voix designees : avec lecture · l'ilot s'ecarte | GARDE : moteur · doux · franc | m moyen du lieu : moteur · doux · franc | franc ajoute-t-il ? (max m_franc - m_moteur)
+  bruit025       | 1.5e-08                           |  80.9 % ·  18.6 %                                        |   0 ·   0 ·   0                | 0.37 · 0.35 · 0.32                     | +0.000
+  bruit05        | 7.4e-09                           |  54.6 % ·  47.3 %                                        |   0 ·   0 ·   0                | 0.22 · 0.19 · 0.16                     | +0.000
+  bruit05_s7     | 1.5e-08                           |  65.2 % ·  50.6 %                                        |   0 ·   0 ·   0                | 0.35 · 0.30 · 0.25                     | +0.000
+  bruit10        | 3.7e-09                           |  24.7 % ·  63.2 %                                        |   0 ·   0 ·   0                | 0.10 · 0.09 · 0.09                     | +0.000
+  calme_s7       | 3.0e-08                           |  94.1 % ·   2.2 %                                        |  15 ·  15 ·  15                | 0.57 · 0.56 · 0.56                     | +0.000
+  calme_s777     | 1.5e-08                           |  90.4 % ·  11.9 %                                        |   0 ·   0 ·   0                | 0.40 · 0.39 · 0.37                     | +0.000
+  clig10         | 0.0e+00                           |   0.0 % ·   0.0 %                                        |   0 ·   0 ·   0                | nan · nan · nan                     | +0.000
+  clig2          | 0.0e+00                           |   0.0 % ·   0.0 %                                        |   0 ·   0 ·   0                | nan · nan · nan                     | +0.000
+  clig2_s7       | 0.0e+00                           |   0.0 % ·   0.0 %                                        |   0 ·   0 ·   0                | nan · nan · nan                     | +0.000
+  ctl_calme_c50  | 1.5e-08                           |  94.1 % ·   1.4 %                                        |   0 ·   0 ·   0                | 0.45 · 0.45 · 0.44                     | +0.000
+  ctl_ep_c50     | 9.3e-10                           |  19.9 % ·  67.3 %                                        |   0 ·   0 ·   0                | 0.01 · 0.01 · 0.01                     | +0.000
+  ep_s7          | 7.1e-09                           |  26.5 % ·  66.9 %                                        |   0 ·   0 ·   0                | 0.11 · 0.10 · 0.09                     | +0.000
+  ep_s777        | 9.3e-10                           |  17.7 % ·  78.1 %                                        |   0 ·   0 ·   0                | 0.00 · 0.00 · 0.00                     | +0.000
+  fort20         | 9.3e-10                           |  75.0 % ·   3.1 %                                        |   0 ·   0 ·   0                | 0.00 · 0.00 · 0.00                     | +0.000
+  fort20_s7      | 1.9e-09                           |  73.9 % ·   4.0 %                                        |   0 ·   0 ·   0                | 0.00 · 0.00 · 0.00                     | +0.000
+  fort20_s777    | 9.1e-10                           |  69.9 % ·   4.2 %                                        |   0 ·   0 ·   0                | 0.00 · 0.00 · 0.00                     | +0.000
+  mobile05       | 1.5e-08                           |  86.7 % ·   6.4 %                                        |   0 ·   0 ·   0                | 0.21 · 0.20 · 0.20                     | +0.000
+  mobile05_s7    | 1.5e-08                           |  93.8 % ·   3.7 %                                        |   0 ·   0 ·   0                | 0.29 · 0.28 · 0.28                     | +0.000
+  saute          | 0.0e+00                           |   0.0 % ·   0.0 %                                        |   0 ·   0 ·   0                | nan · nan · nan                     | +0.000
+  saute_s7       | 0.0e+00                           |   0.0 % ·   0.0 %                                        |   0 ·   0 ·   0                | nan · nan · nan                     | +0.000

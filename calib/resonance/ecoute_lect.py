@@ -7,6 +7,7 @@ les lieux d'un texte soient des regions et non des strates isolees). A utiliser 
 SCENE=40 : une sonde de l'idee d'Andrea (27/12) : donner a la FPS la SCENE LENTE du texte au lieu du mot a mot. Filtre du premier ordre, tau en u.t., sur
 l'entree de chaque strate (le coeur commun de docs/ATTENTION_reconnaissance.md), puis remise a l'echelle du pont (chaque strate centree-reduite sur le texte,
 rendue a l'ecart-type moyen de l'entree d'origine ; sans cela la scene, moyennee, passerait sous tous les seuils). Sonde seulement : rien n'est decide.
+PARVOIX=1 (avec LECTURES=1 ; 28/12) : ecrit a cote de l'ecoute `<out>_parvoix.npz` : `xr` (pas x voix : le resserrement de l'ilot de chaque voix) et `xn` (taille de l'ilot).
 FPS_ROOT : la racine du depot a utiliser (par defaut celle de ce fichier) ; sert au temoin « moteur d'avant » (un autre arbre du depot).
 usage: [LECTURES=1] [FPS_ROOT=...] python ecoute_lect.py --textes <texte.npz> [--k 12 --apres 50 --seed 12345 ...] --out <ecoute.npz>"""
 import os, sys, shutil, tempfile
@@ -30,7 +31,14 @@ if os.environ.get('SCENE'):
         S=(S-S.mean(0))/(S.std(0)+1e-9)*float(I.std(0).mean())
         return _ec(nom, mots, S, k, seed, silence, N, reve)
     banc.ecouter=ecouter_scene
+XR={'r':[], 'n':[], 'agg':[]}
+if os.environ.get('PARVOIX')=='1':                       # (28/12) pour la sonde x : la lecture par voix (parvoix.py), ecrite A COTE de l'ecoute, dans <out>_parvoix.npz
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import parvoix, dynamics; parvoix.envelopper(dynamics, XR)
 tmp=tempfile.mkdtemp(); os.makedirs(os.path.join(tmp,'calib','attention_sources')); shutil.copy(os.path.join(ROOT,'config.json'), os.path.join(tmp,'config.json'))
 banc.ROOT=tmp
 try: relire_npz.main()
 finally: shutil.rmtree(tmp, ignore_errors=True)
+if XR['r']:
+    import numpy as _np; _o=sys.argv[sys.argv.index('--out')+1]; _d=_np.load(_o, allow_pickle=True); _a=_np.asarray(XR['agg'])
+    assert len(_a)==len(_d['lect_resserrement']) and _np.array_equal(_a,_d['lect_resserrement'],equal_nan=True), (len(_a), len(_d['lect_resserrement']))   # un appel par pas, dans l'ordre
+    _np.savez_compressed(_o[:-4]+'_parvoix.npz', xr=_np.asarray(XR['r'],dtype=_np.float32), xn=_np.asarray(XR['n'],dtype=_np.int16))

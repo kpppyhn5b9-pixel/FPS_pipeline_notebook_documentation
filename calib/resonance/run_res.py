@@ -9,6 +9,8 @@ Le moteur n'est pas modifie. Quatre fonctions de dynamics sont enveloppees en me
 SECONDE_FACE=1 : allume l'option `attachement.seconde_face` du moteur pour ce run (les colonnes des eclats sont gardees dans tous les cas).
 GESTE=0 : eteint le geste d'attention pour ce run (attention.K0 = attention.kappa = 0 dans la config en memoire : `attention_delta_fn` rend
           alors zero). La porte, la saillance, l'attachement, la garde et les eclats restent ; seul le geste sur les rythmes est retire (27/12).
+PARVOIX=1 (avec LECTURES=1 ; 28/12) : ajoute `xr` (pas x voix : le resserrement de l'ilot de chaque voix, NaN sans lecture) et `xn` (la taille de son ilot),
+          pour la sonde x (x_temporel.py). `dynamics.attention_lectures` est enveloppee en memoire (parvoix.py) ; sans PARVOIX le fichier est inchange.
 LECTURES=1 : allume l'observation `attention.lectures` du moteur (27/12, observation seule) : colonnes lect_n, lect_ilots, lect_coherence, lect_accord,
           lect_resserrement, lect_rythmes (dynamics.attention_lectures) et cout_geste. Sans LECTURES ces colonnes sont a NaN.
 Autres foyers (27/12) : GAIN, LARGEUR (foyer, epuisant) · BRUIT (epuisant : ecart-type du bruit, 1.5 par defaut) · condition `mobile` (VITESSE voix par u.t.) ·
@@ -34,6 +36,9 @@ if os.environ.get('SECONDE_FACE')=='1': cfg['attention']['attachement']['seconde
 GESTE_ETEINT=(os.environ.get('GESTE')=='0')
 LECTURES=(os.environ.get('LECTURES')=='1')
 if LECTURES: cfg['attention']['lectures']=True
+PARVOIX=(os.environ.get('PARVOIX')=='1'); XR={'r':[], 'n':[], 'agg':[]}      # (28/12) pour la sonde x : le resserrement lu ilot par ilot, rendu a chaque voix (parvoix.py) ; demande LECTURES=1
+if PARVOIX:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import parvoix; parvoix.envelopper(dynamics, XR)
 if GESTE_ETEINT: cfg['attention']['K0']=0.0; cfg['attention']['kappa']=0.0                         # le geste eteint : le temoin qui separe ce que fait l'entree de ce que fait le geste
 if cond=='epuisant':                               # le foyer epuisant des bancs de regulation (run_sS.py) : un bruit porte par la bosse du foyer, ecart-type 1.5
     rng=np.random.default_rng(seed+99); _in0=perturbations.compute_In; bump=np.exp(-0.5*((np.arange(N)-centre)/LARGEUR)**2)      # BRUIT : son ecart-type (1.5 par defaut)
@@ -76,10 +81,14 @@ V=lambda k: np.array([np.asarray(h[k],dtype=float) if h.get(k) is not None else 
 g=lambda k: np.array([float(h[k]) if isinstance(h.get(k),(int,float,np.floating,np.integer,bool,np.bool_)) else np.nan for h in H],dtype=float)
 assert len(C['th'])==n, (len(C['th']), n)
 out=os.environ.get('FPS_OUT', os.path.dirname(os.path.abspath(__file__)))
+XTRA={}
+if PARVOIX:                                        # un appel par pas, dans l'ordre : verifie contre la colonne du moteur
+    assert len(XR['r'])==n, (len(XR['r']), n); _a=np.asarray(XR['agg']); _b=g('attention_lect_resserrement'); assert np.array_equal(_a,_b,equal_nan=True)
+    XTRA=dict(xr=np.asarray(XR['r'],dtype=np.float32), xn=np.asarray(XR['n'],dtype=np.int16))
 np.savez_compressed(out+f'/res_{name}.npz', t=g('t'), A=V('An'), F=V('fn'), theta=np.asarray(C['th'],dtype=np.float64), u=np.asarray(C['u'],dtype=np.float32),
     In=np.asarray(C['In'],dtype=np.float32), rc=np.asarray(C['rc'],dtype=bool), s=V('attention_s'), ctx=V('attention_ctx'), m=V('attention_m'), m_long=V('attention_m_long'),
     soi=V('attention_soi'), act_rel=g('activite_rel'), w=g('attention_w'), effort=g('effort(t)'), fluid=g('fluidity'), err=g('mean_abs_error'), disp=g('dispersion_norm'),
     gamma=g('gamma'), garde=g('attention_garde'), m_max=g('attention_m_max'), silence=g('attention_silence'), rappel=g('attention_rappel'), porte=g('attention_porte'),
     etat=g('attention_rappel_etat'), surprise=g('surprise_mean'), eclat_etat=g('eclat_etat'), eclat_origine=g('eclat_origine'), eclat_tenue=g('eclat_tenue'), seconde_face=(os.environ.get('SECONDE_FACE')=='1'), geste_eteint=GESTE_ETEINT, lectures=LECTURES, gain=GAIN, largeur=LARGEUR, bruit=(BRUIT if cond=='epuisant' else 0.0), vitesse=(VITESSE if cond=='mobile' else 0.0), periode=(PERIODE if cond in ('clignote','saute') else 0.0), ecart=(ECART if cond=='saute' else 0.0),
-    lect_n=g('attention_lect_n'), lect_ilots=g('attention_lect_ilots'), lect_coherence=g('attention_lect_coherence'), lect_accord=g('attention_lect_accord'), lect_resserrement=g('attention_lect_resserrement'), lect_rythmes=g('attention_lect_rythmes'), cout_geste=g('attention_cout_geste'), T0=T0, T1=T1, dt=float(cfg['system']['dt']), cond=cond, centre=centre, seed=seed)
+    lect_n=g('attention_lect_n'), lect_ilots=g('attention_lect_ilots'), lect_coherence=g('attention_lect_coherence'), lect_accord=g('attention_lect_accord'), lect_resserrement=g('attention_lect_resserrement'), lect_rythmes=g('attention_lect_rythmes'), cout_geste=g('attention_cout_geste'), T0=T0, T1=T1, dt=float(cfg['system']['dt']), cond=cond, centre=centre, seed=seed, **XTRA)
 print('DONE',name,cond,centre,seed,'pas',n)

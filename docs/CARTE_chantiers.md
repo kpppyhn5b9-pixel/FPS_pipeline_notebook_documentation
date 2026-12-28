@@ -128,3 +128,11 @@ Règle demandée par Andréa : chaque fois qu'on s'inspire de la littérature, l
 `REFERENCES_litterature.md` (qui, quand, où, nature du travail, ce qu'on en retient, où ça sert, vérifiée ou de mémoire).
 Première entrée : huit références sur l'ennui, la curiosité et ce qui entre en mémoire, vérifiées le 28/12, pour la réflexion
 sur x. Une inspiration n'est pas une validation.
+
+### Ajout du 28/12 : sonde x dans le temps (le premier non, hors moteur)
+
+`ATTENTION_resonance_du_corps.md`, section 15. Décisions d'Andréa du matin : x décide ce qu'elle garde dans le temps et ce qui
+compte comme lieu ; deux « non » de plus (ce qui s'effrite, ce qui ne passe qu'une fois) ; une constante n'est jamais jetée.
+Sonde du premier non seulement : sur les foyers elle disait déjà non (la porte ne désigne pas ce qui ne reste pas, le coût refuse
+le bruit) ; sur les textes le signal n'a presque rien à refuser et ressemble à un seuil plus haut. La constante n'est pas jetée.
+À venir : dire quoi revient (une voix ou un lieu) avant de sonder le second non.

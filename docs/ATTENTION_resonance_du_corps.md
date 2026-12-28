@@ -587,6 +587,10 @@ Ce que ça dit :
    48 %) **mais fort pour ce qu'elle garde** (à τ 5 : 37, 48 puis 79 voix) : plus le texte dure, plus de voix ont leur tour.
 4. **Rien ne choisit.** Dans chaque case, les voix gardées pour A et pour D se recouvrent comme le hasard (15 communes pour 13
    attendues, 57 pour 54, 90 pour 89). Ce qu'elle garde grandit avec ce qui a été désigné assez longtemps, et rien d'autre.
+   *Correction du 28/12.* Le recouvrement au niveau du hasard ne montre pas que rien ne choisit : deux textes différents, passés par
+   un pont à directions au hasard, donneraient ce recouvrement même avec un choix très fin. Il écarte seulement l'idée qu'elle
+   garderait toujours les mêmes voix. Ce qui porte ce point, c'est sa seconde phrase : ce qu'elle garde grandit avec le temps de
+   désignation.
 
 Donc : pas de bon réglage sur ce plan-là. La scène et le tempo rendent le monde tenable, les directions voisines desserrent un peu
 le compromis, mais la pièce qui dit non manque bien.
@@ -594,6 +598,101 @@ le compromis, mais la pièce qui dit non manque bien.
 Limites : une graine, deux textes courts, la scène de la sonde (échelle fixée à la main), « garder peu » fixé à 30 voix par
 convention. La reconnaissance par le sens (A puis A, table du 23/12) n'est pas lue ici. Sortie :
 `calib/resonance/resultats/carte_scene_tempo.txt`.
+
+## 15. Sonde x, dans le temps : « ce qui s'effrite » comme premier non (`x_temporel.py`, 28/12)
+
+**D'où ça vient.** Le matin du 28/12, Andréa pose ce que x décide : ce qu'elle garde dans le temps, et ce qui compte comme un
+lieu. Elle retient deux « non » de plus pour elle : ce qui s'effrite sous son geste, et ce qui ne passe qu'une fois (avec une
+trace légère, pour reconnaître ce qui revient). Un critère : une constante tenue en paix n'est jamais jetée. Une réserve (Claude,
+acceptée, à vérifier sur des runs) : le même signal ne doit pas décider à la fois qui est du lieu et si le lieu tient, sinon il a
+toujours raison. Cette section ne prend que **le premier non, dans le temps, hors moteur**. Rien n'est branché, rien n'est décidé.
+
+**Ce que fait la sonde.** Elle rejoue la règle d'attachement du moteur (`cherished_attach`, côté monde) sur des runs enregistrés :
+sur les voix que la porte désigne, m va vers la cible (son bien-être). Trois bras :
+
+- *moteur* : la règle telle quelle. C'est le témoin.
+- *doux* : quand l'îlot de la voix s'écarte sous son geste, m ne bouge pas à ce pas.
+- *franc* : quand l'îlot s'écarte, m va vers 0 à ce pas, comme aujourd'hui pour ce qui coûte trop.
+
+Sans lecture (une voix seule, ou hors de tout îlot), les trois font comme le moteur : x ne dit non que quand il lit un non. Le
+signal est celui du pas précédent, comme le bien-être. La boucle est ouverte : le geste reste celui du run enregistré.
+
+Le moteur ne rend qu'un resserrement par pas, tous îlots confondus. Pour l'avoir voix par voix, les deux bancs enveloppent en
+mémoire `dynamics.attention_lectures` (`parvoix.py`, option `PARVOIX=1`) : même appel, même retour. Les runs relancés ainsi sont
+identiques champ par champ à ceux du 27/12 (15 foyers sur 15, 51 champs ; 8 écoutes sur 8, 46 champs).
+
+**Écrit avant de lire** (message de 13 h). Critères : témoin exact ; sur les foyers, le calme reste gardé, le clignotant et le
+sautant ne le sont plus, le bruit de moins en moins selon la dose, le fort mais stable toujours pas ; sur les textes, elle garde
+moins, et pas seulement « les plus chéries d'aujourd'hui » (rival simple : un seuil plus haut). Pari : *doux* ne change presque
+rien ; *franc* réussit les foyers ; sur les textes *franc* ne suffit pas et ressemble à un seuil plus haut.
+
+**Foyers** (20 runs, graines 12345, 7, 777). m moyen du lieu, dix u.t. après la fin du foyer : moteur · doux · franc.
+
+| foyer | la porte le désigne ? | sur les voix désignées, l'îlot s'écarte | moteur · doux · franc |
+|---|---|---|---|
+| calme (3 graines) | oui | 1 à 12 % | 0,45 · 0,45 · 0,44 ; 0,57 · 0,56 · 0,56 ; 0,40 · 0,39 · 0,37 |
+| qui se déplace (2) | oui | 4 à 6 % | 0,21 · 0,20 · 0,20 ; 0,29 · 0,28 · 0,28 |
+| bruit, dose 0,25 | oui | 19 % | 0,37 · 0,35 · 0,32 |
+| bruit, dose 0,5 (2) | oui | 47 à 51 % | 0,22 · 0,19 · 0,16 ; 0,35 · 0,30 · 0,25 |
+| bruit, dose 1 | oui | 63 % | 0,10 · 0,09 · 0,09 |
+| épuisant (3) | oui | 67 à 78 % | 0,01 ; 0,11 · 0,10 · 0,09 ; 0,00 |
+| fort mais stable (3) | oui | 3 à 4 % | 0,00 partout |
+| clignotant (3), sautant (2) | **jamais** | (rien à lire) | rien n'est gardé, dans aucun bras |
+
+**Textes** (14 écoutes). Voix gardées (m > 0,5) à la fin du texte : moteur · doux · franc.
+
+| écoute | l'îlot s'écarte | moteur · doux · franc | franc et « les K plus chéries du moteur » : voix communes | rang (Spearman) |
+|---|---|---|---|---|
+| A, τ 5 (2 graines) | 22 à 23 % | 37 · 33 · 26 ; 37 · 32 · 27 | 22 sur 26 ; 23 sur 27 | +0,96 |
+| D, τ 5 | 19 % | 35 · 31 · 26 | 23 sur 26 | +0,97 |
+| A, τ 10 | 17 % | 70 · 66 · 65 | 63 sur 65 | +0,96 |
+| D, τ 10 | 17 % | 68 · 64 · 62 | 58 sur 62 | +0,95 |
+| A, voisines τ 10 (2 graines) | 4 % | 22 · 22 · 21 ; 23 · 23 · 22 | 20 sur 21 ; 21 sur 22 | +1,00 |
+| D, voisines τ 10 (2 graines) | 4 à 5 % | 48 · 47 · 46 ; 50 · 48 · 47 | 45 sur 46 ; 46 sur 47 | +0,99 |
+| A, voisines τ 40 | 2 % | 37 · 35 · 33 | 33 sur 33 | +1,00 |
+| D, voisines τ 40 | 3 % | 72 · 71 · 71 | 70 sur 71 | +0,99 |
+| E (mélangé), τ 5 (2 graines) | 28 à 29 % | 5 · 3 · 3 ; 3 · 3 · 3 | 3 sur 3 | +0,98 |
+| E (mélangé), voisines τ 10 | 2 % | 54 · 54 · 54 | 54 sur 54 | +1,00 |
+
+Ce que ça dit :
+
+1. **Le témoin est exact** partout sur les foyers (écart de l'ordre de 1e-8, la précision du fichier) et sur 11 écoutes sur 14
+   (écart nul). Sur trois écoutes à directions voisines (D ×2, E), elle rêve ou se rappelle pendant le texte et le m enregistré
+   s'écarte du rejeu (0,01 à 0,15) ; leurs nombres sont ceux du rejeu côté monde.
+2. **Sur les foyers, elle disait déjà non.** Le clignotant et le sautant ne sont jamais désignés : ils ne restent pas τ_c = 5 u.t.
+   d'affilée (« ce qui reste », règle de la porte depuis le 28/09). Le bruit est refusé par son coût. Le premier non d'Andréa,
+   elle l'a donc déjà en partie, par deux chemins. *franc* retire un peu plus aux petites doses de bruit (14 à 29 % de moins) et
+   presque rien ailleurs.
+3. **La constante n'est pas jetée** : sous le foyer calme, *franc* laisse 92 à 98 % de ce qu'elle chérit. Il n'ajoute jamais
+   (m de *franc* ≤ m du moteur partout).
+4. **Sur les textes, le signal n'a presque rien à quoi dire non.** Là où un texte se laisse tenir (directions voisines), l'îlot
+   d'une voix désignée ne s'écarte que 2 à 5 % du temps : *franc* retire 0 à 4 voix. Avec le pont d'aujourd'hui (17 à 23 %), il
+   en retire davantage à scène courte (37 → 26), peu à τ 10 (70 → 65).
+5. **Il ressemble à un seuil plus haut.** Ce que *franc* garde, ce sont presque exactement les plus chéries du moteur (85 à 100 %
+   de voix communes, rang +0,95 à +1,00). Le rival simple fait aussi bien.
+6. À τ 5, *franc* fait passer A et D juste sous les deux seuils de la carte (le geste écarte 25 à 28 %, 26 voix gardées). C'est
+   à la limite des deux, pas une solution.
+
+**Le pari.** *doux* : peu d'effet, tenu. Textes : tenu. Foyers : les critères sont remplis, mais une prémisse était fausse, je
+pensais qu'elle gardait aujourd'hui le clignotant et le sautant ; ils ne sont jamais désignés. Les critères y sont remplis par la
+porte et par le coût, presque pas par x.
+
+**Pour le second non, un compte fait d'avance** (un fait du moteur, rien de x). Pendant un texte, sur le pont d'aujourd'hui, 80
+à 81 voix sur 100 sont désignées au moins deux fois (τ 5 et τ 10) ; parmi les voix gardées, 8 à 17 % seulement ne sont venues
+qu'une fois. « Revenir », compté voix par voix, ne triera donc pas non plus. Avec les directions voisines, 25 à 47 % des voix
+gardées ne sont venues qu'une fois, mais pour un long séjour (22 à 52 u.t. en médiane). Il faudra dire *quoi* revient : une voix
+ou un lieu ; et si rester longtemps une seule fois, c'est « passer ».
+
+**Une observation en passant, à vérifier.** À scène courte (τ 5, pont d'aujourd'hui), la porte désigne 5,7 et 5,0 voix par pas
+pour les textes en ordre (A, D) et 2,7 pour le texte mélangé (E) ; elle garde 37 et 35 voix contre 5. C'est la porte, qui ne lit
+que l'entrée, pas x ; la graine du moteur n'y change rien (elle ne change pas le pont). Un seul texte mélangé, et le sens
+s'inverse avec les directions voisines à τ 10 (E : 54, A : 22), où l'habitude n'est pas la même. À τ 40 l'ordre et le mélange
+étaient indiscernables (section 13). Piste : à scène courte, « ce qui reste » lirait la persistance que l'ordre donne au texte.
+Un test par permutations, hors moteur, pourrait le dire.
+
+Limites : boucle ouverte ; un seul signal, lu au pas ; deux textes en ordre et un mélangé ; le seuil de 0,5 ne veut rien dire
+sur les foyers (le calme y monte à 0,4 ou 0,6), d'où la lecture en m moyen du lieu. Sorties :
+`calib/resonance/resultats/x_temporel_foyers.txt`, `x_temporel_textes.txt`.
 
 ## Ce que ça dit, pour la question
 
