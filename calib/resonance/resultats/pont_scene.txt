@@ -1,0 +1,55 @@
+CORPUS : 60856 mots lus par le modele, 200 passages, 32 notes · 3 premiers mots de chaque passage ecartes
+
+TEMOINS (pont au hasard reconstruit) :
+  mise a l'echelle par voix contre habitude_commune.npz : ecart max mu_P 2.6e-16 · sd_P 4.4e-16
+  A  : entree enregistree contre pont reconstruit, ecart max 0.0e+00
+  B  : entree enregistree contre pont reconstruit, ecart max 0.0e+00
+  C  : entree enregistree contre pont reconstruit, ecart max 0.0e+00
+  D  : entree enregistree contre pont reconstruit, ecart max 0.0e+00
+  Dp : entree enregistree contre pont reconstruit, ecart max 0.0e+00
+  E  : entree enregistree contre pont reconstruit, ecart max 0.0e+00
+  H  : entree enregistree contre pont reconstruit, ecart max 0.0e+00
+
+CE QUE CHAQUE VOIX RECOIT : persistance d'un mot au suivant (correlation), par voix, sur les textes temoins (jamais vus par les directions)
+  pont    |                    A |                    B |                    C |                    D |                   Dp |                    E |                    H      (moyenne des voix · de la voix la moins a la plus persistante)
+  hasard  | +0.31 (+0.14 a +0.48) | +0.33 (+0.14 a +0.53) | +0.31 (+0.14 a +0.49) | +0.29 (+0.09 a +0.49) | +0.32 (+0.11 a +0.47) | +0.18 (+0.01 a +0.39) | +0.33 (+0.16 a +0.49)
+  acp     | +0.33 (+0.14 a +0.51) | +0.36 (+0.13 a +0.53) | +0.33 (+0.10 a +0.50) | +0.31 (-0.04 a +0.51) | +0.35 (+0.06 a +0.53) | +0.20 (-0.02 a +0.39) | +0.35 (+0.13 a +0.55)
+  scene   | +0.41 (+0.22 a +0.62) | +0.44 (+0.26 a +0.69) | +0.41 (+0.23 a +0.63) | +0.38 (+0.17 a +0.61) | +0.42 (+0.20 a +0.64) | +0.27 (+0.01 a +0.54) | +0.44 (+0.16 a +0.70)
+  lents   | +0.49 (+0.29 a +0.77) | +0.52 (+0.31 a +0.74) | +0.50 (+0.23 a +0.74) | +0.48 (+0.22 a +0.82) | +0.52 (+0.33 a +0.84) | +0.34 (+0.08 a +0.80) | +0.52 (+0.27 a +0.79)
+
+LA PORTE REJOUEE, MOT A MOT (aucune scene ajoutee) : voix designees par pas · voix designees au moins une fois · au moins 13.9 u.t. en tout · revenues (2 sejours ou plus)
+  pont    |                   A |                   B |                   C |                   D |                  Dp |                   E |                   H
+  hasard  |  0.3 ·  34 ·   0 ·   4 |  0.4 ·  37 ·   0 ·  10 |  0.3 ·  37 ·   1 ·   5 |  0.4 ·  33 ·   2 ·   7 |  0.3 ·  30 ·   2 ·   7 |  0.5 ·  18 ·   5 ·   8 |  1.4 ·  42 ·  10 ·  18
+  acp     |  0.4 ·  33 ·   1 ·   7 |  0.3 ·  35 ·   1 ·   7 |  0.4 ·  43 ·   1 ·  13 |  0.4 ·  29 ·   2 ·  10 |  0.7 ·  40 ·   6 ·  17 |  0.3 ·  11 ·   3 ·   7 |  1.2 ·  40 ·  10 ·  19
+  scene   |  0.5 ·  36 ·   0 ·  15 |  0.6 ·  56 ·   2 ·  15 |  0.5 ·  42 ·   1 ·  17 |  0.7 ·  44 ·   5 ·  15 |  1.1 ·  51 ·   9 ·  25 |  0.9 ·  18 ·   7 ·   9 |  1.9 ·  47 ·  16 ·  29
+  lents   |  1.2 ·  59 ·   5 ·  15 |  1.2 ·  68 ·   6 ·  35 |  1.2 ·  65 ·  10 ·  22 |  1.0 ·  51 ·   6 ·  19 |  1.3 ·  60 ·  10 ·  26 |  0.9 ·  27 ·   6 ·  11 |  2.8 ·  59 ·  15 ·  30
+
+LA PORTE REJOUEE, avec la scene tau 5 apres le pont : voix designees par pas · voix designees au moins une fois · au moins 13.9 u.t. en tout · revenues (2 sejours ou plus)
+  pont    |                   A |                   B |                   C |                   D |                  Dp |                   E |                   H
+  hasard  |  5.7 ·  98 ·  67 ·  81 |  5.9 · 100 ·  75 ·  92 |  5.7 ·  99 ·  72 ·  90 |  5.0 ·  99 ·  62 ·  80 |  4.6 ·  99 ·  68 ·  88 |  2.7 ·  91 ·  22 ·  45 |  5.8 · 100 ·  61 ·  79
+  acp     |  6.1 · 100 ·  71 ·  88 |  6.0 · 100 ·  73 ·  95 |  6.8 · 100 ·  89 ·  94 |  4.1 ·  99 ·  44 ·  80 |  5.2 · 100 ·  72 ·  87 |  2.9 ·  90 ·  23 ·  57 |  5.6 · 100 ·  64 ·  84
+  scene   |  5.2 · 100 ·  64 ·  85 |  5.9 · 100 ·  75 ·  95 |  5.6 · 100 ·  75 ·  91 |  4.7 · 100 ·  51 ·  81 |  5.8 · 100 ·  83 ·  90 |  2.8 ·  95 ·  23 ·  53 |  5.9 ·  99 ·  66 ·  84
+  lents   |  6.3 · 100 ·  73 ·  88 |  7.0 · 100 ·  84 ·  93 |  6.5 · 100 ·  83 ·  90 |  5.0 ·  99 ·  60 ·  81 |  5.2 · 100 ·  70 ·  88 |  2.4 ·  91 ·  16 ·  42 |  6.1 ·  99 ·  62 ·  80
+
+CE QUE DEUX TEXTES PARTAGENT : correlation, sur les cent voix, du temps total de designation (+1 : les memes voix ; 0 : sans rapport)
+  paire                                  |  hasard mot a mot |      hasard tau 5 |     acp mot a mot |         acp tau 5 |   scene mot a mot |       scene tau 5 |   lents mot a mot |       lents tau 5
+  A et sa paraphrase B                   |             +0.08 |             +0.29 |             +0.56 |             +0.15 |             +0.39 |             +0.05 |             +0.43 |             +0.32
+  D et sa paraphrase Dp                  |             +0.73 |             +0.17 |             +0.56 |             +0.48 |             +0.62 |             +0.27 |             +0.44 |             +0.28
+  A et C (memes mots, sens retourne)     |             +0.54 |             +0.50 |             +0.52 |             +0.45 |             +0.55 |             +0.42 |             +0.55 |             +0.55
+  A et E (ses mots melanges)             |             -0.07 |             -0.05 |             -0.09 |             +0.16 |             -0.13 |             -0.03 |             -0.09 |             -0.00
+  A et D (autre sujet)                   |             +0.27 |             +0.14 |             +0.09 |             +0.17 |             -0.16 |             -0.06 |             +0.09 |             +0.13
+  A et H (autre sujet)                   |             +0.19 |             -0.01 |             +0.05 |             +0.11 |             -0.12 |             +0.08 |             +0.06 |             +0.10
+  D et H (autre sujet)                   |             +0.14 |             -0.00 |             -0.00 |             +0.29 |             +0.04 |             +0.05 |             +0.45 |             +0.11
+  B et Dp (autres sujets)                |             +0.02 |             +0.18 |             +0.00 |             +0.29 |             -0.11 |             +0.04 |             +0.22 |             +0.02
+
+LES VOIX QUI RESTENT POUR N'IMPORTE QUEL TEXTE : voix designees longtemps a la fois dans A, D et H (trois sujets sans rapport) · ce que le hasard donnerait
+  hasard  mot a mot :   0 ·   0.0
+  hasard  tau 5     :  24 ·  25.3
+  acp     mot a mot :   0 ·   0.0
+  acp     tau 5     :  26 ·  20.0
+  scene   mot a mot :   0 ·   0.0
+  scene   tau 5     :  18 ·  21.5
+  lents   mot a mot :   2 ·   0.0
+  lents   tau 5     :  28 ·  27.2
+
+LENTEUR apprise sur le corpus (traits lents) : variation d'un mot au suivant des 100 directions gardees, de 0.103 a 1.124 (2 = sans memoire ; 0 = constant)

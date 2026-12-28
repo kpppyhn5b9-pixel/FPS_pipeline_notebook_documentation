@@ -26,6 +26,9 @@ sortie). Les `.npz` (~6 Mo chacun) ne sont pas déposés ; les résumés chiffr�
 | `parvoix.py` | le resserrement lu îlot par îlot et rendu à chaque voix ; enveloppe en mémoire `dynamics.attention_lectures` (option `PARVOIX=1` de `run_res.py` et de `ecoute_lect.py`) | importé par les bancs |
 | `x_temporel.py` | sonde x dans le temps, hors moteur : rejoue l'attachement avec « ce qui s'effrite » comme non (bras moteur = témoin, doux, franc) ; rival simple : un seuil plus haut | `python x_temporel.py foyers <dossier>` · `python x_temporel.py textes <dossier>` |
 | `ordre_porte.py` | la porte lit-elle l'ordre des mots ? rejoue la scène et la porte sans moteur (témoins exacts sur les écoutes enregistrées), puis compare un texte à 200 mélanges de ses propres mots | `python ordre_porte.py <écoutes mot à mot> [<écoutes à scène> ...]` |
+| `pont_corpus.py` | un corpus à part (la prose des notes), lu par le même modèle et la même couche que les textes témoins ; témoin : redonne les activations rangées de A | `python pont_corpus.py <dossier de sortie> [nombre de passages]` |
+| `pont_scene.py` | sonde « la scène dans le pont » (idée d'Andréa) : quatre ponts (hasard, acp, scène, traits lents) appris sur le corpus, la porte rejouée sur les textes témoins ; témoin : le pont au hasard redonne l'entrée enregistrée | `python pont_scene.py <dossier du corpus> <écoutes mot à mot>` |
+| `scene_moyenne.py` | vérifie la sonde de la scène du 27/12 : son filtre efface ce qui reste du texte entier ; avec cette moyenne rendue, combien et quoi | `python scene_moyenne.py <dossier du corpus>` |
 
 Session du 26/12 : témoins `tem_s<graine>` (trois graines), foyers `l6_tenu_s<graine>` / `l6_disp_s<graine>` (centres 61 / 83, 14 / 32, 80 / 58), balayage
 `bal_c<centre>_s12345` (centres 14, 26, 38, 44, 50, 72). Un run de 340 u.t. dure environ deux minutes. Seconde face : `2f_tem_s12345`, `2f_c<centre>_s12345` (les huit centres), runs éteints rejoués avec

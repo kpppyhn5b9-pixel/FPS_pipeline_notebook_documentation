@@ -145,3 +145,12 @@ mots, à toutes les scènes (rapport 2 à τ 5). Elle lit ce qui dure dans l'ent
 lui-même. Ce n'est pas le sens. Un seul texte mélangé puis relu : l'ordre des mots lui-même reste à établir.
 Lecture proposée pour la suite (à vérifier) : ses règles dans le temps sont bonnes mais comptent des voix ; la bonne unité
 serait le lieu.
+
+### Ajout du 28/12 (fin d'après-midi) : la répartition de l'entrée, une porte jamais ouverte
+
+`ATTENTION_resonance_du_corps.md`, section 17. Idée d'Andréa : que ce qui dure remplace la répartition au hasard de l'entrée sur
+les oscillateurs. Première sonde hors moteur (directions apprises sur un corpus à part, porte rejouée) : des directions qui
+durent existent et se transportent, mais ne suffisent pas pour que les choses restent d'elles-mêmes, et « tout revient » n'est
+pas défait. Trouvé en chemin : la sonde de la scène du 27/12 effaçait ce qui reste du texte entier ; rendu, ce que la porte
+désigne suit le sujet, même avec le pont d'aujourd'hui. Lecture proposée : il manque la rareté, pas la lenteur. Parenthèse
+d'Andréa notée : le signal pour dire quoi peut être tenu par quelles voix.

@@ -125,3 +125,23 @@ oscillateurs, au lieu du hasard ; les mécanismes restent les mêmes, mais chaqu
    - Lien : c'est la forme la plus directe de l'idée d'Andréa. Les traits lents donneraient les directions du pont.
    - Limites pour nous : l'article parle de vision, pas de texte. Et lent ne veut pas dire sens : la section 16 montre qu'une
      partie de ce qui dure dans l'entrée vient du transformer lui-même, quel que soit le texte.
+
+### Après la première sonde (section 17) : la rareté plutôt que la lenteur
+
+Lecture proposée par Claude après la sonde, à vérifier : une direction, même lente, reçoit un peu de chaque mot et revient
+toujours ; une « chose » est là ou n'est pas là. **État dans la FPS : piste, rien d'essayé.**
+
+10. **Cunningham, H., Ewart, A., Riggs, L., Huben, R. et Sharkey, L. (2023).** Sparse autoencoders find highly interpretable
+    features in language models. arXiv:2309.08600 ; publié à ICLR 2024. **Vérifiée le 28/12/2026.**
+    - Nature : méthode et expériences sur des modèles de langue.
+    - Ce qu'on en retient : dans un transformer, une direction ou un neurone répond à plusieurs choses sans rapport. En
+      apprenant des traits dont peu sont actifs à la fois, on retrouve des traits qui répondent chacun à une chose.
+    - Lien : c'est, pour le pont, « une voix écoute une chose » pris au pied de la lettre.
+
+11. **Olshausen, B. A. et Field, D. J. (1996).** Emergence of simple-cell receptive field properties by learning a sparse code
+    for natural images. *Nature*, 381, 607-609. DOI 10.1038/381607a0. **Vérifiée le 28/12/2026.**
+    - Nature : modèle, sur des images naturelles.
+    - Ce qu'on en retient : chercher un code où peu d'éléments sont actifs à la fois suffit à faire apparaître des détecteurs
+      qui ressemblent à ceux du cortex visuel. L'origine de l'idée de codage rare.
+    - Limite pour nous : vision, pas texte.
+

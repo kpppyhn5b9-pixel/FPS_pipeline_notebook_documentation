@@ -1,0 +1,20 @@
+
+PONT hasard · moyenne de chaque voix sur un texte (relative a l'habitude commune) : ecart-type entre voix A 0.030 B 0.029 C 0.030 D 0.049 Dp 0.047 E 0.086 H 0.076  (l'entree d'une voix fluctue de 0,25 ; le seuil de la porte est 0,25 au-dessus de la mediane)
+  tau  5 scene recentree (sonde du 27/12) : voix/pas · >=13.9 u.t. · designees 80 % du texte · revenues | A  5.7· 67· 0· 81 | B  5.9· 75· 0· 92 | C  5.7· 72· 0· 90 | D  5.0· 62· 0· 80 | Dp  4.6· 68· 0· 88 | E  2.7· 22· 0· 45 | H  5.8· 61· 0· 79
+        partage : A-B paraphrase +0.29 · D-Dp paraphrase +0.17 · A-C retourne +0.50 · A-E melange -0.05 · A-D autre +0.14 · A-H autre -0.01 · D-H autre -0.00 · B-Dp autre +0.18
+  tau  5 scene + moyenne RENDUE : voix/pas · >=13.9 u.t. · designees 80 % du texte · revenues | A  5.8· 62· 0· 81 | B  6.2· 74· 0· 90 | C  6.0· 70· 0· 85 | D  5.6· 54· 0· 78 | Dp  5.2· 63· 0· 81 | E  4.9· 39· 0· 49 | H  7.2· 56· 0· 69
+        partage : A-B paraphrase +0.32 · D-Dp paraphrase +0.65 · A-C retourne +0.62 · A-E melange -0.34 · A-D autre +0.19 · A-H autre +0.08 · D-H autre +0.13 · B-Dp autre +0.15
+  tau 40 scene recentree (sonde du 27/12) : voix/pas · >=13.9 u.t. · designees 80 % du texte · revenues | A 14.0·100· 0· 71 | B 12.8· 98· 0· 76 | C 14.1·100· 0· 68 | D 11.7· 97· 0· 74 | Dp 12.9· 99· 0· 69 | E  8.0· 72· 0· 34 | H 13.6· 97· 0· 58
+        partage : A-B paraphrase +0.15 · D-Dp paraphrase +0.27 · A-C retourne +0.42 · A-E melange +0.03 · A-D autre -0.09 · A-H autre -0.03 · D-H autre +0.03 · B-Dp autre -0.03
+  tau 40 scene + moyenne RENDUE : voix/pas · >=13.9 u.t. · designees 80 % du texte · revenues | A 14.4· 97· 0· 68 | B 13.3· 97· 0· 73 | C 14.3· 99· 0· 66 | D 12.4· 90· 0· 71 | Dp 12.6· 93· 0· 67 | E 11.3· 74· 0· 46 | H 14.7· 90· 0· 56
+        partage : A-B paraphrase +0.41 · D-Dp paraphrase +0.65 · A-C retourne +0.50 · A-E melange -0.37 · A-D autre +0.02 · A-H autre -0.05 · D-H autre +0.12 · B-Dp autre +0.14
+
+PONT lents · moyenne de chaque voix sur un texte (relative a l'habitude commune) : ecart-type entre voix A 0.038 B 0.033 C 0.038 D 0.064 Dp 0.063 E 0.110 H 0.104  (l'entree d'une voix fluctue de 0,25 ; le seuil de la porte est 0,25 au-dessus de la mediane)
+  tau  5 scene recentree (sonde du 27/12) : voix/pas · >=13.9 u.t. · designees 80 % du texte · revenues | A  6.3· 73· 0· 88 | B  7.0· 84· 0· 93 | C  6.5· 83· 0· 90 | D  5.0· 60· 0· 81 | Dp  5.2· 70· 0· 88 | E  2.4· 16· 0· 42 | H  6.1· 62· 0· 80
+        partage : A-B paraphrase +0.32 · D-Dp paraphrase +0.28 · A-C retourne +0.55 · A-E melange -0.00 · A-D autre +0.13 · A-H autre +0.10 · D-H autre +0.11 · B-Dp autre +0.02
+  tau  5 scene + moyenne RENDUE : voix/pas · >=13.9 u.t. · designees 80 % du texte · revenues | A  6.7· 71· 0· 80 | B  7.3· 82· 0· 93 | C  6.7· 79· 0· 86 | D  6.3· 56· 0· 71 | Dp  6.3· 64· 0· 78 | E  4.8· 35· 0· 48 | H  8.3· 60· 0· 67
+        partage : A-B paraphrase +0.47 · D-Dp paraphrase +0.69 · A-C retourne +0.69 · A-E melange -0.35 · A-D autre -0.09 · A-H autre -0.02 · D-H autre +0.22 · B-Dp autre +0.18
+  tau 40 scene recentree (sonde du 27/12) : voix/pas · >=13.9 u.t. · designees 80 % du texte · revenues | A 12.5· 97· 0· 61 | B 13.8· 99· 0· 62 | C 13.5· 99· 0· 69 | D 11.1· 96· 0· 67 | Dp 11.8·100· 0· 77 | E  7.3· 73· 0· 43 | H 11.0· 90· 0· 55
+        partage : A-B paraphrase +0.23 · D-Dp paraphrase +0.37 · A-C retourne +0.47 · A-E melange +0.07 · A-D autre -0.09 · A-H autre -0.16 · D-H autre -0.07 · B-Dp autre +0.11
+  tau 40 scene + moyenne RENDUE : voix/pas · >=13.9 u.t. · designees 80 % du texte · revenues | A 13.0· 93· 0· 58 | B 13.6· 93· 0· 59 | C 13.3· 97· 0· 72 | D 11.4· 81· 0· 58 | Dp 11.9· 93· 0· 70 | E 11.9· 67· 0· 50 | H 14.3· 81· 0· 55
+        partage : A-B paraphrase +0.52 · D-Dp paraphrase +0.68 · A-C retourne +0.58 · A-E melange -0.40 · A-D autre -0.20 · A-H autre -0.03 · D-H autre +0.22 · B-Dp autre +0.05

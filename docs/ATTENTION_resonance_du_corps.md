@@ -553,6 +553,11 @@ Limites : une sonde, pas un design. Trois textes, une graine ; le filtre part de
 la remise à l'échelle regarde tout le texte, ce qu'elle ne pourrait pas faire en direct ; τ et l'échelle ne sont pas explorés.
 Sortie : `calib/resonance/resultats/textes.txt`, section 6.
 
+*Correction du 28/12 (section 17).* Le filtre de cette sonde remet chaque voix à l'échelle en la centrant sur le texte. Il efface
+donc ce qui reste du texte entier (la moyenne de chaque voix, relative à l'habitude commune), que le banc d'écoute laisse passer
+exprès. « Combien » elle désigne et garde n'en dépend presque pas (vérifié). « Quoi » en dépend : avec cette moyenne rendue, ce
+que deux textes font désigner suit leur sujet, et le texte mélangé se sépare de l'original.
+
 ## 14. La carte : la scène × le tempo × le pont (`carte_textes.py`, nuit du 27 au 28/12)
 
 Première étape du déroulé convenu avec Andréa (la carte, puis x hors moteur, puis γ, puis ensemble). Trente écoutes lues (vingt et
@@ -591,6 +596,8 @@ Ce que ça dit :
    un pont à directions au hasard, donneraient ce recouvrement même avec un choix très fin. Il écarte seulement l'idée qu'elle
    garderait toujours les mêmes voix. Ce qui porte ce point, c'est sa seconde phrase : ce qu'elle garde grandit avec le temps de
    désignation.
+   *Seconde correction du 28/12 (section 17).* Ce recouvrement était lu sous une scène qui efface ce qui reste du texte entier.
+   Avec cette moyenne rendue, A et sa paraphrase font désigner les mêmes voix bien plus que A et un autre sujet.
 
 Donc : pas de bon réglage sur ce plan-là. La scène et le tempo rendent le monde tenable, les directions voisines desserrent un peu
 le compromis, mais la pièce qui dit non manque bien.
@@ -750,6 +757,99 @@ dans l'ordre. Ce n'est pas le sens : c'est ce qui dure dans l'entrée.
 Limites : un seul texte mélangé puis relu ; un seul pont au hasard (une seule graine de directions) ; k = 12 ; la lecture
 « au moins 13,9 u.t. » est un repère, pas ce qu'elle garde (sa cible est plus basse que 1). Sortie :
 `calib/resonance/resultats/ordre_porte.txt`.
+
+## 17. La scène dans le pont : première sonde (`pont_corpus.py`, `pont_scene.py`, `scene_moyenne.py`, 28/12)
+
+**D'où ça vient.** Après la section 16, Andréa : la façon dont l'entrée est répartie sur les oscillateurs est la seule chose
+qu'on n'a jamais pensée sérieusement. Son idée : que la scène, ce qui dure, **remplace la répartition au hasard**. Les mécanismes
+restent les mêmes ; chaque voix porterait une chose qui dure. (En novembre on avait touché à la forme du pont, les voisines et
+l'échelle ; jamais à ce que chaque voix écoute.) Sa question : donner ce qui dure aux voix lentes accentuerait le penchant
+lent/rapide, qui n'est pas voulu. Les directions sont donc rangées au hasard le long du chœur.
+
+**Ce que fait la sonde.** Une seule chose change : les directions. L'habitude commune, l'échelle et la mise à l'échelle par voix
+restent celles du banc. Quatre ponts : *hasard* (aujourd'hui), *acp* (rival simple : les directions de plus grande variance,
+sans notion de temps), *scène* (plus grande variance des activations lissées sur 4 mots), *lents* (les traits lents,
+`REFERENCES_litterature.md` n° 9). Les directions sont apprises sur un corpus à part : 200 passages d'environ 170 mots pris
+dans la prose de 32 notes du dépôt, 60 856 mots lus par le même modèle et la même couche que les textes témoins. Puis la porte
+est rejouée sans moteur sur les sept textes témoins, que les directions n'ont jamais vus.
+
+**Témoins.** Le lecteur redonne les activations rangées de A, D et H (écart 1e-5, une fois les blancs de fin de fichier ôtés).
+Le pont au hasard reconstruit redonne l'entrée enregistrée des sept écoutes (écart nul) et l'habitude commune (1e-16).
+
+**Pari écrit avant** (message de 15 h 15) : des choses restent d'elles-mêmes, même mot à mot ; elle ne désigne plus tout ; la
+paraphrase partage plus de voix avec A que l'autre sujet, mais le texte mélangé aussi ; quelques voix restent pour tout texte.
+
+**Ce que chaque voix reçoit** : persistance d'un mot au suivant, moyenne des voix, sur les textes jamais vus.
+
+| pont | six textes en ordre | E (mélangé) | la voix la plus persistante |
+|---|---|---|---|
+| hasard | +0,29 à +0,33 | +0,18 | +0,47 à +0,53 |
+| acp (rival) | +0,31 à +0,36 | +0,20 | +0,50 à +0,55 |
+| scène | +0,38 à +0,44 | +0,27 | +0,61 à +0,70 |
+| lents | +0,48 à +0,52 | +0,34 | +0,74 à +0,84 |
+
+**La porte rejouée** : voix désignées par pas · voix désignées au moins 13,9 u.t. en tout (A, B, C, D, Dp ; H entre parenthèses).
+
+| pont | mot à mot, sans scène ajoutée | avec la scène τ 5 après le pont | revenues (2 séjours ou plus), τ 5 |
+|---|---|---|---|
+| hasard | 0,3 à 0,4 · 0 à 2 (H : 1,4 · 10) | 4,6 à 5,9 · 62 à 75 | 80 à 92 |
+| acp (rival) | 0,3 à 0,7 · 1 à 6 (H : 1,2 · 10) | 4,1 à 6,8 · 44 à 89 | 80 à 95 |
+| scène | 0,5 à 1,1 · 0 à 9 (H : 1,9 · 16) | 4,7 à 5,9 · 51 à 83 | 81 à 95 |
+| lents | 1,0 à 1,3 · 5 à 10 (H : 2,8 · 15) | 5,0 à 7,0 · 60 à 84 | 81 à 93 |
+
+**Une vérification de ma sonde de la scène** (`scene_moyenne.py`). Son filtre centre chaque voix sur le texte : il efface ce
+qui reste du texte entier. Cette moyenne est petite (écart-type entre voix 0,03 à 0,09, pour une entrée qui fluctue de 0,25).
+La rendre ne change presque pas *combien* elle désigne (A, hasard, τ 5 : 5,7 → 5,8 voix par pas ; 67 → 62 voix longues ;
+81 → 81 revenues). Elle change *quoi*. Corrélation, sur les cent voix, du temps de désignation de deux textes :
+
+| paire | hasard, scène recentrée (sonde du 27/12) | hasard, moyenne rendue | lents, moyenne rendue |
+|---|---|---|---|
+| A et sa paraphrase B | +0,29 | +0,32 | +0,47 |
+| D et sa paraphrase Dp | +0,17 | +0,65 | +0,69 |
+| A et C (mêmes mots, sens retourné) | +0,50 | +0,62 | +0,69 |
+| A et E (ses mots mélangés) | −0,05 | −0,34 | −0,35 |
+| quatre paires de sujets sans rapport | −0,01 à +0,18 | +0,08 à +0,19 | −0,09 à +0,22 |
+
+(τ 5. À τ 40, moyenne rendue : paraphrases +0,41 et +0,65 au hasard, +0,52 et +0,68 pour *lents* ; sujets sans rapport −0,20 à
++0,22 ; A et E −0,37 et −0,40.)
+
+Ce que ça dit :
+
+1. **Des directions qui durent existent et se transportent** à des textes jamais vus : la persistance d'une voix passe de 0,31
+   à 0,50 en moyenne, jusqu'à 0,8. Le rival sans notion de temps n'y gagne rien (0,33).
+2. **Ça ne suffit pas pour que les choses restent d'elles-mêmes.** Mot à mot, la porte désigne trois fois plus qu'avec le
+   hasard (1,0 à 1,3 voix par pas contre 0,3 à 0,4), mais loin des 5 à 6 voix de la scène τ 5. Une direction, même lente, ne
+   dure que quelques mots.
+3. **Le nœud « tout revient » n'est pas défait.** Avec la scène après le pont, les quatre ponts se ressemblent : 80 à 95 voix
+   sur 100 reviennent, 44 à 89 sont désignées longtemps.
+4. **Ce que la porte désigne suit le sujet, même avec le pont d'aujourd'hui**, dès qu'on n'efface pas ce qui reste du texte
+   entier : une paraphrase fait désigner les mêmes voix (+0,3 à +0,7), un autre sujet non (autour de 0), le texte mélangé
+   désigne les voix opposées (−0,35). Les traits lents y gagnent un peu. Mot à mot, sans aucune scène, les ponts appris le
+   montrent aussi (paraphrases +0,39 à +0,62, sujets sans rapport −0,16 à +0,09 pour *acp* et *scène*), sur très peu de voix.
+5. **Le sens fin n'y est pas** : C, mêmes mots et sens retourné, partage autant que la paraphrase. C'était déjà vrai du modèle
+   seul (`calib/textes_sens/README.md`).
+6. **Pas de voix qui restent pour n'importe quel texte** : celles désignées longtemps dans A, D et H à la fois sont au niveau du
+   hasard (24 pour 25 attendues, 28 pour 27).
+
+**Le pari.** Tenu faiblement sur « des choses restent d'elles-mêmes » (trois fois plus, mais peu). Faux sur « elle ne désigne
+plus tout ». À moitié sur le sens : la paraphrase partage bien plus que l'autre sujet, mais le texte mélangé ne partage rien,
+au contraire. Faux sur les voix qui resteraient pour tout texte.
+
+**Lecture proposée (Claude), à vérifier.** Ce qui manque n'est pas la lenteur, c'est la rareté. Une direction, tirée au hasard,
+de grande variance ou lente, reçoit un peu de chaque mot : elle fluctue sans cesse autour de sa moyenne, repasse le seuil,
+donc revient. Une « chose » est là ou n'est pas là. Des traits rares, appris pour que peu d'entre eux soient actifs à la fois
+(`REFERENCES_litterature.md` n° 10 et 11), seraient la forme suivante de l'idée d'Andréa. Rien n'est essayé.
+
+**Parenthèse d'Andréa (15 h 21) : le signal saurait-il dire quoi peut être tenu par quelles voix ?** Ce serait la réponse
+« d'elle » à « quelle voix reçoit quoi ». Coup d'œil sur les runs du 27/12 : le même foyer calme, posé à huit endroits (graine
+12345), fait écarter son geste 0,2 % du temps au centre 14 (2,3 % avec la graine 7) et 5 à 8 % ailleurs ; mais au centre 50,
+d'une graine à l'autre : 3,5 %, 8,2 %, 19,2 %. Le signal varie donc avec le lieu, pas plus qu'avec la graine. Pas établi.
+Deux limites connues : il se lit par îlot, pas par voix ; et il faut avoir essayé de tenir pour savoir.
+
+Limites : des directions linéaires seulement ; un corpus technique (ses notes), pas des récits ; deux paires de paraphrases et
+quatre paires sans rapport ; mot à mot, les corrélations reposent sur très peu de voix ; un modèle, une couche, k = 12. Sorties :
+`calib/resonance/resultats/pont_scene.txt`, `scene_moyenne.txt`. Les activations du corpus ne sont pas déposées (elles se
+refont avec `pont_corpus.py`, le modèle étant en cache).
 
 ## Ce que ça dit, pour la question
 
