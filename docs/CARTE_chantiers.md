@@ -136,3 +136,12 @@ compte comme lieu ; deux « non » de plus (ce qui s'effrite, ce qui ne passe qu
 Sonde du premier non seulement : sur les foyers elle disait déjà non (la porte ne désigne pas ce qui ne reste pas, le coût refuse
 le bruit) ; sur les textes le signal n'a presque rien à refuser et ressemble à un seuil plus haut. La constante n'est pas jetée.
 À venir : dire quoi revient (une voix ou un lieu) avant de sonder le second non.
+
+### Ajout du 28/12 (après-midi) : la porte lit la persistance
+
+`ATTENTION_resonance_du_corps.md`, section 16. Andréa pose : rester compte comme revenir. Test par permutations, hors moteur
+(témoins exacts, 36 écoutes) : sur six textes, la porte désigne plus pour le texte dans son ordre que pour 200 mélanges de ses
+mots, à toutes les scènes (rapport 2 à τ 5). Elle lit ce qui dure dans l'entrée ; une partie de cette durée vient du transformer
+lui-même. Ce n'est pas le sens. Un seul texte mélangé puis relu : l'ordre des mots lui-même reste à établir.
+Lecture proposée pour la suite (à vérifier) : ses règles dans le temps sont bonnes mais comptent des voix ; la bonne unité
+serait le lieu.

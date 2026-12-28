@@ -694,6 +694,63 @@ Limites : boucle ouverte ; un seul signal, lu au pas ; deux textes en ordre et u
 sur les foyers (le calme y monte à 0,4 ou 0,6), d'où la lecture en m moyen du lieu. Sorties :
 `calib/resonance/resultats/x_temporel_foyers.txt`, `x_temporel_textes.txt`.
 
+## 16. La porte lit-elle l'ordre des mots ? Test par permutations (`ordre_porte.py`, 28/12)
+
+**D'où ça vient.** L'observation en passant de la section 15 : à scène courte, la porte désignait deux fois moins pour le texte
+mélangé (E) que pour A et D. Andréa propose de creuser. Le matin, elle avait aussi posé : **rester compte comme revenir**.
+
+**Ce que fait le banc.** La porte ne lit que l'entrée ; on peut donc la rejouer sans moteur. Pour un texte : l'entrée brute du
+pont pour chaque mot, la scène (sans, τ 5, 10, 40), puis la règle de la porte (`cherished_context`). On compare le texte dans
+son ordre à 200 mélanges de ses propres mots : les mêmes activations, dans un autre ordre.
+
+**Témoins.** La scène et la porte rejouées redonnent les écoutes enregistrées : 36 écoutes sur 36, aucune case différente sur
+environ 400 000 chacune, écart nul sur la scène.
+
+**Pari écrit avant** (message de 15 h) : l'ordre désigne plus que ses mélanges à scène courte ; pas mot à mot, ni à scène longue.
+Et ce serait la porte, donc le monde, qui lirait l'ordre : pas elle, pas le sens.
+
+**Pont d'aujourd'hui** (habitude commune, directions au hasard). Voix désignées par pas : dans l'ordre | moyenne des mélanges.
+
+| texte | persistance de l'entrée brute, d'un mot au suivant | sans scène | τ 5 | τ 10 | τ 40 |
+|---|---|---|---|---|---|
+| A | +0,31 (mélanges : 0,00) | 0,26 \| 0,02 | 5,7 \| 3,0 | 8,6 \| 5,8 | 14,0 \| 10,7 |
+| B | +0,33 | 0,42 \| 0,02 | 5,9 \| 3,0 | 8,7 \| 5,8 | 12,8 \| 10,8 |
+| C | +0,31 | 0,31 \| 0,02 | 5,7 \| 2,8 | 9,0 \| 5,6 | 14,1 \| 10,4 |
+| D | +0,29 | 0,41 \| 0,04 | 5,0 \| 2,5 | 7,6 \| 5,0 | 11,7 \| 9,4 |
+| Dp | +0,32 | 0,33 \| 0,03 | 4,6 \| 2,6 | 7,4 \| 5,2 | 12,9 \| 9,8 |
+| H | +0,33 | 1,40 \| 0,28 | 5,8 \| 3,1 | 8,7 \| 5,9 | 13,6 \| 11,1 |
+| E (texte mélangé, puis lu par le transformer) | +0,18 | 0,55 \| 0,15 | 2,7 \| 1,6 | 4,7 \| 3,5 | 8,0 \| 7,3 |
+
+Ce que ça dit :
+
+1. **Sur les six textes en ordre, la porte désigne plus pour l'ordre que pour n'importe lequel de ses 200 mélanges**, à toutes
+   les scènes (0 mélange sur 200 au moins aussi haut, sauf B à τ 40 : 1 sur 200). Le rapport diminue quand la scène s'allonge :
+   environ 2 à τ 5, 1,5 à τ 10, 1,2 à 1,35 à τ 40. Mot à mot l'écart existe aussi, mais sur presque rien (0,3 voix par pas).
+2. **Ce qu'elle lit, c'est la persistance.** Dans un texte lu dans l'ordre, l'entrée d'un mot ressemble à celle du mot suivant
+   (corrélation +0,29 à +0,33) ; mélangée, plus du tout (0,00). « Ce qui reste » attrape cette ressemblance.
+3. **Une partie de cette persistance vient du transformer, pas du texte.** Le texte E, mélangé avant d'être lu, garde une
+   persistance de +0,18, et il désigne lui aussi plus que ses propres mélanges (1,7 fois à τ 5, 0 sur 200). Le transformer porte
+   son contexte d'un mot au suivant, quels que soient les mots.
+4. **Ce qui revient à l'ordre des mots lui-même** est l'écart entre A et E : persistance +0,31 contre +0,18, 5,7 voix par pas
+   contre 2,7 à τ 5. C'est une seule paire. Suggestif, pas établi : il faudrait d'autres textes mélangés puis relus.
+5. Voix désignées au moins 13,9 u.t. en tout (le temps qu'il faut à m pour passer 0,5 si la cible vaut 1) : à τ 5, 61 à 75 dans
+   l'ordre contre 16 à 29 pour les mélanges ; à τ 40 tout plafonne (97 à 100 contre 90 à 97), d'où « autant chéri » le 27/12.
+
+**Pont à directions voisines** (habitude propre à chaque texte) : irrégulier. D se distingue de ses mélanges à τ 5 et τ 10
+(1 et 5 sur 200), H seulement à τ 40 (3 sur 200), A jamais (43, 94, 131 sur 200), E toujours (0 ou 1 sur 200). Les mélanges y
+varient beaucoup (0,5 à 4,4 voix par pas à τ 5) : avec des régions, ce qui est désigné dépend de quelques lieux. Rien à conclure.
+
+**Le pari.** Tenu à scène courte, et sur « c'est la porte, pas elle ». Faux sur deux points : l'écart existe aussi à scène
+longue (plus petit) et mot à mot (sur presque rien).
+
+**Ce que ça change à ce qu'on avait écrit.** « L'ordre et le mélange sont indiscernables » (sections 12 et 13) reste vrai pour
+le signal de son geste et pour ce qu'elle chérit à τ 40. Ce n'est pas vrai pour sa porte : elle désigne plus pour un texte lu
+dans l'ordre. Ce n'est pas le sens : c'est ce qui dure dans l'entrée.
+
+Limites : un seul texte mélangé puis relu ; un seul pont au hasard (une seule graine de directions) ; k = 12 ; la lecture
+« au moins 13,9 u.t. » est un repère, pas ce qu'elle garde (sa cible est plus basse que 1). Sortie :
+`calib/resonance/resultats/ordre_porte.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.
