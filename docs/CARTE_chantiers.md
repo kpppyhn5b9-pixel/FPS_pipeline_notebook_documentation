@@ -163,3 +163,11 @@ voix ? 72 runs (quatre endroits, trois graines, six allures). Pour tout ce qui b
 l'allure : pas de résonance. Le signal ne dit donc pas « quoi va où ». Piste pour le penchant lent/rapide : l'écart entre
 voisines est le même partout en valeur absolue, le mouvement de chaque rythme est proportionnel à lui-même.
 Reste à faire, convenu : la rareté (ce que chaque voix écoute), hors moteur.
+
+### Ajout du 29/12 : rare et qui dure
+
+`ATTENTION_resonance_du_corps.md`, section 19. La rareté seule ne défait pas « tout revient » : des traits rares clignotent
+(moins persistants que le hasard). Les deux moitiés ensemble, des traits rares appris sur la scène : sa porte désigne longtemps
+19 à 25 voix par texte au lieu de 54 à 74, 25 à 29 reviennent au lieu de 78 à 90, et ce qui est désigné suit le sujet
+(paraphrases +0,7, sujets sans rapport autour de 0), sur quatre graines. C'est sa porte rejouée, pas elle : reste à l'écouter
+dans le moteur avec ce pont, puis la troisième pièce (quelle voix reçoit quoi) et le nœud du penchant lent/rapide (section 18).

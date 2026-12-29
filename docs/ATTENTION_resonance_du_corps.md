@@ -906,6 +906,81 @@ l'activité : la racine est peut-être ici.
 Limites : une seule sorte de chose qui bat (allumé/éteint), largeur 6, gain 0,5 ; trois graines, quatre endroits ; la période
 0,2 vaut un pas allumé, un pas éteint ; la cause n'est pas identifiée. Sortie : `calib/resonance/resultats/ou_signal.txt`.
 
+## 19. La rareté dans le pont (`pont_rare.py`, `pont_rare_scene.py`, 29/12)
+
+**D'où ça vient.** La lecture proposée en section 17 : il manque la rareté, pas la lenteur. Le 28/12 au soir, Andréa range les
+deux pistes : la rareté pour ce que chaque voix écoute (une information sur le monde), le signal pour quelle voix reçoit quoi
+(une information sur elle ; section 18). Ce soir, la rareté. Hors moteur ; rien n'est branché.
+
+**Ce que fait la sonde.** Une seule chose change : ce que chaque voix écoute. Cinq ponts : *hasard* (témoin), *hasard rare*
+(rival simple : on ne garde, à chaque mot, que les cinq voix les plus fortes du pont d'aujourd'hui), *indépendants* (traits
+indépendants, linéaires), *rares* (cent traits appris pour que cinq seulement soient actifs à chaque mot ; petit autoencodeur
+parcimonieux, `REFERENCES_litterature.md` n° 10 et 11), et *rares, K = 10* en contrôle. Appris sur le corpus à part du 28/12
+(60 256 mots), jamais sur les textes témoins. La porte est rejouée mot à mot, puis avec la scène τ 5 dont la moyenne est rendue.
+
+**Écrit avant de lire** (19 h 50). Critères : 1. « tout revient » se défait (moins de 50 voix désignées par texte, au lieu de
+80 à 95) ; 2. des choses restent d'elles-mêmes, mot à mot ; 3. ce que deux textes partagent suit toujours le sujet. Pari : 1 tenu,
+et le rival presque aussi bien ; 2 à moitié ; 3 tenu par les traits appris, moins bien par le rival ; risque : des traits muets
+sur des récits.
+
+**Première lecture** (A, B, C, D, Dp). Voix désignées par pas · au moins une fois · au moins 13,9 u.t. · revenues.
+
+| pont | voix au-dessus du seuil à chaque mot | persistance d'un mot au suivant (A) | la porte, mot à mot | la porte, scène τ 5 |
+|---|---|---|---|---|
+| hasard | 13 à 14 | +0,31 | 0,3 à 0,4 · 30 à 37 · 0 à 2 · 4 à 10 | 5,2 à 6,2 · 97 à 100 · 54 à 74 · 78 à 90 |
+| hasard rare (rival) | 5 | +0,11 | 0,0 à 0,1 · 6 à 11 · 0 · 0 à 1 | 0,7 à 1,1 · 64 à 80 · 0 à 1 · 3 à 17 |
+| indépendants | 4 | +0,16 | 0,0 à 0,2 · 3 à 12 · 0 à 1 · 0 à 5 | 2,4 à 3,0 · 78 à 84 · 15 à 26 · 18 à 35 |
+| rares | 5 | +0,16 | 0,8 à 1,2 · 56 à 59 · 3 à 10 · 23 à 31 | 5,4 à 6,8 · 97 à 98 · 63 à 89 · 69 à 73 |
+
+1. **La rareté seule ne défait pas « tout revient ».** Avec les traits rares, 56 à 59 voix sont encore désignées mot à mot, et
+   97 à 98 avec la scène. Critère 1 non rempli ; pari faux.
+2. **Rare ne veut pas dire qui dure.** Ces traits s'allument sur un mot et s'éteignent au suivant : ils sont moins persistants
+   que des directions au hasard (0,16 contre 0,31). La porte, qui veut qu'une chose reste, n'en retient presque rien ; la scène
+   ajoutée après les lisse, et chacun reprend son tour.
+3. **Le rival** défait « tout revient » (3 à 17 voix revenues), mais plus rien ne reste (0 à 1 voix longue) ; et il suit les
+   mots, pas le sujet (A et son mélange E : +0,46 ; les paraphrases : +0,29 et +0,04).
+4. **Le sujet est bien suivi par les traits appris**, mot à mot : paraphrases +0,70 et +0,63, sujets sans rapport +0,11 à +0,22,
+   A et E −0,02. Critère 3 rempli. Les traits indépendants, avec la scène, partagent trop entre sujets sans rapport
+   (+0,30 à +0,54).
+5. **Une grosse limite.** Appris sur des notes techniques, ces traits expliquent 31 % de la variance du corpus et 1 % de celle
+   des textes témoins. Ce n'est pas un test équitable de la rareté.
+6. Un coup d'œil : la voix la plus désignée est la même dans A et dans D, et son trait est actif sur les 36 à 41 premiers mots
+   de chaque texte. C'est un trait « début de texte » : la part du transformer, cherchée en section 17, existe au moins là.
+
+**Variante ajoutée après lecture** (annoncée à 20 h 05, avec un pari) : les directions qui durent écoutent tout (section 17),
+les traits rares clignotent. Les deux à la fois : la rareté posée sur la scène. Deux façons : *scène rare (hasard)*, le pont
+d'aujourd'hui, la scène, puis seules les cinq voix les plus fortes passent à chaque mot (une compétition, sans rien apprendre) ;
+*rares sur la scène*, les mêmes traits rares mais appris et lus sur les activations lissées sur 4 mots. La porte est rejouée mot
+à mot. Pari : peu de voix reviendront, quelques-unes resteront, et le pont d'aujourd'hui suffira.
+
+| entrée | par pas · au moins une fois · longtemps · revenues | séjour médian (u.t.) | paraphrases (A-B, D-Dp) | sujets sans rapport | A et E |
+|---|---|---|---|---|---|
+| hasard + scène τ 5 (repère) | 5,2 à 6,2 · 97 à 100 · 54 à 74 · 78 à 90 | 5 à 6 | +0,32 · +0,65 | +0,08 à +0,19 | −0,34 |
+| scène rare (hasard), τ 5 | 0,8 à 0,9 · 47 à 63 · 0 à 4 · 10 à 14 | 3 à 4 | +0,24 · +0,37 | −0,04 à +0,09 | −0,14 |
+| scène rare (hasard), τ 10 | 1,4 à 1,6 · 54 à 71 · 4 à 14 · 15 à 19 | 4 à 5 | +0,20 · +0,34 | −0,06 à +0,10 | −0,15 |
+| **rares sur la scène** | **2,3 à 2,9 · 55 à 62 · 19 à 25 · 25 à 29** | 6 à 7 | **+0,74 · +0,71** | −0,01 à +0,13 | −0,12 |
+
+7. **Les deux moitiés ensemble font ce qu'aucune ne faisait.** Avec les traits rares appris sur la scène, sans aucune scène
+   ajoutée après le pont : des choses restent d'elles-mêmes (2,3 à 2,9 voix par pas), 19 à 25 voix sont désignées longtemps
+   (54 à 74 aujourd'hui avec la scène), 25 à 29 reviennent (78 à 90). 55 à 62 voix sont désignées au moins une fois : le seuil
+   de 50 du critère 1 n'est pas atteint à la lettre.
+8. **Et ce qui est désigné suit le sujet plus nettement que tout ce qu'on a essayé** : paraphrases +0,74 et +0,71, sens
+   retourné +0,86, sujets sans rapport −0,01 à +0,13, mélange −0,12. Voix longues communes à une paraphrase et son original :
+   11 et 14, pour 4 à 6 attendues au hasard ; à deux sujets sans rapport : 1 à 6, pour 4 à 6 attendues. Aucune voix longue à la
+   fois dans A, D et H.
+9. **Apprendre compte.** La compétition sans apprentissage fait bien moins : presque rien ne reste à τ 5, et le partage est
+   faible. Pari faux sur ce point.
+10. **Stable d'une graine d'apprentissage à l'autre** (quatre graines) : 17 à 31 voix longues, 25 à 35 revenues, paraphrases
+    +0,67 à +0,78, sujets sans rapport −0,09 à +0,29, A et E −0,11 à −0,18. Avec K = 10 : 34 à 43 voix longues. K règle combien.
+
+**Ce que ça ne dit pas.** C'est sa porte rejouée, pas elle : on ne sait pas si elle *tient* ces lieux, ni ce qu'elle en chérit.
+Il faut une écoute dans le moteur avec ce pont (par l'enveloppe du banc, sans toucher au moteur). La variante a été ajoutée
+après lecture. Les traits décrivent toujours très mal les récits (variance expliquée −0,10 à +0,06 sur les textes témoins) et
+pourtant ce qu'ils font désigner suit le sujet : ce n'est pas compris. Le sens fin n'y est pas (C partage plus que B). Un seul
+corpus, technique ; un modèle, une couche ; k = 12.
+
+Sorties : `calib/resonance/resultats/pont_rare.txt`, `pont_rare_scene.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

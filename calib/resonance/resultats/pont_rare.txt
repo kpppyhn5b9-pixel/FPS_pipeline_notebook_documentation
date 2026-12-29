@@ -1,0 +1,44 @@
+CORPUS : 60256 mots d'apprentissage (200 passages) · autoencodeurs : rares : variance expliquee 0.31 sur le corpus, 0.01 sur les textes temoins en ordre, traits jamais actifs sur le corpus 0 · rares, K = 10 : variance expliquee 0.35 sur le corpus, 0.03 sur les textes temoins en ordre, traits jamais actifs sur le corpus 0
+
+CE QUE CHAQUE VOIX RECOIT sur les textes temoins (jamais vus)
+  pont           | voix au-dessus du seuil de la porte a chaque mot (moyenne) | voix muettes sur les sept textes (jamais au-dessus du seuil) | persistance d'un mot au suivant (moyenne des voix non muettes, texte A)
+  hasard         | A 14.0 B 14.2 C 14.1 D 13.2 Dp 13.2 E 12.3 H 15.3 |   0 | +0.31 (sur 100 voix)
+  hasard rare    | A  5.0 B  5.0 C  5.0 D  4.9 Dp  4.9 E  5.0 H  5.0 |   0 | +0.11 (sur 100 voix)
+  independants   | A  3.9 B  4.1 C  4.0 D  3.6 Dp  3.8 E  4.2 H  4.4 |   7 | +0.16 (sur 100 voix)
+  rares          | A  4.7 B  4.8 C  4.8 D  4.6 Dp  4.7 E  4.7 H  4.6 |   2 | +0.16 (sur 94 voix)
+  rares, K = 10  | A  7.9 B  7.8 C  7.8 D  7.9 Dp  8.0 E  7.6 H  7.9 |   0 | +0.18 (sur 99 voix)
+
+LA PORTE REJOUEE, MOT A MOT (aucune scene ajoutee) : voix designees par pas · designees au moins une fois · au moins 13.9 u.t. · revenues (2 sejours ou plus)
+  pont           |                   A |                   B |                   C |                   D |                  Dp |                   E |                   H
+  hasard         |  0.3 ·  34 ·   0 ·   4 |  0.4 ·  37 ·   0 ·  10 |  0.3 ·  37 ·   1 ·   5 |  0.4 ·  33 ·   2 ·   7 |  0.3 ·  30 ·   2 ·   7 |  0.5 ·  18 ·   5 ·   8 |  1.4 ·  42 ·  10 ·  18
+  hasard rare    |  0.0 ·   6 ·   0 ·   0 |  0.0 ·   8 ·   0 ·   0 |  0.0 ·   7 ·   0 ·   0 |  0.1 ·   8 ·   0 ·   1 |  0.0 ·  11 ·   0 ·   0 |  0.0 ·   6 ·   0 ·   1 |  0.1 ·  12 ·   1 ·   4
+  independants   |  0.2 ·   9 ·   1 ·   2 |  0.2 ·  12 ·   1 ·   4 |  0.1 ·   8 ·   1 ·   3 |  0.0 ·   3 ·   0 ·   0 |  0.1 ·   9 ·   0 ·   5 |  0.6 ·   7 ·   3 ·   4 |  0.2 ·  12 ·   1 ·   5
+  rares          |  0.8 ·  57 ·   6 ·  23 |  0.9 ·  58 ·   4 ·  31 |  1.0 ·  56 ·   6 ·  26 |  0.9 ·  57 ·   3 ·  26 |  1.2 ·  59 ·  10 ·  29 |  1.4 ·  35 ·   6 ·  13 |  1.7 ·  57 ·   9 ·  32
+  rares, K = 10  |  1.0 ·  65 ·   4 ·  20 |  0.9 ·  60 ·   6 ·  26 |  1.0 ·  63 ·   6 ·  22 |  1.2 ·  64 ·   6 ·  34 |  1.5 ·  71 ·  11 ·  39 |  1.8 ·  43 ·   6 ·  15 |  2.3 ·  62 ·  11 ·  31
+
+LA PORTE REJOUEE, avec la scene tau 5, moyenne rendue : voix designees par pas · designees au moins une fois · au moins 13.9 u.t. · revenues (2 sejours ou plus)
+  pont           |                   A |                   B |                   C |                   D |                  Dp |                   E |                   H
+  hasard         |  5.8 ·  97 ·  62 ·  81 |  6.2 · 100 ·  74 ·  90 |  6.0 ·  98 ·  70 ·  85 |  5.6 ·  97 ·  54 ·  78 |  5.2 ·  98 ·  63 ·  81 |  4.9 ·  84 ·  39 ·  49 |  7.2 ·  94 ·  56 ·  69
+  hasard rare    |  0.9 ·  67 ·   0 ·   5 |  1.0 ·  79 ·   1 ·  17 |  1.1 ·  80 ·   1 ·  16 |  0.7 ·  64 ·   0 ·   3 |  0.8 ·  72 ·   0 ·  10 |  0.5 ·  51 ·   0 ·   1 |  1.1 ·  75 ·   3 ·   8
+  independants   |  2.6 ·  78 ·  22 ·  27 |  2.7 ·  80 ·  24 ·  35 |  3.0 ·  84 ·  26 ·  34 |  2.4 ·  78 ·  15 ·  18 |  2.5 ·  83 ·  20 ·  35 |  2.8 ·  70 ·  11 ·  19 |  3.3 ·  79 ·  21 ·  30
+  rares          |  5.6 ·  98 ·  66 ·  70 |  5.4 ·  98 ·  65 ·  70 |  5.8 ·  98 ·  63 ·  69 |  6.2 ·  97 ·  71 ·  72 |  6.8 ·  98 ·  89 ·  73 |  5.6 ·  98 ·  37 ·  63 |  8.9 ·  98 ·  80 ·  74
+  rares, K = 10  |  6.9 · 100 ·  79 ·  80 |  6.6 · 100 ·  85 ·  81 |  6.9 · 100 ·  77 ·  79 |  7.5 · 100 ·  82 ·  86 |  8.1 · 100 ·  91 ·  83 |  6.8 · 100 ·  50 ·  70 |  9.0 · 100 ·  76 ·  85
+
+CE QUE DEUX TEXTES PARTAGENT : correlation, sur les cent voix, du temps total de designation
+  paire                      |         hasard m.a.m. |          hasard tau 5 |    hasard rare m.a.m. |     hasard rare tau 5 |   independants m.a.m. |    independants tau 5 |          rares m.a.m. |           rares tau 5 |  rares, K = 10 m.a.m. |   rares, K = 10 tau 5
+  A et sa paraphrase B       |                 +0.08 |                 +0.32 |                 +0.29 |                 +0.15 |                 +0.92 |                 +0.80 |                 +0.70 |                 +0.58 |                 +0.61 |                 +0.46
+  D et sa paraphrase Dp      |                 +0.73 |                 +0.65 |                 +0.04 |                 +0.07 |                 +0.14 |                 +0.58 |                 +0.63 |                 +0.76 |                 +0.68 |                 +0.74
+  A et C (sens retourne)     |                 +0.54 |                 +0.62 |                 +0.95 |                 +0.48 |                 +0.98 |                 +0.87 |                 +0.76 |                 +0.75 |                 +0.75 |                 +0.72
+  A et E (melange)           |                 -0.07 |                 -0.34 |                 +0.46 |                 +0.12 |                 -0.02 |                 +0.02 |                 -0.02 |                 +0.02 |                 -0.14 |                 -0.05
+  A et D (autre sujet)       |                 +0.27 |                 +0.19 |                 +0.15 |                 +0.28 |                 +0.09 |                 +0.30 |                 +0.22 |                 +0.21 |                 -0.00 |                 +0.10
+  A et H (autre sujet)       |                 +0.19 |                 +0.08 |                 +0.28 |                 +0.28 |                 +0.16 |                 +0.38 |                 +0.19 |                 +0.02 |                 +0.10 |                 +0.15
+  D et H (autre sujet)       |                 +0.14 |                 +0.13 |                 -0.04 |                 -0.05 |                 +0.31 |                 +0.54 |                 +0.11 |                 -0.03 |                 -0.06 |                 +0.02
+  B et Dp (autres sujets)    |                 +0.02 |                 +0.15 |                 +0.05 |                 +0.08 |                 -0.03 |                 +0.46 |                 +0.18 |                 +0.30 |                 +0.07 |                 +0.18
+
+UN COUP D'OEIL : pour le pont « rares », les trois voix designees le plus longtemps mot a mot dans A et dans D, et les mots ou leur trait est actif
+  A · voix 51 · designee  25.3 u.t. · trait actif sur 36 mots : and l 'h iver est arriv é , la maison est de venue use . Ma m ère beaucoup , je ais dans le salon avec les es , un pl . courts n ais ress
+  A · voix  9 · designee  16.6 u.t. · trait actif sur 43 mots : maison ère moi oux Je rien ie nouvelles du ors ais cont sa journée Je pièce Je é ces irs iver , 'est la présence qui travers é moi . Ce qui là mieux , je é ris plus inaire
+  A · voix 96 · designee  16.6 u.t. · trait actif sur 30 mots : est rien de ors j 'all ais elle part que je gar de , 'a é avec moi qui était là quand ça all ait , le reste n pas
+  D · voix 51 · designee  29.2 u.t. · trait actif sur 41 mots : chant ier naval ou vre à six heures . Les prem iers és all ument les project eurs et vér ient la press ion des comp les urs . La co que ch ier est ée aines et . Le
+  D · voix 44 · designee  17.7 u.t. · trait actif sur 29 mots : ier eurs press ion des urs que les pont ur ipes te les ards isseur modèle diam pièce in che if ling ur pla ques éo date sera ale
+  D · voix 88 · designee  16.8 u.t. · trait actif sur 34 mots : la ion des les sou comm encent ter faut oyer il ne ple ut pas ent la s 'en urer Si la mét éo t ient , on il fa ud ra er la

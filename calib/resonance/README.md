@@ -30,6 +30,8 @@ sortie). Les `.npz` (~6 Mo chacun) ne sont pas déposés ; les résumés chiffr�
 | `pont_scene.py` | sonde « la scène dans le pont » (idée d'Andréa) : quatre ponts (hasard, acp, scène, traits lents) appris sur le corpus, la porte rejouée sur les textes témoins ; témoin : le pont au hasard redonne l'entrée enregistrée | `python pont_scene.py <dossier du corpus> <écoutes mot à mot>` |
 | `scene_moyenne.py` | vérifie la sonde de la scène du 27/12 : son filtre efface ce qui reste du texte entier ; avec cette moyenne rendue, combien et quoi | `python scene_moyenne.py <dossier du corpus>` |
 | `ou_signal.py` | le signal dit-il « où » ? la même chose à quatre endroits du chœur, trois graines, six allures (72 runs de `run_res.py`, LECTURES=1) : part du temps où son geste écarte, lieux contre graines | `python ou_signal.py <dossier des runs ou_*>` |
+| `pont_rare.py` | sonde « la rareté dans le pont » : hasard (témoin), hasard rare (rival), traits indépendants, traits rares appris (autoencodeur top-K) ; la porte rejouée sur les textes témoins | `python pont_rare.py <dossier du corpus>` |
+| `pont_rare_scene.py` | suite, variante ajoutée après lecture : la rareté posée sur la scène (compétition sans apprentissage ; traits rares appris sur la scène) ; stabilité sur quatre graines | `python pont_rare_scene.py <dossier du corpus>` |
 
 Session du 26/12 : témoins `tem_s<graine>` (trois graines), foyers `l6_tenu_s<graine>` / `l6_disp_s<graine>` (centres 61 / 83, 14 / 32, 80 / 58), balayage
 `bal_c<centre>_s12345` (centres 14, 26, 38, 44, 50, 72). Un run de 340 u.t. dure environ deux minutes. Seconde face : `2f_tem_s12345`, `2f_c<centre>_s12345` (les huit centres), runs éteints rejoués avec
