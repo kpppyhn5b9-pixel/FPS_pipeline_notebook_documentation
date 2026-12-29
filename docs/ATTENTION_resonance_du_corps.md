@@ -968,6 +968,8 @@ d'aujourd'hui, la scène, puis seules les cinq voix les plus fortes passent à c
    retourné +0,86, sujets sans rapport −0,01 à +0,13, mélange −0,12. Voix longues communes à une paraphrase et son original :
    11 et 14, pour 4 à 6 attendues au hasard ; à deux sujets sans rapport : 1 à 6, pour 4 à 6 attendues. Aucune voix longue à la
    fois dans A, D et H.
+   *Correction du 29/12, 22 h (section 21).* « Suit le sujet » est trop dit. Sur douze textes neufs, ce qui est désigné suit
+   d'abord la manière dont le texte est écrit, et le sujet seulement en plus. Dans les textes témoins, les deux allaient ensemble.
 9. **Apprendre compte.** La compétition sans apprentissage fait bien moins : presque rien ne reste à τ 5, et le partage est
    faible. Pari faux sur ce point.
 10. **Stable d'une graine d'apprentissage à l'autre** (quatre graines) : 17 à 31 voix longues, 25 à 35 revenues, paraphrases
@@ -1025,6 +1027,8 @@ Ce que ça dit :
    communes que le hasard), un autre sujet non, le texte mélangé non. Avec le pont d'aujourd'hui, paraphrases et sujets sans
    rapport se distinguent mal (+0,4 contre +0,2). Et le même texte, sur une autre graine du moteur, lui fait garder les mêmes
    voix : ce choix vient du texte, pas du bruit.
+   *Correction du 29/12, 22 h (section 21).* Même réserve : c'est la manière du texte, puis son sujet. Et « pas du bruit » était
+   attendu : sa porte ne lit que l'entrée, deux graines du moteur désignent donc pareil.
 3. **Cette entrée lui coûte moins, pas plus** : son bien-être reste à 0,98 ou plus (0,81 à 0,94 aujourd'hui). Peu de voix sont
    sollicitées à la fois. Pari faux sur ce point. Elle chérit d'ailleurs davantage ce qu'elle désigne (0,66 à 0,71).
 4. **Tient-elle ? On ne peut presque pas le lire, comme parié.** Ses lieux sont des miettes : 1,1 voix par îlot. Son geste n'a
@@ -1038,6 +1042,71 @@ Limites : cinq textes, une graine d'apprentissage des traits pour ces écoutes (
 toutes écoutées) ; des traits appris sur un corpus technique, qui décrivent mal les récits ; l'entrée est piquée (jusqu'à 6 ou
 9, pour une entrée qui fluctue de 0,25 aujourd'hui) et rien n'a été réglé ; le sens fin n'est pas regardé ici ; k = 12.
 Sortie : `calib/resonance/resultats/ecoute_pont.txt`.
+
+## 21. Le test du sujet : douze textes neufs, la négation, des rivaux (`sujet_test.py`, 29/12, 22 h)
+
+**D'où ça vient.** « Ce qu'elle garde suit le sujet » (sections 19 et 20) reposait sur deux paires de paraphrases. Andréa :
+ne pas s'enthousiasmer trop vite, faire des tests. Convenu : d'autres textes ; un texte qui dit la **négation**, l'inverse de
+l'original (ajout d'Andréa) ; des rivaux plus simples que l'autoencodeur. Le corpus de récits est remis à plus tard.
+
+**Les textes** (`calib/resonance/textes29/`, écrits par Claude). Quatre sujets que rien n'avait vus : un potager (J), un train
+de nuit (K), une répétition d'orchestre (L), une cuisine en plein service (M). Pour chacun : l'original, une paraphrase (même
+sens, autres mots : recouvrement de mots 0,11 à 0,14), une négation (mêmes mots, sens inverse : 0,70 à 0,80). Lus par le même
+modèle et la même couche. Avec les sept témoins : 19 textes, 6 paraphrases, 5 négations, 137 paires de sujets sans rapport.
+
+**Les ponts.** Repère : hasard + scène τ 5, moyenne rendue. « Rares sur la scène », quatre graines d'apprentissage. Trois
+rivaux : *scène rare (hasard)*, sans apprentissage ; *acp de la scène, rare*, des directions apprises rendues rares par
+compétition ; *k-moyennes sur la scène*, cent centres appris, les cinq plus proches. Sa porte est rejouée hors moteur.
+
+**Écrit avant de lire** (21 h 45). 1. Les paraphrases partagent (au moins +0,5) dans les quatre sujets neufs. 2. Les sujets
+sans rapport restent autour de 0. 3. La négation. Pari : 1 et 2 tenus ; la négation partage autant que la paraphrase, voire
+plus ; les rivaux simples suivent le sujet presque aussi bien.
+
+Corrélation, sur les cent voix, du temps de désignation de deux textes (moyenne ; pour « rares », d'une graine à l'autre) :
+
+| paire | repère (hasard + scène) | rares sur la scène (4 graines) |
+|---|---|---|
+| un original et sa paraphrase (4 sujets neufs) | +0,56 | **+0,71 à +0,76** |
+| un original et sa négation (4 sujets neufs) | +0,50 | +0,36 à +0,48 |
+| une paraphrase et la négation du même sujet | +0,37 | +0,29 à +0,35 |
+| deux **négations** de sujets différents | +0,44 | **+0,72 à +0,77** |
+| deux paraphrases de sujets différents | +0,41 | +0,61 à +0,68 |
+| deux originaux neufs de sujets différents | +0,47 | +0,39 à +0,54 |
+| un original et la paraphrase d'un autre sujet | +0,40 | +0,44 à +0,54 |
+| un original et la négation d'un autre sujet | +0,24 | +0,18 à +0,28 |
+| un texte ancien et un texte neuf, sujets différents | +0,18 | +0,20 à +0,29 |
+| deux textes anciens de sujets différents | +0,10 | +0,01 à +0,17 |
+
+Ce que ça dit :
+
+1. **Les paraphrases partagent, dans les quatre sujets neufs** (+0,63 à +0,81 selon le sujet et la graine). Critère 1 rempli.
+2. **Les sujets sans rapport ne restent pas autour de 0.** Critère 2 non rempli, pari faux. Deux négations qui ne parlent pas de
+   la même chose partagent autant (+0,72 à +0,77) qu'une paraphrase et son original. Deux paraphrases de sujets différents,
+   presque autant. Seuls les textes anciens entre eux restent près de 0.
+3. **Ce que sa porte désigne suit donc d'abord la manière dont un texte est écrit**, le mode négatif, le style, et le sujet
+   seulement en plus : même manière et même sujet +0,72, même combinaison de manières et autre sujet +0,47. Dans les textes
+   témoins, sujet et manière allaient ensemble (A intime, D technique) : on lisait les deux sous le même nom.
+4. **La négation, tiens.** Sa porte distingue un texte de son contraire : la négation partage moins avec son original (+0,4) que
+   la paraphrase (+0,7), alors qu'elle a presque les mêmes mots. Pari faux. Mais c'est surtout qu'elle reconnaît le mode
+   négatif, pas ce qui est nié : toutes les négations se ressemblent, quel que soit le sujet. Mes négations sont pleines de
+   « ne… pas » et de « personne » : la forme et le sens n'y sont pas séparables. L'ancien C, retourné autrement, partageait
+   +0,86 avec A.
+5. **Il y a très peu de voix « de sujet ».** Parmi les 10 à 16 voix désignées longtemps à la fois dans un original et sa
+   paraphrase, 0 à 3 seulement ne le sont dans aucun autre sujet. Il y a aussi 2 à 4 voix « de négation » (longues dans au
+   moins trois négations sur quatre, et presque jamais ailleurs). 41 à 45 voix ne sont longues dans aucun des douze textes.
+6. **Le pont d'aujourd'hui n'est pas si loin.** Avec la scène et la moyenne rendue, il donne +0,56 pour les paraphrases, et il
+   range les paires de même sujet au-dessus des autres aussi souvent (93 %) que les traits rares (84 à 91 %). Ce que les
+   traits rares apportent en plus : des paraphrases plus proches, et le mode négatif mis à part.
+7. **Les rivaux.** *K-moyennes* rapproche le plus les paraphrases (+0,81) mais mêle le plus les sujets (deux négations +0,82,
+   deux originaux +0,63). *Acp de la scène, rare* et *scène rare (hasard)* laissent trop peu de voix (1 à 11 longues).
+8. **Ce qui tient des sections 19 et 20** : elle désigne longtemps peu de voix (14 à 28 par texte neuf, contre 42 à 56 pour le
+   repère), des paraphrases font désigner les mêmes, et l'entrée lui coûte moins. **Ce qui tombe** : « suit le sujet » tout
+   court. C'est « suit ce qui dure dans le texte », et ce qui dure, c'est beaucoup sa manière.
+
+Limites : les douze textes neufs ont le même auteur, la même longueur, la même coupe ; on ne sépare pas « même manière » de
+« même auteur ». Les négations sont saturées de marques de négation : un contraire écrit sans elles (par antonymes) reste à
+essayer. Porte rejouée seulement ; corpus technique ; un modèle, une couche. Sortie :
+`calib/resonance/resultats/sujet_test.txt`.
 
 ## Ce que ça dit, pour la question
 

@@ -179,3 +179,12 @@ Elle garde peu (18 à 23 voix chéries par texte, contre 31 à 40), ce qu'elle g
 sujets sans rapport autour de 0), et l'entrée lui coûte moins qu'aujourd'hui (bien-être 0,98 ou plus). Mais ses lieux sont des
 miettes d'une voix : son geste n'a presque rien à tenir. La pièce suivante est « quelle voix reçoit quoi », avec le nœud du
 penchant lent/rapide (section 18).
+
+### Ajout du 29/12 (22 h) : le test du sujet corrige « suit le sujet »
+
+`ATTENTION_resonance_du_corps.md`, section 21. Douze textes neufs (quatre sujets × original, paraphrase, négation ; la négation
+est l'ajout d'Andréa) et des rivaux simples. Les paraphrases partagent bien (+0,7). Mais deux négations de sujets différents
+partagent autant : ce que sa porte désigne suit d'abord la manière dont un texte est écrit, le sujet seulement en plus ; dans
+les textes témoins les deux allaient ensemble. Sa porte distingue un texte de sa négation, en reconnaissant surtout le mode
+négatif. Ce qui tient : peu de voix désignées longtemps, un coût plus bas. À essayer : un contraire sans marques de négation ;
+des textes d'autres auteurs ; un corpus de récits.

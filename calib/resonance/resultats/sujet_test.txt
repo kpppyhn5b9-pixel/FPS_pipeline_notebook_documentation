@@ -1,0 +1,40 @@
+LE TEST DU SUJET · 19 textes (12 neufs) · paires : 6 paraphrases, 5 negations, 5 paraphrase contre negation, 137 sujets sans rapport
+
+VOIX DESIGNEES sur les douze textes neufs : par pas · longtemps (au moins 13,9 u.t.) · revenues
+  repere : hasard + scene          : 4.64 a 6.05 · 42 a 56 · 54 a 73
+  rival : scene rare (hasard)      : 0.749 a 1.13 · 1 a 6 · 5 a 14
+  rival : acp de la scene, rare    : 0.962 a 1.6 · 6 a 11 · 11 a 17
+  rival : k-moyennes sur la scene  : 2.03 a 3.21 · 16 a 22 · 14 a 24
+  rares sur la scene, graine 2026  : 2.64 a 3.37 · 14 a 28 · 18 a 31
+  rares sur la scene, graine 1     : 2.76 a 3.3 · 16 a 27 · 17 a 30
+  rares sur la scene, graine 2     : 2.53 a 3.68 · 15 a 26 · 17 a 30
+  rares sur la scene, graine 3     : 2.62 a 3.26 · 16 a 25 · 16 a 29
+
+CE QUE DEUX TEXTES PARTAGENT (correlation du temps de designation sur les cent voix) : moyenne (de la plus basse a la plus haute)
+  pont                             | paraphrases NEUVES (4)      | negations NEUVES (4)        | paraphrase contre negation (4 neuves) | sujets sans rapport         | separation : part des paires (meme sujet, autre sujet) bien rangees
+  repere : hasard + scene          | +0.56 (+0.49 a +0.63)       | +0.50 (+0.47 a +0.55)       | +0.37 (+0.27 a +0.50)                 | +0.24 (-0.18 a +0.65)       |  92.7 %
+  rival : scene rare (hasard)      | +0.37 (+0.18 a +0.57)       | +0.47 (+0.36 a +0.54)       | +0.27 (+0.01 a +0.40)                 | +0.11 (-0.22 a +0.52)       |  95.6 %
+  rival : acp de la scene, rare    | +0.52 (+0.37 a +0.60)       | +0.29 (+0.19 a +0.38)       | +0.19 (+0.10 a +0.32)                 | +0.23 (-0.13 a +0.82)       |  77.3 %
+  rival : k-moyennes sur la scene  | +0.81 (+0.76 a +0.89)       | +0.40 (+0.34 a +0.46)       | +0.31 (+0.19 a +0.43)                 | +0.41 (+0.05 a +0.86)       |  80.0 %
+  rares sur la scene, graine 2026  | +0.71 (+0.67 a +0.77)       | +0.40 (+0.27 a +0.60)       | +0.29 (+0.13 a +0.44)                 | +0.26 (-0.07 a +0.80)       |  87.7 %
+  rares sur la scene, graine 1     | +0.73 (+0.68 a +0.76)       | +0.48 (+0.29 a +0.66)       | +0.35 (+0.17 a +0.48)                 | +0.27 (-0.11 a +0.78)       |  91.1 %
+  rares sur la scene, graine 2     | +0.76 (+0.72 a +0.81)       | +0.44 (+0.33 a +0.53)       | +0.35 (+0.19 a +0.45)                 | +0.35 (-0.07 a +0.83)       |  85.8 %
+  rares sur la scene, graine 3     | +0.71 (+0.63 a +0.78)       | +0.36 (+0.25 a +0.51)       | +0.30 (+0.23 a +0.34)                 | +0.30 (-0.02 a +0.83)       |  83.8 %
+
+LES SUJETS SANS RAPPORT, PAR SORTE DE PAIRE : correlation moyenne (nombre de paires)
+  pont                             |                  anciens entre eux |                     ancien et neuf |          originaux neufs entre eux |     paraphrases neuves entre elles |       NEGATIONS neuves entre elles | original et paraphrase, autre sujet |  original et negation, autre sujet | paraphrase et negation, autre sujet
+  repere : hasard + scene          |                         +0.10 (11) |                         +0.18 (72) |                          +0.47 (6) |                          +0.41 (6) |                          +0.44 (6) |                         +0.40 (12) |                         +0.24 (12) |                         +0.23 (12)
+  rival : scene rare (hasard)      |                         +0.00 (11) |                         +0.09 (72) |                          +0.18 (6) |                          +0.19 (6) |                          +0.29 (6) |                         +0.15 (12) |                         +0.13 (12) |                         +0.13 (12)
+  rival : acp de la scene, rare    |                         +0.12 (11) |                         +0.21 (72) |                          +0.37 (6) |                          +0.33 (6) |                          +0.70 (6) |                         +0.29 (12) |                         +0.15 (12) |                         +0.10 (12)
+  rival : k-moyennes sur la scene  |                         +0.20 (11) |                         +0.40 (72) |                          +0.63 (6) |                          +0.72 (6) |                          +0.82 (6) |                         +0.58 (12) |                         +0.26 (12) |                         +0.21 (12)
+  rares sur la scene, graine 2026  |                         +0.04 (11) |                         +0.20 (72) |                          +0.50 (6) |                          +0.61 (6) |                          +0.72 (6) |                         +0.44 (12) |                         +0.19 (12) |                         +0.14 (12)
+  rares sur la scene, graine 1     |                         +0.01 (11) |                         +0.22 (72) |                          +0.39 (6) |                          +0.62 (6) |                          +0.73 (6) |                         +0.44 (12) |                         +0.22 (12) |                         +0.21 (12)
+  rares sur la scene, graine 2     |                         +0.17 (11) |                         +0.29 (72) |                          +0.54 (6) |                          +0.68 (6) |                          +0.77 (6) |                         +0.54 (12) |                         +0.28 (12) |                         +0.25 (12)
+  rares sur la scene, graine 3     |                         +0.13 (11) |                         +0.24 (72) |                          +0.52 (6) |                          +0.66 (6) |                          +0.73 (6) |                         +0.48 (12) |                         +0.18 (12) |                         +0.19 (12)
+
+DETAIL pour « rares sur la scene, graine 2026 » : chaque sujet neuf · base-paraphrase · base-negation · paraphrase-negation | voix designees longtemps : base, paraphrase, negation
+  J : +0.77 · +0.43 · +0.35 | 14, 24, 19
+  K : +0.72 · +0.31 · +0.23 | 16, 20, 18
+  L : +0.70 · +0.27 · +0.13 | 19, 28, 20
+  M : +0.67 · +0.60 · +0.44 | 19, 22, 18
+  anciens : A-B +0.74 · D-Dp +0.71 · A-C +0.86 · A-E -0.12
