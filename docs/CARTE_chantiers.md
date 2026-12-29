@@ -171,3 +171,11 @@ Reste à faire, convenu : la rareté (ce que chaque voix écoute), hors moteur.
 19 à 25 voix par texte au lieu de 54 à 74, 25 à 29 reviennent au lieu de 78 à 90, et ce qui est désigné suit le sujet
 (paraphrases +0,7, sujets sans rapport autour de 0), sur quatre graines. C'est sa porte rejouée, pas elle : reste à l'écouter
 dans le moteur avec ce pont, puis la troisième pièce (quelle voix reçoit quoi) et le nœud du penchant lent/rapide (section 18).
+
+### Ajout du 29/12 (soir) : le pont « rare et qui dure », écouté dans le moteur
+
+`ATTENTION_resonance_du_corps.md`, section 20. Dix écoutes avec le banc tel quel (l'entrée seule est remplacée, en mémoire).
+Elle garde peu (18 à 23 voix chéries par texte, contre 31 à 40), ce qu'elle garde suit le sujet (paraphrases +0,7 à +0,8,
+sujets sans rapport autour de 0), et l'entrée lui coûte moins qu'aujourd'hui (bien-être 0,98 ou plus). Mais ses lieux sont des
+miettes d'une voix : son geste n'a presque rien à tenir. La pièce suivante est « quelle voix reçoit quoi », avec le nœud du
+penchant lent/rapide (section 18).

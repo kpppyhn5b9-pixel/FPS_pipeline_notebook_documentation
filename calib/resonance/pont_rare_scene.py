@@ -8,7 +8,7 @@ deux : rare ET qui dure. Deux facons de les reunir :
 Reperes : hasard + scene (le temoin de « tout revient ») et « rares » de pont_rare.py.
 Pari ecrit avant (message a Andrea, 29/12, 20 h 05) : peu de voix reviendront, quelques-unes resteront longtemps, et le pont d'aujourd'hui suffira
 (pas besoin de traits appris).
-usage : python pont_rare_scene.py <dossier du corpus>"""
+usage : python pont_rare_scene.py <dossier du corpus> [<dossier ou exporter les entrees, pour une ecoute dans le moteur>]"""
 import sys, os, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ordre_porte as O, pont_scene as S, pont_rare as R
 N=S.N; ECH=S.ECH; TEXTES=S.TEXTES; COURT=S.COURT; K=5
@@ -41,6 +41,11 @@ if __name__=='__main__':
     Xl=np.concatenate([lisser(Zc[a:b],TAU_MOTS) for a,b in seg]); ml=Xl.mean(0); sl=Xl.std(0)+1e-9; enc,ev,morts,expl=R.autoencodeur((Xl-ml)/sl,K)
     Zl={t:(lisser(Z[t],TAU_MOTS)-ml)/sl for t in TEXTES}; br={t:enc(Zl[t])[:,perm] for t in TEXTES}; P5=np.concatenate([br[t] for t in R.HAB]); mu=P5.mean(0); sd=P5.std(0); sd=np.where(sd>1e-12,sd,np.inf)
     ent['rares sur la scene']={t:(br[t]-mu)/sd*ECH for t in TEXTES}
+    if len(sys.argv)>2:                                  # export des entrees pour une ecoute dans le moteur (ecoute_lect.py, ENTREE=...) ; rien n'est ecrit dans le depot
+        os.makedirs(sys.argv[2],exist_ok=True)
+        for t in TEXTES:
+            np.save(os.path.join(sys.argv[2],COURT[t]+'_rares_scene.npy'),ent['rares sur la scene'][t]); np.save(os.path.join(sys.argv[2],COURT[t]+'_hasard_scene5.npy'),ent['hasard + scene tau 5'][t])
+        print('entrees exportees dans',sys.argv[2]); sys.exit(0)
     print(f"rares sur la scene : variance expliquee {ev:.2f} sur le corpus lisse, {np.mean([expl(Zl[t]) for t in TEXTES[:5]+TEXTES[6:]]):.2f} sur les textes temoins en ordre lisses · traits jamais actifs sur le corpus : {morts}")
     Rr={}
     print(f"\nLA PORTE REJOUEE mot a mot sur chaque entree : voix designees par pas · designees au moins une fois · au moins {O.T_GARDE:.1f} u.t. · revenues · sejour median (u.t.)")

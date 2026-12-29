@@ -7,6 +7,7 @@ les lieux d'un texte soient des regions et non des strates isolees). A utiliser 
 SCENE=40 : une sonde de l'idee d'Andrea (27/12) : donner a la FPS la SCENE LENTE du texte au lieu du mot a mot. Filtre du premier ordre, tau en u.t., sur
 l'entree de chaque strate (le coeur commun de docs/ATTENTION_reconnaissance.md), puis remise a l'echelle du pont (chaque strate centree-reduite sur le texte,
 rendue a l'ecart-type moyen de l'entree d'origine ; sans cela la scene, moyennee, passerait sous tous les seuils). Sonde seulement : rien n'est decide.
+ENTREE=<fichier.npy> (29/12) : un autre pont. L'entree de chaque mot (mots x strates) est lue dans ce fichier, prepare hors moteur, a la place de celle du banc.
 PARVOIX=1 (avec LECTURES=1 ; 28/12) : ecrit a cote de l'ecoute `<out>_parvoix.npz` : `xr` (pas x voix : le resserrement de l'ilot de chaque voix) et `xn` (taille de l'ilot).
 FPS_ROOT : la racine du depot a utiliser (par defaut celle de ce fichier) ; sert au temoin « moteur d'avant » (un autre arbre du depot).
 usage: [LECTURES=1] [FPS_ROOT=...] python ecoute_lect.py --textes <texte.npz> [--k 12 --apres 50 --seed 12345 ...] --out <ecoute.npz>"""
@@ -31,6 +32,13 @@ if os.environ.get('SCENE'):
         S=(S-S.mean(0))/(S.std(0)+1e-9)*float(I.std(0).mean())
         return _ec(nom, mots, S, k, seed, silence, N, reve)
     banc.ecouter=ecouter_scene
+if os.environ.get('ENTREE'):                              # (29/12) un autre PONT : l'entree de chaque mot est lue dans un fichier .npy (mots x strates) prepare hors moteur
+    import numpy as np                                   # (pont_rare_scene.py). Le banc et le moteur ne changent pas : seule l'entree donnee a banc.ecouter est remplacee, en memoire.
+    _ec2=banc.ecouter; _ent=np.load(os.environ['ENTREE']).astype(float)
+    def ecouter_entree(nom, mots, I_tok, k, seed, silence=200.0, N=None, reve=None):
+        assert _ent.shape==np.asarray(I_tok).shape, (_ent.shape, np.asarray(I_tok).shape)
+        return _ec2(nom, mots, _ent, k, seed, silence, N, reve)
+    banc.ecouter=ecouter_entree
 XR={'r':[], 'n':[], 'agg':[]}
 if os.environ.get('PARVOIX')=='1':                       # (28/12) pour la sonde x : la lecture par voix (parvoix.py), ecrite A COTE de l'ecoute, dans <out>_parvoix.npz
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import parvoix, dynamics; parvoix.envelopper(dynamics, XR)

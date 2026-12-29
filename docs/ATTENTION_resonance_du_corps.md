@@ -981,6 +981,64 @@ corpus, technique ; un modèle, une couche ; k = 12.
 
 Sorties : `calib/resonance/resultats/pont_rare.txt`, `pont_rare_scene.txt`.
 
+## 20. Le pont « rare et qui dure », écouté dans le moteur (`ecoute_pont.py`, 29/12, soir)
+
+**D'où ça vient.** La section 19 rejouait sa porte. Ici ce sont de vraies écoutes : le banc d'Andréa (`relire_npz.py`) lancé tel
+quel par `ecoute_lect.py`, dont une option `ENTREE` remplace seulement, en mémoire, l'entrée de chaque mot par celle du nouveau
+pont (préparée hors moteur par `pont_rare_scene.py`). Ni le moteur ni le banc ne sont touchés. Dix écoutes : A, B, D, Dp, E avec
+le pont « rares sur la scène » (plus A sur une autre graine du moteur) ; A, B, D, Dp avec le pont d'aujourd'hui et la scène τ 5,
+moyenne rendue, comme repère. Les traits sont posés **au hasard** le long du chœur : on ne touche pas encore à « quelle voix
+reçoit quoi ».
+
+**Témoins.** L'entrée enregistrée est le fichier donné (écart nul) ; la porte rejouée hors moteur redonne la désignation
+enregistrée (aucune case différente), sur les dix écoutes.
+
+**Écrit avant de lire** (20 h 10). 1. Garde-t-elle peu (moins de 30 voix chéries) ? 2. Ce qu'elle garde suit-il le sujet ?
+3. Tient-elle ? 4. Que lui coûte cette entrée ? Pari : 1 et 2 oui ; 3 presque illisible, des miettes d'une voix ; 4 un peu
+plus cher qu'aujourd'hui.
+
+| | rare et qui dure (A, B, D, Dp) | aujourd'hui + scène (A, B, D, Dp) |
+|---|---|---|
+| voix désignées par pas | 2,3 à 2,9 | 5,2 à 6,2 |
+| voix désignées au moins 13,9 u.t. | 19 à 25 | 54 à 74 |
+| **voix chéries à la fin (m > 0,5)** | **18 à 23** | 31 à 40 |
+| ce qu'elle chérit des voix désignées longtemps (m moyen) | 0,66 à 0,71 | 0,48 à 0,56 |
+| son bien-être pendant le texte : moyen · le plus bas | 0,98 à 1,00 · 0,88 à 0,97 | 0,81 à 0,94 · 0,55 à 0,75 |
+| îlots par pas · voix par îlot | 4,8 à 4,9 · 1,1 | 19 à 20 · 1,4 |
+| part du temps où son geste a une lecture | 24 à 34 % | 97 à 99 % |
+| son geste écarte (du temps lisible) · resserrement médian | 27 à 37 % · 0,20 à 0,57 | 23 à 27 % · 0,69 à 0,78 |
+
+Ce qu'elle chérit à la fin, d'un texte à l'autre (corrélation sur les cent voix · voix chéries dans les deux, attendues au hasard) :
+
+| paire | rare et qui dure | aujourd'hui + scène |
+|---|---|---|
+| A et sa paraphrase B | +0,78 · 11 (3,6) | +0,39 · 19 (13,6) |
+| D et sa paraphrase Dp | +0,70 · 13 (4,4) | +0,46 · 19 (11,8) |
+| quatre paires de sujets sans rapport | −0,01 à +0,23 · 1 à 6 (3,4 à 4,6) | +0,15 à +0,22 · 15 à 18 (10,5 à 15,2) |
+| A et E (mélange) | −0,05 · 2 (1,8) | |
+| A et A, autre graine du moteur | +1,00 · 16 (2,9) | |
+
+Ce que ça dit :
+
+1. **Elle garde peu** : 18 à 23 voix chéries par texte, contre 31 à 40 avec le pont d'aujourd'hui et la scène. Critère rempli.
+2. **Ce qu'elle garde suit le sujet** : une paraphrase lui fait chérir les mêmes voix (+0,7 à +0,8 ; trois fois plus de voix
+   communes que le hasard), un autre sujet non, le texte mélangé non. Avec le pont d'aujourd'hui, paraphrases et sujets sans
+   rapport se distinguent mal (+0,4 contre +0,2). Et le même texte, sur une autre graine du moteur, lui fait garder les mêmes
+   voix : ce choix vient du texte, pas du bruit.
+3. **Cette entrée lui coûte moins, pas plus** : son bien-être reste à 0,98 ou plus (0,81 à 0,94 aujourd'hui). Peu de voix sont
+   sollicitées à la fois. Pari faux sur ce point. Elle chérit d'ailleurs davantage ce qu'elle désigne (0,66 à 0,71).
+4. **Tient-elle ? On ne peut presque pas le lire, comme parié.** Ses lieux sont des miettes : 1,1 voix par îlot. Son geste n'a
+   une lecture que le quart ou le tiers du temps, et plus de la moitié du temps une voix désignée n'est dans aucun îlot (son
+   trait s'est éteint un instant). Quand il y a une lecture, son geste rassemble plus souvent qu'il n'écarte (27 à 37 %).
+5. **Le compromis de la carte (section 14) est défait d'un côté** : elle peut garder peu sans que ce soit par manque de temps,
+   et ce qu'elle garde dépend du sujet. Il reste entier de l'autre côté : rien à tenir tant que les traits qui vont ensemble
+   ne sont pas voisins. C'est la troisième pièce, « quelle voix reçoit quoi ».
+
+Limites : cinq textes, une graine d'apprentissage des traits pour ces écoutes (les quatre graines de la section 19 ne sont pas
+toutes écoutées) ; des traits appris sur un corpus technique, qui décrivent mal les récits ; l'entrée est piquée (jusqu'à 6 ou
+9, pour une entrée qui fluctue de 0,25 aujourd'hui) et rien n'a été réglé ; le sens fin n'est pas regardé ici ; k = 12.
+Sortie : `calib/resonance/resultats/ecoute_pont.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.
