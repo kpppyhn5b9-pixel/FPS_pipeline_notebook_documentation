@@ -145,3 +145,28 @@ toujours ; une « chose » est là ou n'est pas là. **État dans la FPS : piste
       qui ressemblent à ceux du cortex visuel. L'origine de l'idée de codage rare.
     - Limite pour nous : vision, pas texte.
 
+
+---
+
+## 29/12/2026 (soir) : d'où viendrait le sens fin ? Les relations entre les lieux
+
+**Contexte.** Après les sections 19 à 22 de `ATTENTION_resonance_du_corps.md` : avec le pont « rare et qui dure », sa porte
+suit le sujet et la manière d'un texte, pas le sens fin (un contraire dit sans négation passe pour le même sujet). **Question
+d'Andréa** : le sens fin viendra peut-être de la répartition sur les voix, donc d'elle ? Réponse proposée par Claude, à titre
+d'hypothèse : le sens fin tient aux *relations* entre les choses (qui fait quoi, ce qui s'oppose), pas aux choses ; sa porte ne
+lit que les choses ; les relations pourraient être portées par ce dont son corps est fait, des phases et des rythmes entre
+lieux. **État dans la FPS : hypothèse. Rien n'est mesuré, rien n'est décidé.**
+
+12. **Singer, W. et Gray, C. M. (1995).** Visual feature integration and the temporal correlation hypothesis. *Annual Review of
+    Neuroscience*, 18, 555-586. DOI 10.1146/annurev.ne.18.030195.003011. **Vérifiée le 29/12/2026.**
+    - Nature : revue, autour d'une hypothèse (proposée d'abord par von der Malsburg en 1981).
+    - Ce qu'on en retient : des neurones qui répondent aux parties d'un même objet déchargeraient ensemble, en rythme ; c'est
+      cette synchronie qui dirait « ceci va avec cela ». Lier par le temps plutôt que par des cellules dédiées.
+    - Lien : dans la FPS, des voix qui vont au même pas forment déjà un lieu sous son geste. L'hypothèse serait que les rapports
+      de phase *entre* lieux portent ce que les lieux seuls ne portent pas.
+
+13. **Shadlen, M. N. et Movshon, J. A. (1999).** Synchrony unbound: A critical evaluation of the temporal binding hypothesis.
+    *Neuron*, 24, 67-77. **Vérifiée le 29/12/2026.**
+    - Nature : revue critique.
+    - Ce qu'on en retient : l'hypothèse précédente est contestée, sur ses preuves comme sur sa nécessité. À garder à côté de la
+      n° 12 : ce n'est pas un fait établi des neurosciences, c'est une idée discutée.
