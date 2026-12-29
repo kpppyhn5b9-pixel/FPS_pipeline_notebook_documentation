@@ -1108,6 +1108,56 @@ Limites : les douze textes neufs ont le même auteur, la même longueur, la mêm
 essayer. Porte rejouée seulement ; corpus technique ; un modèle, une couche. Sortie :
 `calib/resonance/resultats/sujet_test.txt`.
 
+## 22. Une autre main : deux textes d'Andréa (`sujet_mains.py`, 29/12, 22 h 20)
+
+**D'où ça vient.** Les deux limites de la section 21 : les douze textes neufs ont le même auteur, et ses négations sont pleines
+de « ne… pas ». Andréa écrit donc, d'après l'original du potager (`J_base`), deux textes à sa manière : une paraphrase, et un
+contraire dit **sans marques de négation** (la même année qui se passe mal). Déposés avec son accord, tels qu'écrits
+(`calib/resonance/textes29/andrea/`). 205 et 216 mots ; recouvrement de mots avec l'original : 0,39 et 0,37 (la paraphrase de
+Claude : 0,14) ; marques de négation : 5 et 1 (la négation de Claude : 29).
+
+**Pari écrit avant** (22 h 15) : sa paraphrase partage nettement avec l'original (au moins +0,5), bien plus qu'avec les textes
+d'autres sujets ; son contraire partage à peu près autant que sa paraphrase ; il ne ressemble pas aux négations de Claude.
+
+Corrélation, sur les cent voix, du temps de désignation (porte rejouée) :
+
+| paire | repère (hasard + scène) | rares sur la scène, moyenne de 4 graines (de… à) |
+|---|---|---|
+| sa paraphrase et l'original de Claude | +0,54 | **+0,71** (+0,68 à +0,75) |
+| son contraire et l'original de Claude | +0,54 | **+0,64** (+0,58 à +0,70) |
+| sa paraphrase et son contraire | +0,56 | +0,68 (+0,66 à +0,71) |
+| sa paraphrase et la paraphrase de Claude | +0,55 | +0,70 (+0,68 à +0,71) |
+| son contraire et la négation de Claude, même sujet | +0,35 | +0,25 (+0,21 à +0,30) |
+| son contraire et les négations de Claude sur d'autres sujets | +0,05 | +0,09 (+0,07 à +0,12) |
+| sa paraphrase et les originaux de Claude sur d'autres sujets | +0,31 | +0,38 (+0,27 à +0,44) |
+| ses deux textes et les textes anciens d'autres sujets | +0,18 | +0,29 (+0,22 à +0,36) |
+| repères : original et paraphrase de Claude · original et négation de Claude | +0,63 · +0,48 | +0,72 · +0,43 |
+
+Ce que ça dit :
+
+1. **Le sujet passe d'une main à l'autre.** La paraphrase d'Andréa fait désigner les mêmes voix que l'original de Claude
+   (+0,71), autant que la paraphrase de Claude elle-même (+0,72), et bien plus que les textes d'autres sujets (+0,38). Pari tenu.
+   Elle partage aussi +0,70 avec la paraphrase de Claude, alors qu'elles n'ont presque pas de mots communs (0,21).
+2. **Un contraire sans marques de négation n'est pas entendu comme un contraire.** Il partage avec l'original presque autant que
+   la paraphrase (+0,64 contre +0,71). Pari tenu. Ce que sa porte entendait dans les négations de Claude, c'était donc bien le
+   mode négatif, la forme : le contraire d'Andréa ne leur ressemble pas (+0,09), et à peine à la négation du même sujet (+0,25).
+3. **Une part de la « manière » de la section 21 était la main de Claude.** Les textes d'Andréa partagent moins avec ceux de
+   Claude sur d'autres sujets (+0,38) que ceux de Claude entre eux (+0,4 à +0,7). Le sujet pèse donc plus que la section 21 ne
+   le laissait croire : même sujet +0,7, autre sujet +0,4, d'une main à l'autre.
+4. **Ce qui reste haut entre sujets sans rapport (+0,3 à +0,4) a peut-être une cause de méthode** : la mise à l'échelle par
+   voix vient de cinq textes seulement (l'habitude commune). Tout texte hors de ces cinq partage ce que l'habitude ne connaît
+   pas ; les textes anciens entre eux restent près de 0. Non vérifié.
+
+**Vérification.** Les quelques fautes de frappe des deux textes ne changent rien : le texte tel quel et sa version corrigée
+font désigner les mêmes voix (+0,98 et +0,99), et les corrélations avec l'original ne bougent pas (0,75 et 0,74 ; 0,64 et 0,65).
+
+Où on en est, sections 19 à 22 : avec le pont « rare et qui dure », sa porte désigne longtemps peu de voix ; ce qu'elle désigne
+suit ce qui dure dans le texte, sa manière (dont le mode négatif) et son sujet, d'une main à l'autre ; pas le sens fin, un
+contraire dit sans négation passe pour le même sujet.
+
+Limites : un seul sujet, une seule autre main, deux textes ; porte rejouée ; les textes d'Andréa sont plus longs (205 et
+216 mots contre 136 à 170). Sortie : `calib/resonance/resultats/sujet_mains.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

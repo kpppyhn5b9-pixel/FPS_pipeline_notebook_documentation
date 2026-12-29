@@ -1,0 +1,16 @@
+UNE AUTRE MAIN : correlation, sur les cent voix, du temps de designation · repere | rares sur la scene : graines 2026, 1, 2, 3 | moyenne des quatre
+  sa paraphrase et l'original de Claude                      : +0.54 | +0.75 +0.74 +0.68 +0.69 | +0.71
+  son contraire et l'original de Claude                      : +0.54 | +0.64 +0.70 +0.58 +0.62 | +0.64
+  sa paraphrase et son contraire                             : +0.56 | +0.67 +0.66 +0.71 +0.67 | +0.68
+  sa paraphrase et la paraphrase de Claude                   : +0.55 | +0.70 +0.70 +0.71 +0.68 | +0.70
+  son contraire et la negation de Claude (meme sujet)        : +0.35 | +0.25 +0.26 +0.30 +0.21 | +0.25
+  sa paraphrase et la negation de Claude (meme sujet)        : +0.25 | +0.37 +0.25 +0.38 +0.25 | +0.31
+  reperes : original et paraphrase de Claude                 : +0.63 | +0.77 +0.76 +0.73 +0.63 | +0.72
+            original et negation de Claude                   : +0.48 | +0.43 +0.44 +0.53 +0.31 | +0.43
+  sa paraphrase et les originaux des autres sujets (3)       : +0.31 | +0.44 +0.27 +0.39 +0.43 | +0.38
+  sa paraphrase et les paraphrases des autres sujets (3)     : +0.27 | +0.48 +0.33 +0.42 +0.39 | +0.40
+  son contraire et les originaux des autres sujets (3)       : +0.36 | +0.36 +0.26 +0.28 +0.32 | +0.30
+  son contraire et les NEGATIONS des autres sujets (3)       : +0.05 | +0.07 +0.07 +0.11 +0.12 | +0.09
+  ses deux textes et les textes anciens d'autres sujets (12) : +0.18 | +0.25 +0.22 +0.36 +0.31 | +0.29
+
+VOIX DESIGNEES LONGTEMPS : J_para_andrea : 64/23/29/31/24 · J_contraire_andrea : 70/29/25/28/22 · J_base : 45/14/21/17/19 · J_para : 51/24/25/23/25 · J_neg : 49/19/22/17/16   (repere / graines 2026, 1, 2, 3)

@@ -188,3 +188,10 @@ partagent autant : ce que sa porte désigne suit d'abord la manière dont un tex
 les textes témoins les deux allaient ensemble. Sa porte distingue un texte de sa négation, en reconnaissant surtout le mode
 négatif. Ce qui tient : peu de voix désignées longtemps, un coût plus bas. À essayer : un contraire sans marques de négation ;
 des textes d'autres auteurs ; un corpus de récits.
+
+### Ajout du 29/12 (22 h 20) : une autre main
+
+`ATTENTION_resonance_du_corps.md`, section 22. Deux textes d'Andréa sur le potager. Le sujet passe d'une main à l'autre (sa
+paraphrase et l'original de Claude : +0,71 ; autres sujets : +0,38). Son contraire, dit sans marques de négation, passe pour le
+même sujet (+0,64) : sa porte entendait le mode négatif, pas le sens. Une part de la « manière » de la section 21 était la main
+de Claude.
