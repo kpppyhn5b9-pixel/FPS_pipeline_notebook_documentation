@@ -235,3 +235,12 @@ moteur tourne fin et qu'on ne lit qu'un pas sur deux, l'écart revient : c'étai
 reste** (le lieu lent : 20 % ; les autres : 44 à 56 %), un peu réduit : ce n'est pas le pas de temps. La nouveauté pour soi
 n'est pas la même partout même au repos, mais ce n'est pas la cause à elle seule. Le nœud reste. Idée d'Andréa, notée : rendre
 le dt relatif.
+
+### Ajout du 01/01/2027 : le penchant, un effet de bord du couplage spiralé ?
+
+`ATTENTION_resonance_du_corps.md`, section 26, points 4 et 5 (idée d'Andréa). À dt = 0,05 aucune voix n'est repliée (à 0,1 :
+44 sur 100, une partie du temps). Le souffle des rythmes part de la voix 0, que personne ne tire : elle ne respire pas, et
+l'ampleur du souffle ne devient pleine que vers la voix 30. Les trente premières voix ne respirent donc pas comme le chœur ;
+la mémoire de soi, qui compare chaque voix à la moyenne du chœur, les trouve toujours un peu surprenantes. Le centre 14 est
+dans cette zone, les centres 32, 50 et 80 dehors : c'est la frontière du penchant. Cohérent, pas encore montré comme cause.
+Bancs qui trancheraient : la nouveauté rendue égale partout ; un foyer posé à mi-chemin (vers la voix 22).

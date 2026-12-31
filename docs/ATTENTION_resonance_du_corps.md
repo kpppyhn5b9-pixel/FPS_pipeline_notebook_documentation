@@ -1553,6 +1553,32 @@ voix (u) à la médiane du chœur.
 - **Le banc qui trancherait** : le même foyer qui bat, avec la nouveauté rendue égale partout (en mémoire, sans toucher au
   moteur). Si le penchant disparaît, c'est elle. Non fait.
 
+### 5. L'effet de bord du couplage spiralé (01/01/2027, minuit passé ; idée d'Andréa)
+
+Andréa, en lisant que les voix les plus lentes ne respirent pas comme le reste : « l'effet de bord du couplage spiralé ».
+Dans `dynamics.compute_fn`, chaque voix est tirée à moitié vers r(t) × le rythme de la voix d'avant, en partant de la voix 0,
+que personne ne tire (r(t) = φ + ε sin(2π ω t) ; période 20 u.t.).
+
+**Pari écrit avant de lire** : la voix 0 ne respire presque pas, l'ampleur grandit sur les premières voix puis se stabilise,
+en quelques voix et pas en trente.
+
+| voix | 0 | 1 | 2 | 4 | 6 | 10 | 14 | 20 | 30 | 50 | 99 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ampleur du souffle (max − min, en % du rythme) | 0,1 | 7,7 | 13,6 | 22,4 | 28,3 | 37,3 | 42,3 | 41,7 | 47,7 | 49,2 | 52,8 |
+| ondulation du rythme rapporté à la moyenne du chœur (%) | 16,8 | 14,2 | 12,2 | 9,1 | 7,1 | 4,0 | 2,2 | 2,5 | 0,4 | 0,1 | 1,3 |
+
+- **La voix 0 ne respire pas** (0,1 %), et **l'ampleur du souffle grandit le long de la chaîne** : la moitié de l'ampleur
+  pleine vers la voix 5, les quatre cinquièmes vers la voix 12, l'ampleur pleine vers la voix 30. Pari tenu pour la forme,
+  faux pour la portée : l'effet de bord s'étend sur une trentaine de voix, pas sur quelques-unes.
+- **Vu depuis la mémoire de soi**, qui compte le rythme de chaque voix par rapport à la moyenne du chœur, les premières voix
+  ondulent sans cesse (17 % pour la voix 0, encore 2 % à la voix 14, moins de 0,6 % à partir de la voix 30).
+- **La frontière tombe au bon endroit** : le centre 14 est dans la zone du bord, avec ses voisines lentes encore plus dedans ;
+  les centres 32, 50 et 80 sont dehors. C'est la frontière du penchant (sections 18 et 26).
+- **Ce qui est lu, ce qui ne l'est pas.** Lu : le bord du couplage spiralé fait que les trente premières voix ne respirent
+  pas comme le chœur. Cohérent, pas montré : c'est pour cela qu'elles sont plus « neuves pour elles-mêmes », que l'îlot du
+  lieu lent est plus grand, et qu'elle y tient mieux ce qui bat. Le penchant serait alors un effet de bord de la chaîne, pas
+  une affaire de lenteur. Un seul run, au repos. Ce qu'on en fait est une décision de conception : à Andréa.
+
 **Ce qui est mince.** Une seule période de battement (2 u.t.), trois graines ; un seul pas plus fin (pas de 0,025) ; deux
 textes ; la durée du run n'a pas été changée ; la piste de la nouveauté est une lecture faite après
 coup.
