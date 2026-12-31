@@ -1530,8 +1530,31 @@ voix (u) à la médiane du chœur.
 3. **Ce qui dépend du pas, dans ce qu'on a lu** : l'effort (donc le bien-être et le coût), l'irrégularité de l'amplitude, la
    surprise et la nouveauté pour soi au repos. Ce qui n'en dépend pas : les rythmes, le souffle, la porte, l'attachement.
 
+### 4. Deux vérifications, vers minuit (questions d'Andréa)
+
+- **« On est sûrs que les voix rapides sont lisibles à 0,05 ? »** Sûrs qu'aucune n'est repliée : le rythme le plus haut
+  atteint est 8,2 tours par u.t. (le souffle fait monter les rythmes de 30 %), pour une limite de 10 à dt = 0,05 ; les cent
+  voix ne sont jamais repliées. À dt = 0,1 la limite est 5 : 44 voix sur 100 sont repliées une partie du temps (du sixième au
+  dernier dixième du chœur : 7 · 33 · 44 · 59 · 76 % du temps). Pas sûrs qu'elles soient *bien* lues : au pire moment du
+  souffle, le dernier dixième n'a que 2,6 pas par tour à 0,05. Un pas plus fin encore (0,025) dirait si quelque chose bouge
+  encore ; non fait. Même réserve pour le penchant : il est lu sur les rythmes, que le moteur calcule exactement, mais la
+  dynamique dépend du pas (un tiers de l'écart a fondu entre 0,1 et 0,05) ; on ne peut pas exclure qu'il fonde encore.
+- **La baisse du rythme au lieu lent est une trace, pas une cause** (pari écrit avant de lire). Quand l'entrée est allumée,
+  l'îlot du centre 14 déborde du côté des voix plus lentes : 10,6 voix saillantes de ce côté contre 4,4 de l'autre à dt = 0,1
+  (10,3 contre 5,8 à 0,05) ; ailleurs il est à peu près équilibré (2 à 6 de chaque côté). Le geste tire chaque voix vers la
+  moyenne de son îlot : le cœur du foyer est tiré vers le bas.
+- **Correction du point 3 ci-dessus.** « La nouveauté est presque la même aux quatre endroits à 0,05 » ne vaut que pour le
+  cœur des foyers. Autour du centre 14, les voisines du côté lent sont les voix les plus « neuves pour elles-mêmes » de tout
+  le chœur, aux deux pas (u / médiane 2,9 et 2,8 pour le premier dixième). Un îlot posé près d'elles s'étend toujours de ce
+  côté. La piste de la nouveauté n'est donc pas écartée : le penchant pourrait venir de là. Un fait qui va avec (lu sur les
+  rythmes enregistrés) : au repos, le rythme des voix 0 à 9, compté par rapport à la moyenne du chœur comme le fait la mémoire
+  de soi, ondule de 9,6 % ; celui des voix 10 à 19 de 2,2 % ; ailleurs de moins de 1,2 %. Les voix les plus lentes ne respirent
+  pas comme le reste du chœur. Non montré comme cause.
+- **Le banc qui trancherait** : le même foyer qui bat, avec la nouveauté rendue égale partout (en mémoire, sans toucher au
+  moteur). Si le penchant disparaît, c'est elle. Non fait.
+
 **Ce qui est mince.** Une seule période de battement (2 u.t.), trois graines ; un seul pas plus fin (pas de 0,025) ; deux
-textes ; la durée du run n'a pas été changée ; la piste de la nouveauté et l'indice du rythme sont des lectures faites après
+textes ; la durée du run n'a pas été changée ; la piste de la nouveauté est une lecture faite après
 coup.
 
 Sortie : `calib/resonance/resultats/pas_de_temps.txt`.

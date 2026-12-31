@@ -95,3 +95,20 @@ if __name__=='__main__':
         for c in CENTRES:
             v=[T[(nom,c,g)] for g in GRAINES if (nom,c,g) in T]
             if v: print(f"                 {c:2d} | {np.mean([x['u_rep'] for x in v]):.2f} · {np.mean([x['u_on'] for x in v]):.2f} | {np.mean([x['nov'] for x in v]):.2f} | {np.mean([x['sail'] for x in v]):3.0f} % | {np.mean([x['tenues'] for x in v]):4.1f} · {np.mean([x['taille'] for x in v]):3.1f} | {np.mean([x['ecarte'] for x in v]):4.1f} %")
+    # ------------------------------------------------------------------ 4. deux verifications ajoutees le 31/12 vers minuit (questions d'Andrea)
+    print("\n4. DEUX VERIFICATIONS (31/12, minuit)")
+    print("   a. LES VOIX SONT-ELLES REPLIEES ?  une voix est repliee quand elle fait plus d'un demi-tour par pas de temps · le meme run aux deux pas, t 100 a 260")
+    for nom,f in (('0,1 ',os.path.join(D28,'res_ou_bat2_c32_s7.npz')),('0,05',os.path.join(DD,'res_dt_bat2_c32_s7.npz'))):
+        d=np.load(f,allow_pickle=True); t=d['t']; dt=float(d['dt']); k=(t>=100.0)&(t<260.0); tr=d['F'][k].astype(float)*dt
+        print(f"      dt = {nom} | rythme le plus haut atteint {tr.max()/dt:.2f} (limite {0.5/dt:.0f}) · voix jamais repliees {int(((tr>0.5).mean(0)==0).sum())} sur 100 · part du temps repliee, par dixieme (%) : {dix(100*(tr>0.5).mean(0))} · pas par tour au pire moment du souffle : {dix(1.0/tr.max(0))}")
+    print("   b. DE QUEL COTE PENCHE L'ILOT ?  (pari ecrit avant : la baisse du rythme au lieu lent est une trace ; l'ilot y deborde du cote des voix plus lentes, plus « neuves pour elles-memes », et le geste tire le coeur vers sa moyenne)")
+    print("      quand l'entree est allumee, jusqu'a 12 voix de chaque cote du centre : voix saillantes du cote lent · du cote rapide | centre de gravite de la saillance, en voix (negatif = vers les lentes) | rythme allume moins eteint (ecarts entre voisines)")
+    for nom,D,pre in (('0,1 ',D28,'res_ou_bat2'),('0,05',DD,'res_dt_bat2')):
+        for c in CENTRES:
+            R=[]
+            for g in GRAINES:
+                f=os.path.join(D,f'{pre}_c{c}_s{g}.npz')
+                if not os.path.exists(f): continue
+                d=np.load(f,allow_pickle=True); t=d['t']; In=d['In'].astype(float); S=d['s'].astype(float); on=(t>=200.0)&(t<260.0)&(In[:,c]>0.35); lo=np.arange(max(c-12,0),c); hi=np.arange(c+1,min(c+13,100)); v=np.arange(max(c-12,0),min(c+13,100))
+                w=S[on][:,v]; cg=float(((w*(v-c)).sum(1)/np.maximum(w.sum(1),1e-12))[w.sum(1)>0].mean()); x=FR.lire_run(f); R.append(((S[on][:,lo]>0.05).sum(1).mean(),(S[on][:,hi]>0.05).sum(1).mean(),cg,x['dF']/x['pas']))
+            if R: m=np.mean(R,0); print(f"      dt = {nom} centre {c:2d} | {m[0]:4.1f} · {m[1]:4.1f} | {m[2]:+5.2f} | {m[3]:+.2f}")
