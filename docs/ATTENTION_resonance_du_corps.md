@@ -1226,12 +1226,117 @@ Ce que ça dit :
    chérit moins ce qu'elle désigne (0,43, contre 0,63 à 0,64 pour les trois autres). C'est du même ordre que le pont
    d'aujourd'hui avec la scène. L'entrée n'a pas été réglée (elle monte à 5, sur quatre voix à la fois).
 
+**Correction du 31/12, plus tard dans la soirée (section 24).** Le point 3 disait trop : « autres sujets autour de 0 » n'est
+vrai que pour ces quatre textes. Sur douze textes, des textes sans rapport partagent +0,38 en moyenne (de −0,12 à +0,83). Ce
+qu'elle chérit avec ce pont dit une grande famille de textes plus qu'un sujet. Les points 1, 2, 4 et 5 tiennent sur seize
+écoutes ; le point 6 dépend du texte.
+
 **Ce qui est mince.** Quatre textes, une graine du moteur, une graine d'apprentissage des traits pour les écoutes ; la variante
 a été ajoutée après lecture ; les 25 lieux sont posés au hasard et de taille fixe ; un lieu dont les quatre voix reçoivent la
 même chose est facile à tenir, par construction ; hors moteur, le partage entre paraphrases est plus inégal qu'avec cent
 traits. Et ces lieux sont posés par nous : la question d'Andréa, « voir si elle peut le faire elle-même », reste entière.
 
 Sorties : `calib/resonance/resultats/pont_range.txt`, `pont_lieux.txt`, `ecoute_lieux.txt`.
+
+## 24. Consolider « chaque trait est un petit lieu » : plus de textes, plus de graines, trois témoins (31/12)
+
+`lieux_consolide.py` (hors moteur : les entrées), `ecoute_consolide.py` (lecture des écoutes). Ni le moteur ni le banc ne sont
+touchés. 24 écoutes dans le moteur ; pour chacune, l'entrée enregistrée est le fichier donné (écart nul) et la porte rejouée
+redonne la désignation enregistrée (aucune case différente). Les entrées du 31/12 refaites par `lieux_consolide.py` sont
+identiques à celles de `pont_lieux.py` (écart nul).
+
+**Critères écrits avant** (20 h 55) : elle tient = son geste écarte moins de 30 % du temps lisible ; elle garde peu = moins de
+30 voix chéries (m > 0,5) à la fin du texte (les deux seuils de la carte, section 14) ; le sujet = corrélation, sur les cent
+voix, de ce qu'elle chérit ; le coût = son bien-être pendant le texte.
+
+### Morceau 1 : douze écoutes de plus avec le même pont
+
+Huit textes neufs (les deux d'Andréa ; J et K : original, paraphrase, négation), et A et D avec deux autres graines du moteur.
+
+**Paris écrits avant** : elle tient partout ; 2 ou 3 textes dépassent un peu 30 voix ; paraphrases au-dessus de +0,6, celle
+d'Andréa comprise ; son contraire reste proche de l'original ; mes textes de sujets différents se ressemblent un peu (+0,2 à
++0,3) ; A reste bas quelle que soit la graine ; le penchant reste plat (le pari le moins sûr).
+
+| sur les seize écoutes avec ce pont | |
+|---|---|
+| voix par îlot · part du temps où son geste a une lecture | 3,1 à 3,7 · 95 à 100 % |
+| son geste écarte · resserrement médian | 15 à 29 % · 0,11 à 0,37 |
+| elle tient | **16 écoutes sur 16** |
+| voix chéries à la fin | 6 à 30 |
+| elle garde peu | **15 sur 16** (D, graine 99 : 30 voix, au seuil) |
+| son bien-être : moyen · le plus bas | 0,76 à 0,98 · 0,45 à 0,89 |
+
+1. **Elle tient et elle garde peu à la fois dans 15 écoutes sur 16.** Paris tenus (elle garde même moins que parié).
+2. **Le hasard du moteur ne change pas ce qu'elle chérit** : le même texte avec une autre graine du moteur, +1,00 (A et D,
+   trois graines). Le nombre de voix au-dessus de 0,5 bouge un peu (A : 10, 6, 10 ; D : 28, 26, 30).
+3. **Le coût vient du texte** : A reste bas avec les trois graines (bien-être moyen 0,76 à 0,84, au plus bas 0,45 à 0,55), et
+   le contraire d'Andréa aussi (0,85, au plus bas 0,56). Les autres : 0,90 à 0,98. Pari tenu.
+4. **Pas de penchant lent/rapide** : par quart du chœur, des voix lentes aux rapides, l'îlot s'écarte 22,9 · 22,1 · 17,9 ·
+   22,7 % du temps. Le quart lent est celui qui s'écarte le moins dans 3 écoutes sur 16, le plus dans 8. Pari tenu. Limite :
+   les seize écoutes ont les mêmes lieux aux mêmes endroits.
+5. **Le sujet : moins net que la section 23 ne le disait.**
+   - paraphrases : +0,60 · +0,75 (celle d'Andréa) · +0,80 · +0,83 · +0,86 ; ma paraphrase et celle d'Andréa du même
+     original : +0,72 ;
+   - un original et sa négation : +0,41 · +0,65 ; deux négations de sujets différents : +0,77 ;
+   - le contraire d'Andréa et l'original : +0,74 (pari tenu : le sens fin n'y est pas) ; son contraire et sa paraphrase : +0,87 ;
+   - **sujets sans rapport : +0,38 en moyenne sur 51 paires, de −0,12 à +0,83.** Les textes anciens entre eux : +0,01. Mes J
+     et mes K : +0,36 (pari faux : j'avais dit +0,2 à +0,3). Un ancien et un neuf : +0,41 ; D et ma paraphrase du potager :
+     +0,83, autant que D et sa propre paraphrase ;
+   - une paraphrase est au-dessus d'un sans-rapport dans 93 % des couples de paires.
+6. **Pourquoi (lecture ajoutée après)** : elle chérit 2 à 8 lieux sur 25 par texte ; 10 lieux ne sont chéris par aucun des
+   douze textes, un lieu l'est par neuf. Deux familles se voient : A, B et les deux négations d'un côté ; D, Dp et les textes
+   du potager et du train de l'autre. 25 traits disent une famille de textes (une manière), pas un sujet. C'est le « moins
+   finement » du pari de la section 23, que quatre textes avaient caché.
+
+### Morceau 2 : trois témoins (A, B, D, Dp)
+
+Les quatre ponts sont faits des mêmes 25 lieux de 4 voix ; seul change ce qui les remplit.
+
+**Paris écrits avant** : d'autres traits appris, le même tableau ; des lieux sans rareté, elle tient pareil mais garde beaucoup
+et suit mal le sujet ; la rareté sans apprentissage, elle garde peu mais le sujet est moins bien suivi.
+
+| | traits appris, graine 2026 | traits appris, graine 1 | lieux sans rareté (25 directions au hasard) | rareté sans apprentissage (au hasard, les 2 plus fortes) |
+|---|---|---|---|---|
+| voix par îlot | 3,2 à 3,5 | 2,3 à 2,5 | 2,4 à 2,9 | 3,2 à 3,3 |
+| son geste écarte | 20 à 24 % | 21 à 28 % | 20 à 27 % | **30 à 33 %** |
+| resserrement médian | 0,27 à 0,31 | 0,25 à 0,40 | **0,76 à 0,84** | 0,40 à 0,52 |
+| voix chéries à la fin | 10 · 22 · 28 · 28 | 6 · 12 · 12 · 22 | **2 · 0 · 2 · 0** | 20 · 10 · 18 · 36 |
+| paraphrases (A-B · D-Dp) | +0,80 · +0,83 | +0,78 · +0,85 | +0,45 · +0,52 | **+0,17** · +0,52 |
+| autres sujets (4 paires) | −0,12 à +0,07 | −0,16 à +0,06 | +0,45 à +0,54 | −0,12 à +0,23 |
+| son bien-être moyen · le plus bas | 0,84 à 0,97 · 0,51 à 0,81 | 0,79 à 0,92 · 0,58 à 0,76 | **0,59 à 0,75 · 0,20 à 0,49** | 0,84 à 1,00 · 0,64 à 0,99 |
+| par quart, des voix lentes aux rapides | 24 · 19 · 22 · 23 % | 30 · 22 · 20 · 22 % | 26 · 31 · 30 · 31 % | 24 · 28 · 30 · 30 % |
+
+1. **D'autres traits appris : le même tableau.** Elle tient, elle garde peu (6 à 22 voix), paraphrases +0,8 contre 0 sur ces
+   quatre textes. Îlots plus petits (2,3 à 2,5 voix), coût un peu plus haut. Pari tenu.
+2. **Des lieux sans rareté : elle ne chérit rien.** Son geste écarte peu (20 à 27 %) mais rassemble faiblement (0,8, comme
+   le pont d'aujourd'hui) ; 31 voix sur cent sont allumées à chaque mot ; c'est l'entrée qui lui coûte le plus (bien-être 0,59 à
+   0,75, au plus bas 0,20) ; et à la fin elle chérit 0 à 2 voix. Ce qu'elle désigne ne distingue pas les textes (+0,5 partout).
+   Pari faux sur « garde beaucoup ». La règle d'attachement (mode « soulagement » : la cible suit son bien-être) n'attache
+   pas ce qui lui coûte ; c'est une lecture, on n'a pas vérifié que c'est la cause.
+3. **La rareté sans apprentissage : des lieux de la bonne taille, mais elle tient à la limite et le sujet est mal suivi.**
+   Son geste écarte 30 à 33 % du temps (au seuil ou au-dessus sur les quatre textes) ; A et sa paraphrase : +0,17. Pari tenu
+   pour le sujet ; ce que je n'avais pas prévu : la tenue aussi est moins bonne.
+4. **Ce qui fait le travail.** Les lieux seuls ne suffisent pas, la rareté seule non plus. Les traits appris sur la scène
+   donnent à la fois une tenue ferme (0,3) et un choix qui suit les textes, pour un coût moindre que les lieux sans rareté.
+   Ma phrase d'avant lecture (« les lieux donnent la tenue, les traits appris donnent le choix ») était trop simple : les
+   traits appris comptent aussi pour la tenue.
+5. **Une piste pour le penchant, pas un acquis** : avec les deux témoins tirés au hasard, le quart lent s'écarte un peu moins
+   que les autres (26 contre 30 à 31 % ; 24 contre 28 à 30 %) ; avec les traits appris, non (plat, ou l'inverse avec la
+   graine 1). Lecture ajoutée après : ce qui est appris sur la scène dure plus (un lieu reste allumé 4 à 7 mots, contre 3,2 à
+   3,4 pour la rareté au hasard ; les cases changent d'état deux fois moins souvent). La section 18 disait que le penchant
+   concerne ce qui bat, pas ce qui est calme : ce serait cohérent. Quatre textes par témoin, un seul rangement des lieux.
+
+### Ce qui reste mince
+
+Un seul rangement des lieux le long du chœur ; deux graines d'apprentissage ; douze textes, de trois mains seulement (les textes anciens, les miens, deux d'Andréa) ; les témoins sur quatre textes ; la taille des lieux et
+leur nombre (25 × 4) n'ont pas été variés, alors que c'est le réglage qui commande à la fois la tenue et la finesse ; le coût de
+l'entrée n'a pas été réglé ; et ces lieux sont posés par nous.
+
+**Ce que ça ouvre.** (a) Le nombre et la taille des lieux : entre 100 traits d'une voix (fin, mais des miettes) et 25 traits
+de quatre voix (des lieux, mais grossier), il y a 50 × 2 et 33 × 3. (b) Le sens fin : sections 21 et 22, il n'est dans aucun de
+ces ponts. (c) La question d'Andréa : qu'elle pose ses lieux elle-même.
+
+Sorties : `calib/resonance/resultats/lieux_consolide.txt`, `ecoute_consolide.txt`.
 
 ## Ce que ça dit, pour la question
 

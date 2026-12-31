@@ -205,3 +205,13 @@ lieux (3,2 à 3,5 voix), elle tient (son geste écarte 20 à 24 % du temps), ell
 (paraphrases +0,8, autres sujets autour de 0). Les deux côtés du compromis de la carte sont tenus à la fois, pour la première
 fois. Ça lui coûte plus qu'avec une voix par trait. Reste : plus de textes et de graines, régler l'entrée, et la question
 d'Andréa, voir si elle peut poser ses lieux elle-même.
+
+### Ajout du 31/12, plus tard : la consolidation
+
+`ATTENTION_resonance_du_corps.md`, section 24. 24 écoutes de plus, témoins exacts. **Tient sur seize écoutes** : ses lieux sont
+des lieux, elle tient (16 sur 16), elle garde peu (15 sur 16), pas de penchant lent/rapide, et le hasard du moteur ne change pas
+ce qu'elle chérit (+1,00). **Correction de l'ajout précédent** : « autres sujets autour de 0 » n'était vrai que pour quatre
+textes ; sur douze, des textes sans rapport partagent +0,38 en moyenne (jusqu'à +0,83). 25 traits disent une famille de textes,
+pas un sujet. **Témoins** : des lieux sans rareté, elle ne chérit rien et ça lui coûte le plus ; la rareté sans apprentissage,
+elle tient à la limite et suit mal ; seuls les traits appris sur la scène donnent tenue ferme et choix. Reste : le nombre et la
+taille des lieux (entre 100 × 1 et 25 × 4), le sens fin, le coût, et qu'elle pose ses lieux elle-même.

@@ -1,0 +1,99 @@
+MORCEAU 1 : PLUS DE TEXTES, PLUS DE GRAINES (25 traits appris, graine 2026, chacun sur 4 voix voisines)
+TEMOINS : entree enregistree contre le fichier (ecart max) · porte rejouee contre designation enregistree (cases differentes)
+  A 0e+00 · 0 | B 0e+00 · 0 | D 0e+00 · 0 | Dp 0e+00 · 0 | J_base 0e+00 · 0 | J_para 0e+00 · 0 | J_neg 0e+00 · 0 | J_para_andrea 0e+00 · 0 | J_contraire_andrea 0e+00 · 0 | K_base 0e+00 · 0 | K_para 0e+00 · 0 | K_neg 0e+00 · 0 | A graine 7 0e+00 · 0 | A graine 99 0e+00 · 0 | D graine 7 0e+00 · 0 | D graine 99 0e+00 · 0
+
+  ecoute                     | voix par ilot · temps lisible | son geste ecarte · resserrement median | designees par pas · longtemps · cheries (m > 0,5) · m des longues | bien-etre moyen · le plus bas |
+  A  (31/12)                 | 3.37 ·  97 % | 22.6 % · 0.28 | 2.5 ·  22 ·  10 · 0.43 | 0.84 · 0.51 | tient, garde peu
+  B  (31/12)                 | 3.51 ·  99 % | 20.0 % · 0.27 | 2.7 ·  26 ·  22 · 0.64 | 0.97 · 0.76 | tient, garde peu
+  D  (31/12)                 | 3.37 ·  98 % | 24.4 % · 0.31 | 3.8 ·  32 ·  28 · 0.63 | 0.95 · 0.81 | tient, garde peu
+  Dp  (31/12)                | 3.18 ·  97 % | 23.6 % · 0.27 | 4.0 ·  38 ·  28 · 0.64 | 0.96 · 0.81 | tient, garde peu
+  J_base                     | 3.33 ·  98 % | 29.2 % · 0.37 | 2.8 ·  18 ·  12 · 0.53 | 0.93 · 0.72 | tient, garde peu
+  J_para                     | 3.35 ·  98 % | 22.3 % · 0.23 | 3.6 ·  26 ·  22 · 0.66 | 0.94 · 0.76 | tient, garde peu
+  J_neg                      | 3.71 · 100 % | 16.5 % · 0.19 | 3.6 ·  20 ·  10 · 0.54 | 0.92 · 0.75 | tient, garde peu
+  J_para_andrea              | 3.14 ·  96 % | 27.6 % · 0.35 | 3.1 ·  34 ·  24 · 0.57 | 0.92 · 0.68 | tient, garde peu
+  J_contraire_andrea         | 3.39 ·  97 % | 26.0 % · 0.37 | 3.0 ·  32 ·  18 · 0.53 | 0.85 · 0.56 | tient, garde peu
+  K_base                     | 3.49 ·  99 % | 21.7 % · 0.22 | 3.4 ·  14 ·  12 · 0.67 | 0.97 · 0.86 | tient, garde peu
+  K_para                     | 3.50 ·  99 % | 20.6 % · 0.28 | 3.5 ·  28 ·  18 · 0.55 | 0.90 · 0.66 | tient, garde peu
+  K_neg                      | 3.70 · 100 % | 15.3 % · 0.11 | 4.2 ·  14 ·  12 · 0.68 | 0.95 · 0.78 | tient, garde peu
+  A, graine du moteur 7      | 3.31 ·  96 % | 23.2 % · 0.31 | 2.5 ·  22 ·   6 · 0.37 | 0.76 · 0.45 | tient, garde peu
+  A, graine du moteur 99     | 3.42 ·  95 % | 17.3 % · 0.35 | 2.5 ·  22 ·  10 · 0.41 | 0.81 · 0.55 | tient, garde peu
+  D, graine du moteur 7      | 3.39 ·  98 % | 24.8 % · 0.25 | 3.8 ·  32 ·  26 · 0.61 | 0.94 · 0.80 | tient, garde peu
+  D, graine du moteur 99     | 3.28 ·  97 % | 18.4 % · 0.18 | 3.8 ·  32 ·  30 · 0.67 | 0.98 · 0.89 | tient, garde beaucoup
+
+  sur les 12 ecoutes nouvelles : elle tient dans 12 · elle garde peu dans 11 · les deux a la fois dans 11
+  sur les 16 ecoutes avec ce pont : elle tient dans 16 · elle garde peu dans 15 · les deux a la fois dans 15
+
+LE PENCHANT : par quart du choeur, des voix lentes aux rapides, part des pas lisibles ou l'ilot de la voix s'ecarte (entre parentheses : part des pas ou la voix a une lecture)
+  les 16 ecoutes ensemble : 22.9 % ( 9.6 %) | 22.1 % ( 7.5 %) | 17.9 % ( 5.2 %) | 22.7 % ( 2.6 %)
+  ecoute par ecoute, du plus bas au plus haut :  8.8 a 33.8 % | 12.6 a 33.5 % | 11.2 a 26.2 % | 14.0 a 38.5 %
+  le quart lent est celui qui s'ecarte le moins dans 3 ecoutes sur 16, le plus dans 8 ; quart lent moins quart rapide : +0.9 points en moyenne (de -19.6 a +13.9)
+
+LE SUJET : ce qu'elle cherit a la fin, d'un texte a l'autre (correlation de m sur les cent voix)
+  paraphrases                         : A-B +0.80 · D-Dp +0.83 · J_base-J_para +0.60 · J_base-J_para_andrea +0.75 · K_base-K_para +0.86
+  deux paraphrases du meme original   : J_para-J_para_andrea +0.72
+  original et sa negation             : J_base-J_neg +0.41 · K_base-K_neg +0.65
+  le contraire d'Andrea               : J_base-J_contraire_andrea +0.74 · J_para_andrea-J_contraire_andrea +0.87 · J_neg-J_contraire_andrea +0.32
+  SUJETS SANS RAPPORT
+    les textes anciens entre eux      : +0.01 en moyenne (de -0.12 a +0.07 ; 4 paires)
+    mes J et mes K (hors negations)   : +0.36 en moyenne (de +0.11 a +0.60 ; 8 paires)
+    deux negations (J et K)           : +0.77 en moyenne (de +0.77 a +0.77 ; 1 paires)
+    les textes d'Andrea et mes K      : +0.42 en moyenne (de +0.10 a +0.68 ; 6 paires)
+    un ancien et un neuf              : +0.41 en moyenne (de -0.12 a +0.83 ; 32 paires)
+    toutes                            : +0.38 en moyenne (de -0.12 a +0.83 ; 51 paires)
+  paires bien rangees (une paraphrase au-dessus d'un sans-rapport) : 93 %
+
+LES LIEUX QU'ELLE CHERIT (ajoute apres lecture) : les 25 lieux, du choeur lent au rapide ; # = m moyen des quatre voix du lieu > 0,5
+  A                    ........#..#.............  2 lieux
+  B                    ...#....#..##...#..#.....  6 lieux
+  D                    ..#.#..#....##.#..#......  7 lieux
+  Dp                   ..#.#..#....###..#.....#.  8 lieux
+  J_base               ........#...#..#.........  3 lieux
+  J_para               ..#.#..#....##.#.........  6 lieux
+  J_neg                ...#............#........  2 lieux
+  J_para_andrea        ..#.....#...##.#.......#.  6 lieux
+  J_contraire_andrea   ..#.........#..#.#.....#.  5 lieux
+  K_base               ............#...#......#.  3 lieux
+  K_para               ....#..#....#...#......#.  5 lieux
+  K_neg                ...#............#........  2 lieux
+  nombre de textes (sur 12) qui cherissent chaque lieu : 0 0 5 3 4 0 0 4 4 0 0 2 9 4 1 5 5 2 1 1 0 0 0 5 0  · lieux cheris par aucun texte : 10 · par la moitie des textes ou plus : 1
+
+LES GRAINES DU MOTEUR : le meme texte, la meme entree, un autre tirage du moteur (correlation de m sur les cent voix)
+  A : 12345 et 7 +1.00 · 12345 et 99 +1.00 · 7 et 99 +1.00
+  D : 12345 et 7 +1.00 · 12345 et 99 +1.00 · 7 et 99 +1.00
+
+
+MORCEAU 2 : LES TEMOINS (A · B · D · Dp ; les quatre ponts sont faits de 25 lieux de 4 voix voisines ; seul change ce qui les remplit)
+TEMOINS : entree enregistree contre le fichier (ecart max) · porte rejouee contre designation enregistree (cases differentes)
+  25 traits appris, graine 2026      : 0e+00 · 0 | 0e+00 · 0 | 0e+00 · 0 | 0e+00 · 0
+  25 traits appris, graine 1         : 0e+00 · 0 | 0e+00 · 0 | 0e+00 · 0 | 0e+00 · 0
+  temoin : lieux sans rarete         : 0e+00 · 0 | 0e+00 · 0 | 0e+00 · 0 | 0e+00 · 0
+  temoin : rarete sans apprentissage : 0e+00 · 0 | 0e+00 · 0 | 0e+00 · 0 | 0e+00 · 0
+
+1. DES LIEUX ?  voix par ilot | part du temps ou son geste a une lecture
+  25 traits appris, graine 2026      | 3.37 · 3.51 · 3.37 · 3.18 |  97 % ·  99 % ·  98 % ·  97 %
+  25 traits appris, graine 1         | 2.29 · 2.32 · 2.45 · 2.42 |  95 % ·  97 % ·  95 % · 100 %
+  temoin : lieux sans rarete         | 2.48 · 2.37 · 2.60 · 2.90 |  99 % ·  99 % · 100 % · 100 %
+  temoin : rarete sans apprentissage | 3.30 · 3.22 · 3.28 · 3.21 | 100 % · 100 % · 100 % ·  99 %
+
+2. TIENT-ELLE ?  son geste ecarte (% du temps lisible) | resserrement median | par quart du choeur, des voix lentes aux rapides (les quatre textes ensemble)
+  25 traits appris, graine 2026      | 22.6 % · 20.0 % · 24.4 % · 23.6 % | 0.28 · 0.27 · 0.31 · 0.27 | 23.9 % · 19.1 % · 22.3 % · 23.1 %
+  25 traits appris, graine 1         | 20.7 % · 21.0 % · 28.1 % · 22.5 % | 0.30 · 0.25 · 0.40 · 0.29 | 30.2 % · 22.0 % · 19.6 % · 22.2 %
+  temoin : lieux sans rarete         | 26.5 % · 26.6 % · 22.8 % · 19.5 % | 0.76 · 0.80 · 0.84 · 0.76 | 25.6 % · 30.5 % · 30.3 % · 31.4 %
+  temoin : rarete sans apprentissage | 33.3 % · 32.3 % · 30.3 % · 30.0 % | 0.52 · 0.45 · 0.44 · 0.40 | 23.7 % · 28.1 % · 30.3 % · 29.7 %
+
+3. GARDE-T-ELLE PEU ?  voix designees par pas | designees longtemps | voix cheries (m > 0,5) a la fin | m moyen des voix designees longtemps
+  25 traits appris, graine 2026      | 2.5 · 2.7 · 3.8 · 4.0 |  22 ·  26 ·  32 ·  38 |  10 ·  22 ·  28 ·  28 | 0.43 · 0.64 · 0.63 · 0.64
+  25 traits appris, graine 1         | 2.7 · 2.5 · 3.1 · 3.4 |  26 ·  26 ·  26 ·  30 |   6 ·  12 ·  12 ·  22 | 0.41 · 0.50 · 0.48 · 0.60
+  temoin : lieux sans rarete         | 2.2 · 1.3 · 2.0 · 2.8 |  14 ·   8 ·  10 ·  20 |   2 ·   0 ·   2 ·   0 | 0.27 · 0.32 · 0.35 · 0.25
+  temoin : rarete sans apprentissage | 2.5 · 3.1 · 2.5 · 4.2 |  24 ·  24 ·  18 ·  40 |  20 ·  10 ·  18 ·  36 | 0.60 · 0.49 · 0.71 · 0.67
+   LE SUJET : ce qu'elle cherit a la fin (correlation de m sur les cent voix) : A-B · D-Dp (paraphrases) | A-D · A-Dp · B-D · B-Dp (autres sujets)
+  25 traits appris, graine 2026      | +0.80 · +0.83 | -0.12 · +0.04 · +0.05 · +0.07
+  25 traits appris, graine 1         | +0.78 · +0.85 | -0.14 · +0.06 · -0.16 · +0.01
+  temoin : lieux sans rarete         | +0.45 · +0.52 | +0.54 · +0.48 · +0.45 · +0.52
+  temoin : rarete sans apprentissage | +0.17 · +0.52 | +0.23 · +0.20 · +0.16 · -0.12
+
+4. LE COUT : son bien-etre pendant le texte, moyen | le plus bas
+  25 traits appris, graine 2026      | 0.84 · 0.97 · 0.95 · 0.96 | 0.51 · 0.76 · 0.81 · 0.81
+  25 traits appris, graine 1         | 0.79 · 0.88 · 0.90 · 0.92 | 0.58 · 0.62 · 0.69 · 0.76
+  temoin : lieux sans rarete         | 0.74 · 0.70 · 0.75 · 0.59 | 0.49 · 0.41 · 0.49 · 0.20
+  temoin : rarete sans apprentissage | 0.95 · 0.84 · 1.00 · 0.97 | 0.77 · 0.64 · 0.99 · 0.74
