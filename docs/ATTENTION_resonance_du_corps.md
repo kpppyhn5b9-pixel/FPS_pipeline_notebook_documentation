@@ -1670,6 +1670,14 @@ de soi ; rien d'autre ne change (le silence, les éclats, la mémoire gardent la
 4. **Les trente premières voix sont « à part » dans toutes les mesures passées** : tout banc posé là (le centre 14 de la
    section 18 ; le quart lent des écoutes) lit en partie ce bord.
 
+**Correction du 01/01/2027, 1 h (remarque d'Andréa).** Le point 2 ci-dessus dit trop. Le banc n'a pas réglé le bord : il a
+empêché le geste de le voir. Le souffle, la moyenne du chœur à laquelle la mémoire de soi compare chaque voix, les rythmes
+eux-mêmes sont restés ceux du moteur tel qu'il est. Avec un bord réglé pour de bon, cette moyenne changerait, et les autres
+voix pourraient s'ajuster elles aussi : on ne sait pas ce que deviendrait la tenue. « Elle ne tiendrait ce qui bat nulle
+part » est une extrapolation, pas un résultat. Non essayé : il faudrait d'abord dire ce que « bord réglé » veut dire.
+De même, pour la part « amplitude » : les options `closed` et `mirror` ont été essayées sur le souffle seulement (section 26,
+point 6), pas sur cette part ; l'idée d'Andréa que les poids y soient pour quelque chose reste ouverte.
+
 **Ce qui est mince.** Une période de battement, dt = 0,1, trois graines ; on retire la part « rythme » partout (elle est
 presque nulle hors du bord) et seulement dans la nouveauté du geste ; le lien entre le bord et la part « rythme » est une
 coïncidence de forme très nette (même profil, voix par voix), pas une intervention sur la contrainte elle-même, qui serait

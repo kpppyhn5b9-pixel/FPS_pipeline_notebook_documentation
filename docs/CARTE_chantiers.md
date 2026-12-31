@@ -255,3 +255,7 @@ premières voix ne respirent pas comme le chœur ; la mémoire de soi leur trouv
 de l'endroit n'est plus distinguable du hasard (p 0,001 → 0,13). Le penchant n'est pas une affaire de lenteur. **Mais** c'était
 le seul endroit où elle tenait ce qui bat. À décider par Andréa : un réglage de bord pour le rapport rythmique entre voix.
 Les options `closed` et `mirror` de la config règlent l'autre spirale (les poids) et ne changent pas ce souffle.
+
+**Correction du 01/01/2027, 1 h.** « C'était le seul endroit où elle tenait ce qui bat » vaut pour le banc (le geste ne voit
+plus le bord), pas pour un bord réglé dans le moteur : la moyenne du chœur changerait, les autres voix pourraient s'ajuster.
+Non essayé. Et le rôle des poids dans la part « amplitude » de la surprise n'a pas été essayé non plus.
