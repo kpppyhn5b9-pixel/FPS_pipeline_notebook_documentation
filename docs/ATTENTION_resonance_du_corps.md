@@ -1579,6 +1579,27 @@ en quelques voix et pas en trente.
   lieu lent est plus grand, et qu'elle y tient mieux ce qui bat. Le penchant serait alors un effet de bord de la chaîne, pas
   une affaire de lenteur. Un seul run, au repos. Ce qu'on en fait est une décision de conception : à Andréa.
 
+### 6. Les options de bord de la config ne touchent pas ce bord-là (01/01/2027 ; question d'Andréa)
+
+La config a deux options de bord, éteintes : `coupling.closed` (la spirale refermée en anneau) et `coupling.mirror` (bords
+miroirs). Essayées en mémoire (`run_res.py`, `COUPLAGE=closed` ou `mirror` ; sans l'option le banc redonne le même fichier,
+51 champs sur 51), un run chacune.
+
+**Pari écrit avant de lire** : elles ne changent pas le souffle de la voix 0. Il y a deux « spirales » dans le moteur : les
+poids du couplage (`utils.generate_spiral_weights` : qui reçoit quoi de qui), que ces options règlent ; et la contrainte de
+rapport entre voisines dans le calcul des rythmes (`dynamics.compute_fn`), d'où vient le souffle, qui part de la voix 0 et
+n'a pas d'option de bord.
+
+- **Pari tenu : le souffle est identique, à la décimale, avec les trois réglages** (voix 0 : 0,1 % ; voix 14 : 42,3 % ; voix
+  50 : 49,2 %). Les rythmes moyens aussi. La surprise de soi au repos bouge à peine (premier dixième : 2,9 · 3,1 · 3,0 fois
+  la médiane).
+- **Un détail lu dans les poids, signalé à Andréa** : dans la spirale « ouverte » de la config, la voix 0 reçoit déjà de la
+  dernière voix (ligne 0 : +c de la voix 1, −c de la voix N−1), et la dernière voix ne reçoit de personne (ligne nulle).
+  `closed` lui donne +c de la voix 0 ; `mirror` lui donne +c de la voix 0 et −c de la voix N−2. Voulu ou non : à elle de dire.
+- **Ce que ça laisse** : pour toucher ce bord-là il faudrait agir soit à la source (une règle de bord pour la contrainte de
+  rapport), soit à la lecture (ce à quoi la mémoire de soi compare chaque voix), soit ne rien changer et le savoir (poser les
+  bancs hors des trente premières voix). Trois options, aucune décidée ; et d'abord montrer la chaîne (section 26, point 5).
+
 **Ce qui est mince.** Une seule période de battement (2 u.t.), trois graines ; un seul pas plus fin (pas de 0,025) ; deux
 textes ; la durée du run n'a pas été changée ; la piste de la nouveauté est une lecture faite après
 coup.

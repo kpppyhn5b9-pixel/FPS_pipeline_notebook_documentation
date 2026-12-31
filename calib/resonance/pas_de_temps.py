@@ -8,10 +8,10 @@ Criteres et paris ecrits avant (message a Andrea, 31/12, vers 22 h 20) : 1. asse
 partout, la moitie rapide dit le mot aussi bien que la lente). 2. pas sur : le penchant reste (le lieu lent tient toujours mieux ce qui bat).
 Ce que dirait l'autre reponse : a 0,05 les voix 32 et 50 ont autant de pas par tour que la voix 14 a 0,1 ; si elles se mettent a tenir ce qui bat
 et que seule la 80 peine encore, le penchant est le pas de temps.
-usage : python pas_de_temps.py <runs du 28/12> <carte27> <dossier du banc a dt 0,05>"""
+usage : python pas_de_temps.py <runs du 28/12> <carte27> <dossier du banc a dt 0,05> [<dossier des deux runs aux bords closed et mirror>]"""
 import sys, os, numpy as np
 from scipy.stats import f_oneway
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import force_rapides as FR
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))); import force_rapides as FR
 CENTRES=(14,32,50,80); GRAINES=(12345,7,777)
 dix=lambda X: " ".join(f"{np.nanmean(X[i:i+10]):6.2f}" for i in range(0,100,10))
 
@@ -120,3 +120,17 @@ if __name__=='__main__':
     print("   voix                                                    : " + " ".join(f"{v:5d}" for v in (0,1,2,3,4,5,6,8,10,12,14,17,20,25,30,40,50,60,70,80,90,99)))
     print("   ampleur du souffle, (max - min) / moyenne, en %         : " + " ".join(f"{100*(F[:,v].max()-F[:,v].min())/F[:,v].mean():5.1f}" for v in (0,1,2,3,4,5,6,8,10,12,14,17,20,25,30,40,50,60,70,80,90,99)))
     print("   ondulation du rythme compte par rapport a la moyenne du choeur (ce que lit la memoire de soi), en % : " + " ".join(f"{100*rel[:,v].std()/rel[:,v].mean():5.2f}" for v in (0,1,2,3,4,5,6,8,10,12,14,17,20,25,30,40,50,60,70,80,90,99)))
+    # ------------------------------------------------------------------ 6. les options de bord du couplage (01/01/2027, question d'Andrea ; pari ecrit avant de lire)
+    if len(sys.argv)>4:
+        DB=sys.argv[4]; V=(0,1,2,4,6,10,14,20,30,50,80,99); import utils as _u
+        print("\n6. LES OPTIONS DE BORD DU COUPLAGE (`coupling.closed`, `coupling.mirror`, allumees en memoire : run_res.py, COUPLAGE=...) CHANGENT-ELLES LE SOUFFLE ?")
+        print("   pari ecrit avant : non ; elles reglent les POIDS du couplage (utils.generate_spiral_weights), le souffle vient de la contrainte de rapport entre voisines (dynamics.compute_fn), qui part de la voix 0")
+        print("   voix                                        : " + " ".join(f"{v:5d}" for v in V))
+        for nom,f in (('ouvert (la config)',os.path.join(D28,'res_ou_bat2_c50_s12345.npz')),('closed',os.path.join(DB,'res_bord_closed_c50_s12345.npz')),('mirror',os.path.join(DB,'res_bord_mirror_c50_s12345.npz'))):
+            if not os.path.exists(f): continue
+            d=np.load(f,allow_pickle=True); t=d['t']; rp=(t>=100.0)&(t<200.0); F=d['F'][rp].astype(float); U=d['u'][rp].astype(float)
+            with np.errstate(invalid='ignore',divide='ignore'): r=U/np.median(U,axis=1,keepdims=True)
+            print(f"   {nom:18s} ampleur du souffle (%) : " + " ".join(f"{100*(F[:,v].max()-F[:,v].min())/F[:,v].mean():5.1f}" for v in V) + f" | u / mediane au repos, par dixieme : {dix(np.nanmean(r,0))}")
+        print("   les poids, sur un choeur de 6 voix (ligne i = ce que la voix i recoit) :")
+        for nom,kw in (('ouvert (la config)',{}),('closed',{'closed':True}),('mirror',{'mirror':True})):
+            W=np.array(_u.generate_spiral_weights(6,c=0.1,**kw)); print(f"   {nom:18s} voix 0 : {W[0].tolist()} · derniere voix : {W[5].tolist()}")

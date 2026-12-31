@@ -15,6 +15,7 @@ LECTURES=1 : allume l'observation `attention.lectures` du moteur (27/12, observa
           lect_resserrement, lect_rythmes (dynamics.attention_lectures) et cout_geste. Sans LECTURES ces colonnes sont a NaN.
 Autres foyers (27/12) : GAIN, LARGEUR (foyer, epuisant) · BRUIT (epuisant : ecart-type du bruit, 1.5 par defaut) · condition `mobile` (VITESSE voix par u.t.) ·
           `clignote` (PERIODE : moitie allume, moitie eteint) · `saute` (ECART entre deux lieux, PERIODE/2 sur chacun). Sans ces variables, rien ne change.
+COUPLAGE=closed ou COUPLAGE=mirror (01/01/2027) : allume une option de bord du couplage pour ce run (config en memoire ; `config.json` n'est pas touche).
 DT=0.05 (31/12) : un autre pas de temps pour ce run (config en memoire ; `config.json` n'est pas touche). Les foyers sont dates en u.t. : ils ne changent pas.
 usage: [SECONDE_FACE=1] [GESTE=0] [LECTURES=1] run_res.py <nom> <temoin|foyer|epuisant|mobile|clignote|saute> [centre] [seed]      (T_RUN, FPS_OUT, FPS_ROOT en variables d'environnement)"""
 import sys, os, json, io, contextlib, tempfile, shutil, random, numpy as np
@@ -24,6 +25,7 @@ name, cond = sys.argv[1], sys.argv[2]; centre=float(sys.argv[3]) if len(sys.argv
 N=100; T=int(os.environ.get('T_RUN',340)); T0,T1=200.0,260.0
 cfg=json.load(open(os.path.join(ROOT,'config.json'))); cfg['system']['T']=T; cfg['system']['seed']=seed
 cfg['analysis']={**cfg.get('analysis',{}),'compare_kuramoto':False}
+if os.environ.get('COUPLAGE'): cfg['coupling'][os.environ['COUPLAGE']]=True      # (01/01/2027) les options de bord du couplage, `closed` ou `mirror` (eteintes dans config.json), allumees EN MEMOIRE pour ce run ; sans COUPLAGE, rien ne change
 if os.environ.get('DT'): cfg['system']['dt']=float(os.environ['DT'])      # (31/12) banc du pas de temps (pas_de_temps.py) : un autre pas, dans la config EN MEMOIRE seulement ; sans DT, rien ne change
 GAIN=float(os.environ.get('GAIN',0.5)); LARGEUR=float(os.environ.get('LARGEUR',6)); BRUIT=float(os.environ.get('BRUIT',1.5)); VITESSE=float(os.environ.get('VITESSE',0.5)); PERIODE=float(os.environ.get('PERIODE',10)); ECART=float(os.environ.get('ECART',20))
 if cond in ('foyer','epuisant'): cfg['context']['foyers']=[{'center':centre,'width':LARGEUR,'gain':GAIN,'t0':T0,'t1':T1}]
