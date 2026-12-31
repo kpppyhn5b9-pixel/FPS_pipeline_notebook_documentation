@@ -1,0 +1,20 @@
+25 traits, K = 2 : variance expliquee sur le corpus 0.18, 0.18, 0.18, 0.18 · traits jamais actifs 0, 0, 0, 0
+
+SUR LES TEXTES (jamais vus), anciens (A, B, D, Dp) | neufs : a chaque mot, voix allumees · voix par groupe de voisines || la porte rejouee : voix designees par pas · longtemps · revenues
+  repere : hasard + scene              | 40.8 a 41.9 · 1.65 a 1.68 || 5.16 a 6.21 · 54 a 74 · 78 a 90 | neufs : 1.64 a 1.72 || 4.64 a 6.05 · 42 a 70 · 54 a 85
+  repere : 100 traits, une voix chacun | 4.05 a 4.08 · 1.02 a 1.07 || 2.29 a 2.9 · 19 a 25 · 25 a 29 | neufs : 1.01 a 1.06 || 2.64 a 3.37 · 14 a 29 · 18 a 34
+  25 traits x 4 voix, graine 2026      | 6.03 a 6.56 · 3.93 a 4 || 2.48 a 4.03 · 22 a 38 · 32 a 46 | neufs : 3.91 a 4.03 || 2.56 a 5.1 · 14 a 34 · 16 a 34
+  25 traits x 4 voix, graine 1         | 6.55 a 6.97 · 4.18 a 4.28 || 2.54 a 3.43 · 26 a 30 · 28 a 38 | neufs : 4.02 a 4.31 || 2.28 a 4.4 · 16 a 34 · 18 a 38
+  25 traits x 4 voix, graine 2         | 5.88 a 6.87 · 3.95 a 4 || 2.23 a 2.9 · 18 a 28 · 24 a 40 | neufs : 3.91 a 4.05 || 1.67 a 4.96 · 12 a 34 · 14 a 34
+  25 traits x 4 voix, graine 3         | 6.34 a 7.21 · 4.03 a 4.18 || 2.57 a 3.23 · 26 a 28 · 28 a 34 | neufs : 4.04 a 4.4 || 2.33 a 4.74 · 14 a 34 · 16 a 36
+
+CE QUE DEUX TEXTES PARTAGENT (correlation du temps de designation sur les cent voix)
+  pont                                 | paraphrases (7 : moyenne, de... a) | original et negation (4) | contraire d'Andrea et original | sujets sans rapport : tous (moyenne) · anciens entre eux · deux negations | paires bien rangees
+  repere : hasard + scene              | +0.54 (+0.32 a +0.65)        | +0.50                    | +0.54                          | +0.23 · +0.10 · +0.44                                  | 93 %
+  repere : 100 traits, une voix chacun | +0.72 (+0.67 a +0.77)        | +0.40                    | +0.64                          | +0.26 · +0.04 · +0.72                                  | 97 %
+  25 traits x 4 voix, graine 2026      | +0.75 (+0.62 a +0.95)        | +0.18                    | +0.77                          | +0.30 · -0.02 · +0.94                                  | 91 %
+  25 traits x 4 voix, graine 1         | +0.65 (+0.38 a +0.89)        | +0.15                    | +0.57                          | +0.24 · -0.03 · +0.82                                  | 86 %
+  25 traits x 4 voix, graine 2         | +0.63 (+0.37 a +0.90)        | +0.23                    | +0.61                          | +0.23 · +0.00 · +0.87                                  | 87 %
+  25 traits x 4 voix, graine 3         | +0.65 (+0.26 a +0.87)        | +0.25                    | +0.65                          | +0.22 · -0.09 · +0.83                                  | 88 %
+
+entrees exportees dans /home/claude/work/ec31/entrees

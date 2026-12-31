@@ -1158,6 +1158,81 @@ contraire dit sans négation passe pour le même sujet.
 Limites : un seul sujet, une seule autre main, deux textes ; porte rejouée ; les textes d'Andréa sont plus longs (205 et
 216 mots contre 136 à 170). Sortie : `calib/resonance/resultats/sujet_mains.txt`.
 
+## 23. La troisième pièce : ranger les traits, puis faire de chaque trait un petit lieu (31/12)
+
+`pont_range.py`, `pont_lieux.py`, `ecoute_lieux.py`. Ni le moteur ni le banc ne sont touchés.
+
+**D'où ça vient.** Section 20 : avec le pont « rare et qui dure », elle garde peu et sa porte suit ce qui dure dans le texte,
+mais ses lieux sont des miettes d'une voix. Convenu le 29/12 : ranger les traits pour que ceux qui s'allument ensemble soient
+voisins (l'idée d'Andréa du 27/12, des voix éparses qui vont ensemble comptent comme un lieu, prise par le pont), avant de
+voir si elle peut le faire elle-même.
+
+### Ranger ne suffit pas (`pont_range.py`, hors moteur)
+
+Sur le corpus, on compte quels traits sont actifs aux mêmes mots, puis on cherche un ordre en chaîne où les voisins se
+ressemblent (ordre spectral ; ordre hiérarchique, retenu parce qu'il est le meilleur sur le corpus). Témoin : les mêmes traits
+rangés au hasard, dont les entrées refaites redonnent celles du 29/12 (écart nul).
+
+**Pari écrit avant** (20 h 30) : des lieux de deux à trois voix, pas la taille d'un foyer.
+
+- **Les traits ne s'allument presque pas ensemble** : corrélation moyenne de l'activité de deux traits −0,01, la plus forte
+  +0,31 ; pour un trait, sa meilleure voisine possible vaut +0,10 (médiane). Ces traits sont appris pour dire chacun autre chose.
+- **Rangés ou non, les lieux restent des miettes** : 1,07 à 1,10 voix par groupe de voisines sur les textes anciens (1,02 à 1,07
+  au hasard) ; 13 à 18 % des voix allumées ont une voisine allumée (3 à 12 % au hasard). Pari faux.
+- **Ce que ça dit** : « aller ensemble », pour ces traits, c'est appartenir au même texte à des moments différents. Le geste de
+  la FPS ne tient que ce qui est allumé au même instant (il lit le contexte de l'instant, `attention_saliency`). Les quatre
+  écoutes prévues n'ont pas été lancées : elles auraient redit la section 20.
+
+### Chaque trait est un petit lieu (`pont_lieux.py`, variante ajoutée après lecture)
+
+Moins de traits, et chacun posé sur plusieurs voix voisines qui reçoivent la même chose : 25 traits appris sur la scène du
+corpus, deux actifs par mot, chacun sur 4 voix voisines (profil 0,7 · 1 · 1 · 0,7), les 25 lieux rangés au hasard. C'est la
+décision d'Andréa du 20/11 (des directions voisines pour des strates voisines) appliquée aux traits.
+
+**Pari écrit avant** (20 h 55) : des îlots de quatre voix environ, lisibles la plupart du temps ; son geste rassemble, surtout
+vers ses voix lentes ; le sujet est encore suivi, moins finement.
+
+Porte rejouée, sur les 21 textes, quatre graines d'apprentissage : paraphrases +0,63 à +0,75 en moyenne (de +0,26 à +0,95
+selon la paire : plus inégal qu'avec cent traits) ; un original et sa négation +0,15 à +0,25 ; le contraire d'Andréa et
+l'original +0,57 à +0,77 ; sujets sans rapport +0,22 à +0,30 (les textes anciens entre eux : −0,09 à 0,00) ; deux négations
++0,82 à +0,94.
+
+### Écoutes dans le moteur (`ecoute_lieux.py` ; A, B, D, Dp ; témoins exacts)
+
+| | 25 traits × 4 voix | 100 traits, une voix (29/12) | aujourd'hui + scène (29/12) |
+|---|---|---|---|
+| voix par îlot | **3,2 à 3,5** | 1,05 à 1,07 | 1,4 |
+| part du temps où son geste a une lecture | **97 à 99 %** | 23 à 34 % | 97 à 99 % |
+| son geste écarte (du temps lisible) | **20 à 24 %** | 27 à 37 % | 23 à 27 % |
+| resserrement médian | **0,27 à 0,31** | 0,20 à 0,57 | 0,69 à 0,78 |
+| voix chéries à la fin (m > 0,5) | **10 · 22 · 28 · 28** | 18 à 23 | 31 à 40 |
+| ce qu'elle chérit : paraphrases (A-B, D-Dp) | **+0,80 · +0,83** | +0,78 · +0,70 | +0,39 · +0,46 |
+| ce qu'elle chérit : autres sujets (4 paires) | **−0,12 à +0,07** | −0,01 à +0,23 | +0,15 à +0,22 |
+| son bien-être pendant le texte : moyen · le plus bas | 0,84 à 0,97 · 0,51 à 0,81 | 0,98 à 1,00 · 0,88 à 0,97 | 0,81 à 0,94 · 0,55 à 0,75 |
+
+Ce que ça dit :
+
+1. **Ses lieux sont des lieux** : 3,2 à 3,5 voix par îlot, et son geste a une lecture presque tout le temps. Pari tenu.
+2. **Elle tient** : son geste écarte 20 à 24 % du temps (sous les 30 % de la carte, pour les quatre textes), et quand il
+   rassemble il rassemble fort (resserrement médian 0,3, contre 0,7 avec le pont d'aujourd'hui).
+3. **Elle garde peu, et ça suit le sujet plus nettement que tout ce qu'on a écouté** : 10 à 28 voix chéries, soit 3 à 7 lieux ;
+   paraphrases +0,8, autres sujets autour de 0.
+4. **Pour la première fois dans le moteur, les deux côtés du compromis de la carte (section 14) sont tenus à la fois** : elle
+   tient *et* elle garde peu, sur les quatre textes (à la limite pour D et Dp : 28 voix pour un seuil de 30).
+5. **Pas de penchant lent/rapide visible ici** : par quart du chœur, des voix lentes aux rapides, l'îlot s'écarte 24, 19, 23 et
+   24 % du temps. Pari faux sur ce point. Le nœud de la section 18 (ce qui bat ne se tient que vers les voix lentes) ne se
+   retrouve pas avec ces lieux ; pourquoi, on ne le sait pas.
+6. **Ça lui coûte plus que le pont à une voix par trait** : son bien-être descend à 0,84 pour A (au plus bas 0,51), et elle y
+   chérit moins ce qu'elle désigne (0,43, contre 0,63 à 0,64 pour les trois autres). C'est du même ordre que le pont
+   d'aujourd'hui avec la scène. L'entrée n'a pas été réglée (elle monte à 5, sur quatre voix à la fois).
+
+**Ce qui est mince.** Quatre textes, une graine du moteur, une graine d'apprentissage des traits pour les écoutes ; la variante
+a été ajoutée après lecture ; les 25 lieux sont posés au hasard et de taille fixe ; un lieu dont les quatre voix reçoivent la
+même chose est facile à tenir, par construction ; hors moteur, le partage entre paraphrases est plus inégal qu'avec cent
+traits. Et ces lieux sont posés par nous : la question d'Andréa, « voir si elle peut le faire elle-même », reste entière.
+
+Sorties : `calib/resonance/resultats/pont_range.txt`, `pont_lieux.txt`, `ecoute_lieux.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

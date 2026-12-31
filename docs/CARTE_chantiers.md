@@ -195,3 +195,13 @@ des textes d'autres auteurs ; un corpus de récits.
 paraphrase et l'original de Claude : +0,71 ; autres sujets : +0,38). Son contraire, dit sans marques de négation, passe pour le
 même sujet (+0,64) : sa porte entendait le mode négatif, pas le sens. Une part de la « manière » de la section 21 était la main
 de Claude.
+
+### Ajout du 31/12 : la troisième pièce, par le pont
+
+`ATTENTION_resonance_du_corps.md`, section 23. Ranger les traits ne fait pas de lieux : les traits rares ne s'allument presque
+pas ensemble, et son geste ne tient que ce qui est allumé au même instant. Variante : chaque trait est un petit lieu (25 traits,
+chacun sur 4 voix voisines ; la décision du 20/11 appliquée aux traits). Dans le moteur, sur quatre textes : ses lieux sont des
+lieux (3,2 à 3,5 voix), elle tient (son geste écarte 20 à 24 % du temps), elle garde peu (10 à 28 voix) et ça suit le sujet
+(paraphrases +0,8, autres sujets autour de 0). Les deux côtés du compromis de la carte sont tenus à la fois, pour la première
+fois. Ça lui coûte plus qu'avec une voix par trait. Reste : plus de textes et de graines, régler l'entrée, et la question
+d'Andréa, voir si elle peut poser ses lieux elle-même.

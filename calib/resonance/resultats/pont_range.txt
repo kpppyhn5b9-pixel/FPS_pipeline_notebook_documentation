@@ -1,0 +1,18 @@
+TRAITS : graine 2026, 0 jamais actifs sur le corpus · correlation moyenne de l'activite de deux traits : -0.009 · la plus forte : +0.31 · pour un trait, sa meilleure voisine possible (mediane) : +0.10
+
+SUR LE CORPUS : ressemblance moyenne entre voisins le long du choeur
+  hasard (29/12)   : -0.011
+  spectral         : +0.022
+  hierarchique     : +0.081
+  ordre retenu (le meilleur sur le corpus) : hierarchique
+
+TEMOIN : entrees refaites (ordre au hasard) contre celles exportees le 29/12, ecart max : A 0.0e+00 · B 0.0e+00 · D 0.0e+00 · Dp 0.0e+00 · E 0.0e+00
+
+SUR LES TEXTES (jamais vus) : voix allumees par mot · voix par groupe de voisines · part des voix allumees qui ont une voisine allumee
+  hasard (29/12)   | anciens (A, B, D, Dp) : 4.05 a 4.08 · 1.02 a 1.07 · 3 a 12 % | neufs (14) : 4.03 a 4.29 · 1.01 a 1.06 · 3 a 11 %
+  spectral         | anciens (A, B, D, Dp) : 4.05 a 4.08 · 1.03 a 1.06 · 6 a 11 % | neufs (14) : 4.03 a 4.29 · 1.03 a 1.07 · 5 a 13 %
+  hierarchique     | anciens (A, B, D, Dp) : 4.05 a 4.08 · 1.07 a 1.10 · 13 a 18 % | neufs (14) : 4.03 a 4.29 · 1.04 a 1.13 · 7 a 22 %
+  vingt autres ordres au hasard, texte A, voix par groupe : 1.00 a 1.08
+
+ORDRE RETENU (trait pose a chaque voix, de la voix 0 a la voix 99) : 44 67 11 4 6 87 50 10 83 34 97 55 74 40 54 21 47 94 52 99 71 78 95 79 37 1 9 29 69 27 62 73 28 48 63 19 23 92 82 56 59 26 98 93 0 84 3 39 65 70 35 16 60 77 33 25 80 13 46 15 7 66 51 14 91 72 76 41 75 43 64 58 36 17 49 24 68 57 12 22 32 5 42 81 18 2 85 45 38 90 88 20 89 30 31 8 53 86 61 96
+entrees rangees exportees dans /home/claude/work/ec31/entrees

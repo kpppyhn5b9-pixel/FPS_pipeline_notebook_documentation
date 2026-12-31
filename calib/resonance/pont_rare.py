@@ -21,9 +21,10 @@ import sys, os, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ordre_porte as O, pont_scene as S
 N=S.N; ECH=S.ECH; SAUTE=S.SAUTE; TEXTES=S.TEXTES; COURT=S.COURT; HAB=('A_base','B_paraphrase','C_retournement','D_autre','E_melange')
 
-def autoencodeur(X, k, graine=2026, epoques=40, lot=1024):
-    """Petit autoencodeur parcimonieux « top-k » : 100 traits, k actifs par mot. Rend (encoder, part de variance expliquee sur X, traits jamais actifs)."""
+def autoencodeur(X, k, graine=2026, epoques=40, lot=1024, n=None):
+    """Petit autoencodeur parcimonieux « top-k » : 100 traits (ou `n`, ajoute le 31/12), k actifs par mot. Rend (encoder, part de variance expliquee sur X, traits jamais actifs)."""
     import torch
+    N=n or globals()['N']
     torch.manual_seed(graine); torch.set_num_threads(2); Xt=torch.tensor(X,dtype=torch.float32); d=X.shape[1]
     Wd=torch.nn.Parameter(torch.nn.functional.normalize(torch.randn(N,d),dim=1)); We=torch.nn.Parameter(Wd.detach().clone().T.contiguous()); be=torch.nn.Parameter(torch.zeros(N)); bd=torch.nn.Parameter(Xt.mean(0).clone())
     opt=torch.optim.Adam([Wd,We,be,bd],lr=1e-3); g=torch.Generator().manual_seed(graine)

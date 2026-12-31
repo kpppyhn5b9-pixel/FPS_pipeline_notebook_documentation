@@ -1,0 +1,41 @@
+TEMOINS : entree enregistree contre le fichier (ecart max) · porte rejouee contre designation enregistree (cases differentes)
+  25 traits x 4 voix   A  : 0.0e+00 · 0
+  25 traits x 4 voix   B  : 0.0e+00 · 0
+  25 traits x 4 voix   D  : 0.0e+00 · 0
+  25 traits x 4 voix   Dp : 0.0e+00 · 0
+  100 traits, 1 voix   A  : 0.0e+00 · 0
+  100 traits, 1 voix   B  : 0.0e+00 · 0
+  100 traits, 1 voix   D  : 0.0e+00 · 0
+  100 traits, 1 voix   Dp : 0.0e+00 · 0
+  aujourd'hui + scene  A  : 0.0e+00 · 0
+  aujourd'hui + scene  B  : 0.0e+00 · 0
+  aujourd'hui + scene  D  : 0.0e+00 · 0
+  aujourd'hui + scene  Dp : 0.0e+00 · 0
+
+1. SES LIEUX DEVIENNENT-ILS DES LIEUX ?  (A · B · D · Dp)
+  25 traits x 4 voix   | ilots par pas :  1.8 ·  1.9 ·  2.0 ·  2.1 | voix par ilot : 3.37 · 3.51 · 3.37 · 3.18 | part du temps ou son geste a une lecture :  97 % ·  99 % ·  98 % ·  97 % | voix designees hors de tout ilot :  36 % ·  32 % ·  55 % ·  58 %
+  100 traits, 1 voix   | ilots par pas :  4.8 ·  4.9 ·  4.8 ·  4.8 | voix par ilot : 1.07 · 1.06 · 1.06 · 1.05 | part du temps ou son geste a une lecture :  34 % ·  26 % ·  25 % ·  23 % | voix designees hors de tout ilot :  54 % ·  53 % ·  61 % ·  61 %
+  aujourd'hui + scene  | ilots par pas : 20.2 · 19.8 · 19.1 · 19.9 | voix par ilot : 1.37 · 1.43 · 1.41 · 1.43 | part du temps ou son geste a une lecture :  99 % ·  97 % ·  98 % ·  99 % | voix designees hors de tout ilot :  21 % ·  19 % ·  19 % ·  19 %
+
+2. TIENT-ELLE ?  son geste ecarte (% du temps lisible) | resserrement median
+  25 traits x 4 voix   | 22.6 % · 20.0 % · 24.4 % · 23.6 % | 0.28 · 0.27 · 0.31 · 0.27
+  100 traits, 1 voix   | 26.6 % · 32.0 % · 33.1 % · 37.2 % | 0.20 · 0.40 · 0.57 · 0.44
+  aujourd'hui + scene  | 24.7 % · 25.0 % · 22.8 % · 27.0 % | 0.71 · 0.72 · 0.69 · 0.78
+   par quart du choeur, des voix lentes aux rapides (part des pas lisibles ou l'ilot de la voix s'ecarte ; entre parentheses, part des pas ou la voix a une lecture), moyenne des quatre textes
+  25 traits x 4 voix   | 23.9 % ( 9.0 %) | 19.1 % ( 8.6 %) | 22.5 % ( 4.5 %) | 23.6 % ( 2.7 %)
+  100 traits, 1 voix   | 31.4 % ( 0.6 %) | 38.9 % ( 0.4 %) | 36.1 % ( 0.8 %) | 30.8 % ( 0.5 %)
+  aujourd'hui + scene  | 28.7 % (17.0 %) | 36.7 % (11.4 %) | 30.3 % (13.1 %) | 33.0 % (13.1 %)
+
+3. GARDE-T-ELLE PEU ?  voix designees par pas | designees au moins 13,9 u.t. | voix a m > 0,5 a la fin | m moyen des voix designees longtemps
+  25 traits x 4 voix   | 2.5 · 2.7 · 3.8 · 4.0 |  22 ·  26 ·  32 ·  38 |  10 ·  22 ·  28 ·  28 | 0.43 · 0.64 · 0.63 · 0.64
+  100 traits, 1 voix   | 2.5 · 2.3 · 2.8 · 2.9 |  19 ·  22 ·  22 ·  25 |  18 ·  20 ·  19 ·  23 | 0.66 · 0.66 · 0.66 · 0.71
+  aujourd'hui + scene  | 5.8 · 6.2 · 5.6 · 5.2 |  62 ·  74 ·  54 ·  63 |  40 ·  34 ·  38 ·  31 | 0.54 · 0.48 · 0.56 · 0.50
+   ce qu'elle cherit a la fin, d'un texte a l'autre (correlation de m sur les cent voix) : A-B · D-Dp (paraphrases) | A-D · A-Dp · B-D · B-Dp (autres sujets)
+  25 traits x 4 voix   | +0.80 · +0.83 | -0.12 · +0.04 · +0.05 · +0.07
+  100 traits, 1 voix   | +0.78 · +0.70 | -0.01 · +0.19 · +0.11 · +0.23
+  aujourd'hui + scene  | +0.39 · +0.46 | +0.22 · +0.17 · +0.19 · +0.15
+
+4. QUE LUI COUTE CETTE ENTREE ?  son bien-etre pendant le texte : moyen | le plus bas
+  25 traits x 4 voix   | 0.84 · 0.97 · 0.95 · 0.96 | 0.51 · 0.76 · 0.81 · 0.81
+  100 traits, 1 voix   | 0.99 · 0.98 · 1.00 · 0.99 | 0.94 · 0.88 · 0.97 · 0.92
+  aujourd'hui + scene  | 0.92 · 0.81 · 0.94 · 0.88 | 0.71 · 0.55 · 0.75 · 0.64
