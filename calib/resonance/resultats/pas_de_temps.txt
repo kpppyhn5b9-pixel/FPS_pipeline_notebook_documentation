@@ -1,0 +1,53 @@
+0. LE TEMOIN : AU REPOS (t 100 a 200), LE MEME RUN (graine 7) AUX DEUX PAS DE TEMPS
+   dt = 0,1  | rythme au repos, par dixieme du choeur :   1.02   1.64   2.25   2.75   3.25   3.79   4.41   4.78   5.34   5.88
+             | pas de temps par tour de la voix       :  10.89   6.04   4.37   3.56   2.99   2.57   2.21   2.03   1.82   1.65
+             | amplitude mediane (x 1000)             :  26.62  27.59  26.72  29.24  28.79  28.89  26.19  26.55  23.35  22.04
+             | irregularite de l'amplitude            :   0.26   0.22   0.21   0.26   0.25   0.27   0.30   0.38   0.36   0.44
+             | souffle commun des rythmes : de 0.81 a 1.32, periode 20.0 u.t. · ecart entre voisines 0.0433
+             | au repos (pendant le foyer) : bien-etre 0.98 (0.88) · effort 269 (309) · erreur 1.55 (1.68) x 0,001 · surprise 0.082 (0.082) · dispersion 0.0174 (0.0189) · gamma 0.10
+   dt = 0,05 | rythme au repos, par dixieme du choeur :   1.02   1.64   2.25   2.75   3.25   3.79   4.41   4.78   5.34   5.88
+             | pas de temps par tour de la voix       :  21.77  12.09   8.74   7.12   5.97   5.14   4.41   4.06   3.63   3.29
+             | amplitude mediane (x 1000)             :  25.88  27.76  26.86  29.25  28.70  29.05  26.88  29.45  24.87  25.48
+             | irregularite de l'amplitude            :   0.11   0.07   0.17   0.21   0.27   0.37   0.35   0.34   0.36   0.39
+             | souffle commun des rythmes : de 0.81 a 1.32, periode 20.0 u.t. · ecart entre voisines 0.0433
+             | au repos (pendant le foyer) : bien-etre 0.95 (0.89) · effort 575 (618) · erreur 1.02 (1.51) x 0,001 · surprise 0.067 (0.097) · dispersion 0.0182 (0.0185) · gamma 0.10
+   ecart max des rythmes au repos entre les deux pas : 4.1e-04
+
+1. CE QU'UNE VOIX DIT PENDANT UN MOT DIT-IL LE MOT ?  (un mot dure 1,2 u.t. dans les trois lectures) · par dixieme du choeur, des voix lentes aux rapides
+   A | dt = 0,1, 12 pas par mot                                :   0.86   0.87   0.89   0.90   0.89   0.79   0.78   0.77   0.76   0.76 | moitie lente +0.88 · moitie rapide +0.77
+   A | dt = 0,05, 24 pas par mot, tout lu                      :   0.87   0.88   0.89   0.89   0.89   0.88   0.92   0.91   0.90   0.92 | moitie lente +0.88 · moitie rapide +0.91
+   A | dt = 0,05, le moteur tourne fin, lu un pas sur deux      :   0.87   0.85   0.81   0.83   0.83   0.76   0.74   0.74   0.72   0.67 | moitie lente +0.84 · moitie rapide +0.73
+   D | dt = 0,1, 12 pas par mot                                :   0.83   0.86   0.85   0.87   0.89   0.76   0.76   0.76   0.75   0.72 | moitie lente +0.86 · moitie rapide +0.75
+   D | dt = 0,05, 24 pas par mot, tout lu                      :   0.85   0.89   0.85   0.87   0.87   0.89   0.91   0.88   0.89   0.93 | moitie lente +0.87 · moitie rapide +0.90
+   D | dt = 0,05, le moteur tourne fin, lu un pas sur deux      :   0.85   0.85   0.77   0.79   0.81   0.73   0.73   0.72   0.72   0.67 | moitie lente +0.81 · moitie rapide +0.71
+   A | l'ecoute entiere aux deux pas : bien-etre moyen 0.82 · 0.92 | son geste ecarte 58 % · 59 % du temps lisible | voix cheries (m > 0,5) a la fin 0 · 0 | ce qu'elle cherit, d'un pas a l'autre : +0.99 | designation (temps par voix) : +0.99
+   D | l'ecoute entiere aux deux pas : bien-etre moyen 0.84 · 0.98 | son geste ecarte 52 % · 56 % du temps lisible | voix cheries (m > 0,5) a la fin 1 · 1 | ce qu'elle cherit, d'un pas a l'autre : +0.99 | designation (temps par voix) : +1.00
+
+2. LE PENCHANT : UN FOYER QUI BAT (periode 2 u.t.) A QUATRE ENDROITS DU CHOEUR · part du temps lisible ou son geste ecarte
+   dt = 0,1    centre (pas de temps par tour) | graine 12345 | graine     7 | graine   777 | moyenne | lisible | resserrement median | voix par ilot | bien-etre | rythme allume moins eteint (ecarts entre voisines) | agitation propre (ecarts)
+                14 ( 6.4)                  |       16.7 % |       25.3 % |       15.0 % |  19.0 % |  49.9 % | 0.90 |  5.6 | 0.82 | -0.64 | 1.3
+                32 ( 3.9)                  |       61.6 % |       57.2 % |       42.9 % |  53.9 % |  39.2 % | 1.10 |  1.9 | 0.81 | -0.00 | 0.7
+                50 ( 2.9)                  |       61.3 % |       56.5 % |       78.0 % |  65.3 % |  39.4 % | 1.30 |  1.9 | 0.79 | +0.01 | 0.8
+                80 ( 2.0)                  |       56.2 % |       63.5 % |       81.1 % |  66.9 % |  48.6 % | 1.23 |  2.5 | 0.71 | +0.04 | 1.8
+                l'endroit compte-t-il ?  F = 14.3, p = 0.001
+   dt = 0,05    centre (pas de temps par tour) | graine 12345 | graine     7 | graine   777 | moyenne | lisible | resserrement median | voix par ilot | bien-etre | rythme allume moins eteint (ecarts entre voisines) | agitation propre (ecarts)
+                14 (12.7)                  |       31.3 % |       19.0 % |        9.3 % |  19.9 % |  50.0 % | 0.92 |  3.8 | 0.85 | -0.60 | 1.3
+                32 ( 7.9)                  |       52.8 % |       45.3 % |       45.7 % |  47.9 % |  50.0 % | 0.97 |  2.1 | 0.85 | -0.16 | 1.4
+                50 ( 5.8)                  |       34.2 % |       57.3 % |       41.7 % |  44.4 % |  50.0 % | 0.97 |  3.4 | 0.81 | +0.02 | 1.4
+                80 ( 3.9)                  |       54.6 % |       52.8 % |       61.1 % |  56.2 % |  49.4 % | 1.06 |  3.3 | 0.82 | +0.18 | 1.5
+                l'endroit compte-t-il ?  F = 9.8, p = 0.005
+
+3. UNE PISTE (ajoutee apres lecture) : LA NOUVEAUTE POUR SOI N'EST PAS LA MEME PARTOUT, MEME AU REPOS
+   la saillance du geste = contexte x nouveaute pour soi ; nouveaute = clip((u / mediane(u) - 1) / 2, 0, 1), u la surprise de soi de chaque voix
+   dt = 0,1 | au repos, u / mediane du choeur, par dixieme (un run) :   2.89   1.72   1.24   1.19   1.00   1.35   1.20   1.37   1.23   1.57
+             centre | u / mediane au repos · quand l'entree est allumee | nouveaute | voix du coeur saillantes | voix tenues · voix par ilot | son geste ecarte
+                 14 | 1.76 · 1.76 | 0.36 |  84 % | 17.8 · 5.6 | 19.0 %
+                 32 | 1.14 · 1.26 | 0.17 |  50 % |  6.5 · 1.9 | 53.9 %
+                 50 | 1.13 · 1.23 | 0.17 |  47 % |  6.7 · 1.9 | 65.3 %
+                 80 | 1.29 · 1.69 | 0.35 |  71 % | 11.6 · 2.5 | 66.9 %
+   dt = 0,05 | au repos, u / mediane du choeur, par dixieme (un run) :   2.77   2.18   2.17   1.59   1.95   1.09   1.44   1.11   1.28   1.20
+             centre | u / mediane au repos · quand l'entree est allumee | nouveaute | voix du coeur saillantes | voix tenues · voix par ilot | son geste ecarte
+                 14 | 1.78 · 1.84 | 0.36 |  83 % | 19.4 · 3.8 | 19.9 %
+                 32 | 2.01 · 1.74 | 0.32 |  70 % | 12.1 · 2.1 | 47.9 %
+                 50 | 2.01 · 1.75 | 0.35 |  86 % | 11.0 · 3.4 | 44.4 %
+                 80 | 1.04 · 1.58 | 0.29 |  80 % |  8.8 · 3.3 | 56.2 %

@@ -9,6 +9,7 @@ l'entree de chaque strate (le coeur commun de docs/ATTENTION_reconnaissance.md),
 rendue a l'ecart-type moyen de l'entree d'origine ; sans cela la scene, moyennee, passerait sous tous les seuils). Sonde seulement : rien n'est decide.
 ENTREE=<fichier.npy> (29/12) : un autre pont. L'entree de chaque mot (mots x strates) est lue dans ce fichier, prepare hors moteur, a la place de celle du banc.
 PARVOIX=1 (avec LECTURES=1 ; 28/12) : ecrit a cote de l'ecoute `<out>_parvoix.npz` : `xr` (pas x voix : le resserrement de l'ilot de chaque voix) et `xn` (taille de l'ilot).
+DT=0.05 (31/12) : un autre pas de temps pour cette ecoute (dans la copie temporaire de la config ; a utiliser avec --k 24 pour qu'un mot dure toujours 1,2 u.t.). Pas avec SCENE.
 FPS_ROOT : la racine du depot a utiliser (par defaut celle de ce fichier) ; sert au temoin « moteur d'avant » (un autre arbre du depot).
 usage: [LECTURES=1] [FPS_ROOT=...] python ecoute_lect.py --textes <texte.npz> [--k 12 --apres 50 --seed 12345 ...] --out <ecoute.npz>"""
 import os, sys, shutil, tempfile
@@ -44,6 +45,8 @@ if os.environ.get('PARVOIX')=='1':                       # (28/12) pour la sonde
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import parvoix, dynamics; parvoix.envelopper(dynamics, XR)
 tmp=tempfile.mkdtemp(); os.makedirs(os.path.join(tmp,'calib','attention_sources')); shutil.copy(os.path.join(ROOT,'config.json'), os.path.join(tmp,'config.json'))
 banc.ROOT=tmp
+if os.environ.get('DT'):                                  # (31/12) banc du pas de temps : un autre pas, ecrit dans la COPIE temporaire de la config que lit le banc ; `config.json` du depot n'est pas touche.
+    import json as _json; _c=_json.load(open(os.path.join(tmp,'config.json'))); _c['system']['dt']=float(os.environ['DT']); _json.dump(_c,open(os.path.join(tmp,'config.json'),'w'))
 try: relire_npz.main()
 finally: shutil.rmtree(tmp, ignore_errors=True)
 if XR['r']:

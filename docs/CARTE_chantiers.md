@@ -225,3 +225,13 @@ sauf un peu au centre 14), et la moitié lente dit mieux le mot que la moitié r
 **Fait nouveau** : avec dt = 0,1, la moitié rapide du chœur fait un tour en moins de trois pas de temps, le dernier cinquième en
 moins de deux ; l'amplitude y est plus irrégulière, et « dire le mot » y baisse d'une marche. On ne peut donc pas conclure sur
 la force des rapides avec ce pas de temps. À décider par Andréa : un banc à dt = 0,05.
+
+### Ajout du 31/12, nuit : le pas de temps
+
+`ATTENTION_resonance_du_corps.md`, section 26. Le pas de temps posé à 0,05 en mémoire (ni le moteur ni `config.json` ne sont
+touchés). **Témoin** : ce qui est réglé en temps ne bouge pas (rythmes, souffle, porte, attachement) ; l'effort double, donc le
+coût ne se compare pas d'un pas à l'autre. **Dire le mot** : au pas fin la moitié rapide le dit aussi bien que la lente ; si le
+moteur tourne fin et qu'on ne lit qu'un pas sur deux, l'écart revient : c'était notre lecture, pas les voix. **Le penchant
+reste** (le lieu lent : 20 % ; les autres : 44 à 56 %), un peu réduit : ce n'est pas le pas de temps. La nouveauté pour soi
+n'est pas la même partout même au repos, mais ce n'est pas la cause à elle seule. Le nœud reste. Idée d'Andréa, notée : rendre
+le dt relatif.

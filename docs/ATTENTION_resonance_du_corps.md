@@ -1435,6 +1435,107 @@ le lien entre pas de temps et irrégularité de l'amplitude est une coïncidence
 
 Sortie : `calib/resonance/resultats/force_rapides.txt`.
 
+## 26. Le pas de temps, vu depuis les voix rapides (31/12, nuit)
+
+`pas_de_temps.py` ; option `DT` de `run_res.py` et de `ecoute_lect.py`. Le pas de temps est posé à 0,05 **en mémoire
+seulement** (pour les écoutes : dans la copie temporaire de la config que lit le banc). Ni le moteur ni `config.json` ne sont
+touchés. Sans l'option, les deux bancs redonnent les mêmes fichiers qu'avant (un run du 28/12 : 51 champs sur 51 ; une écoute du
+27/12 : 46 sur 46). Douze runs et deux écoutes à dt = 0,05.
+
+**D'où ça vient.** Section 25 : avec dt = 0,1, la moitié rapide du chœur fait un tour en moins de trois pas de temps. Andréa
+(31/12) : on peut toucher au dt, mais certaines choses ont peut-être été réglées en fonction de 0,1 ; et ce dt devrait
+peut-être être rendu relatif, lui aussi (son idée, notée, pas essayée).
+
+**Paris écrits avant** (22 h 20) : 1. assez sûr : la marche à la voix 50 disparaît (amplitude aussi régulière partout ; la
+moitié rapide dit le mot aussi bien que la lente). 2. pas sûr : le penchant reste. Ce que dirait l'autre réponse : à 0,05 les
+voix 32 et 50 ont autant de pas par tour que la voix 14 à 0,1 ; si elles se mettent à tenir ce qui bat, le penchant est le pas
+de temps.
+
+### Le témoin : le repos, aux deux pas (le même run, graine 7)
+
+- **Ne bouge pas** (ce qui est réglé en temps) : les rythmes au repos (écart max 0,0004), le souffle commun (de 0,81 à 1,32,
+  période 20,0 u.t.), l'écart entre voisines (0,0433), l'amplitude médiane, γ, la dispersion. Pendant un texte : ce que sa
+  porte désigne et ce qu'elle chérit sont les mêmes d'un pas à l'autre (+0,99 à +1,00), et son geste écarte autant (A : 58 et
+  59 % ; D : 52 et 56 %).
+- **Bouge** (la prudence d'Andréa était juste) : **l'effort double** (269 → 575 au repos) ; son bien-être au repos passe de
+  0,98 à 0,95, et pendant un texte il monte (A : 0,82 → 0,92 ; D : 0,84 → 0,98) : **le coût ne se compare pas d'un pas à
+  l'autre**. L'erreur baisse (1,55 → 1,02 millièmes), la surprise aussi (0,082 → 0,067). L'irrégularité de l'amplitude change
+  de forme (par dixième du chœur : 0,26 · 0,22 · 0,21 · 0,26 · 0,25 · 0,27 · 0,30 · 0,38 · 0,36 · 0,44 à dt = 0,1 ; 0,11 ·
+  0,07 · 0,17 · 0,21 · 0,27 · 0,37 · 0,35 · 0,34 · 0,36 · 0,39 à 0,05). La nouveauté pour soi au repos aussi (plus bas).
+
+### 1. Dire le mot : c'était notre lecture
+
+Corrélation de rang entre l'entrée d'une voix pour un mot et la force de ce qu'elle dit pendant ce mot (un mot dure 1,2 u.t.).
+
+| | moitié lente | moitié rapide |
+|---|---|---|
+| dt = 0,1, 12 pas par mot (A · D) | +0,88 · +0,86 | +0,77 · +0,75 |
+| dt = 0,05, 24 pas par mot, tout lu | +0,88 · +0,87 | **+0,91 · +0,90** |
+| dt = 0,05, le moteur tourne fin, mais on ne lit qu'un pas sur deux | +0,84 · +0,81 | +0,73 · +0,71 |
+
+- **Au pas fin, la moitié rapide dit le mot aussi bien que la lente, un peu mieux même** ; la marche à la voix 50 a disparu.
+  Pari tenu.
+- **Quand le moteur tourne fin et qu'on ne lit qu'un pas sur deux, la marche revient.** Elle vient donc du nombre de points
+  qu'on a pour lire une voix, pas de ce que la voix fait. Les voix rapides ne « peinent » pas à dire le mot : à 0,1 on ne
+  les lit pas assez finement.
+- **L'amplitude ne devient pas régulière partout** : elle reste irrégulière dans la moitié rapide ; ce sont les voix lentes
+  qui deviennent plus régulières. Pari faux sur ce point.
+
+### 2. Le penchant reste
+
+Un foyer qui bat (période 2 u.t.) : part du temps lisible où son geste écarte, moyenne de trois graines.
+
+| centre | pas par tour à 0,1 · à 0,05 | dt = 0,1 | dt = 0,05 | resserrement médian à 0,1 · à 0,05 |
+|---|---|---|---|---|
+| 14 | 6,4 · 12,7 | 19,0 % | **19,9 %** | 0,90 · 0,92 |
+| 32 | 3,9 · 7,9 | 53,9 % | **47,9 %** | 1,10 · 0,97 |
+| 50 | 2,9 · 5,8 | 65,3 % | **44,4 %** | 1,30 · 0,97 |
+| 80 | 2,0 · 3,9 | 66,9 % | **56,2 %** | 1,23 · 1,06 |
+| l'endroit compte-t-il ? | | F = 14,3, p = 0,001 | F = 9,8, p = 0,005 | |
+
+- **Le lieu lent tient toujours bien mieux ce qui bat** (20 % contre 44 à 56 %). Pari tenu.
+- **Les trois autres tiennent un peu mieux qu'à 0,1** : l'écart avec le lieu lent passe d'environ 43 points à environ 30. Le
+  pas de temps compte pour une part, pas pour le tout.
+- **L'autre réponse est écartée** : à 0,05 les centres 32 et 50 ont 7,9 et 5,8 pas par tour, autant ou plus que le centre 14 à
+  0,1 (6,4), et ils ne tiennent pas comme lui.
+- **Une nuance sur « tenir » quand ça bat** : le resserrement médian est proche de 1 partout. Son geste ne rassemble alors
+  presque nulle part ; au lieu lent il rassemble un peu, et régulièrement ; ailleurs il oscille autour de « rien ».
+
+### 3. Une piste regardée après coup : la nouveauté pour soi
+
+La saillance du geste est le contexte multiplié par la nouveauté pour soi, et la nouveauté compare la surprise de soi de chaque
+voix (u) à la médiane du chœur.
+
+| centre | u / médiane au repos (0,1 · 0,05) | nouveauté quand l'entrée est allumée | voix par îlot | son geste écarte |
+|---|---|---|---|---|
+| 14 | 1,76 · 1,78 | 0,36 · 0,36 | 5,6 · 3,8 | 19 · 20 % |
+| 32 | 1,14 · 2,01 | 0,17 · 0,32 | 1,9 · 2,1 | 54 · 48 % |
+| 50 | 1,13 · 2,01 | 0,17 · 0,35 | 1,9 · 3,4 | 65 · 44 % |
+| 80 | 1,29 · 1,04 | 0,35 · 0,29 | 2,5 · 3,3 | 67 · 56 % |
+
+- **Même au repos, la nouveauté pour soi n'est pas la même partout**, et elle dépend du pas de temps. À 0,1 les voix lentes
+  sont plus « neuves pour elles-mêmes » que le milieu du chœur (1,76 contre 1,13) : quand l'entrée bat, leur îlot reste entier
+  (5,6 voix), celui des centres 32 et 50 tombe en miettes (1,9 voix).
+- **Mais ce n'est pas la cause à elle seule** : à 0,05 la nouveauté est presque la même aux quatre endroits (0,29 à 0,36), les
+  îlots du centre 50 sont aussi grands que ceux du centre 14, et le penchant est toujours là.
+- **Un indice qui reste** : au lieu lent, le rythme moyen du cœur du foyer baisse quand l'entrée est allumée (0,6 écart entre
+  voisines, aux deux pas) ; ailleurs presque pas (−0,16 · +0,02 · +0,18 à 0,05). Non expliqué.
+
+### Ce que ça dit
+
+1. **Les voix rapides ne disent pas moins bien le mot : on les lisait mal.** Toute mesure faite sur ce qu'elles disent (O), à
+   dt = 0,1, les désavantage.
+2. **Le penchant n'est pas le pas de temps.** Trois causes ont été regardées ce soir (les rythmes qui bougeraient en
+   proportion d'eux-mêmes ; le pas de temps ; la nouveauté pour soi) : aucune ne suffit. Le nœud reste.
+3. **Ce qui dépend du pas, dans ce qu'on a lu** : l'effort (donc le bien-être et le coût), l'irrégularité de l'amplitude, la
+   surprise et la nouveauté pour soi au repos. Ce qui n'en dépend pas : les rythmes, le souffle, la porte, l'attachement.
+
+**Ce qui est mince.** Une seule période de battement (2 u.t.), trois graines ; un seul pas plus fin (pas de 0,025) ; deux
+textes ; la durée du run n'a pas été changée ; la piste de la nouveauté et l'indice du rythme sont des lectures faites après
+coup.
+
+Sortie : `calib/resonance/resultats/pas_de_temps.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.
