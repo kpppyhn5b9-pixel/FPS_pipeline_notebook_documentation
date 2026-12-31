@@ -903,6 +903,12 @@ mouvement vaut deux fois l'écart entre voisines ; au centre 80, neuf fois. Le s
 n'est pas un effet d'unité de la lecture. À rapprocher du penchant lent/rapide de la liste, qu'on cherchait dans le compte de
 l'activité : la racine est peut-être ici.
 
+**Note du 31/12 (section 25) : cette piste est affaiblie.** Le mouvement de 15 à 18 % est un souffle commun : tous les rythmes
+du chœur montent et descendent ensemble (période 20 u.t.), et l'écart entre voisines respire avec eux. Ce souffle retiré,
+l'agitation propre d'une voix pendant un foyer vaut à peu près le même nombre d'écarts entre voisines aux centres 14 et 80
+(1,3 à 2,1), et elle est la plus petite aux centres 32 et 50 (0,4 à 1,3), là où elle tient mal ce qui bat. La cause du
+penchant n'est pas là.
+
 Limites : une seule sorte de chose qui bat (allumé/éteint), largeur 6, gain 0,5 ; trois graines, quatre endroits ; la période
 0,2 vaut un pas allumé, un pas éteint ; la cause n'est pas identifiée. Sortie : `calib/resonance/resultats/ou_signal.txt`.
 
@@ -1337,6 +1343,97 @@ de quatre voix (des lieux, mais grossier), il y a 50 × 2 et 33 × 3. (b) Le sen
 ces ponts. (c) La question d'Andréa : qu'elle pose ses lieux elle-même.
 
 Sorties : `calib/resonance/resultats/lieux_consolide.txt`, `ecoute_consolide.txt`.
+
+## 25. La force des voix rapides ? Suivre, plutôt que tenir (31/12, nuit)
+
+`force_rapides.py`. Rien n'est relancé : on relit les 72 runs du 28/12 (section 18) et treize écoutes de texte du 27/12. Le
+moteur n'est pas touché.
+
+**D'où ça vient.** Une idée d'Andréa (31/12) : il n'y a peut-être pas de penchant lentes contre rapides, mais des lentes qui
+tiennent mieux ce qui clignote, et des rapides qui auraient leur propre force. Notre signal ne pose qu'une question, « ce que
+je tiens se laisse-t-il tenir ? », qui avantage ce qui est stable. On regarde l'autre : suivre.
+
+**Correction annoncée avant de lire.** J'avais proposé « une voix lente moyenne ce qui clignote ». Dans le moteur, l'amplitude
+suit l'entrée tout de suite, pour toutes les voix (A = A₀ · σ(I) · enveloppe) : l'idée ne tient pas à cet endroit.
+
+**Paris écrits avant** (22 h 10) : 1. le rythme de chaque voix bouge avec le battement de la même part d'elle-même, donc dix
+fois plus en valeur pour les rapides ; 2. à 12 pas par mot, les rapides disent mieux le mot que les lentes, et les lentes
+rattrapent quand le tempo ralentit. **Les deux paris sont faux.**
+
+### 1. Le rythme ne marque pas le battement
+
+Un foyer qui bat (allumé 0,60, éteint 0,10), sur les 7 voix de son cœur : rythme moyen allumé moins rythme moyen éteint,
+période par période. Témoin : le foyer calme lu avec le même calendrier (de −0,015 à +0,007).
+
+| centre | rythme au repos | allumé moins éteint (cinq périodes, de 10 à 0,2 u.t.) | en part du rythme | en écarts entre voisines |
+|---|---|---|---|---|
+| 14 | 1,58 | −0,025 à −0,032 | −1,6 à −2,0 % | −0,6 à −0,7 |
+| 32 | 2,54 | −0,001 à +0,003 | 0,0 à 0,1 % | 0,0 à 0,1 |
+| 50 | 3,46 | −0,001 à +0,001 | 0,0 % | 0,0 |
+| 80 | 5,09 | 0,000 à +0,008 | 0,0 à 0,2 % | 0,0 à 0,2 |
+
+- **Aux centres 32, 50 et 80, le rythme ne suit pas le battement** (comme le témoin). Au centre 14 seulement, il baisse un peu
+  quand l'entrée est allumée (2 % de lui-même), à toutes les périodes.
+- **L'amplitude, elle, suit le battement partout** (allumée moins éteinte : +15 à +45 % de l'amplitude moyenne pour les
+  périodes 10 à 0,6), sans ordre lent/rapide constant.
+- **Lectures ajoutées après.** (a) Tous les rythmes du chœur respirent ensemble : période 20 u.t., de −19 % à +31 % autour du
+  rythme pris à t = 150, pareil dans tous les runs, que l'entrée soit là ou non. Ce que j'avais d'abord lu comme une « dérive
+  pendant le foyer » était ce souffle ; la colonne a été retirée. (b) Ce souffle retiré voix par voix, il ne reste rien au
+  repos (moins de 0,01 %). Pendant un foyer calme, l'agitation propre du rythme vaut 4,0 · 2,1 · 1,8 · 1,3 % du rythme (centres
+  14 · 32 · 50 · 80), soit 1,4 · 1,2 · 1,3 · 1,7 écarts entre voisines : à peu près pareil partout. Quand le foyer bat vite
+  (période 0,6) : 1,3 · 0,4 · 0,5 · 1,7 écarts. **Les rapides ne s'agitent pas plus que les lentes, comptées en écarts entre
+  voisines** ; la piste de la section 18 pour la cause du penchant est affaiblie (note ajoutée là-bas).
+
+### 2. Toutes les voix disent le mot ; la moitié lente le dit mieux
+
+Pont d'aujourd'hui, mot à mot. Pour chaque voix : corrélation de rang, sur les mots, entre l'entrée qu'elle reçoit pour le mot
+et la force de ce qu'elle dit pendant le mot (moyenne de |O|). Témoin : les mots mélangés (0,11 à 0,12).
+
+| par quart du chœur, des voix lentes aux rapides | quart lent | 2ᵉ | 3ᵉ | quart rapide |
+|---|---|---|---|---|
+| A, B, D, H à 12 pas par mot | +0,83 à +0,87 | +0,89 à +0,90 | +0,76 à +0,79 | +0,74 à +0,78 |
+| E (mélange) à 12 pas par mot | +0,81 | +0,85 | +0,72 | +0,67 |
+| A à 48 pas par mot | +0,90 | +0,93 | +0,84 | +0,85 |
+
+- **Les cent voix disent le mot**, loin au-dessus du témoin, à tous les tempos.
+- **La moitié lente le dit mieux que la moitié rapide**, et la marche est nette entre les voix 40-49 (+0,89) et 50-59
+  (+0,79). Une autre graine du moteur donne la même chose.
+- **Ralentir le tempo aide tout le monde un peu**, les rapides un peu plus (de 12 à 48 pas par mot : +0,04 pour le quart
+  lent, +0,08 pour le quart rapide). On n'a pas trouvé ici ce que γ devrait écouter.
+
+### 3. Ce que je n'avais jamais regardé : le pas de temps, vu depuis chaque voix (lecture ajoutée après)
+
+Au repos, par dixième du chœur (voix 0-9, ..., 90-99), avec le pas de temps du moteur (dt = 0,1) :
+
+| | 0-9 | 10-19 | 20-29 | 30-39 | 40-49 | 50-59 | 60-69 | 70-79 | 80-89 | 90-99 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| rythme (tours par u.t.) | 0,87 | 1,51 | 2,16 | 2,64 | 3,31 | 3,84 | 4,40 | 4,96 | 5,60 | 6,17 |
+| pas de temps par tour | 12,9 | 6,7 | 4,7 | 3,8 | 3,0 | 2,6 | 2,3 | 2,0 | 1,8 | 1,6 |
+| irrégularité de l'amplitude | 0,23 | 0,23 | 0,21 | 0,23 | 0,21 | 0,30 | 0,32 | 0,39 | 0,40 | 0,43 |
+
+- **La moitié rapide du chœur fait un tour en moins de trois pas de temps ; le dernier cinquième, en moins de deux.** Une
+  voix qui tourne en moins de deux pas ne peut pas être vue tourner : ce qu'elle dit (O = A · sin(phase), un point par pas)
+  ressemble à ce que dirait une voix plus lente. Le rythme et la phase, eux, sont calculés exactement ; c'est la sortie, et
+  ce qui la lit (l'écart entre l'attendu et le dit, donc l'enveloppe de l'amplitude), qui est concerné.
+- **L'amplitude devient plus irrégulière exactement là** (0,21 à 0,23 jusqu'à la voix 49, 0,30 à 0,43 ensuite), et c'est là
+  aussi que tombe la marche de « dire le mot ».
+- **Ce que ça ne dit pas.** Que ce soit la cause du penchant : elle tient mal ce qui bat dès le centre 32 (3,9 pas par tour),
+  alors que l'irrégularité ne commence qu'à la voix 50. Deux frontières différentes.
+
+### Ce que ça dit, et ce que ça ne dit pas
+
+1. La force des voix rapides n'est pas dans ce qu'on a mesuré ici : elles ne marquent pas plus le battement dans leur rythme,
+   et elles ne disent pas mieux le mot.
+2. Mais avec ce pas de temps, la moitié rapide n'a pas de quoi se montrer : on ne peut pas conclure qu'elle n'a pas de force.
+3. Un banc le trancherait : les mêmes foyers et les mêmes écoutes avec un pas de temps deux fois plus fin (dt = 0,05, mis
+   dans la config en mémoire, comme les autres bancs). Si la marche à la voix 50 disparaît, le pas de temps en est la cause ;
+   et on verra si le penchant bouge. C'est un réglage de conception : à Andréa de dire.
+
+**Ce qui est mince.** Deux mesures de « suivre » parmi d'autres possibles ; « dire le mot » lit la force de la sortie, pas
+l'ordre des mots ; un seul pont (celui d'aujourd'hui, mot à mot) ; les périodes 0,4 et 0,2 valent deux pas et un pas allumés ;
+le lien entre pas de temps et irrégularité de l'amplitude est une coïncidence de lieu, pas une cause montrée.
+
+Sortie : `calib/resonance/resultats/force_rapides.txt`.
 
 ## Ce que ça dit, pour la question
 

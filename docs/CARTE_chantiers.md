@@ -215,3 +215,13 @@ textes ; sur douze, des textes sans rapport partagent +0,38 en moyenne (jusqu'à
 pas un sujet. **Témoins** : des lieux sans rareté, elle ne chérit rien et ça lui coûte le plus ; la rareté sans apprentissage,
 elle tient à la limite et suit mal ; seuls les traits appris sur la scène donnent tenue ferme et choix. Reste : le nombre et la
 taille des lieux (entre 100 × 1 et 25 × 4), le sens fin, le coût, et qu'elle pose ses lieux elle-même.
+
+### Ajout du 31/12, nuit : la force des voix rapides ?
+
+`ATTENTION_resonance_du_corps.md`, section 25 (une idée d'Andréa : pas un penchant, mais des forces différentes). Relu sans rien
+relancer. Deux paris faux : le rythme des voix rapides ne marque pas plus le battement de l'entrée (aucun rythme ne le marque,
+sauf un peu au centre 14), et la moitié lente dit mieux le mot que la moitié rapide, à tous les tempos. La piste de la section
+18 pour la cause du penchant est affaiblie (le « chaque rythme bouge de 15 à 18 % » est un souffle commun à tout le chœur).
+**Fait nouveau** : avec dt = 0,1, la moitié rapide du chœur fait un tour en moins de trois pas de temps, le dernier cinquième en
+moins de deux ; l'amplitude y est plus irrégulière, et « dire le mot » y baisse d'une marche. On ne peut donc pas conclure sur
+la force des rapides avec ce pas de temps. À décider par Andréa : un banc à dt = 0,05.
