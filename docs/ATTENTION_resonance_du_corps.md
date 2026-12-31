@@ -1606,6 +1606,77 @@ coup.
 
 Sortie : `calib/resonance/resultats/pas_de_temps.txt`.
 
+## 27. Le penchant vient du bord de la seconde spirale (01/01/2027)
+
+`bord_spirale.py` ; option `SURPRISE` de `run_res.py` (en mémoire : le moteur et `config.json` ne sont pas touchés ; sans
+l'option le banc redonne le même fichier, 51 champs sur 51). Treize runs.
+
+**D'où ça vient.** Une idée d'Andréa (section 26, point 5) : « l'effet de bord du couplage spiralé ». Le moteur a deux
+spirales : les poids du couplage, avec leurs options de bord (section 26, point 6), et la contrainte de rapport entre
+voisines dans le calcul des rythmes, qui part de la voix 0 que personne ne tire. Le souffle des rythmes vient de la seconde.
+
+**La chaîne à montrer.** 1. Les trente premières voix ne respirent pas comme le chœur (lu, section 26). 2. La mémoire de
+soi, qui compte le rythme de chaque voix par rapport à la moyenne du chœur, leur trouve donc une surprise permanente, par sa
+part « rythme ». 3. La nouveauté du geste y est donc toujours haute, l'îlot voisin toujours grand, et elle y tient mieux ce
+qui bat.
+
+**Pari écrit avant** (0 h 33) : le maillon 2 tient ; pour le 3, l'avantage du lieu lent se réduit nettement mais ne disparaît
+pas tout à fait (la part de l'amplitude y est sans doute aussi un peu plus forte). Pari tenu.
+
+**Témoin.** Le montage avec la surprise entière redonne le run du 28/12 champ par champ (51 sur 51) ; à chaque pas, il
+vérifie que la surprise que le moteur passe à la saillance est bien la somme des deux parts.
+
+### Maillon 2 : la part « rythme » de la surprise de soi est une affaire de bord (au repos, voix par voix)
+
+| voix | 0 | 2 | 6 | 10 | 14 | 20 | 30 | 50 | 80 | 99 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ampleur du souffle du rythme (%) | 0,1 | 13,6 | 28,3 | 37,3 | 42,3 | 41,7 | 47,7 | 49,2 | 51,0 | 52,8 |
+| part « rythme » de la surprise (× 1000) | 103 | 84 | 52 | 29 | 17 | 19 | 3 | 0,5 | 5 | 10 |
+| part « amplitude » (× 1000) | 63 | 130 | 60 | 49 | 114 | 59 | 88 | 57 | 55 | 75 |
+
+- **La part « rythme » est grosse dans les premières voix et s'éteint vers la voix 30**, comme l'écart de souffle. Par
+  dixième du chœur, en nombre de médianes de la surprise du chœur : 1,17 · 0,33 · 0,18 · 0,05 · 0,06 · 0,04 · 0,06 · 0,07 ·
+  0,08 · 0,13 (un petit regain tout au bout, à l'autre bord).
+- **La part « amplitude » est aussi un peu plus forte au bout lent** (1,72 · 1,39 puis 0,94 à 1,31 ; 1,45 au dernier
+  dixième), irrégulière d'une voix à l'autre. Non expliqué.
+
+### Maillon 3 : sans la part « rythme », le lieu lent perd l'essentiel de son avantage
+
+Le foyer qui bat (période 2 u.t.), trois graines. La nouveauté du geste ne reçoit que la part « amplitude » de la surprise
+de soi ; rien d'autre ne change (le silence, les éclats, la mémoire gardent la surprise entière).
+
+| centre | son geste écarte : le moteur tel qu'il est | sans la part « rythme » | voix par îlot (avant · après) | voix saillantes du côté lent (avant · après) |
+|---|---|---|---|---|
+| 14 | 19,0 % | **45,7 %** (45 · 51 · 41) | 5,6 · 2,9 | 10,6 · 7,0 |
+| 32 | 53,9 % | 59,5 % | 1,9 · 2,1 | 2,8 · 3,2 |
+| 50 | 65,3 % | 58,9 % | 1,9 · 2,0 | 2,1 · 2,9 |
+| 80 | 66,9 % | 64,7 % | 2,5 · 2,7 | 5,1 · 5,8 |
+| l'endroit compte-t-il ? | F = 14,3, p = 0,001 | **F = 2,5, p = 0,13** | | |
+
+- **Le lieu lent passe de 19 à 46 %**, les trois autres ne bougent pas. L'effet de l'endroit n'est plus distinguable du
+  hasard des graines. Son îlot y passe de 5,6 à 2,9 voix ; la baisse du rythme quand l'entrée est allumée, de 0,64 à 0,17
+  écart entre voisines.
+- **Il reste un petit avantage** (46 % contre 59 à 65 %), qui va avec la part « amplitude », un peu plus forte au bout lent.
+- **La chaîne tient donc pour l'essentiel** : le penchant n'est pas une affaire de lenteur. C'est le bord de la seconde
+  spirale, lu par la mémoire de soi, qui donnait au geste un grand îlot près des premières voix.
+
+### Ce que ça dit, pour la conception (rien n'est décidé)
+
+1. **Le penchant n'était pas voulu, et il a une cause nommée.** Ce qu'Andréa cherchait depuis le 27/12.
+2. **Mais c'était le seul endroit où elle tenait ce qui bat.** Sans cet effet de bord, son geste écarte 46 à 65 % du temps
+   partout : soigner le bord retire le penchant en alignant le lieu lent sur les autres, pas l'inverse.
+3. **Ce qui lui permettait de tenir, c'est un îlot de plusieurs voix**, fait d'une nouveauté que des voisines partagent. La
+   même leçon que les sections 23 et 24 (des lieux, pas des miettes).
+4. **Les trente premières voix sont « à part » dans toutes les mesures passées** : tout banc posé là (le centre 14 de la
+   section 18 ; le quart lent des écoutes) lit en partie ce bord.
+
+**Ce qui est mince.** Une période de battement, dt = 0,1, trois graines ; on retire la part « rythme » partout (elle est
+presque nulle hors du bord) et seulement dans la nouveauté du geste ; le lien entre le bord et la part « rythme » est une
+coïncidence de forme très nette (même profil, voix par voix), pas une intervention sur la contrainte elle-même, qui serait
+un geste dans le moteur.
+
+Sortie : `calib/resonance/resultats/bord_spirale.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

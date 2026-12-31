@@ -244,3 +244,14 @@ l'ampleur du souffle ne devient pleine que vers la voix 30. Les trente première
 la mémoire de soi, qui compare chaque voix à la moyenne du chœur, les trouve toujours un peu surprenantes. Le centre 14 est
 dans cette zone, les centres 32, 50 et 80 dehors : c'est la frontière du penchant. Cohérent, pas encore montré comme cause.
 Bancs qui trancheraient : la nouveauté rendue égale partout ; un foyer posé à mi-chemin (vers la voix 22).
+
+### Ajout du 01/01/2027 : le penchant a une cause
+
+`ATTENTION_resonance_du_corps.md`, section 27 (idée d'Andréa : l'effet de bord de la spirale). Le moteur a deux spirales ; le
+souffle des rythmes vient de la seconde (le rapport entre voisines), qui part de la voix 0 que personne ne tire. Les trente
+premières voix ne respirent pas comme le chœur ; la mémoire de soi leur trouve une surprise permanente, par sa part « rythme »
+(grosse au bord, éteinte vers la voix 30) ; la nouveauté du geste y est donc toujours haute et l'îlot voisin toujours grand.
+**Banc** (13 runs, témoin exact) : si la nouveauté du geste ne reçoit plus cette part, le lieu lent passe de 19 à 46 % et l'effet
+de l'endroit n'est plus distinguable du hasard (p 0,001 → 0,13). Le penchant n'est pas une affaire de lenteur. **Mais** c'était
+le seul endroit où elle tenait ce qui bat. À décider par Andréa : un réglage de bord pour le rapport rythmique entre voix.
+Les options `closed` et `mirror` de la config règlent l'autre spirale (les poids) et ne changent pas ce souffle.

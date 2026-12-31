@@ -15,6 +15,9 @@ LECTURES=1 : allume l'observation `attention.lectures` du moteur (27/12, observa
           lect_resserrement, lect_rythmes (dynamics.attention_lectures) et cout_geste. Sans LECTURES ces colonnes sont a NaN.
 Autres foyers (27/12) : GAIN, LARGEUR (foyer, epuisant) · BRUIT (epuisant : ecart-type du bruit, 1.5 par defaut) · condition `mobile` (VITESSE voix par u.t.) ·
           `clignote` (PERIODE : moitie allume, moitie eteint) · `saute` (ECART entre deux lieux, PERIODE/2 sur chacun). Sans ces variables, rien ne change.
+SURPRISE=tout|amplitude|rythme (01/01/2027) : la surprise de soi a deux parts, l'amplitude (uA) et le rythme (uf). Avec cette option, la NOUVEAUTE DU GESTE
+          (dynamics.attention_saliency_parts, enveloppee en memoire) recoit |uA| + |uf| (`tout` : le temoin, qui doit redonner le run d'origine), |uA| seule ou |uf| seule ;
+          les deux parts sont rangees (`uA`, `uf`). A chaque pas on verifie que la surprise que le moteur passe a la saillance est bien |uA| + |uf|. Sans SURPRISE, rien ne change.
 COUPLAGE=closed ou COUPLAGE=mirror (01/01/2027) : allume une option de bord du couplage pour ce run (config en memoire ; `config.json` n'est pas touche).
 DT=0.05 (31/12) : un autre pas de temps pour ce run (config en memoire ; `config.json` n'est pas touche). Les foyers sont dates en u.t. : ils ne changent pas.
 usage: [SECONDE_FACE=1] [GESTE=0] [LECTURES=1] run_res.py <nom> <temoin|foyer|epuisant|mobile|clignote|saute> [centre] [seed]      (T_RUN, FPS_OUT, FPS_ROOT en variables d'environnement)"""
@@ -57,9 +60,19 @@ def lc(theta, neigh):
     C['theta']=np.asarray(theta,dtype=float).copy(); return _lc(theta, neigh)
 dynamics.local_coherence=lc
 _mem=dynamics.update_self_memory
+SURPRISE=os.environ.get('SURPRISE')                # (01/01/2027) 'tout' (temoin), 'amplitude' ou 'rythme' : la part de la surprise de soi donnee a la nouveaute du geste
 def mem(m, *a, **k):
-    r=_mem(m, *a, **k); C['su']=np.asarray(r['u'],dtype=float).copy(); return r
+    r=_mem(m, *a, **k); C['su']=np.asarray(r['u'],dtype=float).copy()
+    if SURPRISE: C['uA']=np.asarray(r['uA'],dtype=float).copy(); C['uf']=np.asarray(r['uf'],dtype=float).copy()
+    return r
 dynamics.update_self_memory=mem
+if SURPRISE:                                       # en memoire : seule la nouveaute du GESTE (attention_saliency_parts) recoit une autre surprise ; le silence, les eclats, la memoire ne changent pas
+    C['uA']=None; C['uf']=None; C['lA']=[]; C['lf']=[]; _sp=dynamics.attention_saliency_parts
+    def sp(In_t, u_prev, *a, **k):
+        if u_prev is None or C['uA'] is None: return _sp(In_t, u_prev, *a, **k)
+        tout=np.abs(C['uA'])+np.abs(C['uf']); assert np.array_equal(tout, np.asarray(u_prev,dtype=float)), 'la surprise passee a la saillance n est pas la derniere calculee'   # temoin a chaque pas
+        return _sp(In_t, {'tout':tout,'amplitude':np.abs(C['uA']),'rythme':np.abs(C['uf'])}[SURPRISE], *a, **k)
+    dynamics.attention_saliency_parts=sp
 _ctx=dynamics.cherished_context
 def ctx(st, In_t, *a, **k):
     C['ch']=st; C['in']=np.asarray(In_t,dtype=float).copy(); return _ctx(st, In_t, *a, **k)
@@ -73,7 +86,9 @@ def capte(t, An, fn, phi, ph, conf, **k):
     C['In'].append(C['in'].copy() if C['in'] is not None else np.full(N,np.nan))
     rc=np.zeros(N,dtype=bool); ch=C['ch']
     if ch is not None and ch.get('recall_comp') is not None: rc[np.asarray(ch['recall_comp'])]=True
-    C['rc'].append(rc); return r
+    C['rc'].append(rc)
+    if SURPRISE: C['lA'].append(C['uA'].copy() if C['uA'] is not None else np.full(N,np.nan)); C['lf'].append(C['uf'].copy() if C['uf'] is not None else np.full(N,np.nan))
+    return r
 dynamics.compute_S=capte
 tmp=tempfile.mkdtemp(); cwd=os.getcwd(); os.chdir(tmp); json.dump(cfg,open('cfg.json','w'))
 np.random.seed(seed); random.seed(seed)
@@ -89,6 +104,7 @@ XTRA={}
 if PARVOIX:                                        # un appel par pas, dans l'ordre : verifie contre la colonne du moteur
     assert len(XR['r'])==n, (len(XR['r']), n); _a=np.asarray(XR['agg']); _b=g('attention_lect_resserrement'); assert np.array_equal(_a,_b,equal_nan=True)
     XTRA=dict(xr=np.asarray(XR['r'],dtype=np.float32), xn=np.asarray(XR['n'],dtype=np.int16))
+if SURPRISE: XTRA.update(uA=np.asarray(C['lA'],dtype=np.float32), uf=np.asarray(C['lf'],dtype=np.float32), surprise_geste=SURPRISE)
 np.savez_compressed(out+f'/res_{name}.npz', t=g('t'), A=V('An'), F=V('fn'), theta=np.asarray(C['th'],dtype=np.float64), u=np.asarray(C['u'],dtype=np.float32),
     In=np.asarray(C['In'],dtype=np.float32), rc=np.asarray(C['rc'],dtype=bool), s=V('attention_s'), ctx=V('attention_ctx'), m=V('attention_m'), m_long=V('attention_m_long'),
     soi=V('attention_soi'), act_rel=g('activite_rel'), w=g('attention_w'), effort=g('effort(t)'), fluid=g('fluidity'), err=g('mean_abs_error'), disp=g('dispersion_norm'),
