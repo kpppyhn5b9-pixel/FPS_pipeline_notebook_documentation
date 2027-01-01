@@ -415,3 +415,104 @@ en partie faux** : les trois ensemble existent depuis 1994, sous une autre archi
   bien-être, le chérir) ; avec une garde qui protège son identité et la lecture « ce que je tiens se laisse-t-il tenir ? ».
   Ne pas l'avoir trouvé n'est pas une preuve que ça n'existe pas.
 - **Rien n'est changé dans le moteur** par cette lecture.
+
+---
+
+## 01/01/2027 (nuit, suite) : comment ils font la nouveauté ; et l'homéostasie ailleurs
+
+**Contexte.** Deux questions d'Andréa après la recherche précédente. Leur façon de lire la nouveauté peut-elle nous servir
+(« un cadeau possible ») ? Et est-il vrai que tous ces modèles ont un centre, et que l'homéostasie comme critère est neuve ?
+Deux précisions d'abord, le résumé précédent étant trop serré : **seule la lignée de l'entrée 27 a un oscillateur central**
+(les entrées 28 à 31 n'en ont pas) ; et **l'homéostasie n'avait pas été cherchée** : « pas trouvé » ne valait que pour les
+modèles d'attention par oscillateurs.
+
+**Limite de lecture.** Les deux textes ci-dessous ont été lus par un outil qui répond à des questions sur le document, pas
+ligne à ligne. La version de revue du modèle de 2004 (entrée 27) n'a pas été lue ; sa version de conférence ne donne pas les
+équations.
+
+**Paris écrits avant de lire** (deux lignes de résumé avaient déjà été vues). (1) Leur nouveauté est une nouveauté du monde,
+inscrite dans des rythmes qui s'adaptent ; la nôtre est une nouveauté de soi ; pas de solution toute faite, mais peut-être un
+repère : comparer chaque voix à ce qu'elle a appris plutôt qu'à la moyenne du chœur. (2) Le centre est chez eux un choix
+assumé, pas une nécessité. **Résultat** : la première moitié de (1) tient ; le « repère voix par voix » était ma projection,
+ils ne comparent pas voix par voix ; et je n'avais pas parié que leur mesure est une **durée**. (2) : choix assumé, oui ;
+« pas une nécessité », rien de ce qui a été lu ne permet de le dire.
+
+### La nouveauté comme rythme pas encore appris
+
+35. **Borisyuk, R., Denham, M., Hoppensteadt, F., Kazanovich, Y. et Vinogradova, O. (2001).** Oscillatory model of novelty
+    detection. *Network: Computation in Neural Systems*, 12, 1-20. **Lue le 01/01/2027** (limite ci-dessus).
+    - Nature : modèle et simulations (500 groupes de 50 oscillateurs).
+    - Ce qu'on en retient :
+      - Un stimulus est codé par une fréquence et par des retards de phase tirés au hasard ; il n'éveille donc que quelques
+        groupes (10 à 20 sur 500), à des endroits qui lui sont propres.
+      - Un oscillateur qui reste en phase avec l'entrée voit son amplitude monter (il « résonne ») ; sinon elle retombe.
+      - Son rythme naturel glisse vers le rythme reçu, lentement, et seulement pendant qu'il résonne. **La mémoire, ce sont
+        ces rythmes naturels, rien d'autre** (amplitudes et phases repartent de zéro à chaque stimulus).
+      - **Nouveau ou familier se lit à une durée** : le temps qu'il faut pour qu'assez d'oscillateurs résonnent. Long
+        (réponse tenue) : nouveau. Court (réponse brève) : familier. À force de répétition la réponse raccourcit.
+      - Lien fait par les auteurs : la réponse d'orientation et son habituation, et l'activité thêta de l'hippocampe ; ils
+        précisent ne pas prétendre que leur mécanisme est celui du cerveau.
+    - Limites dites : environ 9 % d'erreurs sur un échantillon, qui montent quand la mémoire se remplit ; l'oubli est évoqué
+      mais pas modélisé.
+
+36. **Borisyuk, R. et Kazanovich, Y. (2004).** Synchronisation-based computational model of attention-guided object selection
+    and novelty detection. *Brain Inspired Cognitive Systems (BICS 2004)*, Université de Stirling. Version de conférence du
+    modèle de l'entrée 27. **Lue le 01/01/2027** (limite ci-dessus).
+    - Ce qu'on en retient : des modules en couches (sélection d'objet, traits, nouveauté) et un oscillateur central relié au
+      seul module de sélection. Le central se cale sur l'assemblée d'un objet, dont l'amplitude monte ; les autres sont
+      abaissées. L'ordre de passage suit la saillance (le plus grand, le plus contrasté d'abord). **Le foyer ne quitte un
+      objet que quand le module de nouveauté l'a classé** : nouveau, il y reste longtemps ; familier, peu.
+    - Le centre : présenté comme la « centrale exécutive » de l'attention (notion de psychologie : Baddeley, Cowan). **Rien
+      sur la robustesse, la panne ou le bruit** dans ce texte. Essayé sur une seule image.
+
+### Ce que cette lecture dit de notre situation
+
+- **Une façon de dire notre problème.** Chez eux, familier veut dire « un rythme déjà appris ». Chez nous, la mémoire de soi
+  compare une mémoire courte à une mémoire longue : elle s'habitue à ce qui **reste**, pas à ce qui **revient**. Or le souffle
+  des rythmes revient à l'identique toutes les 20 u.t.
+- **Vérifié sur un run existant** (`calib/resonance/habituation_souffle.py`, relecture seule, résultat dans
+  `resultats/habituation_souffle.txt`) : au repos, la part « rythme » de la surprise de la voix 0 vaut 99 puis 104 pour
+  mille aux deux premiers souffles lus, puis 103 à chacun des quatorze suivants (jusqu'à 340 u.t.) ; 52 pour la voix 6 ; 17
+  pour la voix 14. Elle bat à la période du
+  souffle et en laisse passer 68 à 84 %, ce que donne aussi le calcul à la main sur la règle du moteur (67 à 84 %). Elle ne
+  s'éteint jamais.
+- **Une troisième piste pour « régler la lecture »**, à côté des deux de la section 27 de `ATTENTION_resonance_du_corps.md`
+  (agir à la source ; comparer chaque voix à la cascade plutôt qu'à la moyenne) : une mémoire qui apprend ce qui revient,
+  où un mouvement régulier cesse d'être neuf. **Piste seulement : ni dessinée, ni essayée, ni décidée.** La question de
+  conception revient à Andréa : un mouvement qui revient à l'identique est-il « nouveau » ?
+- **Deux échos, notés sans plus.** La nouveauté comme durée (rester plus longtemps sur ce qui est neuf) touche à la question
+  ouverte du tempo γ : spéculation. Et leurs quelques groupes éveillés au hasard parmi 500, avec des erreurs qui montent
+  quand la mémoire se remplit, ressemblent à nos « petits lieux » et à la question du budget de lieux.
+- **Le centre.** Remarque d'Andréa : un centre n'est pas ce qu'il y a de plus résilient (comme les hubs en biologie des
+  systèmes, qui propagent largement un effet quand ce sont eux qui sont touchés). Les deux textes lus n'en disent rien.
+
+### L'homéostasie comme boussole : elle existe ailleurs
+
+37. **Keramati, M. et Gutkin, B. (2014).** Homeostatic reinforcement learning for integrating reward collection and
+    physiological stability. *eLife*, 3, e04811. DOI 10.7554/eLife.04811. **Vérifiée le 01/01/2027.**
+    - Nature : théorie normative, avec preuves mathématiques.
+    - Ce qu'on en retient : une récompense y est définie comme ce qui comble un besoin physiologique ; chercher la récompense
+      revient alors à garder sa stabilité interne.
+
+38. **Pezzulo, G., Rigoli, F. et Friston, K. J. (2015).** Active Inference, homeostatic regulation and adaptive behavioural
+    control. *Progress in Neurobiology*, 134, 17-35. DOI 10.1016/j.pneurobio.2015.09.001. **Vérifiée le 01/01/2027.**
+    - Nature : revue théorique.
+    - Ce qu'on en retient : la régulation de l'équilibre interne comme socle du comportement ; les attentes du système y
+      jouent le rôle de besoins ou de buts.
+
+39. **Man, K. et Damasio, A. (2019).** Homeostasis and soft robotics in the design of feeling machines. *Nature Machine
+    Intelligence*, 1(10), 446-452. DOI 10.1038/s42256-019-0103-7. **Vérifiée le 01/01/2027.**
+    - Nature : article de perspective (une proposition, pas une machine construite).
+    - Ce qu'on en retient : concevoir des machines guidées de l'intérieur par l'équivalent d'une homéostasie.
+
+**Aperçus en résumé seulement, non lus (à relever si on s'en sert).** Du côté de l'apprentissage automatique, une vague de
+2026 fait de la synchronisation l'opération d'attention elle-même : « Kuramoto Attention: Synchronizing Self-Attention on the
+Torus » (arXiv 2606.11585), « Selective Synchronization Attention » (arXiv 2602.14445), « Attention by Synchronization in
+Coupled Oscillator Networks » (arXiv 2606.12059), « Attention as Frustrated Synchronization » (arXiv 2606.18694). Du côté de
+la régulation : un modèle où une autorégulation de type allostasie pilote l'endroit d'une bosse d'activité interne (Htet,
+Rodriguez Jimenez, Hamburg et Di Nuovo, Sheffield Hallam, arXiv 2503.16085), et un modèle d'attracteurs où des besoins
+internes se font concurrence (*Frontiers in Robotics and AI*, 2022, DOI 10.3389/frobt.2022.1052998).
+
+**Correction du bloc précédent.** « Ce qui est gardé dépend d'une valeur propre au système » n'est pas neuf en soi (entrées 37
+à 39). Ce qui n'a pas été trouvé, après deux recherches de plus, c'est cette boussole **mariée à une attention par
+synchronisation**. Toujours sans preuve que ça n'existe pas. **Rien n'est changé dans le moteur.**

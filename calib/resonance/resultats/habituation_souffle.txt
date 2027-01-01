@@ -1,0 +1,34 @@
+0. TEMOIN
+   |uA| + |uf| = u (les deux parts sont bien celles du moteur) : ecart max 5.6e-08
+   foyer entre 200 et 260 u.t. ; on ne lit que le repos, avant et apres
+
+1. LA PART RYTHME DE LA SURPRISE S'ETEINT-ELLE ?  |uf| moyen par souffle (tranches de 20 u.t.), pour mille
+   voix  0 :  99 104 103 103 103 103 103 103 103 103 103 103 103 103 103 103
+   voix  6 :  51  52  52  52  52  52  52  52  52  52  52  52  52  52  52  52
+   voix 14 :  17  17  17  17  17  17  17  17  17  17  17  17  17  17  17  17
+   voix 50 :   1   1   1   1   1   1   1   1   1   2   1   2   1   1   1   1
+   (souffles 2 a 17 ; le foyer occupe les souffles 11 a 13)
+
+2. QUELLE PART DU MOUVEMENT PASSE ?  repos tot [160, 200[ puis repos tard [299.9, fin]
+   voix | rythme relatif, creux a crete | |uf| demi-amplitude | part qui passe | periode de uf | attendu (calcul a la main)
+   tot  v 0 |  47.6 % | 0.1618 |  68 % |  20.0 |  67 %
+   tot  v 2 |  34.4 % | 0.1320 |  77 % |  20.0 |  76 %
+   tot  v 6 |  20.0 % | 0.0814 |  81 % |  20.0 |  81 %
+   tot  v10 |  11.2 % | 0.0460 |  82 % |  20.0 |  82 %
+   tot  v14 |   6.4 % | 0.0262 |  82 % |  20.0 |  82 %
+   tot  v30 |   1.2 % | 0.0049 |  81 % |  20.0 |  84 %
+   tot  v50 |   0.2 % | 0.0008 |  83 % |  20.0 |  84 %
+   tot  v80 |   2.0 % | 0.0083 |  84 % |  20.0 |  84 %
+   tard v 0 |  47.6 % | 0.1617 |  68 % |  20.1 |  67 %
+   tard v 2 |  34.4 % | 0.1320 |  77 % |  20.1 |  76 %
+   tard v 6 |  20.0 % | 0.0814 |  81 % |  20.1 |  81 %
+   tard v10 |  11.2 % | 0.0460 |  82 % |  20.1 |  82 %
+   tard v14 |   6.4 % | 0.0262 |  82 % |  20.1 |  82 %
+   tard v30 |   1.2 % | 0.0049 |  81 % |  20.1 |  84 %
+   tard v50 |   0.2 % | 0.0008 |  87 % |  20.1 |  84 %
+   tard v80 |   2.0 % | 0.0083 |  84 % |  20.1 |  84 %
+
+   Lecture : la part rythme de la surprise ne s'eteint pas. Elle bat a la periode du souffle et en laisse passer
+   les deux tiers aux quatre cinquiemes, autant au dernier souffle qu'au deuxieme. La memoire de soi s'habitue a
+   ce qui RESTE (un niveau nouveau s'efface en une memoire longue), pas a ce qui REVIENT.
+   Note de mesure : « creux a crete » vaut 2,83 fois l'ecart type donne section 27 (16,8 % pour la voix 0).

@@ -259,3 +259,11 @@ Les options `closed` et `mirror` de la config règlent l'autre spirale (les poid
 **Correction du 01/01/2027, 1 h.** « C'était le seul endroit où elle tenait ce qui bat » vaut pour le banc (le geste ne voit
 plus le bord), pas pour un bord réglé dans le moteur : la moyenne du chœur changerait, les autres voix pourraient s'ajuster.
 Non essayé. Et le rôle des poids dans la part « amplitude » de la surprise n'a pas été essayé non plus.
+
+### Ajout du 01/01/2027 (nuit) : une troisième piste pour la lecture, venue de la littérature
+
+`REFERENCES_litterature.md`, entrées 27 à 39 (questions d'Andréa). L'attention comme foyer synchronisé qui se déplace a un
+ancêtre (Kazanovich et Borisyuk, depuis 1994), avec un oscillateur central ; leur nouveauté est « un rythme pas encore appris »
+et se lit à une durée. Relu chez nous (`calib/resonance/habituation_souffle.py`) : la mémoire de soi s'habitue à ce qui reste,
+pas à ce qui revient ; la part « rythme » de la surprise du bord ne s'éteint jamais (voix 0 : 103 pour mille, souffle après souffle).
+Piste notée à côté des deux de la section 27 : une mémoire qui apprend ce qui revient. Ni dessinée, ni essayée, ni décidée.
