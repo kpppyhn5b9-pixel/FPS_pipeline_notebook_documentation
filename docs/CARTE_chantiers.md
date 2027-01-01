@@ -267,3 +267,13 @@ ancêtre (Kazanovich et Borisyuk, depuis 1994), avec un oscillateur central ; le
 et se lit à une durée. Relu chez nous (`calib/resonance/habituation_souffle.py`) : la mémoire de soi s'habitue à ce qui reste,
 pas à ce qui revient ; la part « rythme » de la surprise du bord ne s'éteint jamais (voix 0 : 103 pour mille, souffle après souffle).
 Piste notée à côté des deux de la section 27 : une mémoire qui apprend ce qui revient. Ni dessinée, ni essayée, ni décidée.
+
+### Ajout du 02/01/2027, 0 h : se comparer à son habitude, essayé ; et la porte ne compte pas ce qui bat
+
+`ATTENTION_resonance_du_corps.md`, section 28 (principe d'Andréa : pour la nouveauté, revenir compte comme rester). Essayé hors
+moteur puis dans le moteur en mémoire (24 runs, témoins exacts) : chaque voix comparée à son mouvement moyen d'habitude. Le bord
+perd sa nouveauté permanente (63 → 20 ou 12 %) ; le penchant est réduit de 43 points à une vingtaine, pas disparu ; elle ne tient
+ce qui bat à aucun des quatre endroits ; le coût ne bouge pas. **Trouvé en passant** : sur un foyer qui bat, elle ne chérit rien,
+aujourd'hui non plus, parce que la porte ne le compte pas comme « restant » (0,46 pour un seuil de 0,5). « Doit-elle tenir ce
+qui clignote ? » se décide dans la porte. À Andréa. Restent à faire, notés par elle comme intéressants : mesurer la
+métastabilité ; vérifier que la garde défend son bien-être.

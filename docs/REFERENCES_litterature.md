@@ -516,3 +516,57 @@ internes se font concurrence (*Frontiers in Robotics and AI*, 2022, DOI 10.3389/
 **Correction du bloc précédent.** « Ce qui est gardé dépend d'une valeur propre au système » n'est pas neuf en soi (entrées 37
 à 39). Ce qui n'a pas été trouvé, après deux recherches de plus, c'est cette boussole **mariée à une attention par
 synchronisation**. Toujours sans preuve que ça n'existe pas. **Rien n'est changé dans le moteur.**
+
+---
+
+## 01/01/2027 (nuit, fin) : doit-elle tenir ce qui clignote ? Des parallèles
+
+**Contexte.** Question d'Andréa : a-t-on des sources parallèles à « je ne sais pas si elle doit tenir ce qui clignote » ? Et son
+exemple : une note toujours sur le même temps, puis une fois à contretemps. Quatre recherches ; les références sont vérifiées
+(titres, auteurs, revues), les articles lus en résumé seulement.
+
+### Attendu n'est pas tenu : deux axes séparés
+
+40. **Summerfield, C. et Egner, T. (2009).** Expectation (and attention) in visual cognition. *Trends in Cognitive Sciences*,
+    13(9), 403-409. DOI 10.1016/j.tics.2009.06.003. **Vérifiée le 01/01/2027.**
+    - Nature : revue.
+    - Ce qu'on en retient : deux influences distinctes sur la perception. L'attention donne la priorité à ce qui **compte**
+      (pertinence, motivation) ; l'attente s'appuie sur ce qui est **probable**. Elles se recouvrent, diffèrent et se
+      combinent. Un article des mêmes auteurs (Jiang, Summerfield et Egner, 2013, *Journal of Neuroscience*, vu en résumé)
+      présente l'attention comme ce qui accélère la correction des prévisions sur ce qui compte.
+    - Lien avec notre question : « familier » (attendu) et « tenu » (ce qui compte) sont deux axes. Qu'un clignotement devienne
+      familier ne dit pas s'il doit être tenu. Chez nous : la nouveauté d'un côté, le chérir de l'autre.
+
+### Tenir ce qui est régulier en se calant dessus
+
+41. **Lakatos, P., Karmos, G., Mehta, A. D., Ulbert, I. et Schroeder, C. E. (2008).** Entrainment of neuronal oscillations as a
+    mechanism of attentional selection. *Science*, 320(5872), 110-113. DOI 10.1126/science.1154735. **Schroeder, C. E. et
+    Lakatos, P. (2009).** Low-frequency neuronal oscillations as instruments of sensory selection. *Trends in Neurosciences*,
+    32(1), 9-18. DOI 10.1016/j.tins.2008.09.012. **Vérifiées le 01/01/2027.**
+    - Nature : enregistrements (2008) et revue (2009).
+    - Ce qu'on en retient : les oscillations lentes font alterner des moments de haute et de basse excitabilité. Quand le flux
+      qui compte est rythmé, l'attention travaille « en mode rythmique » : elle cale ces oscillations sur lui, et ses
+      événements tombent aux bons moments.
+    - Lien avec notre question : le cerveau ne tient pas un flux régulier par sa nouveauté, il s'y **accorde**, et seulement si
+      ce flux compte pour la tâche. Le geste de la FPS (rapprocher rythmes et phases de l'îlot) est de cette famille.
+
+### Le « quand » : la note à contretemps
+
+42. **Large, E. W. et Jones, M. R. (1999).** The dynamics of attending: How people track time-varying events. *Psychological
+    Review*, 106(1), 119-159 (volume et pages de mémoire). **Vérifiée le 01/01/2027** (titre, auteurs, revue, année).
+    - Nature : théorie et modèle (la « théorie de l'attention dynamique », après Jones et Boltz, 1989).
+    - Ce qu'on en retient : l'attention elle-même y est un oscillateur qui se synchronise au rythme entendu ; ses pics sont les
+      moments où l'on attend quelque chose. Un événement qui tombe ailleurs déçoit l'attente.
+    - Lien : l'exemple d'Andréa. C'est un modèle du **quand**, la moitié du principe « revenir compte comme rester » que
+      l'habitude de taille (section 28 de `ATTENTION_resonance_du_corps.md`) ne couvre pas.
+
+### S'habituer à ce qui revient, neurone par neurone
+
+43. **Ulanovsky, N., Las, L. et Nelken, I. (2003).** Processing of low-probability sounds by cortical neurons. *Nature
+    Neuroscience*, 6(4), 391-398. DOI 10.1038/nn1032. **Vérifiée le 01/01/2027.**
+    - Nature : enregistrements dans le cortex auditif (chat, d'après l'article de 2004 des mêmes auteurs).
+    - Ce qu'on en retient : un son fréquent fatigue la réponse du neurone, un son rare beaucoup moins (adaptation spécifique
+      au stimulus) ; les auteurs y voient un corrélat, à l'échelle du neurone, de la réponse du cerveau aux sons déviants, et
+      une mémoire sensorielle.
+    - Lien : « revenir compte comme rester » existe à l'échelle d'un neurone : ce qui revient devient familier, ce qui est rare
+      reste neuf.

@@ -18,6 +18,10 @@ Autres foyers (27/12) : GAIN, LARGEUR (foyer, epuisant) · BRUIT (epuisant : eca
 SURPRISE=tout|amplitude|rythme (01/01/2027) : la surprise de soi a deux parts, l'amplitude (uA) et le rythme (uf). Avec cette option, la NOUVEAUTE DU GESTE
           (dynamics.attention_saliency_parts, enveloppee en memoire) recoit |uA| + |uf| (`tout` : le temoin, qui doit redonner le run d'origine), |uA| seule ou |uf| seule ;
           les deux parts sont rangees (`uA`, `uf`). A chaque pas on verifie que la surprise que le moteur passe a la saillance est bien |uA| + |uf|. Sans SURPRISE, rien ne change.
+NOUVEAUTE=temoin|habitude|habitude_seule (01/01/2027, nuit) : principe d'Andrea, « pour la nouveaute, revenir compte comme rester ». Chaque voix retient combien elle bouge d'habitude
+          (moyenne de sa surprise de soi, oubli TAU_H = 40 u.t., la memoire longue du moteur). `habitude` : la NOUVEAUTE DU GESTE recoit la surprise rapportee a cette habitude, puis la
+          mediane du choeur comme aujourd'hui (fonction du moteur inchangee). `habitude_seule` : sans la mediane du choeur, chaque voix ne se compare qu'a elle-meme. `temoin` : le montage,
+          sans rien changer (doit redonner le run d'origine). En memoire : le moteur n'est pas touche ; le silence, les eclats, la memoire de soi ne changent pas. Sans NOUVEAUTE, rien ne change.
 COUPLAGE=closed ou COUPLAGE=mirror (01/01/2027) : allume une option de bord du couplage pour ce run (config en memoire ; `config.json` n'est pas touche).
 DT=0.05 (31/12) : un autre pas de temps pour ce run (config en memoire ; `config.json` n'est pas touche). Les foyers sont dates en u.t. : ils ne changent pas.
 usage: [SECONDE_FACE=1] [GESTE=0] [LECTURES=1] run_res.py <nom> <temoin|foyer|epuisant|mobile|clignote|saute> [centre] [seed]      (T_RUN, FPS_OUT, FPS_ROOT en variables d'environnement)"""
@@ -73,6 +77,26 @@ if SURPRISE:                                       # en memoire : seule la nouve
         tout=np.abs(C['uA'])+np.abs(C['uf']); assert np.array_equal(tout, np.asarray(u_prev,dtype=float)), 'la surprise passee a la saillance n est pas la derniere calculee'   # temoin a chaque pas
         return _sp(In_t, {'tout':tout,'amplitude':np.abs(C['uA']),'rythme':np.abs(C['uf'])}[SURPRISE], *a, **k)
     dynamics.attention_saliency_parts=sp
+NOUVEAUTE=os.environ.get('NOUVEAUTE')              # (01/01/2027, nuit) 'temoin', 'habitude' ou 'habitude_seule' : a quoi chaque voix se compare pour la nouveaute du geste
+if NOUVEAUTE:
+    assert not SURPRISE, 'NOUVEAUTE et SURPRISE montent la meme fonction : une seule a la fois'
+    assert NOUVEAUTE in ('temoin','habitude','habitude_seule'), NOUVEAUTE
+    TAU_H=float(os.environ.get('TAU_H',40.0)); DT_=float(cfg['system']['dt']); C['hab']=None; C['nu']=None; C['lnu']=[]; C['lh']=[]; C['nsp']=0; _sp=dynamics.attention_saliency_parts
+    def sp(In_t, u_prev, *a, **k):
+        C['nsp']+=1
+        if u_prev is None or not np.all(np.isfinite(np.asarray(u_prev,dtype=float))):
+            r=_sp(In_t, u_prev, *a, **k); C['nu']=np.asarray(r[1],dtype=float).copy(); return r
+        u=np.asarray(u_prev,dtype=float)
+        if C['hab'] is None: C['hab']=u.copy()
+        ratio=u/np.maximum(C['hab'],1e-12)                       # la surprise rapportee a l'habitude d'AVANT ce mouvement
+        C['hab']=C['hab']+(DT_/TAU_H)*(u-C['hab'])               # puis l'habitude apprend ce mouvement
+        if NOUVEAUTE=='temoin': r=_sp(In_t, u_prev, *a, **k)
+        elif NOUVEAUTE=='habitude': r=_sp(In_t, ratio, *a, **k)
+        else:
+            c_,_=_sp(In_t, u_prev, *a, **k); ns=float(a[1]) if len(a)>1 else float(k.get('novelty_scale',2.0))
+            r=(c_, np.clip((ratio-1.0)/max(ns,1e-9),0.0,1.0))
+        C['nu']=np.asarray(r[1],dtype=float).copy(); return r
+    dynamics.attention_saliency_parts=sp
 _ctx=dynamics.cherished_context
 def ctx(st, In_t, *a, **k):
     C['ch']=st; C['in']=np.asarray(In_t,dtype=float).copy(); return _ctx(st, In_t, *a, **k)
@@ -87,6 +111,7 @@ def capte(t, An, fn, phi, ph, conf, **k):
     rc=np.zeros(N,dtype=bool); ch=C['ch']
     if ch is not None and ch.get('recall_comp') is not None: rc[np.asarray(ch['recall_comp'])]=True
     C['rc'].append(rc)
+    if NOUVEAUTE: C['lnu'].append(C['nu'].copy() if C['nu'] is not None else np.full(N,np.nan)); C['lh'].append(C['hab'].copy() if C['hab'] is not None else np.full(N,np.nan))
     if SURPRISE: C['lA'].append(C['uA'].copy() if C['uA'] is not None else np.full(N,np.nan)); C['lf'].append(C['uf'].copy() if C['uf'] is not None else np.full(N,np.nan))
     return r
 dynamics.compute_S=capte
@@ -104,6 +129,7 @@ XTRA={}
 if PARVOIX:                                        # un appel par pas, dans l'ordre : verifie contre la colonne du moteur
     assert len(XR['r'])==n, (len(XR['r']), n); _a=np.asarray(XR['agg']); _b=g('attention_lect_resserrement'); assert np.array_equal(_a,_b,equal_nan=True)
     XTRA=dict(xr=np.asarray(XR['r'],dtype=np.float32), xn=np.asarray(XR['n'],dtype=np.int16))
+if NOUVEAUTE: assert C['nsp']==n, ('la saillance n est pas appelee une fois par pas', C['nsp'], n); XTRA.update(nu_geste=np.asarray(C['lnu'],dtype=np.float32), hab=np.asarray(C['lh'],dtype=np.float32), nouveaute_geste=NOUVEAUTE, tau_h=TAU_H)
 if SURPRISE: XTRA.update(uA=np.asarray(C['lA'],dtype=np.float32), uf=np.asarray(C['lf'],dtype=np.float32), surprise_geste=SURPRISE)
 np.savez_compressed(out+f'/res_{name}.npz', t=g('t'), A=V('An'), F=V('fn'), theta=np.asarray(C['th'],dtype=np.float64), u=np.asarray(C['u'],dtype=np.float32),
     In=np.asarray(C['In'],dtype=np.float32), rc=np.asarray(C['rc'],dtype=bool), s=V('attention_s'), ctx=V('attention_ctx'), m=V('attention_m'), m_long=V('attention_m_long'),

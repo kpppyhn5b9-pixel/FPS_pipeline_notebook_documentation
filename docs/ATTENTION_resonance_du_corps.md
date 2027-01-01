@@ -1713,6 +1713,108 @@ un geste dans le moteur.
 
 Sortie : `calib/resonance/resultats/bord_spirale.txt`.
 
+## 28. Revenir compte comme rester : chaque voix se compare à son habitude (01/01/2027, nuit)
+
+**D'où ça vient.** De la lecture d'un modèle de 1994-2004 où « familier » veut dire « un rythme déjà appris »
+(`REFERENCES_litterature.md`, entrées 27, 35 et 36), puis d'une relecture chez nous (`calib/resonance/habituation_souffle.py`) :
+la mémoire de soi compare une mémoire courte à une longue, elle s'habitue donc à ce qui **reste**, pas à ce qui **revient**. Le
+souffle des rythmes revient à l'identique toutes les 20 u.t. et la part « rythme » de la surprise du bord ne s'éteint jamais
+(voix 0 : 103 pour mille, souffle après souffle). C'est la surprise permanente de la section 27.
+
+**Le principe, posé par Andréa** (01/01, 23 h 30) : si ce qui revient équivaut à ce qui reste longtemps, la nouveauté devrait se
+comporter pareil pour l'un et pour l'autre, l'un étant seulement coupé dans le temps. C'est, vu de l'autre côté, sa décision du
+28/12 pour ce qu'elle garde : « rester compte comme revenir ».
+
+**L'idée essayée** (rejointe par Andréa : « une référence à elle-même qui préserve à la fois la structure et l'entrée du
+monde ») : chaque voix retient combien elle bouge d'habitude, et est nouveau ce qui la fait bouger plus que ça. Ici : l'habitude
+est la moyenne de sa surprise de soi, avec l'oubli de la mémoire longue du moteur (40 u.t.) ; la nouveauté du geste reçoit la
+surprise rapportée à cette habitude.
+
+**Limite connue d'avance.** Cette habitude retient la **taille** d'un mouvement, pas son **moment**. Exemple d'Andréa : une note
+toujours sur le même temps, puis une fois à contretemps. À l'oreille c'est nouveau ; cette version ne le verrait pas. C'est la
+moitié du principe (le « combien », pas le « quand »).
+
+### Pas 1 : relecture seule, boucle ouverte (`calib/resonance/nouveaute_habitude.py`)
+
+Les 12 runs du 28/12 (le foyer qui bat, période 2 u.t., quatre endroits, trois graines) ; la nouveauté est recalculée avec la
+fonction du moteur sur la surprise enregistrée. Témoin : la saillance rejouée hors moteur redonne celle du moteur (écart
+1,6e-07). Boucle ouverte : ces runs ont été faits avec la nouveauté d'aujourd'hui.
+
+Nouveauté au repos, par dixième du chœur, du plus lent au plus rapide (%) :
+
+| | 0 | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| aujourd'hui | **63** | 27 | 18 | 8 | 7 | 13 | 15 | 18 | 19 | 23 |
+| habitude, médiane du chœur gardée | **19** | 15 | 14 | 9 | 10 | 15 | 18 | 20 | 21 | 20 |
+| habitude seule | **12** | 12 | 10 | 6 | 8 | 12 | 12 | 12 | 11 | 11 |
+
+Le foyer reste un peu plus neuf que le reste à son arrivée (23 à 44 % au cœur, contre 14 à 18 % loin de lui) ; l'îlot ne penche
+plus au lieu lent (2,1 voix saillantes côté lent et 1,9 côté rapide, contre 6,0 et 2,4) ; aucune voix n'a une habitude assez
+petite pour paraître neuve d'un rien.
+
+**Paris écrits avant, tous deux faux.** (a) « Le mouvement moyen ne suffira pas ; le plus grand mouvement récent fera taire le
+souffle » : le mouvement moyen suffit à remettre le bord dans le rang ; et le plus grand mouvement récent, tel qu'écrit, suit à
+l'instant tout ce qui monte et devient sourd, même au foyer. Cette variante est abandonnée, pas réfutée. (b) « Sans la médiane
+du chœur, tout le chœur paraîtra neuf d'un coup à l'arrivée du foyer » : au plus 5 points de plus à deux endroits, rien aux
+deux autres.
+
+### Pas 2 : dans le moteur, en mémoire (`run_res.py`, option `NOUVEAUTE` ; lecture : `calib/resonance/habitude_boucle.py`)
+
+Le moteur n'est pas touché : seule la nouveauté du **geste** reçoit autre chose ; le silence, les éclats, la mémoire de soi ne
+changent pas. **Témoins** : sans l'option, et avec l'option en mode témoin, le run redonne celui du 28/12, 51 champs sur 51 ; la
+nouveauté enregistrée par le montage est celle qu'on recalcule de la surprise (écart 1e-07). 24 runs.
+
+Part du temps lisible où son geste écarte (elle tient si c'est moins de 30 %) :
+
+| lieu | aujourd'hui | habitude, médiane gardée | habitude seule |
+|---|---|---|---|
+| 14 | **19,0 %** (17 · 25 · 15) | **40,7 %** (46 · 43 · 33) | **43,5 %** (31 · 55 · 45) |
+| 32 | 53,9 % | 54,7 % | 59,1 % |
+| 50 | 65,3 % | 61,4 % | 66,5 % |
+| 80 | 66,9 % | 62,6 % | 63,3 % |
+| l'endroit compte-t-il ? | F 14,3 · p 0,001 | F 3,3 · p 0,08 | F 4,4 · p 0,04 |
+
+- **Au repos, en boucle fermée**, le bord rentre dans le rang comme en relecture : 63 % → 20 % (médiane gardée) ou 12 % (seule),
+  au niveau du reste du chœur.
+- **Le penchant est réduit, pas disparu.** L'écart entre le lieu lent et les trois autres passe de 43 points à 19 ou 20. Il
+  reste une pente (41 · 55 · 61 · 63). Pari « le penchant disparaît » : trop fort.
+- **Elle ne tient ce qui bat à aucun des quatre endroits.** Pari tenu.
+- **La nouveauté au cœur baisse au fil du foyer, mais pas plus qu'aujourd'hui** (médiane gardée : 18 → 9 · 31 → 30 · 28 → 23 ·
+  45 → 19 ; aujourd'hui : 56 → 22 · 22 → 19 · 27 → 12 · 46 → 23). En 60 u.t., une habitude de 40 u.t. ne rend pas le battement
+  familier. Pari tenu de justesse, sans que l'habitude y soit pour quelque chose.
+- **L'îlot du lieu lent perd son excès** : 17,8 voix tenues → 7,9 (médiane gardée) ou 3,2 (seule) ; aux autres lieux il grossit
+  un peu avec la médiane gardée (6,5 → 8,0 · 6,7 → 9,4 · 11,6 → 13,3) et rétrécit sans elle.
+- **Le coût ne bouge pas** : bien-être 0,92 au repos, 0,71 à 0,82 pendant le foyer, effort 303 à 346, dans les trois cas.
+- **Avec ou sans la médiane du chœur**, le tableau est presque le même. La médiane ne fait ni mal ni grand bien.
+
+### Ce qu'on ne cherchait pas : elle ne chérit rien de ce qui bat
+
+Sur ce foyer qui bat, dans les trois cas **y compris le moteur d'aujourd'hui**, aucune voix n'est chérie et l'attachement reste à
+zéro : la porte (`cherished_context`, « ce qui reste dans l'entrée ») est ouverte 0 % du temps. Sur un foyer calme de même force
+au même endroit, elle est ouverte 85 % du temps et l'attachement monte à 0,65. Calculé sur l'entrée enregistrée : lissée comme
+le fait la porte, l'entrée du foyer qui bat vaut 0,46 en moyenne (crêtes à 0,55) pour un seuil de 0,5 à tenir 5 u.t. ; celle du
+foyer calme vaut 0,92. **Dans la porte, ce qui revient compte pour la moitié de ce qui reste**, et ici ça ne suffit pas, de peu.
+Non essayé : un battement plus fort, ou plus serré.
+
+### Ce que ça veut dire, et ce qu'on ne sait pas
+
+- **Se comparer à son habitude règle la lecture du bord** sans toucher à la source (la cascade et la voix 0 restent ce qu'elles
+  sont). C'est la troisième piste de la section 27, et elle tient en boucle fermée sur ce banc.
+- **Le penchant qui reste (une vingtaine de points) ne vient pas de cette nouveauté-là.** Deux pistes déjà notées, non
+  croisées avec celle-ci : le pas de temps (section 26 : à 0,05 les lieux rapides écartent moins) et la part « amplitude » de la
+  surprise (section 27).
+- **« Doit-elle tenir ce qui clignote ? »** (question d'Andréa, ouverte). Ce que le système répond ce soir : aujourd'hui elle ne
+  le tient qu'au bord, par une nouveauté qui ne s'éteint jamais ; sans cet effet elle ne le tient nulle part ; et elle ne peut
+  pas le chérir, parce que la porte ne le compte pas comme « restant ». La décision se prend donc dans la porte, pas dans la
+  nouveauté. Parallèles dans la littérature : `REFERENCES_litterature.md`, entrées 40 à 43 (attendu n'est pas tenu ; on tient
+  un flux régulier en s'y accordant, s'il compte).
+- **Non essayé** : d'autres foyers (calme, mobile), les écoutes de textes et le pont des « petits lieux » ; un autre oubli que
+  40 u.t. ; le croisement avec dt = 0,05 ; le « quand » (la note à contretemps).
+- **Rien n'est changé dans le moteur.** Si Andréa veut cette lecture dans le moteur : derrière un interrupteur éteint par défaut,
+  neutre au bit près quand il est éteint, avec témoin et plusieurs graines.
+
+Sorties : `calib/resonance/resultats/habituation_souffle.txt`, `nouveaute_habitude.txt`, `habitude_boucle.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.
