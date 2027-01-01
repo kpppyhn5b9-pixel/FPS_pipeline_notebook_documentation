@@ -61,3 +61,17 @@ if __name__=='__main__':
             print(f"     {c:6d} | " + " | ".join((f"{R[(nom,c,g)]['ecarte']:10.1f} %" if (nom,c,g) in R else "           -") for g in GRAINES) + f" | {m('ecarte'):5.1f} % | {m('med'):.2f} | {m('tenues'):4.1f} · {m('taille'):3.1f} | {m('nov'):.2f} · {m('nov_lent'):.2f} | {m('lent'):4.1f} · {m('rapide'):4.1f} | {m('dF'):+.2f} | {m('w'):.2f}")
         gr=[[R[(nom,c,g)]['ecarte'] for g in GRAINES if (nom,c,g) in R] for c in CENTRES]
         if all(len(x)>1 for x in gr): F_,p_=f_oneway(*gr); print(f"     l'endroit compte-t-il ?  F = {F_:.1f}, p = {p_:.3f}")
+    # ---------------------------------------------------------------- 4. les rythmes naturels et la cascade (01/01/2027 au soir, apres l'histoire racontee par Andrea)
+    import json, io, contextlib; RAC=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')); sys.path.insert(0,RAC); import init as _init
+    cfg=json.load(open(os.path.join(RAC,'config.json')))
+    with contextlib.redirect_stdout(io.StringIO()): f0=np.array([x['f0'] for x in _init.init_strates(cfg)],dtype=float)
+    phi=float(cfg['spiral']['phi']); Fm=F.mean(0); p=np.zeros(len(f0)); p[0]=f0[0]
+    for n in range(len(f0)-1): p[n+1]=0.5*f0[n+1]+0.5*phi*p[n]                      # la seule cascade : chaque voix tiree a moitie vers phi x la voix d'avant, en partant de la voix 0
+    W=(0,1,2,3,4,6,8,10,14,20,30,40,50,70,99)
+    print("\n4. LES RYTHMES NATURELS ET LA CASCADE (lecture faite apres l'histoire racontee par Andrea : le rapport dore est dans l'equation des rythmes depuis le debut)")
+    print("   voix                                        : " + " ".join(f"{v:5d}" for v in W))
+    print("   rythme naturel de la voix (f0)              : " + " ".join(f"{f0[v]:5.2f}" for v in W))
+    print("   rythme moyen au repos dans le moteur        : " + " ".join(f"{Fm[v]:5.2f}" for v in W))
+    print("   rapport moteur / naturel                    : " + " ".join(f"{Fm[v]/f0[v]:5.2f}" for v in W))
+    print("   la seule cascade, calculee a la main        : " + " ".join(f"{p[v]:5.2f}" for v in W))
+    print(f"   rythmes naturels de {f0.min():.2f} a {f0.max():.2f} ; dans le moteur de {Fm.min():.2f} a {Fm.max():.2f} · la cascade installee multiplie par 1 / (2 - phi) = phi au carre = {1.0/(2.0-phi):.3f} · elle ne se pose que si le rapport est inferieur a 2")

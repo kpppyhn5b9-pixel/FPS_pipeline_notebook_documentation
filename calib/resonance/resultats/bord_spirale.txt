@@ -23,3 +23,11 @@
          50 |       59.4 % |       50.0 % |       67.2 % |  58.9 % | 1.13 |  8.2 · 2.0 | 0.21 · 0.11 |  2.9 ·  4.4 | +0.03 | 0.78
          80 |       50.7 % |       65.2 % |       78.2 % |  64.7 % | 1.17 | 13.2 · 2.7 | 0.39 · 0.24 |  5.8 ·  6.2 | +0.09 | 0.71
      l'endroit compte-t-il ?  F = 2.5, p = 0.131
+
+4. LES RYTHMES NATURELS ET LA CASCADE (lecture faite apres l'histoire racontee par Andrea : le rapport dore est dans l'equation des rythmes depuis le debut)
+   voix                                        :     0     1     2     3     4     6     8    10    14    20    30    40    50    70    99
+   rythme naturel de la voix (f0)              :  0.40  0.40  0.40  0.49  0.40  0.40  0.59  0.45  0.53  0.98  0.88  1.15  1.52  1.79  2.23
+   rythme moyen au repos dans le moteur        :  0.41  0.54  0.64  0.77  0.83  1.04  1.16  1.26  1.45  1.94  2.45  3.05  3.64  4.72  6.27
+   rapport moteur / naturel                    :  1.03  1.35  1.61  1.58  2.08  2.58  1.95  2.80  2.71  1.98  2.77  2.66  2.39  2.64  2.81
+   la seule cascade, calculee a la main        :  0.40  0.52  0.62  0.75  0.80  0.99  1.11  1.21  1.39  1.84  2.33  2.87  3.41  4.44  5.87
+   rythmes naturels de 0.40 a 2.39 ; dans le moteur de 0.41 a 6.30 · la cascade installee multiplie par 1 / (2 - phi) = phi au carre = 2.618 · elle ne se pose que si le rapport est inferieur a 2

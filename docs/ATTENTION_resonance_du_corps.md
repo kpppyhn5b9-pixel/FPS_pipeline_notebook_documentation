@@ -1678,6 +1678,34 @@ part » est une extrapolation, pas un résultat. Non essayé : il faudrait d'abo
 De même, pour la part « amplitude » : les options `closed` et `mirror` ont été essayées sur le souffle seulement (section 26,
 point 6), pas sur cette part ; l'idée d'Andréa que les poids y soient pour quelque chose reste ouverte.
 
+### Ajout du 01/01/2027 au soir : l'histoire de la cascade, et ce que le rapport doré fait aux rythmes
+
+**Raconté par Andréa** (à corriger par elle si besoin). Le rapport doré r est dans l'équation des rythmes depuis le tout
+début ; c'est un ami qui l'y a mis, et il n'a jamais été retiré. Plus tard, ils ont vu qu'un rapport régulier entre les
+rythmes fait que des parties du chœur se synchronisent et que d'autres s'annulent, en proportions équilibrées : la chimère
+d'origine, d'où est venue l'idée d'attention. Ils l'ont d'abord attribuée au nombre d'or, puis ont vérifié que n'importe quel
+rapport entre 1,5 et 2,0 environ donnait la même chose. Le nombre d'or est resté, comme signature de cet ami.
+
+**Relu dans le moteur avec cette histoire en tête** (`bord_spirale.py`, point 4) :
+
+| voix | 0 | 1 | 2 | 4 | 6 | 10 | 20 | 50 | 99 |
+|---|---|---|---|---|---|---|---|---|---|
+| rythme naturel de la voix (f0) | 0,40 | 0,40 | 0,40 | 0,40 | 0,40 | 0,45 | 0,98 | 1,52 | 2,23 |
+| rythme moyen au repos dans le moteur | 0,41 | 0,54 | 0,64 | 0,83 | 1,04 | 1,26 | 1,94 | 3,64 | 6,27 |
+| rapport moteur / naturel | 1,03 | 1,35 | 1,61 | 2,08 | 2,58 | 2,80 | 1,98 | 2,39 | 2,81 |
+
+- **La cascade multiplie les rythmes naturels par 2,6 environ, soit φ²** : avec la traction « à moitié » du code, la cascade
+  installée vaut 1 / (2 − φ) = φ². Les rythmes naturels vont de 0,40 à 2,39 ; dans le moteur, de 0,41 à 6,27. Calculée à la
+  main, la seule cascade redonne les rythmes du moteur à 5 % près.
+- **Sauf à la source** : la voix 0 garde son rythme naturel, et la multiplication ne s'installe qu'en six à dix voix. Les six
+  premières voix ont le même rythme naturel (0,40) : ce qui les distingue, c'est la cascade qui monte. **Les voix les plus
+  lentes du chœur sont lentes parce qu'elles sont à la source.**
+- **Ce que ça implique pour un réglage de bord, sans rien décider** : si la voix 0 était tirée comme les autres, le chœur
+  commencerait vers 1,05 au lieu de 0,41 ; elle perdrait son registre le plus lent. Régler à la lecture (ce à quoi la mémoire
+  de soi compare chaque voix) laisserait la cascade et ses voix lentes intactes.
+- **Cohérent avec la borne haute dont Andréa se souvient** : avec cette traction à moitié, la cascade ne se pose que si le
+  rapport est inférieur à 2. Pour la borne basse (1,5), rien de tel dans la formule.
+
 **Ce qui est mince.** Une période de battement, dt = 0,1, trois graines ; on retire la part « rythme » partout (elle est
 presque nulle hors du bord) et seulement dans la nouveauté du geste ; le lien entre le bord et la part « rythme » est une
 coïncidence de forme très nette (même profil, voix par voix), pas une intervention sur la contrainte elle-même, qui serait
