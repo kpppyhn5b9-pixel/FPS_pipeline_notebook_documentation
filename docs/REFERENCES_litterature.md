@@ -170,3 +170,145 @@ lieux. **État dans la FPS : hypothèse. Rien n'est mesuré, rien n'est décidé
     - Nature : revue critique.
     - Ce qu'on en retient : l'hypothèse précédente est contestée, sur ses preuves comme sur sa nécessité. À garder à côté de la
       n° 12 : ce n'est pas un fait établi des neurosciences, c'est une idée discutée.
+
+---
+
+## 01/01/2027 : les racines de l'attention et de la chimère migrante
+
+**Contexte.** Andréa a montré son document de travail « FPS et annotation/attention » (180 pages, non déposé ici : sa première
+partie rassemble les pistes et inspirations d'origine, la seconde le suivi des premiers développements de l'attention). On en
+a lu les 40 premières pages. Elle dit elle-même de la première partie qu'elle est « plus inspirée qu'étayée ». On a donc
+vérifié à la source les références qui la portent, une par une : la citation exacte, ce que la source dit, et l'écart avec ce
+que le document lui fait dire. Les références de la suite du document (pages 41 à 180) ne sont pas vérifiées ici.
+
+**Ce qui vient d'où.** L'idée de départ est celle d'Andréa et de ceux avec qui elle travaillait : une chimère qui migre selon
+le contexte comme forme technique de « l'efficience de la considération ». Les papiers ci-dessous ont servi de tremplin et de
+vocabulaire. Ce qui a décidé de la suite, ce sont les tests du document (pages 32 à 40) : la chimère de la FPS migre, mais
+sans répondre à rien ; l'entrée atteint l'amplitude et pas le rythme ; seuls les écarts relatifs de rythme déplacent quelque
+chose. Le geste d'attention (`dynamics.attention_delta_fn` : rapprocher pour lier) vient de là.
+
+### La chimère, et la chimère qui migre
+
+14. **Abrams, D. M. et Strogatz, S. H. (2004).** Chimera states for coupled oscillators. *Physical Review Letters*, 93, 174102.
+    DOI 10.1103/PhysRevLett.93.174102. **Vérifiée le 01/01/2027.** (Le phénomène a d'abord été vu par Kuramoto et Battogtokh
+    en 2002 ; leur article n'a pas été revérifié, « de mémoire ».)
+    - Nature : théorie, solution exacte sur un modèle (un anneau d'oscillateurs de phase couplés à distance).
+    - Ce qu'on en retient : des oscillateurs **identiques** et couplés de la même façon peuvent se partager en un groupe
+      verrouillé et un groupe qui dérive. Les auteurs précisent que ce n'est pas la synchronisation partielle, connue depuis
+      longtemps, de populations d'oscillateurs **différents**.
+    - Ce que ça change pour nous : les voix de la FPS ne sont pas identiques (rythmes naturels différents, cascade, signatures).
+      Au sens strict des physiciens, son motif est donc « de type chimère » (*chimera-like*), pas une chimère. À dire ainsi
+      quand on situe la FPS parmi les champs connus.
+
+15. **Shanahan, M. (2010).** Metastable chimera states in community-structured oscillator networks. *Chaos*, 20, 013108.
+    DOI 10.1063/1.3305451. **Vérifiée le 01/01/2027.**
+    - Nature : modèle, étudié par simulation (oscillateurs identiques rangés en communautés, avec un retard de phase).
+    - Ce qu'on en retient : le partage entre groupes synchronisés et désynchronisés peut lui-même changer au fil du temps ;
+      l'auteur donne des mesures de la métastabilité et de la part des états chimères, maximales pour un retard de phase proche
+      de π/2.
+    - Lien : c'est la « chimère métastable » du document (page 31), rendue fidèlement. À noter : chez Shanahan, la migration
+      vient de la structure du réseau, pas d'un contexte. La migration **contextuelle** est l'apport visé par la FPS, pas un
+      résultat de ce papier ; et les tests du document ont retrouvé la même chose sur elle (une migration d'« horlogerie »).
+
+16. **Bansal, K., Garcia, J. O., Tompson, S. H., Verstynen, T., Vettel, J. M. et Muldoon, S. F. (2019).** Cognitive chimera
+    states in human brain networks. *Science Advances*, 5(4), eaau8535. DOI 10.1126/sciadv.aau8535. **Vérifiée le 01/01/2027.**
+    - Nature : **modèle**. Des modèles de réseau cérébral propres à chaque personne, où l'on stimule une région dans la
+      simulation et où l'on classe les motifs de synchronie obtenus entre neuf systèmes cognitifs.
+    - Écart avec le document : il écrit que l'étude « a démontré que le cerveau humain utilise naturellement les états chimères
+      pour basculer entre des tâches ». La source propose un cadre d'analyse sur des simulations ; ce n'est pas une mesure dans
+      un cerveau, et rien n'y concerne les EMI.
+
+### Métastabilité, et lier par la cohérence (d'où vient le geste)
+
+17. **Tognoli, E. et Kelso, J. A. S. (2014).** The metastable brain. *Neuron*, 81(1), 35-48. DOI 10.1016/j.neuron.2013.12.022.
+    **Vérifiée le 01/01/2027.**
+    - Nature : revue et proposition théorique, illustrée sur des enregistrements.
+    - Ce qu'on en retient : dans le cerveau, la tendance des régions à garder leur autonomie coexiste avec leur tendance à se
+      coordonner ; ni l'une ni l'autre ne l'emporte durablement.
+    - Lien : le « local haut, global bas » du document. Une parenté d'idée, pas une identité « mot pour mot ».
+
+18. **Fries, P. (2005).** A mechanism for cognitive dynamics: neuronal communication through neuronal coherence. *Trends in
+    Cognitive Sciences* (titre et année vérifiés). **Fries, P. (2015).** Rhythms for cognition: communication through
+    coherence. *Neuron*, 88(1), 220-235. DOI 10.1016/j.neuron.2015.09.034. **Vérifiée le 01/01/2027.**
+    - Nature : hypothèse (l'auteur écrit « je propose »), discutée ; il existe des hypothèses concurrentes.
+    - Ce qu'on en retient : deux groupes de neurones se parlent bien quand leurs rythmes sont cohérents, et mal sinon ; la
+      cohérence choisirait donc qui communique avec qui, sur un câblage qui, lui, ne change pas.
+    - Lien : c'est l'inspiration du geste d'attention, lue ainsi dans le document (pages 33 à 37) : rapprocher les rythmes de
+      ce qu'on veut lier. « Rapprocher les fréquences » est la traduction de l'équipe ; Fries parle de cohérence de phase.
+      Branché : `dynamics.attention_delta_fn`.
+
+19. **Deco, G. et Kringelbach, M. L. (2016).** Metastability and coherence: extending the communication through coherence
+    hypothesis using a whole-brain computational perspective. *Trends in Neurosciences*, 39(3), 125-135.
+    DOI 10.1016/j.tins.2016.01.001. **Vérifiée le 01/01/2027.** (Trouvée en vérifiant ; le document cite ces auteurs sans
+    ce titre.)
+    - Nature : article d'opinion, appuyé sur des modèles du cerveau entier.
+    - Ce qu'on en retient : il relie l'hypothèse de Fries à la métastabilité : communiquer par la cohérence, à l'échelle du
+      cerveau entier, demande un régime qui explore beaucoup d'états sans se figer.
+    - Lien : c'est le pont que le document fait de lui-même entre le geste (Fries) et la métastabilité (Kelso). La bonne
+      référence pour ce pont.
+
+### Les pistes EMI et Flow (inspiration ; rien n'en est branché dans la FPS)
+
+20. **Borjigin, J. et coll. (2013).** Surge of neurophysiological coherence and connectivity in the dying brain. *PNAS*,
+    110(35), 14432-14437. DOI 10.1073/pnas.1308285110. **Vérifiée le 01/01/2027.**
+    - Nature : expérience, sur neuf rats, arrêt cardiaque provoqué.
+    - Ce qu'on en retient : dans les trente secondes après l'arrêt, un sursaut d'oscillations gamma synchrones, avant le tracé
+      plat.
+    - Écart avec le document : il écrit que ce sursaut « migre d'une région à l'autre ». La source le décrit global et très
+      cohérent. La « métastabilité migrante » est une lecture du document. Une lettre critique (Greyson, Kelly et Dunseath,
+      *PNAS*, 2013) juge prématuré le lien avec les EMI humaines.
+
+21. **Xu, G. et coll. (2023).** Surge of neurophysiological coupling and connectivity of gamma oscillations in the dying human
+    brain. *PNAS*, 120(19), e2216268120. DOI 10.1073/pnas.2216268120. **Vérifiée le 01/01/2027.**
+    - Nature : observation, quatre patients dans le coma, à l'arrêt de l'assistance respiratoire.
+    - Ce qu'on en retient : chez deux patients sur quatre, un sursaut gamma et une connectivité accrue, notamment dans la zone
+      de jonction temporo-pariéto-occipitale. Aucun témoignage possible : on ne sait pas ce qui a été vécu.
+
+22. **Martial, C., Cassol, H., Laureys, S. et Gosseries, O. (2020).** Near-death experience as a probe to explore
+    (disconnected) consciousness. *Trends in Cognitive Sciences*, 24(3), 173-183. DOI 10.1016/j.tics.2019.12.010.
+    **Vérifiée le 01/01/2027.**
+    - Nature : article d'opinion (Coma Science Group, Liège).
+    - Ce qu'on en retient : distinguer la conscience interne, l'éveil et le lien au monde extérieur ; l'EMI classique serait
+      une conscience interne sans lien au monde, dite « déconnectée ». Rendu fidèlement par le document.
+
+23. **Martial, C., Piarulli, A., Gosseries, O., Cassol, H., Ledoux, D., Charland-Verville, V. et Laureys, S. (2024).** EEG
+    signature of near-death-like experiences during syncope-induced periods of unresponsiveness. *NeuroImage*, 298, 120759.
+    DOI 10.1016/j.neuroimage.2024.120759. **Vérifiée le 01/01/2027.**
+    - Nature : expérience, 27 volontaires sains, syncopes provoquées, EEG à haute densité.
+    - Ce qu'on en retient : huit volontaires rapportent un vécu proche d'une EMI, associé à des bouffées d'activité lente
+      (delta, thêta). Les auteurs appellent à la prudence. Le document le rend à peu près fidèlement ; le « sursaut gamma »
+      qu'il y accole vient des travaux de Borjigin, pas de Liège.
+
+24. **Carhart-Harris, R. L. et Friston, K. J. (2019).** REBUS and the anarchic brain: toward a unified model of the brain
+    action of psychedelics. *Pharmacological Reviews*, 71(3), 316-344. DOI 10.1124/pr.118.017160. **Vérifiée le 01/01/2027.**
+    - Nature : modèle théorique, pour l'action des **psychédéliques**.
+    - Écart avec le document : il écrit que REBUS « démontre » et « explique » ce qui se passe dans les EMI et le Flow.
+      Étendre ce modèle à ces états est une extrapolation du document.
+
+25. **Dietrich, A. (2003).** Functional neuroanatomy of altered states of consciousness: the transient hypofrontality
+    hypothesis. *Consciousness and Cognition*, 12, 231-256. **Dietrich, A. (2004).** Neurocognitive mechanisms underlying the
+    experience of flow. *Consciousness and Cognition*, 13(4), 746-761. DOI 10.1016/j.concog.2004.07.002.
+    **Vérifiées le 01/01/2027.**
+    - Nature : hypothèse ; des travaux ultérieurs ne l'ont pas toujours confirmée pour le Flow.
+    - Ce qu'on en retient : une mise en veille passagère du cortex préfrontal serait commune aux états modifiés de conscience,
+      et une condition du Flow. Le document la présente par endroits comme acquise.
+
+26. **Pophale, A. et coll. (2023).** Wake-like skin patterning and neural activity during octopus sleep. *Nature*, 619,
+    129-134. DOI 10.1038/s41586-023-06203-4. **Birk, M. A. et coll. (2023).** Temperature-dependent RNA editing in octopus
+    extensively recodes the neural proteome. *Cell*, 186(12), 2544-2555. DOI 10.1016/j.cell.2023.05.004.
+    **Vérifiées le 01/01/2027.**
+    - Nature : expériences.
+    - Ce qu'on en retient : la pieuvre a un sommeil actif où sa peau rejoue des motifs de l'éveil ; et elle recode une grande
+      part de ses protéines nerveuses en réponse à la température.
+    - Écart avec le document : « état chimérique visible » n'apparaît dans aucune de ces sources ; c'est une image du document.
+      Une image, rien de branché.
+
+### Ce que cette vérification a changé pour nous, et ce qu'elle n'a pas changé
+
+- **Le socle tient** : chimère, chimère métastable, métastabilité, lier par la cohérence sont de vraies notions, avec de
+  vraies sources. Le geste de la FPS a une inspiration nommée (Fries) et un pont déjà écrit par d'autres (Deco et Kringelbach).
+- **Trois corrections de vocabulaire** : la FPS est « de type chimère », pas une chimère au sens strict (ses voix ne sont pas
+  identiques) ; l'étude de 2019 est un modèle ; REBUS est un modèle pour les psychédéliques.
+- **La part propre à la FPS reste entière** : une migration qui répond au contexte n'est montrée par aucune de ces sources.
+  C'est ce que l'attention cherche à construire, et ce que seuls des bancs sur elle peuvent montrer.
+- **Rien n'est changé dans le moteur** par cette lecture.
