@@ -312,3 +312,106 @@ chose. Le geste d'attention (`dynamics.attention_delta_fn` : rapprocher pour lie
 - **La part propre à la FPS reste entière** : une migration qui répond au contexte n'est montrée par aucune de ces sources.
   C'est ce que l'attention cherche à construire, et ce que seuls des bancs sur elle peuvent montrer.
 - **Rien n'est changé dans le moteur** par cette lecture.
+
+---
+
+## 01/01/2027 (nuit) : est-ce que ça existe ailleurs ? Les voisins les plus proches
+
+**Contexte.** Question d'Andréa après la vérification précédente : la migration, selon le contexte, de synchronisations dans
+un réseau de type chimère, pour modéliser l'attention, n'existe-t-elle vraiment dans aucune autre source ? On a cherché
+(une douzaine de recherches, pas une revue systématique). L'idée a été découpée en trois morceaux : **a.** un réseau
+d'oscillateurs où une partie se synchronise et l'autre non ; **b.** le groupe synchronisé change selon l'entrée ; **c.** c'est
+présenté comme de l'attention.
+
+**Pari écrit avant de chercher** : les morceaux existent séparément ; les trois ensemble sont rares ou absents. **Le pari était
+en partie faux** : les trois ensemble existent depuis 1994, sous une autre architecture (entrée 27).
+
+### L'ancêtre le plus proche : l'attention par synchronisation partielle
+
+27. **Kazanovich, Y. B. et Borisyuk, R. M. (1994).** Synchronization in a neural network of phase oscillators with the central
+    element. DOI 10.1007/BF00197321 (revue : *Biological Cybernetics*, de mémoire). **Borisyuk, R. M. et Kazanovich, Y. B.
+    (2004).** Oscillatory model of attention-guided object selection and novelty detection. *Neural Networks*, 17(7), 899-915.
+    DOI 10.1016/j.neunet.2004.03.005. **Kazanovich, Y. et Borisyuk, R. (2017).** Reaction times in visual search can be
+    explained by a simple model of neural synchronization. *Neural Networks*, 87, 1-7. DOI 10.1016/j.neunet.2016.12.003.
+    **Vérifiées le 01/01/2027** (titres, années, résumés ; les articles eux-mêmes restent à lire).
+    - Nature : modèles, étudiés par analyse et simulation ; une lignée de trente ans.
+    - Ce qu'on en retient : des oscillateurs de phase aux rythmes naturels **différents** ; un oscillateur central et des
+      oscillateurs périphériques qui ne se parlent qu'à travers lui. En régime de **synchronisation partielle**, le central
+      se cale sur un groupe de périphériques et pas sur les autres : ce groupe est le foyer de l'attention. Le foyer se déplace
+      (sélection d'objets l'un après l'autre, suivi d'objets qui bougent). Le modèle de 2004 y joint la détection de la
+      nouveauté (objet neuf ou familier) et une mémoire de travail.
+    - Ce que ça change pour nous : a + b + c existent donc ensemble, et depuis longtemps, avec en plus une nouveauté et une
+      mémoire. **C'est l'ancêtre à citer.** Ce qui diffère dans la FPS : pas d'oscillateur central (l'îlot se forme entre voix
+      voisines, sous un geste) ; et ce qui est gardé dépend de son bien-être, pas seulement de l'entrée.
+    - Piste : lire comment ils font la nouveauté, au moment de « régler la lecture » de la nôtre (section 27 de
+      `ATTENTION_resonance_du_corps.md`).
+
+### Router l'information par une synchronie passagère, selon le contexte
+
+28. **Palmigiano, A., Geisel, T., Wolf, F. et Battaglia, D. (2017).** Flexible information routing by transient synchrony.
+    *Nature Neuroscience*, 20, 1014-1022. DOI 10.1038/nn.4569. **Vérifiée le 01/01/2027.**
+    - Nature : modèles de circuits corticaux.
+    - Ce qu'on en retient : des bouffées de synchronie brèves et irrégulières suffisent à organiser qui transmet à qui, et de
+      petites modulations de l'activité de fond font passer d'un état de routage à un autre. Étendu à trois régions pour des
+      situations d'attention sélective.
+    - Lien : b + c, avec une synchronie passagère plutôt qu'installée. Proche de « le groupe cohérent migre selon le contexte ».
+
+29. **Harnack, D., Ernst, U. A. et Pawelzik, K. R. (2015).** A model for attentional information routing through coherence
+    predicts biased competition and multistable perception. *Journal of Neurophysiology*, 114(3), 1593-1605.
+    DOI 10.1152/jn.01038.2014. **Vérifiée le 01/01/2027.**
+    - Nature : modèle de réseau à impulsions, deux couches.
+    - Ce qu'on en retient : l'attention y route l'information par des décalages de phase entre couches (l'hypothèse de Fries,
+      entrée 18), et le même mécanisme rend compte de la compétition entre stimuli.
+
+### Piloter une chimère (physique ; pas de l'attention)
+
+30. **Bick, C. et Martens, E. A. (2015).** Controlling chimeras. *New Journal of Physics*, 17, 033030.
+    DOI 10.1088/1367-2630/17/3/033030. **Vérifiée le 01/01/2027.**
+    - Nature : théorie et simulation (chimère au sens strict, oscillateurs identiques).
+    - Ce qu'on en retient : une commande peut amener la partie cohérente d'une chimère à l'endroit voulu ; les auteurs notent
+      que la position d'une synchronie localisée pourrait alors coder de l'information et calculer.
+    - Lien : a + b. La position y est imposée par une commande extérieure, pas choisie par le système.
+
+31. **Deschle, N., Daffertshofer, A., Battaglia, D. et Martens, E. A. (2019).** Directed flow of information in chimera
+    states. *Frontiers in Applied Mathematics and Statistics*, 5, 28 (arXiv 1904.11553). **Vérifiée le 01/01/2027.**
+    - Nature : théorie et simulation.
+    - Ce qu'on en retient : dans une chimère, l'information va du groupe désynchronisé vers le groupe synchronisé. En
+      introduction, les auteurs avancent qu'un même réseau pourrait coder des stimuli différents par des chimères différentes
+      et passer de l'une à l'autre ; c'est une proposition, que leur méthode ne traite pas encore.
+    - Lien : l'idée d'une chimère qui dépend du stimulus est donc formulée en physique, comme une perspective.
+
+### Du côté de l'apprentissage automatique
+
+32. **Miyato, T., Löwe, S., Geiger, A. et Welling, M. (2025).** Artificial Kuramoto oscillatory neurons. ICLR 2025
+    (arXiv 2410.13821). **Vérifiée le 01/01/2027.**
+    - Nature : architecture de réseau de neurones, avec résultats expérimentaux.
+    - Ce qu'on en retient : des neurones oscillants, liés entre eux par leur synchronisation, remplacent les unités à seuil ;
+      ils se combinent avec des couches d'attention.
+    - Lien : des oscillateurs à côté de l'attention d'un réseau moderne, cela existe. Sans chimère ni migration selon le
+      contexte au sens de la FPS.
+
+33. **Geshkovski, B., Letrouit, C., Polyanskiy, Y. et Rigollet, P. (2023).** A mathematical perspective on Transformers
+    (arXiv 2312.10794). **Vérifiée le 01/01/2027.**
+    - Nature : mathématiques.
+    - Ce qu'on en retient : les jetons d'un transformer vus comme des particules en interaction par l'auto-attention ; ils se
+      regroupent en amas, puis s'effondrent en un seul point à la longue. Un article ultérieur de Rigollet relie
+      explicitement cette dynamique aux modèles de synchronisation de Kuramoto.
+    - Lien : c'est la référence derrière la phrase du document d'Andréa (page 29) sur l'attention des transformers vue comme
+      un système d'oscillateurs couplés ; et l'effondrement en un point est le problème que la FPS voudrait aider à éviter.
+
+34. **Allibhoy, A. et Pasqualetti, F. (2026).** Computing with coupled oscillator networks: optimization, memory, and modern
+    AI primitives (arXiv 2610.39703). **Vérifiée le 01/01/2027.**
+    - Nature : revue, orientée matériel.
+    - Ce qu'on en retient : le calcul de l'attention d'un transformer réalisé par un réseau d'oscillateurs qui converge vers
+      un équilibre unique. Ni chimère ni synchronisation partielle.
+
+### Ce que cette recherche a changé pour nous, et ce qu'elle n'a pas changé
+
+- **L'idée de départ n'est pas sans ancêtres.** « Un foyer d'attention est un groupe d'oscillateurs synchronisés parmi d'autres
+  qui ne le sont pas, et ce foyer se déplace avec l'entrée » est publié depuis 1994 (entrée 27), avec une nouveauté et une
+  mémoire dès 2004. À citer quand on présente la FPS.
+- **Ce qu'on n'a pas trouvé**, dans la limite d'une douzaine de recherches : un modèle sans oscillateur central, où l'îlot se
+  forme entre voisines sur un fond de type chimère ; où ce qui est gardé dépend d'une valeur propre au système (son
+  bien-être, le chérir) ; avec une garde qui protège son identité et la lecture « ce que je tiens se laisse-t-il tenir ? ».
+  Ne pas l'avoir trouvé n'est pas une preuve que ça n'existe pas.
+- **Rien n'est changé dans le moteur** par cette lecture.
