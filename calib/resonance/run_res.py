@@ -18,6 +18,10 @@ Autres foyers (27/12) : GAIN, LARGEUR (foyer, epuisant) · BRUIT (epuisant : eca
 SURPRISE=tout|amplitude|rythme (01/01/2027) : la surprise de soi a deux parts, l'amplitude (uA) et le rythme (uf). Avec cette option, la NOUVEAUTE DU GESTE
           (dynamics.attention_saliency_parts, enveloppee en memoire) recoit |uA| + |uf| (`tout` : le temoin, qui doit redonner le run d'origine), |uA| seule ou |uf| seule ;
           les deux parts sont rangees (`uA`, `uf`). A chaque pas on verifie que la surprise que le moteur passe a la saillance est bien |uA| + |uf|. Sans SURPRISE, rien ne change.
+SAILLANCE_FORCEE=K, GARDE=0, K0=x (02/01/2027) : provoquer la garde (garde_provoquee.py ; question d'Andrea : une garde jamais sollicitee, est-ce de l'homeostasie ?).
+          SAILLANCE_FORCEE=K : de t = 200 a 260, la saillance vaut 1 sur K voix voisines centrees sur la strate demandee (contexte et nouveaute forces a 1 a la sortie de
+          `attention_saliency_parts`), quoi que dise l'entree : le geste est force a designer ces voix. GARDE=0 : `attention_guard` rend toujours 1 (le frein est retire) ; ce que la
+          garde aurait dit est garde dans `garde_vraie`. K0=x : la force de l'appel de phase du geste dans la config EN MEMOIRE (5 dans config.json). Sans ces options, rien ne change.
 NOUVEAUTE=temoin|habitude|habitude_seule (01/01/2027, nuit) : principe d'Andrea, « pour la nouveaute, revenir compte comme rester ». Chaque voix retient combien elle bouge d'habitude
           (moyenne de sa surprise de soi, oubli TAU_H = 40 u.t., la memoire longue du moteur). `habitude` : la NOUVEAUTE DU GESTE recoit la surprise rapportee a cette habitude, puis la
           mediane du choeur comme aujourd'hui (fonction du moteur inchangee). `habitude_seule` : sans la mediane du choeur, chaque voix ne se compare qu'a elle-meme. `temoin` : le montage,
@@ -97,6 +101,22 @@ if NOUVEAUTE:
             r=(c_, np.clip((ratio-1.0)/max(ns,1e-9),0.0,1.0))
         C['nu']=np.asarray(r[1],dtype=float).copy(); return r
     dynamics.attention_saliency_parts=sp
+SAILL_F=os.environ.get('SAILLANCE_FORCEE'); GARDE_OFF=(os.environ.get('GARDE')=='0'); K0_ENV=os.environ.get('K0')      # (02/01/2027) provoquer la garde, en memoire
+if K0_ENV: cfg['attention']['K0']=float(K0_ENV)
+if SAILL_F:
+    assert not SURPRISE and not NOUVEAUTE, 'SAILLANCE_FORCEE monte la meme fonction que SURPRISE et NOUVEAUTE : une seule a la fois'
+    KF=int(SAILL_F); _a=int(round(centre-KF/2.0)); BLOC=np.arange(max(_a,0),min(_a+KF,N)); C['nsf']=0; DT_F=float(cfg['system']['dt']); _sp_f=dynamics.attention_saliency_parts
+    def sp_f(In_t, u_prev, *a, **k):
+        c_,nu_=_sp_f(In_t, u_prev, *a, **k); t_=C['nsf']*DT_F; C['nsf']+=1
+        if T0<=t_<T1:
+            c_=np.array(c_,dtype=float); nu_=np.array(nu_,dtype=float); c_[BLOC]=1.0; nu_[BLOC]=1.0
+        return c_,nu_
+    dynamics.attention_saliency_parts=sp_f
+if GARDE_OFF or SAILL_F or K0_ENV:
+    C['gv']=np.nan; C['lgv']=[]; _gd=dynamics.attention_guard
+    def gd(sigma, sigma_ref):
+        v=_gd(sigma, sigma_ref); C['gv']=float(v); return 1.0 if GARDE_OFF else v
+    dynamics.attention_guard=gd
 _ctx=dynamics.cherished_context
 def ctx(st, In_t, *a, **k):
     C['ch']=st; C['in']=np.asarray(In_t,dtype=float).copy(); return _ctx(st, In_t, *a, **k)
@@ -111,6 +131,7 @@ def capte(t, An, fn, phi, ph, conf, **k):
     rc=np.zeros(N,dtype=bool); ch=C['ch']
     if ch is not None and ch.get('recall_comp') is not None: rc[np.asarray(ch['recall_comp'])]=True
     C['rc'].append(rc)
+    if GARDE_OFF or SAILL_F or K0_ENV: C['lgv'].append(C['gv'])
     if NOUVEAUTE: C['lnu'].append(C['nu'].copy() if C['nu'] is not None else np.full(N,np.nan)); C['lh'].append(C['hab'].copy() if C['hab'] is not None else np.full(N,np.nan))
     if SURPRISE: C['lA'].append(C['uA'].copy() if C['uA'] is not None else np.full(N,np.nan)); C['lf'].append(C['uf'].copy() if C['uf'] is not None else np.full(N,np.nan))
     return r
@@ -129,6 +150,8 @@ XTRA={}
 if PARVOIX:                                        # un appel par pas, dans l'ordre : verifie contre la colonne du moteur
     assert len(XR['r'])==n, (len(XR['r']), n); _a=np.asarray(XR['agg']); _b=g('attention_lect_resserrement'); assert np.array_equal(_a,_b,equal_nan=True)
     XTRA=dict(xr=np.asarray(XR['r'],dtype=np.float32), xn=np.asarray(XR['n'],dtype=np.int16))
+if GARDE_OFF or SAILL_F or K0_ENV: XTRA.update(garde_vraie=np.asarray(C['lgv'],dtype=float), garde_retiree=GARDE_OFF, saillance_forcee=(int(SAILL_F) if SAILL_F else 0), k0=float(cfg['attention']['K0']))
+if SAILL_F: assert C['nsf']==n, ('la saillance n est pas appelee une fois par pas', C['nsf'], n)
 if NOUVEAUTE: assert C['nsp']==n, ('la saillance n est pas appelee une fois par pas', C['nsp'], n); XTRA.update(nu_geste=np.asarray(C['lnu'],dtype=np.float32), hab=np.asarray(C['lh'],dtype=np.float32), nouveaute_geste=NOUVEAUTE, tau_h=TAU_H)
 if SURPRISE: XTRA.update(uA=np.asarray(C['lA'],dtype=np.float32), uf=np.asarray(C['lf'],dtype=np.float32), surprise_geste=SURPRISE)
 np.savez_compressed(out+f'/res_{name}.npz', t=g('t'), A=V('An'), F=V('fn'), theta=np.asarray(C['th'],dtype=np.float64), u=np.asarray(C['u'],dtype=np.float32),

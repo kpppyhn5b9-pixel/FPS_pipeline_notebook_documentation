@@ -298,3 +298,13 @@ garde pratiquement jamais sollicitée (492 enregistrements : au pire 0,4 % du te
 (0,94 → 0,47 à 0,82) et remonte après. Ce qui tient : il écrit ce qu'elle garde (ρ = +0,99, c'est la règle), et y revenir ne lui
 coûte rien de visible. Mots de la littérature pour « ce qu'elle a chéri » : `REFERENCES_litterature.md`, entrées 44 et 45.
 Décision de la garde (options du 26/12) et chemin vers une vraie défense (section 25 de la note de régulation) : toujours ouverts.
+
+### Ajout du 02/01/2027 (après-midi) : la garde, provoquée
+
+`ATTENTION_resonance_du_corps.md`, section 31 (question d'Andréa : une garde jamais sollicitée, est-ce de l'homéostasie ?). Banc
+en mémoire, une graine : le geste forcé à désigner 50 ou 90 voix, tel qu'il est ou quatre fois plus fort, avec et sans la garde.
+Avec le geste d'aujourd'hui, la structure protège avant la garde (9 à 13 voix verrouillées, garde à 0,99). Geste × 4 et 90 voix :
+la garde freine 82 % du temps et empêche le quasi-unisson (27 voix contre 88) : la boucle corrige quand elle est sollicitée.
+Angles morts : une moitié de chœur verrouillée (cloche à sa pire note, garde à 0,99) ; la cloche sort de sa bande sans que la
+garde réagisse. Son bien-être ne voit pas la perte d'identité (le quasi-unisson est calme). Le retour après est structurel. Les
+options de la garde du 26/12 restent à Andréa.

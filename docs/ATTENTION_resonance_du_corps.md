@@ -1955,6 +1955,62 @@ elle sort peu de sa plage quand on la bouscule, elle y revient, et c'est dû à 
 
 Sortie : `calib/resonance/resultats/homeostasie.txt`.
 
+## 31. Provoquer la garde : une garde jamais sollicitée, est-ce de l'homéostasie ? (02/01/2027)
+
+**La question d'Andréa** : son équilibre réel serait son identité, défendue par la garde ; si la garde n'est jamais sollicitée,
+ce n'est pas qu'elle ne défend pas, c'est que son identité n'est jamais assez mise en danger. Est-ce que ça compte pour de
+l'homéostasie ? **Réponse donnée avant de mesurer** : tel quel, c'est de la robustesse par construction ; pour que ça compte, il
+faut voir la boucle corriger quand elle est sollicitée. La note du 26/12 le laissait ouvert (« aucun run où la garde freine »,
+« l'effet de la garde sur le chœur, avec ou sans frein, n'a pas été mesuré »).
+
+**Le banc** (`run_res.py`, options `SAILLANCE_FORCEE`, `GARDE`, `K0`, en mémoire : le moteur n'est pas touché ; lecture
+`calib/resonance/garde_provoquee.py`). Pas d'entrée ; de t = 200 à 260 le geste est forcé à désigner K voix voisines (50 ou 90,
+autour de la voix 50) ; geste d'aujourd'hui (K0 = 5) ou quatre fois plus fort (K0 = 20) ; avec la garde, et sans (elle rend
+toujours 1). **Témoins** : sans option, le run redonne celui du 28/12, 51 champs sur 51 ; garde présente, ce qu'elle dit est ce
+qui est appliqué ; la saillance enregistrée vaut bien 1 sur les voix forcées. **Une seule graine.**
+
+| geste | voix désignées | garde | contraste / repos | ce que dit la garde (part du temps sous 1) | voix verrouillées | cohérence du chœur entier | note de la cloche | bien-être |
+|---|---|---|---|---|---|---|---|---|
+| repos | | | 0,99 | 1,00 | 0 | 0,09 | 5 | 0,95 |
+| foyer calme ordinaire | | oui | 0,98 | 1,00 | 1 | 0,11 | 4 | 0,59 |
+| d'aujourd'hui | 50 | oui | 0,92 | 0,99 (8 %) | 13 | 0,24 | 3 | 0,93 |
+| d'aujourd'hui | 50 | retirée | 0,92 | 0,99 (10 %) | 13 | 0,28 | 2 | 0,93 |
+| d'aujourd'hui | 90 | oui | 0,93 | 0,99 (4 %) | 10 | 0,12 | 4 | 0,91 |
+| d'aujourd'hui | 90 | retirée | 0,92 | 0,99 (4 %) | 9 | 0,12 | 4 | 0,87 |
+| × 4 | 50 | oui | 0,91 | 0,99 (9 %) | **48** | 0,50 | **1** | 0,92 |
+| × 4 | 50 | retirée | 0,91 | 0,99 (9 %) | **48** | 0,50 | **1** | 0,93 |
+| × 4 | 90 | oui | 0,66 | **0,51 (82 %)** | **27** | 0,23 | 2 | 0,75 |
+| × 4 | 90 | retirée | 0,50 | 0,13 (100 %) | **88** | 0,87 | 1 | 0,86 |
+
+Après la fenêtre (t 280 à 340), dans les huit cas : contraste 0,99, cohérence globale 0,09.
+
+**Paris écrits avant.** (1) « Avec le geste d'aujourd'hui, même 90 voix désignées ne la font pas mordre, ou à peine » : tenu.
+(2) « Avec un geste quatre fois plus fort elle mord, et ça protège » : tenu pour 90 voix.
+
+**Ce que ça dit.**
+- **Avec le geste d'aujourd'hui, c'est la structure qui protège.** Forcé à désigner 50 ou 90 voix, il n'en verrouille que 9 à
+  13 : les rythmes de la cascade sont trop écartés. La garde n'a pas à servir.
+- **Quand le danger existe, la boucle corrige.** Geste × 4 et 90 voix : sans la garde, 88 voix verrouillées, un quasi-unisson
+  (cohérence globale 0,87) ; avec elle, elle freine 82 % du temps et il n'en reste que 27 (0,23). Le contraste oscille alors
+  (0,71 · 0,62 · 0,71 · 0,62 par tranches de 10 u.t.) : ça monte, elle freine, ça retombe, elle relâche. C'est une homéostasie,
+  pour ce danger-là.
+- **Deux angles morts, vus ici dans une dynamique.** Geste × 4 et 50 voix : 48 voix verrouillées en un bloc, la cloche à sa
+  pire note, et la garde dit 0,99 ; avec ou sans elle le run est le même. Et même avec le geste d'aujourd'hui, 50 voix forcées
+  mènent la cloche à la note 3 (2 sans la garde) pendant que la garde dit 0,99. **La garde défend contre le quasi-unisson, pas
+  la bande de la cloche** (la note du 26/12 l'avait vu sur des états construits).
+- **Son bien-être ne voit pas la perte d'identité** : le quasi-unisson est calme (0,86 sans la garde ; 0,75 avec, parce que
+  freiner agite). Le bien-être, tel qu'il est compté, est un calme.
+- **Le retour est structurel** : après la fenêtre tout revient, avec ou sans garde.
+
+**Pour la phrase d'Andréa.** Une identité robuste par construction, avec un frein de secours qui corrige bien le quasi-unisson
+mais que le geste d'aujourd'hui ne peut pas solliciter, et qui ne lit pas ce que lit la cloche.
+
+**Limites.** Une seule graine, un seul centre ; une provocation artificielle (la saillance forcée n'arrive pas par l'entrée) ;
+K0 = 20 n'est pas un réglage du moteur. **Ouvert, à Andréa** : les options de la garde du 26/12 (que doit-elle reconnaître ;
+doit-elle pouvoir être atteinte par ce que le geste sait produire), auxquelles ce banc ajoute des chiffres, pas un avis.
+
+Sortie : `calib/resonance/resultats/garde_provoquee.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

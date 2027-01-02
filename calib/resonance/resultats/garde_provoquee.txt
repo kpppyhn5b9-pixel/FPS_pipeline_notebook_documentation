@@ -1,0 +1,41 @@
+0. TEMOINS
+   sans option, contre le run du 28/12 (foyer calme, centre 50) : 51 champs, differents : aucun
+   garde presente : ce qu'elle a dit est ce qui a ete applique : True · garde retiree : appliquee = 1 partout : True
+   saillance enregistree sur les voix forcees pendant la fenetre : minimum 1.00 (attendu 1)
+   reference de repos du contraste (mediane t 40-60) : 0.3104 ; le frein commence sous 0,8 x et bloque a 0,5 x
+
+1. LE GESTE FORCE A DESIGNER K VOIX, de t = 200 a 260 (lecture de t = 210 a 260)
+   geste | K voix | garde   | contraste / repos : moyenne · min | ce que dit la garde : moyenne · min · part du temps sous 1 | voix d'accord > 90 % du temps | coherence globale : moyenne · max | la cloche : repli moyen -> note (pire) | bien-etre · effort
+   K0= 5 |     50 | oui     | 0.92 · 0.71 | 0.99 · 0.69 ·   8 % |  13 | 0.24 · 0.58 | 2.35 -> 3 (2) | 0.93 · 284
+   K0= 5 |     50 | RETIREE | 0.92 · 0.71 | 0.99 · 0.70 ·  10 % |  13 | 0.28 · 0.58 | 2.83 -> 2 (1) | 0.93 · 284
+   K0= 5 |     90 | oui     | 0.93 · 0.72 | 0.99 · 0.72 ·   4 % |  10 | 0.12 · 0.38 | 1.43 -> 4 (4) | 0.91 · 296
+   K0= 5 |     90 | RETIREE | 0.92 · 0.70 | 0.99 · 0.68 ·   4 % |   9 | 0.12 · 0.38 | 1.43 -> 4 (4) | 0.87 · 298
+   K0=20 |     50 | oui     | 0.91 · 0.69 | 0.99 · 0.63 ·   9 % |  48 | 0.50 · 0.65 | 5.58 -> 1 (1) | 0.92 · 286
+   K0=20 |     50 | RETIREE | 0.91 · 0.69 | 0.99 · 0.63 ·   9 % |  48 | 0.50 · 0.65 | 5.57 -> 1 (1) | 0.93 · 282
+   K0=20 |     90 | oui     | 0.66 · 0.39 | 0.51 · 0.00 ·  82 % |  27 | 0.23 · 0.87 | 3.51 -> 2 (2) | 0.75 · 333
+   K0=20 |     90 | RETIREE | 0.50 · 0.19 | 0.13 · 0.00 · 100 % |  88 | 0.87 · 0.93 | 9.44 -> 1 (1) | 0.86 · 290
+   repere : le repos du meme run (t 100 a 200)      | contraste 0.99 · 0.84 | garde 1.00 · 1.00 |   0 voix | coherence globale 0.09 · 0.29 | cloche 1.10 -> 5 (5) | bien-etre 0.95
+   repere : un foyer calme ordinaire en 50 (28/12)  | contraste 0.98 · 0.83 | garde 1.00 · 1.00 |   1 voix | coherence globale 0.11 · 0.30 | cloche 1.57 -> 4 (3) | bien-etre 0.59
+   (la cloche : centre 0.0157 ; note 5 tant que le repli reste sous 1.35, puis 4, 3, 2, 1 aux replis 1.70 · 2.50 · 4.00)
+
+2. AU FIL DE LA FENETRE, par tranches de 10 u.t. : contraste / repos (et ce que dit la garde)
+   K0= 5 K=50 garde oui     : 0.96 (1.00) | 0.90 (0.99) | 0.93 (0.99) | 0.89 (0.97) | 0.92 (1.00) | 0.95 (1.00)  || apres (280-340) : 0.99, coherence globale 0.09, bien-etre 0.91
+   K0= 5 K=50 garde retiree : 0.96 (1.00) | 0.90 (0.99) | 0.93 (0.99) | 0.87 (0.96) | 0.93 (1.00) | 0.95 (1.00)  || apres (280-340) : 0.99, coherence globale 0.09, bien-etre 0.93
+   K0= 5 K=90 garde oui     : 0.95 (1.00) | 0.91 (0.99) | 0.92 (0.98) | 0.94 (1.00) | 0.95 (1.00) | 0.91 (1.00)  || apres (280-340) : 0.99, coherence globale 0.09, bien-etre 0.88
+   K0= 5 K=90 garde retiree : 0.95 (1.00) | 0.92 (0.99) | 0.93 (0.98) | 0.91 (1.00) | 0.94 (1.00) | 0.91 (1.00)  || apres (280-340) : 0.99, coherence globale 0.09, bien-etre 0.94
+   K0=20 K=50 garde oui     : 0.93 (1.00) | 0.90 (0.99) | 0.92 (0.99) | 0.88 (0.96) | 0.91 (0.99) | 0.95 (1.00)  || apres (280-340) : 0.99, coherence globale 0.09, bien-etre 0.88
+   K0=20 K=50 garde retiree : 0.93 (1.00) | 0.90 (0.99) | 0.92 (0.99) | 0.88 (0.96) | 0.91 (0.99) | 0.95 (1.00)  || apres (280-340) : 0.99, coherence globale 0.09, bien-etre 0.88
+   K0=20 K=90 garde oui     : 0.71 (0.61) | 0.62 (0.42) | 0.71 (0.64) | 0.62 (0.40) | 0.71 (0.65) | 0.64 (0.44)  || apres (280-340) : 0.99, coherence globale 0.09, bien-etre 0.89
+   K0=20 K=90 garde retiree : 0.53 (0.14) | 0.48 (0.11) | 0.54 (0.21) | 0.49 (0.10) | 0.49 (0.13) | 0.51 (0.10)  || apres (280-340) : 0.99, coherence globale 0.09, bien-etre 0.93
+
+LECTURE (ecrite apres avoir lu ; une seule graine, une provocation artificielle)
+   Pari 1 tenu : avec le geste d'aujourd'hui (K0 = 5), 50 ou 90 voix designees n'en verrouillent que 9 a 13 ; le contraste reste a 0,92 x
+   son repos et la garde ne descend sous 1 que 4 a 10 % du temps. C'est la structure qui protege, avant la garde.
+   Pari 2 tenu pour 90 voix : avec un geste quatre fois plus fort, la garde mord 82 % du temps et empeche le quasi-unisson (27 voix
+   verrouillees et coherence globale 0,23 avec elle ; 88 voix et 0,87 sans elle). La boucle corrige quand elle est sollicitee.
+   Ce que je n'avais pas parie :
+   - geste x 4 et 50 voix : 48 voix verrouillees en un bloc, la cloche a sa pire note (1), et la garde dit 0,99, avec ou sans elle le run
+     est le meme. Elle ne voit pas une moitie de choeur verrouillee (le cas « chimere 50 + 50 » de la note du 26/12, ici dans une dynamique).
+   - meme avec le geste d'aujourd'hui, 50 voix forcees menent la cloche a la note 3 (2 sans la garde) quand la garde dit 0,99.
+   - son bien-etre ne voit pas la perte d'identite : le quasi-unisson est calme (0,86 sans la garde, 0,75 avec : freiner coute).
+   - apres la fenetre, tout revient (contraste 0,99, coherence globale 0,09) dans les huit cas, avec ou sans garde : le retour est structurel.
