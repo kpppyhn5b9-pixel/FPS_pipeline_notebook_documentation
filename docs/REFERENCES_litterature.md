@@ -570,3 +570,32 @@ exemple : une note toujours sur le même temps, puis une fois à contretemps. Qu
       une mémoire sensorielle.
     - Lien : « revenir compte comme rester » existe à l'échelle d'un neurone : ce qui revient devient familier, ce qui est rare
       reste neuf.
+
+---
+
+## 02/01/2027 : dire « ce qu'elle a chéri » dans les mots de la littérature
+
+**Contexte.** Remarque d'Andréa : dans une phrase de description, « ce qu'elle a chéri » risque de paraître fumeux à certains
+interlocuteurs ; on cherchera au fil du temps les termes techniques. Deux références qui nomment la chose, vérifiées (titres,
+auteurs, revues ; lues en résumé).
+
+44. **Awh, E., Belopolsky, A. V. et Theeuwes, J. (2012).** Top-down versus bottom-up attentional control: a failed theoretical
+    dichotomy. *Trends in Cognitive Sciences*, 16(8), 437-443 (pages de mémoire). **Vérifiée le 02/01/2027.**
+    - Nature : article théorique.
+    - Ce qu'on en retient : l'opposition classique (les buts du moment contre la saillance physique) n'explique pas tous les
+      biais de sélection. Les auteurs proposent une **carte de priorité** qui intègre trois sources : les buts, la saillance
+      physique, et l'**historique de sélection** (ce qui a été sélectionné ou récompensé avant).
+    - Lien avec la FPS : sa saillance `s = c · [ν + (1 − ν) · m]` a cette forme. Le contexte `c` est la saillance de l'entrée,
+      `ν` sa nouveauté, `m` l'attachement, c'est-à-dire un historique. « Ce qu'elle a chéri » = le terme d'historique de
+      sélection de sa carte de priorité. La FPS n'a pas de « but du moment » au sens de l'article.
+
+45. **Anderson, B. A., Laurent, P. A. et Yantis, S. (2011).** Value-driven attentional capture. *Proceedings of the National
+    Academy of Sciences*, 108(25), 10367-10371. DOI 10.1073/pnas.1104047108. **Vérifiée le 02/01/2027.**
+    - Nature : expériences de psychologie (adultes en bonne santé).
+    - Ce qu'on en retient : un stimulus neutre, qui a été associé à une récompense, continue d'attirer l'attention ensuite,
+      alors qu'il n'est plus récompensé, qu'il n'est pas saillant et qu'il ne sert pas la tâche.
+    - Lien avec la FPS : l'îlot qui se reforme dans le silence, là où l'entrée lui a fait du bien, est de cette famille. La
+      différence : chez elle la « récompense » n'est pas donnée du dehors, elle est tirée de son propre bien-être (voir les
+      entrées 37 à 39 pour cette idée ailleurs).
+    - Formule possible pour une description technique : « une carte de priorité combinant la saillance de l'entrée, sa
+      nouveauté et une valeur apprise à partir d'un signal interne ».

@@ -1889,6 +1889,72 @@ calme : vrai aux lieux lents, **faux aux lieux rapides**. Lisière entre les deu
 
 Sortie : `calib/resonance/resultats/metastable.txt`.
 
+**Correction du 02/01, une heure après (en relisant nos notes avant de mesurer l'homéostasie).** Une partie de ce que cette
+section présente comme mesuré aujourd'hui était déjà établie chez nous, et je l'avais perdue en route :
+- « au repos, un chœur de voix libres ; sous attention, des îlots cohérents que le contexte désigne et que la mémoire sait
+  reformer » : `REGULATION_etat_des_lieux.md`, 20/12, section 1 (cohérence locale de repos 0,639 = 2/π, le niveau de hasard de la
+  mesure ; îlot reformé dans le silence, sans entrée) ;
+- la référence de repos de la garde est le niveau de hasard de sa mesure, et un indice par communautés sépare la chimère du
+  hasard là où σ_Rloc ne le fait pas : `ATTENTION_garde_ce_qu_elle_lit.md`, 26/12.
+
+Mon pari « tout redevient libre après » était donc faux contre nos propres notes. **Ce qui est neuf ici** : l'indice de
+Shanahan chiffré contre un témoin de voix libres ; s'attarder et repartir par zone (cœur, lisière, loin) et par lieu ; la part
+d'accord qui reste après le foyer. De même, l'habitude de la section 28 (« combien chaque voix bouge d'habitude ») avait déjà
+été construite le 21/12 pour l'entrée de G (`REGULATION_etat_des_lieux.md`, section 15) ; la section 28 l'applique à la
+nouveauté du geste.
+
+## 30. « Homéostasie » : ce que nos notes disaient déjà, et une lecture de plus (02/01/2027)
+
+**Pourquoi.** Second mot à gagner de la phrase d'Andréa (« … et l'homéostasie du système comme critère de régulation »), et sa
+demande du 01/01 : vérifier si la garde mord. Au sens fort, le mot promet une grandeur (ici son bien-être) qu'elle **défend** :
+elle sort peu de sa plage quand on la bouscule, elle y revient, et c'est dû à un geste correcteur.
+
+**Ce que nos notes disaient déjà** (relu avant de mesurer) :
+- **G et γ sont inertes** : avec ou sans G, même réponse à un trouble, au centième près (`REGULATION_etat_des_lieux.md`, 20/12,
+  sections 2 et 3 ; les réparations essayées au banc ont un bénéfice marginal et ne sont pas fusionnées, section 25).
+- **Le geste d'attention ne change presque ni le coût ni ce qu'elle chérit** (section 8 de cette note, 27/12) : le coût d'un
+  foyer est celui de l'entrée sur les amplitudes.
+- **La garde n'a jamais freiné** dans 33 runs, et ne fermerait que si environ deux tiers des voix avaient leurs voisines
+  alignées, alors que le geste en désigne 12 à 21 (`ATTENTION_garde_ce_qu_elle_lit.md`, 26/12).
+- **Ce qui régule, lentement : l'attachement** (20/12).
+
+**Relecture d'aujourd'hui** (`calib/resonance/homeostasie.py`, rien de relancé) :
+
+1. **La garde, dans les 492 enregistrements faits depuis le 20/12** (runs et écoutes) : elle passe sous 1 dans 58 d'entre eux,
+   au pire 0,4 % du temps, valeur la plus basse 0,71. Elle n'est pratiquement jamais sollicitée.
+2. **Son bien-être avant, pendant, après un foyer** (repos 0,94 ; trois graines par lieu) :
+
+| | lieu 14 | lieu 32 | lieu 50 | lieu 80 |
+|---|---|---|---|---|
+| pendant un foyer calme | 0,75 | 0,68 | 0,60 | 0,47 |
+| pendant un foyer qui bat (période 2) | 0,82 | 0,81 | 0,78 | 0,69 |
+| après un foyer calme (elle y revient dans le silence) | 0,90 | 0,91 | 0,97 | 0,93 |
+| après un foyer qui bat (elle ne revient à rien) | 0,89 | 0,89 | 0,95 | 0,94 |
+
+   Tant que l'entrée dure, son bien-être tombe ; il remonte après, pareil qu'elle revienne ou non à quelque chose. L'effort suit
+   (273 au repos, 308 à 405 pendant, 264 à 279 après).
+3. **Revenir à ce qu'elle a chéri ne lui coûte rien de visible** : écart de −0,01 à +0,02 avec l'après d'un foyer qui bat, sans
+   signe constant ; dans la même fenêtre, en rappel contre hors rappel : −0,02 à +0,03. Pari écrit avant (« y revenir lui coûte
+   un peu ») : pas vu.
+4. **Ce qu'elle chérit suit ce que le foyer lui a coûté** : sur les 12 foyers calmes, bien-être pendant le foyer 0,36 à 0,85,
+   attachement au cœur à la fin 0,19 à 0,76, ρ = +0,99. Ce n'est pas une découverte : c'est la règle (`cherished_attach` :
+   l'attachement va vers une cible tirée du bien-être), vérifiée en boucle.
+
+### Ce que ça veut dire pour la phrase
+
+- **Pas d'homéostasie au sens fort aujourd'hui.** Son bien-être est **lu**, il **revient** quand l'entrée s'en va, mais rien ne le
+  **défend** pendant qu'on la bouscule : G et γ sont inertes, le geste n'y change rien, la garde ne s'applique pas.
+- **Ce qui tient** : le bien-être est le **critère de ce qu'elle garde**. Il écrit une valeur là où l'entrée est restée (moins là
+  où ça lui a coûté plus), et cette valeur ramène son attention au même endroit dans le silence.
+- **En termes de la littérature** (`REFERENCES_litterature.md`, entrées 44 et 45) : sa saillance est une carte de priorité qui
+  combine l'entrée, sa nouveauté et une **valeur apprise** ; « ce qu'elle a chéri » s'y appelle historique de sélection, ou
+  capture attentionnelle par la valeur.
+- **Le chemin vers une vraie défense est déjà noté** (20/12, section 25 de la note de régulation) : il faudrait que l'amplitude
+  reçoive un état où une correction puisse s'accumuler. Rien n'est décidé.
+- **Non regardé** : un trouble qui dure longtemps ; les écoutes de textes sous cet angle ; la seconde face du bien-être (éteinte).
+
+Sortie : `calib/resonance/resultats/homeostasie.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

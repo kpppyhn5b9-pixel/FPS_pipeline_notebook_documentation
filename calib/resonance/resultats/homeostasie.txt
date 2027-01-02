@@ -1,0 +1,36 @@
+1. LA GARDE DANS 492 ENREGISTREMENTS (38 dossiers de travail, runs et ecoutes du 20/12 au 02/01)
+   elle passe sous 1 dans 58 enregistrements ; au pire 0.4 % du temps d'un enregistrement ; valeur la plus basse : 0.71
+   (0 = geste bloque, 1 = libre ; le frein commence quand le contraste des coherences locales tombe sous 0,8 fois son repos)
+
+2. SON BIEN-ETRE ET SON EFFORT : repos (t 100 a 200) -> pendant le foyer -> apres (20 u.t. apres son depart, jusqu'a la fin)
+   foyer | centre | bien-etre : repos -> pendant -> apres (min) | effort : repos -> pendant -> apres | apres : saillance au coeur · part du temps en rappel
+   calme |   14 | 0.941 -> 0.753 -> 0.904 (0.80) |  273 ->  316 ->  272 | 0.29 ·  37 %
+   calme |   32 | 0.941 -> 0.683 -> 0.910 (0.81) |  273 ->  338 ->  275 | 0.10 ·  21 %
+   calme |   50 | 0.941 -> 0.603 -> 0.969 (0.82) |  273 ->  358 ->  264 | 0.34 ·  75 %
+   calme |   80 | 0.941 -> 0.473 -> 0.934 (0.83) |  273 ->  405 ->  268 | 0.41 ·  90 %
+   bat2  |   14 | 0.941 -> 0.815 -> 0.892 (0.73) |  273 ->  308 ->  276 | 0.00 ·   0 %
+   bat2  |   32 | 0.941 -> 0.809 -> 0.890 (0.76) |  273 ->  314 ->  279 | 0.00 ·   0 %
+   bat2  |   50 | 0.941 -> 0.778 -> 0.949 (0.85) |  273 ->  330 ->  273 | 0.00 ·   0 %
+   bat2  |   80 | 0.941 -> 0.694 -> 0.943 (0.82) |  273 ->  354 ->  270 | 0.00 ·   0 %
+   bat10 |   14 | 0.941 -> 0.723 -> 0.881 (0.75) |  273 ->  312 ->  277 | 0.00 ·   0 %
+   bat10 |   32 | 0.941 -> 0.728 -> 0.896 (0.69) |  273 ->  322 ->  272 | 0.00 ·   0 %
+   bat10 |   50 | 0.941 -> 0.682 -> 0.951 (0.76) |  273 ->  336 ->  274 | 0.00 ·   0 %
+   bat10 |   80 | 0.941 -> 0.599 -> 0.946 (0.84) |  273 ->  360 ->  273 | 0.00 ·   0 %
+
+3. REVENIR A CE QU'ELLE A CHERI LUI COUTE-T-IL ?  bien-etre apres le foyer
+   centre | apres un foyer calme (elle y revient) | apres un foyer qui bat (elle ne revient a rien) | ecart | dans l'apres du foyer calme : en rappel · hors rappel
+       14 | 0.904 | 0.892 | +0.011 | 0.900 · 0.905
+       32 | 0.910 | 0.890 | +0.021 | 0.919 · 0.910
+       50 | 0.969 | 0.949 | +0.021 | 0.975 · 0.949
+       80 | 0.934 | 0.943 | -0.009 | 0.936 · 0.955
+
+4. CE QU'ELLE CHERIT CONTRE CE QUE LE FOYER LUI A COUTE (12 foyers calmes)
+   bien-etre pendant le foyer : 0.36 a 0.85 ; attachement au coeur a la fin du foyer : 0.19 a 0.76 ; rho de Spearman = +0.99 (p = 0.0000)
+   par lieu (14 · 32 · 50 · 80) : bien-etre pendant 0.75 · 0.68 · 0.60 · 0.47 ; attachement 0.67 · 0.57 · 0.44 · 0.30
+   Ce n'est pas une decouverte : c'est la regle (dynamics.cherished_attach : m va vers une cible tiree du bien-etre), verifiee en boucle.
+
+LECTURE (ecrite apres avoir lu)
+   Pendant un foyer, son bien-etre tombe tant que l'entree dure (0,94 -> 0,47 a 0,82 selon le foyer et le lieu). Il remonte apres
+   (0,88 a 0,97), pareil qu'elle revienne ou non a quelque chose. Pari « y revenir lui coute un peu » : pas vu (ecarts de -0,01 a
+   +0,02, sans signe constant ; en rappel contre hors rappel : -0,02 a +0,03). Ce que le bien-etre fait : il ecrit ce qu'elle
+   cherit (moins la ou ca coute plus). Elle ne le DEFEND pas : aucun geste correcteur n'agit dessus aujourd'hui.

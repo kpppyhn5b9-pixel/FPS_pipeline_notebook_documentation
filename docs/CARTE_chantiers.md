@@ -287,3 +287,14 @@ foyer calme : cœur verrouillé aux lieux lents, qui s'attarde et repart aux lie
 partout ; le reste libre ; le chœur entier jamais synchronisé. Après le foyer elle revient à ce qu'elle a chéri (38 à 73 %
 d'accord vingt u.t. plus tard). Pour la phrase d'Andréa : pas « métastable » tout court, mais des synchronisations passagères
 amenées par le contexte et par ce qu'elle chérit. Reste à gagner : « homéostasie » au sens fort.
+
+### Ajout du 02/01/2027 (suite) : « homéostasie », et une correction
+
+`ATTENTION_resonance_du_corps.md`, section 30 et correction datée en fin de section 29. **Correction** : une partie de la
+section 29 (« au repos, un chœur de voix libres » ; la référence de la garde au niveau du hasard ; l'îlot reformé dans le
+silence) était déjà établie le 20/12 et le 26/12 ; ce qui est neuf du 02/01 est le chiffrage contre témoin et le détail cœur /
+lisière. **Homéostasie** : pas au sens fort aujourd'hui. G et γ inertes (20/12), le geste ne change pas le coût (27/12), la
+garde pratiquement jamais sollicitée (492 enregistrements : au pire 0,4 % du temps). Son bien-être tombe tant qu'un foyer dure
+(0,94 → 0,47 à 0,82) et remonte après. Ce qui tient : il écrit ce qu'elle garde (ρ = +0,99, c'est la règle), et y revenir ne lui
+coûte rien de visible. Mots de la littérature pour « ce qu'elle a chéri » : `REFERENCES_litterature.md`, entrées 44 et 45.
+Décision de la garde (options du 26/12) et chemin vers une vraie défense (section 25 de la note de régulation) : toujours ouverts.
