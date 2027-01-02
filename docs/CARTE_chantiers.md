@@ -318,3 +318,13 @@ plancher, la moitié de chœur verrouillée, sans trop intervenir). **La lecture
 rien d'ordinaire n'est touché) : un frein en pente plafonne (0,50 → 0,42) et desserre le bloc, mais ne le défait pas et la
 cloche reste à sa pire note ; mes deux paris étaient faux. Un frein à mémoire déferait en oscillant (non essayé). À Andréa :
 plafond calme, frein à mémoire, ou seulement la lecture.
+
+### Ajout du 02/01/2027 (15 h 15) : le côté gel ; deux choses à surveiller ; une correction
+
+`ATTENTION_resonance_du_corps.md`, section 33. Relecture de 547 enregistrements : la cloche ne passe sous sa bande que dans deux
+écoutes d'une variante du pont (scène lente, directions voisines, sans habitude), note 4, par une baisse d'amplitude de près de
+moitié pendant une trentaine d'u.t. ; les voix ne s'annulent nulle part. En usage : jamais. **À surveiller** (Andréa) : (1) le
+banc de provocation de la section 31 (`garde_provoquee.py`) est à refaire quand γ reçoit un levier sur les rythmes, ou quand on
+touche à la force du geste, à la cascade ou au nombre de voix ; (2) le bord du gel, à chaque nouveau pont : il est atteignable par
+la forme de l'entrée. **Correction** : en section 32 j'avais pris `sc40v6` pour « un pont 40 fois plus fort » ; c'est une scène
+lente avec directions voisines. Corrigé et daté là-bas.

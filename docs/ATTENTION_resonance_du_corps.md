@@ -2033,7 +2033,7 @@ sur les runs : corrélation +0,89 avec R ; 0,48 à 0,50 quand R vaut 0,4 à 0,6)
 | foyer calme (71) | **0,45** | 0,22 |
 | foyers qui battent (122), épuisants (29), mobiles (5), qui sautent (3) | 0,31 à 0,41 | 0,17 à 0,19 |
 | après le stimulus : silence, rappels (264) | 0,37 | 0,23 |
-| écoutes de textes, sur les sorties, par fenêtres de 10 u.t. (263 ; le plus haut : pont × 40) | | 0,27 |
+| écoutes de textes, sur les sorties, par fenêtres de 10 u.t. (263 ; le plus haut : une variante du pont, scène lente et directions voisines) | | 0,27 |
 | **provocation : moitié de chœur verrouillée** | descend à 0,42 | **jamais sous 0,49** |
 | provocation : quasi-unisson (garde retirée) | | jamais sous 0,85 |
 
@@ -2085,6 +2085,43 @@ repos, comme la garde du moteur ; tout a été relancé.
 - **Rien n'est changé dans le moteur.**
 
 Sorties : `calib/resonance/resultats/garde_ensemble.txt`, `garde_ensemble_boucle.txt`.
+
+**Correction du 02/01, 15 h 15.** J'avais écrit ici, et dit à Andréa, que l'écoute la plus haute (0,27) était faite « avec un pont
+40 fois plus fort ». C'est faux : `sc40v6` veut dire une scène lente (`SCENE = 40`) avec des directions voisines (`VOISINES = 6`) et
+sans habitude, une variante du pont essayée les 27 et 28/12. Son entrée n'est pas plus forte que l'ordinaire. Le chiffre ne change
+pas ; ce qu'il veut dire, si : la marge est mesurée sur les ponts essayés jusqu'ici, pas sur un pont poussé en force.
+
+## 33. Le côté « gel » de la cloche (02/01/2027)
+
+**Pourquoi.** Les sections 31 et 32 ont regardé un bord de la cloche, l'emballement. Andréa demande de regarder vite l'autre :
+le gel. D'après la note du code (`metrics.py`), deux chemins y mènent : la chute d'amplitude, ou l'annulation des voix entre elles
+(opposition de phase). Nos notes n'en contiennent aucune étude (relu avant). Relecture seule (`calib/resonance/gel.py`).
+
+**Pari écrit avant** : jamais en usage ; s'il y a un gel quelque part, du côté des entrées très agitées.
+
+**Ce que la relecture donne** (547 enregistrements, runs et écoutes, à partir de t = 60) :
+
+- **La cloche ne passe presque jamais sous sa bande.** Sa valeur la plus basse vaut 0,89 à 1,05 fois le centre dans tous les
+  dossiers (la bande commence à 0,74), sauf dans deux écoutes : 0,67 et 0,73, soit la note 4, pendant 7 à 14 u.t.
+- **Ces deux écoutes sont une variante du pont** essayée les 27 et 28/12 : une scène lente (`SCENE` = 40 ou 10), des directions
+  voisines (`VOISINES` = 6), sans habitude. Ce n'est pas une entrée plus forte : son maximum par mot est plus petit que celui
+  d'une écoute ordinaire. C'est sa forme.
+- **Le chemin, dans ces deux écoutes : l'amplitude.** La cloche attendue pour des voix indépendantes de même amplitude y tombe
+  de 1,16 à 0,65 fois le centre (près de moitié) pendant une trentaine d'u.t., puis revient ; le rapport réel / indépendantes
+  reste à 1 : les voix ne s'annulent pas.
+- **Dans les 278 runs** : aucun creux sous la bande. Le creux d'amplitude du chœur reste celui du repos (médiane 1,01), sauf
+  dans les provocations de la section 31 (0,80 pour le quasi-unisson, 0,90 pour la moitié de chœur).
+- **L'annulation entre voix n'est vue nulle part de façon tenue** : réel / indépendantes vaut 0,95 en médiane sur 7784 fenêtres
+  de 10 u.t., jamais moins de 0,70.
+
+**Ce que ça dit.** Pari tenu pour l'usage. La différence avec l'autre bord : l'emballement demandait un geste plus fort, hors de
+portée aujourd'hui ; le gel, lui, a été frôlé par la **forme de l'entrée**, sans rien forcer. Le geste rapproche les phases, rien
+dans le moteur ne les oppose ; c'est par l'amplitude que ce bord est atteignable.
+
+**Non vérifié** : par où l'amplitude baisse sous cette variante du pont (l'enveloppe, qui lit l'écart entre l'attendu et la
+sortie, est une piste ; l'amplitude n'est pas enregistrée dans les écoutes). **À surveiller** : ce bord, à chaque nouveau pont.
+
+Sortie : `calib/resonance/resultats/gel.txt`.
 
 ## Ce que ça dit, pour la question
 

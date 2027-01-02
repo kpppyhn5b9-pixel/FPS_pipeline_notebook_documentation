@@ -1,0 +1,63 @@
+1. LA CLOCHE EST-ELLE DEJA PASSEE SOUS SA BANDE ?  547 enregistrements (runs et ecoutes), a partir de t = 60
+   centre 0.0157 ; sous la bande = valeur < centre / 1.35 = 0.0116 (note 4) ; notes 3, 2, 1 sous centre / 1.70 · 2.50 · 4.00
+   dossier   | fichiers | valeur la plus basse / centre | mediane des medianes / centre | valeur la plus haute / centre | fichiers passes sous la bande
+   bord01    |    3 | 0.94 | 1.12 | 1.38 | 0
+   carte27   |   34 | 0.67 | 1.33 | 2.72 | 1
+   diff27    |   20 | 0.92 | 1.15 | 4.31 | 0
+   dt31      |   16 | 0.97 | 1.18 | 1.57 | 0
+   ec29      |   10 | 0.95 | 1.14 | 1.68 | 0
+   ec31      |    4 | 0.96 | 1.30 | 1.69 | 0
+   ec31b     |   24 | 0.95 | 1.30 | 1.73 | 0
+   g2        |   41 | 0.89 | 1.18 | 2.16 | 0
+   gp02      |   15 | 0.94 | 1.13 | 10.10 | 0
+   hab01     |   26 | 0.93 | 1.12 | 1.42 | 0
+   k         |   39 | 0.94 | 1.21 | 1.63 | 0
+   lect      |    6 | 0.94 | 1.16 | 1.86 | 0
+   lect27    |   32 | 0.92 | 1.16 | 2.56 | 0
+   ond       |   12 | 1.02 | 1.38 | 3.36 | 0
+   ou28      |   72 | 0.92 | 1.13 | 2.51 | 0
+   refa      |   22 | 0.99 | 1.24 | 3.05 | 0
+   reg       |   11 | 0.94 | 1.14 | 2.20 | 0
+   res       |   59 | 0.90 | 1.15 | 2.56 | 0
+   retour    |    1 | 1.05 | 1.29 | 1.54 | 0
+   sS        |   24 | 0.89 | 1.15 | 1.95 | 0
+   sp01      |   14 | 0.93 | 1.12 | 1.51 | 0
+   txt27     |   28 | 0.67 | 1.24 | 2.72 | 1
+   x28       |   34 | 0.67 | 1.16 | 4.31 | 2
+   en tout : la valeur la plus basse vaut 0.67 x le centre (la bande commence a 0.74) ; 4 enregistrements sur 547 sont passes sous la bande
+   les plus bas :
+     carte27   A_sc40v6.npz                       | 0.67 x le centre, note 4 | 13.5 u.t. sous la bande | 
+     txt27     A_sc40v6.npz                       | 0.67 x le centre, note 4 | 13.5 u.t. sous la bande | 
+     x28       A_sc40v6.npz                       | 0.67 x le centre, note 4 | 13.5 u.t. sous la bande | 
+     x28       A_sc10v6_s7.npz                    | 0.73 x le centre, note 4 | 7.5 u.t. sous la bande | 
+
+2. L'AMPLITUDE MOYENNE DU CHOEUR dans les 278 runs ou elle est enregistree : son creux pendant ou apres le stimulus / son creux au repos du meme run
+   mediane 1.01 ; runs ou le creux descend sous 0,9 x celui du repos : 3 ; sous 0,8 x : 1 ; amplitude moyenne pendant le stimulus / au repos : mediane 1.08
+     0.80  gp02 / res_gp_K90_k20_g0.npz
+     0.90  gp02 / res_gp_K50_k20_g1.npz
+     0.90  gp02 / res_gp_K50_k20_g0.npz
+
+3. LEQUEL DES DEUX CHEMINS ?  par fenetres de 10 u.t., dans les runs : cloche reelle contre cloche attendue pour des voix independantes
+   7784 fenetres ; rapport reel / independantes : mediane 0.95, centile 1 : 0.81, minimum 0.70 (1 = ni accord ni annulation ; < 1 = les voix s'annulent)
+   fenetres ou la cloche reelle (non lissee) est sous la bande : 0 sur 7784
+
+4. LES ECOUTES PASSEES SOUS LA BANDE : lequel des deux chemins ? (lu sur les sorties, par fenetres de 10 u.t.)
+   A_sc40v6.npz (texte de t = 20 a 343) ; avant : voix independantes 1.16 x le centre
+     t = 120 | cloche du moteur 0.78 x le centre | attendue pour des voix independantes de meme amplitude 0.69 | reel / independantes 1.07
+     t = 130 | cloche du moteur 0.67 x le centre | attendue pour des voix independantes de meme amplitude 0.65 | reel / independantes 0.99
+     t = 140 | cloche du moteur 0.67 x le centre | attendue pour des voix independantes de meme amplitude 0.87 | reel / independantes 1.03
+     t = 150 | cloche du moteur 0.78 x le centre | attendue pour des voix independantes de meme amplitude 1.10 | reel / independantes 1.11
+   A_sc10v6_s7.npz (texte de t = 20 a 343) ; avant : voix independantes 1.06 x le centre
+     t = 120 | cloche du moteur 0.74 x le centre | attendue pour des voix independantes de meme amplitude 0.76 | reel / independantes 0.96
+     t = 130 | cloche du moteur 0.73 x le centre | attendue pour des voix independantes de meme amplitude 0.80 | reel / independantes 1.11
+   (reel / independantes proche de 1 : les voix ne s'annulent pas ; c'est l'amplitude qui a baisse)
+
+LECTURE (ecrite apres avoir lu)
+   Pari tenu : en usage, la cloche ne passe jamais sous sa bande. Sur 547 enregistrements, seules deux ecoutes distinctes y passent (note 4,
+   au plus bas 0,67 x le centre, 7 a 14 u.t.), toutes deux avec une VARIANTE DU PONT essayee les 27 et 28/12 : une scene lente (SCENE = 40 ou 10),
+   des directions voisines (VOISINES = 6), sans habitude. Ce n'est pas une entree plus forte (son maximum par mot est plus petit que l'ordinaire) :
+   c'est sa forme. Le chemin : l'amplitude, qui y baisse de pres de moitie pendant une trentaine d'u.t. puis revient ; les voix ne s'annulent pas.
+   Dans les runs, aucun creux sous
+   la bande ; l'amplitude ne baisse (creux a 0,80 x) que dans le quasi-unisson provoque de la section 31. L'annulation entre voix n'a ete
+   vue nulle part de facon tenue (reel / independantes : 0,95 en mediane, jamais sous 0,70 sur 10 u.t.).
+   Non verifie : par ou l'amplitude baisse sous cette variante du pont (l'enveloppe, qui lit l'ecart entre l'attendu et la sortie, est une piste).
