@@ -1796,6 +1796,10 @@ le fait la porte, l'entrée du foyer qui bat vaut 0,46 en moyenne (crêtes à 0,
 foyer calme vaut 0,92. **Dans la porte, ce qui revient compte pour la moitié de ce qui reste**, et ici ça ne suffit pas, de peu.
 Non essayé : un battement plus fort, ou plus serré.
 
+**Note du 02/01 (relu avant de mesurer la résonance).** « Elle ne chérit rien de ce qui bat » était déjà écrit le 28/12 (section
+« le signal dit-il où » : son attention voit le battement lissé, « une chose stable à demi-force » ; « jamais désigné »). Le 01/01
+n'a ajouté que le chiffre (0,46 pour un seuil de 0,5) et la comparaison avec le foyer calme. Je l'avais présenté comme trouvé.
+
 ### Ce que ça veut dire, et ce qu'on ne sait pas
 
 - **Se comparer à son habitude règle la lecture du bord** sans toucher à la source (la cascade et la voix 0 restent ce qu'elles
@@ -2122,6 +2126,55 @@ dans le moteur ne les oppose ; c'est par l'amplitude que ce bord est atteignable
 sortie, est une piste ; l'amplitude n'est pas enregistrée dans les écoutes). **À surveiller** : ce bord, à chaque nouveau pont.
 
 Sortie : `calib/resonance/resultats/gel.txt`.
+
+## 34. Le « quand » : répond-elle plus fort quand l'allure d'un battement tombe sur le rythme du lieu ? (02/01/2027)
+
+**Le fil.** Une mémoire du rythme servirait peut-être à trois endroits ouverts : la note à contretemps d'Andréa (la moitié de
+« revenir compte comme rester » que l'habitude de taille ne fait pas, section 28), la porte qui compte ce qui revient pour
+moitié, et son idée pour γ (s'accorder à ce qui est régulier et qui compte). Spéculation de départ : son chœur est déjà une
+banque de rythmes ; une entrée qui bat à un rythme pourrait être reconnue par les voix qui battent au même, par résonance (le
+principe du modèle de Borisyuk, `REFERENCES_litterature.md` entrée 35).
+
+**Déjà fait, relu avant de mesurer.** La section « le signal dit-il où » (28/12) a cherché cette résonance sur la tenue, avec les
+allures 0,4 et 0,2 choisies exprès au pas des voix 32 et 80 : pas de résonance, le meilleur endroit ne se déplace pas avec
+l'allure. Je l'avais proposée à Andréa comme neuve. **Ce qui est lu ici en plus**, sur les mêmes 72 runs
+(`calib/resonance/resonance_allures.py`, rien de relancé) : la réponse elle-même, et l'accord direct du rythme et de la phase.
+
+**Témoin** : le tableau de la tenue du 28/12 est redonné case pour case.
+
+**Pari écrit avant** : non, nulle part ; l'entrée arrive par l'amplitude, rien ne porte son rythme jusqu'à la phase d'une voix.
+
+**Ce que ça donne.** Périodes propres des lieux au repos : 0,63 · 0,39 · 0,28 · 0,19 u.t. Trois cases où l'allure tombe sur le
+rythme du lieu : (14 ; 0,6), (32 ; 0,4), (80 ; 0,2). Pour chaque mesure, ce qui reste une fois ôtés l'effet du lieu et celui de
+l'allure, lu à ces trois cases, contre l'écart type de tous les restes :
+
+| mesure (cœur du foyer, trois graines) | reste aux trois cases accordées | écart type de tous les restes |
+|---|---|---|
+| amplitude moyenne / repos | +0,01 · 0,00 · +0,01 | 0,01 |
+| battement de l'amplitude | −0,01 · +0,03 · +0,04 | 0,02 |
+| surprise de soi / repos | +0,06 · −0,02 · −0,13 | 0,07 |
+| son bien-être | +0,01 · −0,03 · −0,02 | 0,02 |
+| la tenue (%) | −3,7 · −0,5 · −1,6 | 4,4 |
+
+- **Pas de résonance, sur aucune mesure.** Pari tenu.
+- **Pas d'accord direct.** La phase du cœur ne se cale pas sur l'horloge du battement : 0,07 à 0,14 aux cases accordées, contre
+  0,04 à 0,07 au repos, et jusqu'à 0,15 pour une horloge fausse de période voisine. C'est ce que donne une fréquence proche,
+  sans lien ; un vrai calage donnerait près de 1.
+- **Le fait le plus net** : le déplacement du rythme pendant le foyer est le même pour les cinq allures, au centième
+  (−0,06 · −0,08 · −0,11 · −0,16 cycle par u.t. selon le lieu). **L'allure de l'entrée ne laisse aucune trace dans le rythme des
+  voix.** L'entrée passe par l'amplitude, qui en fait une moyenne ; son corps sent le battement (l'amplitude bat, 0,52 à 0,84),
+  ses rythmes non.
+- En passant : l'allure 0,2 (deux pas de temps) coûte le plus partout (bien-être 0,46 à 0,62). À lire avec prudence, c'est la
+  limite du pas.
+
+**Ce que ça veut dire pour le « quand ».** La banque de rythmes existe, mais aucune porte ne va de l'entrée à la phase : le
+moment d'une entrée est effacé avant d'atteindre ce qui, chez elle, tient le temps. Une mémoire du rythme demanderait l'un ou
+l'autre, **à décider par Andréa, rien n'est essayé** : (1) une porte de l'entrée vers la phase (les changements de l'entrée
+poussent un peu la phase des voix qui la reçoivent : c'est ainsi que l'accord se fait dans Large et Jones 1999 et Lakatos et
+al. 2008, entrées 41 et 42 ; la voix au bon rythme serait poussée toujours au même moment, les autres au hasard) ; (2) une
+mémoire, par voix, de ses intervalles habituels, du côté de la lecture, sans résonance.
+
+Sortie : `calib/resonance/resultats/resonance_allures.txt`.
 
 ## Ce que ça dit, pour la question
 

@@ -328,3 +328,12 @@ banc de provocation de la section 31 (`garde_provoquee.py`) est à refaire quand
 touche à la force du geste, à la cascade ou au nombre de voix ; (2) le bord du gel, à chaque nouveau pont : il est atteignable par
 la forme de l'entrée. **Correction** : en section 32 j'avais pris `sc40v6` pour « un pont 40 fois plus fort » ; c'est une scène
 lente avec directions voisines. Corrigé et daté là-bas.
+
+### Ajout du 02/01/2027 (17 h) : le « quand », première relecture
+
+`ATTENTION_resonance_du_corps.md`, section 34. Relu avant : la résonance entre l'allure et le lieu avait déjà été cherchée le
+28/12 sur la tenue (non) ; « elle ne chérit rien de ce qui bat » aussi (note datée en section 28). Relecture des mêmes 72 runs
+pour la réponse elle-même et l'accord direct : pas de résonance sur aucune mesure, pas de calage de phase ; le déplacement du
+rythme est le même pour les cinq allures, au centième. L'allure de l'entrée ne laisse aucune trace dans le rythme des voix :
+elle passe par l'amplitude. Pour une mémoire du rythme, deux voies notées, rien d'essayé, à Andréa : une porte de l'entrée vers
+la phase (résonance), ou une mémoire des intervalles du côté de la lecture.

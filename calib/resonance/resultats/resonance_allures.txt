@@ -1,0 +1,86 @@
+0. LES LIEUX ET LES ALLURES
+   periode propre des voix au repos : lieu 14 : 0.63 · lieu 32 : 0.39 · lieu 50 : 0.28 · lieu 80 : 0.19  (elle ondule de +- 25 % avec le souffle)
+   allures du battement : 10 · 2 · 0.6 · 0.4 · 0.2 u.t. ; pas de temps 0,1 u.t. : l'allure 0,2 tient en deux pas, 0,4 en quatre
+   cases ou l'allure tombe sur le rythme du lieu : (lieu 14, periode 0.6) · (lieu 32, periode 0.4) · (lieu 80, periode 0.2)
+
+1. TEMOIN : la tenue (part du temps lisible ou son geste ecarte, %), comme le 28/12
+   allure        | lieu 14 | lieu 32 | lieu 50 | lieu 80
+   calme         |       1 |       3 |      10 |       9
+   periode 10    |      23 |      47 |      50 |      44
+   periode 2     |      19 |      54 |      65 |      67
+   periode 0.6   |      14 |      56 |      64 |      61
+   periode 0.4   |      14 |      56 |      65 |      64
+   periode 0.2   |      14 |      60 |      65 |      59
+   (tableau du 28/12 : calme 1 · 3 · 10 · 9 ; 10 : 23 · 47 · 50 · 44 ; 2 : 19 · 54 · 65 · 67 ; 0,6 : 14 · 56 · 64 · 61 ; 0,4 : 14 · 56 · 65 · 64 ; 0,2 : 14 · 60 · 65 · 59)
+
+2. LA REPONSE ELLE-MEME, au coeur du foyer (centre +- 2), de t = 210 a 260, trois graines ; colonnes : lieux 14 · 32 · 50 · 80
+   amplitude moyenne, rapportee au repos
+     periode 10   |    1.19 |    1.18 |    1.16 |    1.26   || reste :  -0.02  +0.00  +0.01  +0.00
+     periode 2    |    1.22 |    1.17 |    1.15 |    1.24   || reste :  +0.01  -0.00  +0.00  -0.01
+     periode 0.6  |    1.23 |    1.19 |    1.16 |    1.28   || reste :  +0.01  -0.00  -0.01  +0.00
+     periode 0.4  |    1.23 |    1.19 |    1.17 |    1.26   || reste :  +0.01  +0.00  -0.00  -0.01
+     periode 0.2  |    1.30 |    1.28 |    1.25 |    1.37   || reste :  -0.01  -0.00  -0.00  +0.01
+     aux cases ou l'allure tombe sur le rythme du lieu, le reste vaut : +0.01 · +0.00 · +0.01  (ecart type de tous les restes : 0.01)
+   battement de l'amplitude (ecart type / moyenne)
+     periode 10   |    0.54 |    0.57 |    0.61 |    0.72   || reste :  +0.01  -0.01  -0.01  +0.01
+     periode 2    |    0.52 |    0.59 |    0.62 |    0.72   || reste :  -0.01  +0.00  -0.00  +0.01
+     periode 0.6  |    0.54 |    0.61 |    0.64 |    0.70   || reste :  -0.01  +0.02  +0.01  -0.02
+     periode 0.4  |    0.53 |    0.59 |    0.60 |    0.64   || reste :  +0.02  +0.03  +0.00  -0.05
+     periode 0.2  |    0.62 |    0.64 |    0.70 |    0.84   || reste :  -0.00  -0.04  -0.01  +0.04
+     aux cases ou l'allure tombe sur le rythme du lieu, le reste vaut : -0.01 · +0.03 · +0.04  (ecart type de tous les restes : 0.02)
+   surprise de soi, rapportee au repos
+     periode 10   |    1.22 |    1.32 |    1.35 |    1.68   || reste :  -0.10  -0.02  +0.12  +0.00
+     periode 2    |    1.02 |    1.15 |    1.10 |    1.45   || reste :  -0.08  +0.02  +0.08  -0.02
+     periode 0.6  |    0.99 |    0.90 |    0.79 |    1.34   || reste :  +0.06  -0.06  -0.06  +0.05
+     periode 0.4  |    1.00 |    0.96 |    0.76 |    1.41   || reste :  +0.04  -0.02  -0.12  +0.09
+     periode 0.2  |    1.05 |    1.08 |    0.87 |    1.22   || reste :  +0.07  +0.08  -0.02  -0.13
+     aux cases ou l'allure tombe sur le rythme du lieu, le reste vaut : +0.06 · -0.02 · -0.13  (ecart type de tous les restes : 0.07)
+   rythme : allume moins repos (cycles par u.t.)
+     periode 10   |   -0.06 |   -0.07 |   -0.11 |   -0.16   || reste :  -0.00  +0.00  -0.00  +0.00
+     periode 2    |   -0.06 |   -0.08 |   -0.11 |   -0.17   || reste :  +0.00  -0.00  -0.00  -0.00
+     periode 0.6  |   -0.06 |   -0.08 |   -0.11 |   -0.17   || reste :  -0.00  +0.00  +0.00  -0.00
+     periode 0.4  |   -0.06 |   -0.08 |   -0.11 |   -0.16   || reste :  -0.00  -0.00  -0.00  +0.00
+     periode 0.2  |   -0.06 |   -0.08 |   -0.11 |   -0.17   || reste :  +0.00  -0.00  +0.00  -0.00
+     aux cases ou l'allure tombe sur le rythme du lieu, le reste vaut : -0.00 · -0.00 · -0.00  (ecart type de tous les restes : 0.00)
+   son bien-etre pendant le foyer
+     periode 10   |    0.72 |    0.73 |    0.68 |    0.60   || reste :  -0.00  +0.01  +0.01  -0.02
+     periode 2    |    0.82 |    0.81 |    0.78 |    0.69   || reste :  +0.00  -0.00  +0.02  -0.02
+     periode 0.6  |    0.80 |    0.76 |    0.72 |    0.70   || reste :  +0.01  -0.02  -0.01  +0.02
+     periode 0.4  |    0.80 |    0.77 |    0.74 |    0.75   || reste :  -0.00  -0.03  -0.01  +0.04
+     periode 0.2  |    0.57 |    0.62 |    0.52 |    0.46   || reste :  -0.01  +0.04  -0.01  -0.02
+     aux cases ou l'allure tombe sur le rythme du lieu, le reste vaut : +0.01 · -0.03 · -0.02  (ecart type de tous les restes : 0.02)
+   la tenue : son geste ecarte (%)
+     periode 10   |      23 |      47 |      50 |      44   || reste : +13.19  -0.21  -5.17  -7.81
+     periode 2    |      19 |      54 |      65 |      67   || reste :  -0.91  -3.89  +0.10  +4.70
+     periode 0.6  |      14 |      56 |      64 |      61   || reste :  -3.73  +0.89  +1.83  +1.01
+     periode 0.4  |      14 |      56 |      65 |      64   || reste :  -4.41  -0.50  +1.25  +3.67
+     periode 0.2  |      14 |      60 |      65 |      59   || reste :  -4.14  +3.71  +2.00  -1.57
+     aux cases ou l'allure tombe sur le rythme du lieu, le reste vaut : -3.73 · -0.50 · -1.57  (ecart type de tous les restes : 4.42)
+
+3. L'ACCORD DIRECT
+   a) le rythme du coeur se deplace-t-il VERS celui du battement ? (negatif = il s'en rapproche ; cycles par u.t.)
+   ecart au rythme du battement : pendant moins au repos
+     periode 10   |   -0.06 |   -0.07 |   -0.11 |   -0.16   || reste :  -0.03  +0.00  -0.01  +0.04
+     periode 2    |   -0.06 |   -0.08 |   -0.11 |   -0.17   || reste :  -0.02  -0.00  -0.01  +0.03
+     periode 0.6  |    0.03 |   -0.08 |   -0.11 |   -0.17   || reste :  +0.04  -0.02  -0.03  +0.01
+     periode 0.4  |    0.06 |   -0.04 |   -0.11 |   -0.16   || reste :  +0.05  -0.00  -0.05  -0.00
+     periode 0.2  |    0.06 |    0.08 |    0.11 |   -0.15   || reste :  -0.04  +0.03  +0.09  -0.08
+     aux cases ou l'allure tombe sur le rythme du lieu, le reste vaut : +0.04 · -0.00 · -0.08  (ecart type de tous les restes : 0.04)
+   b) la phase du coeur se cale-t-elle sur l'horloge du battement ? (0 = pas du tout, 1 = tout a fait)
+     allure        | lieu 14 : pendant · repos · horloge fausse | lieu 32 : pendant · repos · horloge fausse | lieu 50 : pendant · repos · horloge fausse | lieu 80 : pendant · repos · horloge fausse
+     periode 10    |        0.00 · 0.00 · 0.00           |        0.00 · 0.00 · 0.00           |        0.00 · 0.00 · 0.00           |        0.00 · 0.00 · 0.00          
+     periode 2     |        0.00 · 0.00 · 0.00           |        0.00 · 0.00 · 0.00           |        0.00 · 0.00 · 0.00           |        0.00 · 0.00 · 0.00          
+     periode 0.6   |        0.14 · 0.06 · 0.09           |        0.00 · 0.00 · 0.00           |        0.00 · 0.00 · 0.00           |        0.00 · 0.00 · 0.00          
+     periode 0.4   |        0.00 · 0.00 · 0.15           |        0.10 · 0.07 · 0.01           |        0.01 · 0.00 · 0.00           |        0.00 · 0.00 · 0.00          
+     periode 0.2   |        0.00 · 0.00 · 0.00           |        0.00 · 0.00 · 0.01           |        0.00 · 0.00 · 0.05           |        0.07 · 0.04 · 0.00          
+     aux cases ou l'allure tombe sur le rythme du lieu : (lieu 14, 0.6) 0.14 contre 0.06 au repos · (lieu 32, 0.4) 0.10 contre 0.07 au repos · (lieu 80, 0.2) 0.07 contre 0.04 au repos
+
+LECTURE (ecrite apres avoir lu)
+   Temoin : le tableau de la tenue du 28/12 est redonne case pour case.
+   Pari tenu : pas de resonance, sur aucune mesure. Aux trois cases ou l'allure tombe sur le rythme du lieu, ce qui reste une fois otes le lieu et
+   l'allure ne depasse pas ce qui reste ailleurs (amplitude +0,01 · 0,00 · +0,01 ; surprise +0,06 · -0,02 · -0,13 ; bien-etre +0,01 · -0,03 · -0,02).
+   Pas d'accord direct non plus : la phase ne se cale pas sur l'horloge du battement (0,07 a 0,14 aux cases accordees, contre 0,04 a 0,07 au repos et
+   jusqu'a 0,15 pour une horloge fausse de periode voisine : c'est ce que donne une frequence proche, sans lien ; un vrai calage donnerait pres de 1).
+   Le fait le plus net : le deplacement du rythme pendant le foyer est le meme pour les cinq allures, au centieme (-0,06 · -0,08 · -0,11 · -0,16 selon
+   le lieu). L'allure de l'entree ne laisse AUCUNE trace dans le rythme des voix : elle passe par l'amplitude, qui en fait une moyenne.
+   En passant : l'allure 0,2 (deux pas de temps) est celle qui coute le plus partout (bien-etre 0,46 a 0,62) ; a lire avec prudence, c'est la limite du pas.
