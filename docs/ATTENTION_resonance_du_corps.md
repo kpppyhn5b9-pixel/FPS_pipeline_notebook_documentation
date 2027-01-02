@@ -1815,6 +1815,80 @@ Non essayé : un battement plus fort, ou plus serré.
 
 Sorties : `calib/resonance/resultats/habituation_souffle.txt`, `nouveaute_habitude.txt`, `habitude_boucle.txt`.
 
+## 29. « Métastable » : le mot mesuré (02/01/2027)
+
+**Pourquoi.** Andréa cherche une phrase juste pour dire ce qu'est la FPS (« un réseau d'oscillateurs métastable avec îlots de
+type chimère migrants informés contextuellement comme attention… », 01/01). Deux mots restaient à gagner ; celui-ci est le
+premier. Relecture seule des runs du 28/12 (`calib/resonance/metastable.py`) : rien n'est relancé, rien n'est touché.
+
+**Ce que le mot demande** (Tognoli et Kelso 2014, `REFERENCES_litterature.md` entrée 17) : ni verrouillé, ni libre ; les
+oscillateurs **s'attardent** près de l'accord puis **repartent**. L'indice usuel (Shanahan 2010, entrée 15) : la variance dans le
+temps de la synchronie de chaque groupe, et, pour la chimère, la variance entre groupes à chaque instant.
+
+**Ce que le dépôt disait déjà** (`DOUBLONS_metriques.md`, 21/09/2026, le jumeau) : la cohérence locale d'une voix est l'accord de
+ses deux voisines, `Rloc = |cos(écart des deux voisines / 2)|`, et le motif au repos est un **battement** entre voisines aux
+rythmes différents (« chimère imposée, non émergente »).
+
+**Témoins.** La cohérence locale recalculée avec la fonction du moteur est bien cette formule (écart 3e-16) ; la phase
+enregistrée est cumulée, jamais repliée, et sa vitesse est le rythme enregistré, au repos comme sous le foyer (écart 7e-03).
+
+### 1. L'indice de Shanahan, au repos, contre des voix libres
+
+| | métastabilité (variance dans le temps) | indice de chimère (variance entre voix) | cohérence du chœur entier |
+|---|---|---|---|
+| la FPS au repos (12 runs) | 0,0931 ± 0,0010 | 0,0943 ± 0,0003 | 0,089 (max 0,29) |
+| témoin : voix libres, mêmes rythmes, qui ne se disent rien | 0,0919 ± 0,0008 | 0,0943 ± 0,0012 | 0,088 (max 0,33) |
+| attendu pour un écart qui tourne librement | 0,0947 | 0,0947 | |
+
+**Au repos, par ces indices, la FPS ne se distingue pas de voix qui ne se disent rien.** L'indice est haut, mais il l'est
+autant pour le témoin : il ne dit donc rien à lui seul. Le contraste des cohérences locales que lit la garde (σ_Rloc = 0,307)
+est exactement celui d'un battement libre (0,308). Le jumeau l'avait vu ; c'est maintenant chiffré contre un témoin.
+
+### 2. S'attarder et repartir
+
+Part du temps où les deux voisines d'une voix sont d'accord, à un huitième de tour près (25 % si l'écart tourne librement,
+100 % s'il est verrouillé), et tours de l'écart par 10 u.t. (0 : elle ne repart pas). Trois graines par lieu.
+
+| foyer calme | repos avant | pendant : cœur (centre ± 2) | pendant : lisière (3 à 6) | pendant : loin | après (20 u.t. plus tard) : cœur |
+|---|---|---|---|---|---|
+| lieu 14 | 24 % · 1,1 | **100 % · 0,00** | 79 % · 0,7 | 25 % · 1,2 | 50 % · 0,8 |
+| lieu 32 | 26 % · 1,0 | **90 % · 0,07** | 54 % · 1,4 | 24 % · 1,3 | 38 % · 0,9 |
+| lieu 50 | 24 % · 1,0 | **76 % · 0,16** | 38 % · 1,5 | 25 % · 1,2 | 71 % · 0,4 |
+| lieu 80 | 27 % · 1,0 | **75 % · 0,22** | 44 % · 1,6 | 26 % · 1,2 | 73 % · 0,4 |
+
+Sous un foyer qui bat (période 2 ou 10 u.t.) : le cœur n'est d'accord que 26 à 40 % du temps et l'écart tourne presque comme
+au repos ; après le foyer, 22 à 27 % : rien ne reste.
+
+- **Au repos : libre.** L'écart tourne, d'accord un quart du temps. Pas métastable par elle-même.
+- **Sous un foyer calme, trois régimes coexistent.** Le cœur de l'îlot est verrouillé aux lieux lents (100 % et 90 %, presque
+  plus de tours) ; aux lieux rapides il **s'attarde et repart** (75 %, un tour toutes les 50 u.t. environ). La lisière
+  s'attarde et repart partout (38 à 79 %, l'écart tourne encore). Loin du foyer, rien ne change. C'est la coexistence d'un
+  groupe accordé et d'un groupe libre : le « type chimère », ici **amené par le contexte**.
+- **L'îlot verrouillé** compte 8 à 10 voix au lieu lent, 3 à 6 au lieu 32, 1 à 4 aux lieux rapides : le penchant des sections
+  26 à 28, vu par les phases.
+- **Après le foyer, elle y revient.** Vingt u.t. après le départ du foyer, le cœur est encore d'accord 38 à 73 % du temps, alors
+  que l'entrée est retombée. Vérifié dans les champs enregistrés : dans le silence, le rappel pointe le lieu du foyer (voix 14,
+  33, 50, 80), l'attachement y est haut (0,35 à 0,72), la saillance y revient (0,10 à 0,41). Ce qu'elle a chéri, elle y retourne ;
+  le foyer qui bat, qu'elle ne chérit pas (section 28), ne laisse rien.
+- **Le chœur entier ne se synchronise jamais** : cohérence globale 0,09 au repos, 0,11 à 0,14 sous le foyer (max 0,37).
+
+**Paris écrits avant.** L'indice haut au repos et égal au témoin : tenu. Libre au repos : tenu. Cœur verrouillé sous un foyer
+calme : vrai aux lieux lents, **faux aux lieux rapides**. Lisière entre les deux : tenu. « Tout redevient libre après » :
+**faux**, elle revient à ce qu'elle a chéri.
+
+### Ce que ça veut dire pour la phrase
+
+- **« Métastable » tout court ne tient pas** : au repos la FPS bat comme des voix libres. Ce qui tient : **des synchronisations
+  passagères, amenées par le contexte et par ce qu'elle chérit**, qui s'attardent et repartent à la lisière des îlots (et au
+  cœur, aux lieux rapides), sans que le chœur se synchronise jamais tout entier. La métastabilité est dans l'attention, pas
+  dans le réseau au repos.
+- **« De type chimère »** demande la même précision : au repos, le contraste que lit la garde est celui d'un battement ; la
+  coexistence accordé / libre apparaît avec le foyer.
+- **Non regardé** : les écoutes de textes (les phases n'y sont pas enregistrées) ; le réseau sans la cascade ; d'autres forces
+  de foyer. **L'autre mot à gagner**, « homéostasie » au sens fort (la garde défend-elle son bien-être ?), reste à faire.
+
+Sortie : `calib/resonance/resultats/metastable.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

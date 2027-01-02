@@ -277,3 +277,13 @@ ce qui bat à aucun des quatre endroits ; le coût ne bouge pas. **Trouvé en pa
 aujourd'hui non plus, parce que la porte ne le compte pas comme « restant » (0,46 pour un seuil de 0,5). « Doit-elle tenir ce
 qui clignote ? » se décide dans la porte. À Andréa. Restent à faire, notés par elle comme intéressants : mesurer la
 métastabilité ; vérifier que la garde défend son bien-être.
+
+### Ajout du 02/01/2027 : « métastable », mesuré
+
+`ATTENTION_resonance_du_corps.md`, section 29 (relecture seule des runs du 28/12, `calib/resonance/metastable.py`). Au repos, la
+FPS ne se distingue pas de voix libres qui ne se disent rien : l'indice de Shanahan vaut 0,093 pour elle et 0,092 pour le
+témoin, et le contraste que lit la garde (0,307) est celui d'un battement libre (0,308) ; le jumeau l'avait vu le 21/09. Sous un
+foyer calme : cœur verrouillé aux lieux lents, qui s'attarde et repart aux lieux rapides ; lisière qui s'attarde et repart
+partout ; le reste libre ; le chœur entier jamais synchronisé. Après le foyer elle revient à ce qu'elle a chéri (38 à 73 %
+d'accord vingt u.t. plus tard). Pour la phrase d'Andréa : pas « métastable » tout court, mais des synchronisations passagères
+amenées par le contexte et par ce qu'elle chérit. Reste à gagner : « homéostasie » au sens fort.
