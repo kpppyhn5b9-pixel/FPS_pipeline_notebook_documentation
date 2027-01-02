@@ -308,3 +308,13 @@ la garde freine 82 % du temps et empêche le quasi-unisson (27 voix contre 88) :
 Angles morts : une moitié de chœur verrouillée (cloche à sa pire note, garde à 0,99) ; la cloche sort de sa bande sans que la
 garde réagisse. Son bien-être ne voit pas la perte d'identité (le quasi-unisson est calme). Le retour après est structurel. Les
 options de la garde du 26/12 restent à Andréa.
+
+### Ajout du 02/01/2027 (15 h) : une seconde lecture pour la garde, la cohérence du chœur entier
+
+`ATTENTION_resonance_du_corps.md`, section 32 (idée d'Andréa : « la garde gagnerait à défendre la cloche » ; son critère : un
+plancher, la moitié de chœur verrouillée, sans trop intervenir). **La lecture** : relue sur 272 runs et 263 écoutes, lissée sur
+2 u.t., elle reste sous 0,23 pour tout l'ordinaire (0,27 pour les écoutes) et ne descend pas sous 0,49 pour la moitié de chœur ;
+à l'instant, pas de marge (pointes à 0,45 sous un foyer calme). **Les mains**, essayées en mémoire (une graine, témoins exacts :
+rien d'ordinaire n'est touché) : un frein en pente plafonne (0,50 → 0,42) et desserre le bloc, mais ne le défait pas et la
+cloche reste à sa pire note ; mes deux paris étaient faux. Un frein à mémoire déferait en oscillant (non essayé). À Andréa :
+plafond calme, frein à mémoire, ou seulement la lecture.

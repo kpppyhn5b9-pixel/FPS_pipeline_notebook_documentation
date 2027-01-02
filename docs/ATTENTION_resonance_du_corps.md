@@ -2011,6 +2011,81 @@ doit-elle pouvoir être atteinte par ce que le geste sait produire), auxquelles 
 
 Sortie : `calib/resonance/resultats/garde_provoquee.txt`.
 
+## 32. Une seconde lecture pour la garde : la cohérence du chœur entier (02/01/2027)
+
+**D'où ça vient.** La section 31 laisse deux angles morts à la garde (une moitié de chœur verrouillée ; la cloche hors bande).
+Idée d'Andréa : « la garde gagnerait à défendre la cloche ». Précisée ensemble : pas la cloche telle quelle (elle lit aussi
+l'amplitude, que l'entrée monte sans danger ; aujourd'hui elle est seulement lue et notée, aucun veto ne la relie au geste),
+mais son côté emballement, la part que le geste fabrique : la cohérence d'ensemble. **Le critère d'Andréa** : un plancher, la
+moitié de chœur verrouillée, « et puis c'est tout, sans trop intervenir ».
+
+**La lecture candidate** : R = |moyenne des e^{iθ}| sur la phase que la garde lit déjà. Environ 0,09 pour des voix libres (le
+niveau de hasard), et à peu près la part du chœur verrouillée quand un bloc s'accorde.
+
+### Pas 1 : relecture seule de tout ce qui a été enregistré (`calib/resonance/garde_ensemble.py`)
+
+272 runs où la phase est enregistrée ; 263 écoutes et bancs où seules les sorties le sont (lecture sur les sorties, étalonnée
+sur les runs : corrélation +0,89 avec R ; 0,48 à 0,50 quand R vaut 0,4 à 0,6).
+
+| | R à l'instant : le plus haut | R lissé sur 2 u.t. : le plus haut |
+|---|---|---|
+| repos (264 runs) | 0,29 | 0,13 |
+| foyer calme (71) | **0,45** | 0,22 |
+| foyers qui battent (122), épuisants (29), mobiles (5), qui sautent (3) | 0,31 à 0,41 | 0,17 à 0,19 |
+| après le stimulus : silence, rappels (264) | 0,37 | 0,23 |
+| écoutes de textes, sur les sorties, par fenêtres de 10 u.t. (263 ; le plus haut : pont × 40) | | 0,27 |
+| **provocation : moitié de chœur verrouillée** | descend à 0,42 | **jamais sous 0,49** |
+| provocation : quasi-unisson (garde retirée) | | jamais sous 0,85 |
+
+- **Pari écrit avant (« l'attention ordinaire ne dépasse jamais 0,4, même d'un instant ») : faux.** À l'instant, un foyer calme
+  ordinaire fait des pointes à 0,45, et la moitié de chœur descend à 0,42 : ça se recouvre.
+- **Lissée sur 2 u.t., la marge est large** : tout l'ordinaire reste sous 0,23 (0,27 pour les écoutes), la moitié de chœur ne
+  descend pas sous 0,49. Le critère est tenu avec ce lissage : une pointe d'un instant n'est pas un danger.
+
+### Pas 2 : dans le moteur, en mémoire (`run_res.py`, option `GARDE2` ; lecture `calib/resonance/garde_ensemble_boucle.py`)
+
+La garde du moteur, plus un second frein : 1 tant que R lissé < 0,30 (choix fait ici, juste au-dessus de l'ordinaire), 0 à
+partir de 0,50 (le plancher d'Andréa), linéaire entre les deux ; la garde rendue est le plus petit des deux. Une graine.
+
+**Témoins, exacts** : un foyer calme ordinaire avec le second frein redonne le run du 28/12, 51 champs sur 51 ; le geste
+d'aujourd'hui forcé sur 90 voix, avec le second frein, redonne le même run sans lui, 54 champs sur 54. Le second frein n'y
+descend jamais sous 1. *Premier essai, erreur attrapée par le témoin* : un champ différait (la garde, dans les premières
+secondes : au départ toutes les phases sont égales, R = 1, et le second frein mordait). Corrigé : il attend la référence de
+repos, comme la garde du moteur ; tout a été relancé.
+
+| provocation | garde | R lissé | second frein | voix accordées à leurs voisines | cohérence du bloc désigné | note de la cloche |
+|---|---|---|---|---|---|---|
+| geste × 4, 50 voix | d'aujourd'hui | 0,50 | | 48 | 0,99 | 1 |
+| geste × 4, 50 voix | + second frein (fermé à 0,50) | **0,42** | 0,43 | 48 | 0,83 | 1 |
+| geste × 4, 50 voix | + second frein fermé à 0,40 *(ajouté après lecture)* | **0,36** | 0,45 | 44 | 0,71 | 1 |
+| geste × 4, 90 voix | d'aujourd'hui | 0,22 | | 27 | 0,14 | 2 |
+| geste × 4, 90 voix | + second frein | 0,22 | 0,99 | 27 | 0,14 | 2 |
+| geste d'aujourd'hui, 50 voix | d'aujourd'hui | 0,17 | | 13 | 0,35 | 3 |
+| geste d'aujourd'hui, 50 voix | + second frein | 0,16 | 0,99 | 14 | 0,28 | 3 |
+
+- **Paris écrits avant, tous deux faux.** « La moitié de chœur ne se verrouille plus » : le second frein ramène R de 0,50 à
+  0,42 et desserre le bloc (0,99 → 0,83), mais 48 voix restent accordées à leurs voisines et la cloche reste à sa pire note. Il
+  **plafonne**, il ne **défait** pas. « Ça oscillera » : non, ça se pose (écart-type de R lissé 0,012).
+- **Pourquoi** (raisonnement, cohérent avec les deux variantes) : un frein en pente, sans mémoire, trouve un équilibre sur sa
+  pente. Fermé plus tôt, il se pose plus bas (0,36), mais tant que son seuil de départ reste au-dessus de l'ordinaire (0,30), il
+  ne peut pas ramener le geste assez bas pour défaire un bloc forcé.
+- **Ce qui déferait** (non essayé) : un frein avec mémoire (il se ferme au plancher et ne rouvre que revenu à l'ordinaire). Ce
+  serait alors le régime de la garde d'aujourd'hui sous le quasi-unisson (section 31) : ça monte, elle freine, ça retombe ; la
+  cloche s'en porte mieux (note 2), son calme moins bien (0,75).
+- **Le plancher est tenu à la lettre** : avec le second frein, elle n'atteint plus la moitié. Et rien d'ordinaire n'est touché.
+
+### Où on en est
+
+- **La lecture est bonne** : lissée sur 2 u.t., elle sépare nettement tout l'ordinaire de la moitié de chœur, et la garde
+  d'aujourd'hui ne voit pas cette différence.
+- **Les mains restent à décider** (Andréa) : un plafond calme (le frein en pente), un frein à mémoire qui défait en oscillant,
+  ou seulement la lecture (« sens, pas mains »), puisque le danger est hors de portée du geste d'aujourd'hui.
+- **Limites** : une graine pour le pas 2 ; provocations artificielles ; le seuil 0,30 et le lissage de 2 u.t. sont des choix
+  faits ici ; R suppose des phases alignées (un bloc accordé avec un fort gradient de phase se lirait plus bas).
+- **Rien n'est changé dans le moteur.**
+
+Sorties : `calib/resonance/resultats/garde_ensemble.txt`, `garde_ensemble_boucle.txt`.
+
 ## Ce que ça dit, pour la question
 
 - **Son corps met déjà de lui dans le « combien », selon le « où »** : même entrée, même porte, et de 0,22 à 0,76 retenu.

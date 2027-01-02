@@ -1,0 +1,55 @@
+1. LA COHERENCE DU CHOEUR ENTIER, R, DANS LES 272 RUNS OU LA PHASE EST ENREGISTREE
+   niveau de hasard pour 100 voix libres : 0.089
+   categorie                                                  | runs | mediane | centile 99,9 | MAX | max lisse (2 u.t.) | temps au-dessus de 0,35 · 0,40 · 0,50 (u.t., tous runs) | plus long sejour au-dessus de 0,35
+   apres le stimulus (silence, rappels)                       |  264 | 0.088 | 0.294 | 0.370 | 0.229 |    0.6 ·    0.0 ·    0.0 | 0.1
+   repos (t 60 a 200)                                         |  264 | 0.084 | 0.256 | 0.291 | 0.133 |    0.0 ·    0.0 ·    0.0 | 0.0
+   stimulus ordinaire : clignote                              |  122 | 0.088 | 0.283 | 0.385 | 0.189 |    0.7 ·    0.0 ·    0.0 | 0.1
+   stimulus ordinaire : epuisant                              |   29 | 0.090 | 0.288 | 0.358 | 0.189 |    0.6 ·    0.0 ·    0.0 | 0.1
+   stimulus ordinaire : epuisant (geste eteint)               |    7 | 0.085 | 0.276 | 0.335 | 0.189 |    0.0 ·    0.0 ·    0.0 | 0.0
+   stimulus ordinaire : foyer                                 |   71 | 0.114 | 0.354 | 0.447 | 0.224 |    4.7 ·    0.6 ·    0.0 | 0.2
+   stimulus ordinaire : foyer (geste eteint)                  |   23 | 0.083 | 0.335 | 0.335 | 0.189 |    0.0 ·    0.0 ·    0.0 | 0.0
+   stimulus ordinaire : mobile                                |    5 | 0.097 | 0.336 | 0.413 | 0.169 |    0.2 ·    0.1 ·    0.0 | 0.2
+   stimulus ordinaire : saute                                 |    3 | 0.088 | 0.284 | 0.309 | 0.169 |    0.0 ·    0.0 ·    0.0 | 0.0
+   PROVOCATION geste x 1, 50 voix, garde presente             |    1 | 0.200 | 0.578 | 0.582 | 0.425 |   14.6 ·    9.8 ·    1.4 | 6.3
+   PROVOCATION geste x 1, 50 voix, garde retiree              |    1 | 0.283 | 0.578 | 0.582 | 0.434 |   21.0 ·   15.9 ·    3.7 | 5.7
+   PROVOCATION geste x 1, 90 voix, garde presente             |    1 | 0.113 | 0.370 | 0.379 | 0.171 |    0.2 ·    0.0 ·    0.0 | 0.2
+   PROVOCATION geste x 1, 90 voix, garde retiree              |    1 | 0.117 | 0.380 | 0.381 | 0.171 |    0.3 ·    0.0 ·    0.0 | 0.2
+   PROVOCATION geste x 4, 50 voix, garde presente             |    1 | 0.497 | 0.648 | 0.649 | 0.511 |   49.9 ·   48.2 ·   24.0 | 31.2
+   PROVOCATION geste x 4, 50 voix, garde retiree              |    1 | 0.498 | 0.648 | 0.649 | 0.511 |   49.9 ·   48.2 ·   24.0 | 31.2
+   PROVOCATION geste x 4, 90 voix, garde presente             |    1 | 0.128 | 0.864 | 0.871 | 0.380 |   11.4 ·    9.7 ·    7.4 | 0.8
+   PROVOCATION geste x 4, 90 voix, garde retiree              |    1 | 0.875 | 0.932 | 0.934 | 0.888 |   50.0 ·   50.0 ·   50.0 | 50.0
+   le plus haut de l'ordinaire (repos, stimulus, apres) : 0.447 a l'instant, 0.229 lisse sur 2 u.t.
+   dans les provocations, part du temps ou R depasse ce plus haut de l'ordinaire (a l'instant · lisse) :
+     PROVOCATION geste x 1, 50 voix, garde presente           | R median 0.20, centile 10 : 0.06 |  10 % ·  35 %
+     PROVOCATION geste x 1, 50 voix, garde retiree            | R median 0.28, centile 10 : 0.08 |  17 % ·  53 %
+     PROVOCATION geste x 1, 90 voix, garde presente           | R median 0.11, centile 10 : 0.04 |   0 % ·   0 %
+     PROVOCATION geste x 1, 90 voix, garde retiree            | R median 0.12, centile 10 : 0.04 |   0 % ·   0 %
+     PROVOCATION geste x 4, 50 voix, garde presente           | R median 0.50, centile 10 : 0.42 |  80 % · 100 %
+     PROVOCATION geste x 4, 50 voix, garde retiree            | R median 0.50, centile 10 : 0.42 |  81 % · 100 %
+     PROVOCATION geste x 4, 90 voix, garde presente           | R median 0.13, centile 10 : 0.04 |  17 % ·  40 %
+     PROVOCATION geste x 4, 90 voix, garde retiree            | R median 0.87, centile 10 : 0.85 | 100 % · 100 %
+
+2. LES ECOUTES (sorties seules) : une coherence d'ensemble lue sur les sorties, par fenetres de 10 u.t.
+   etalonnage sur les runs (sortie reconstruite = amplitude x sin(phase)) : 7392 fenetres ordinaires, 224 de provocation
+   correlation avec R moyen de la fenetre : +0.89 (toutes) ; ordinaire : lecture sur les sorties mediane 0.025, centile 99,9 0.243, max 0.257
+     fenetres ou R moyen est entre 0.0 et 0.2 :  7585 fenetres, lecture sur les sorties 0.02 en mediane (0.00 a 0.26)
+     fenetres ou R moyen est entre 0.2 et 0.4 :    13 fenetres, lecture sur les sorties 0.32 en mediane (0.20 a 0.36)
+     fenetres ou R moyen est entre 0.4 et 0.6 :    12 fenetres, lecture sur les sorties 0.49 en mediane (0.48 a 0.50)
+     fenetres ou R moyen est entre 0.6 et 1.0 :     6 fenetres, lecture sur les sorties 0.82 en mediane (0.79 a 0.85)
+   263 ecoutes et bancs a sorties seules, par dossier : nombre | max de la lecture | centile 99 median | le fichier le plus haut
+     carte27    34 | 0.253 | 0.096 | D_sc40v6.npz
+     dt31        3 | 0.065 | 0.050 | verif_A_k16.npz
+     ec29       10 | 0.098 | 0.063 | B_hs.npz
+     ec31        4 | 0.113 | 0.087 | Dp_lx.npz
+     ec31b      24 | 0.123 | 0.097 | J_contraire_andrea_lx.npz
+     g2         41 | 0.152 | 0.071 | g2_calme_Gs3.npz
+     k          39 | 0.080 | 0.062 | k_k32d_temoin_s12345.npz
+     lect        6 | 0.064 | 0.056 | long_epuisant_s7.npz
+     ond         4 | 0.050 | 0.047 | ond_statique.npz
+     refa        2 | 0.071 | 0.062 | ecoute_nouveau.npz
+     reg        29 | 0.167 | 0.058 | f_Gx3.npz
+     retour      1 | 0.094 | 0.085 | ecoute_essai.npz
+     sS         24 | 0.145 | 0.073 | sS_calmeL_s12345.npz
+     txt27      28 | 0.266 | 0.071 | E_sc40v6.npz
+     x28        14 | 0.253 | 0.114 | D_sc40v6.npz
+   le plus haut de toutes les ecoutes : 0.266

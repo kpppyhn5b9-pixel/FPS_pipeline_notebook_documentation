@@ -18,6 +18,9 @@ Autres foyers (27/12) : GAIN, LARGEUR (foyer, epuisant) · BRUIT (epuisant : eca
 SURPRISE=tout|amplitude|rythme (01/01/2027) : la surprise de soi a deux parts, l'amplitude (uA) et le rythme (uf). Avec cette option, la NOUVEAUTE DU GESTE
           (dynamics.attention_saliency_parts, enveloppee en memoire) recoit |uA| + |uf| (`tout` : le temoin, qui doit redonner le run d'origine), |uA| seule ou |uf| seule ;
           les deux parts sont rangees (`uA`, `uf`). A chaque pas on verifie que la surprise que le moteur passe a la saillance est bien |uA| + |uf|. Sans SURPRISE, rien ne change.
+GARDE2=1 (02/01/2027, apres-midi) : une SECONDE LECTURE pour la garde, en memoire (garde_ensemble.py, section 32 ; critere d'Andrea : un plancher, la moitie de choeur verrouillee,
+          « et puis c'est tout, sans trop intervenir »). R = |moyenne des e^{i theta}| sur la phase que la garde lit deja, lissee sur TAU_R (2 u.t.) ; le frein vaut 1 tant que
+          R lisse < R_BAS (0,30), 0 a partir de R_HAUT (0,50), lineaire entre les deux ; la garde rendue est le plus petit des deux freins. Sans GARDE2, rien ne change.
 SAILLANCE_FORCEE=K, GARDE=0, K0=x (02/01/2027) : provoquer la garde (garde_provoquee.py ; question d'Andrea : une garde jamais sollicitee, est-ce de l'homeostasie ?).
           SAILLANCE_FORCEE=K : de t = 200 a 260, la saillance vaut 1 sur K voix voisines centrees sur la strate demandee (contexte et nouveaute forces a 1 a la sortie de
           `attention_saliency_parts`), quoi que dise l'entree : le geste est force a designer ces voix. GARDE=0 : `attention_guard` rend toujours 1 (le frein est retire) ; ce que la
@@ -112,10 +115,18 @@ if SAILL_F:
             c_=np.array(c_,dtype=float); nu_=np.array(nu_,dtype=float); c_[BLOC]=1.0; nu_[BLOC]=1.0
         return c_,nu_
     dynamics.attention_saliency_parts=sp_f
-if GARDE_OFF or SAILL_F or K0_ENV:
-    C['gv']=np.nan; C['lgv']=[]; _gd=dynamics.attention_guard
+GARDE2=(os.environ.get('GARDE2')=='1')            # (02/01/2027) la seconde lecture de la garde : la coherence du choeur entier, lissee
+if GARDE_OFF or SAILL_F or K0_ENV or GARDE2:
+    C['gv']=np.nan; C['lgv']=[]; C['g2']=1.0; C['lg2']=[]; C['Rl']=None; C['lR']=[]; _gd=dynamics.attention_guard
+    R_BAS=float(os.environ.get('R_BAS',0.30)); R_HAUT=float(os.environ.get('R_HAUT',0.50)); TAU_R=float(os.environ.get('TAU_R',2.0)); DT_G=float(cfg['system']['dt'])
     def gd(sigma, sigma_ref):
-        v=_gd(sigma, sigma_ref); C['gv']=float(v); return 1.0 if GARDE_OFF else v
+        v=_gd(sigma, sigma_ref); C['gv']=float(v)
+        if C['theta'] is not None:                       # la phase que la garde vient de lire (capturee par local_coherence, appelee juste avant)
+            R_=float(np.abs(np.exp(1j*np.asarray(C['theta'],dtype=float)).mean())); C['Rl']=R_ if C['Rl'] is None else C['Rl']+(DT_G/TAU_R)*(R_-C['Rl'])
+            # comme la garde du moteur, le second frein attend que la reference de repos soit prise (t >= 60) : au depart toutes les phases sont egales (R = 1), ce n'est pas un danger
+            C['g2']=1.0 if (sigma_ref is None) else float(np.clip((R_HAUT-C['Rl'])/(R_HAUT-R_BAS),0.0,1.0))
+        if GARDE_OFF: return 1.0
+        return min(v, C['g2']) if GARDE2 else v
     dynamics.attention_guard=gd
 _ctx=dynamics.cherished_context
 def ctx(st, In_t, *a, **k):
@@ -131,7 +142,7 @@ def capte(t, An, fn, phi, ph, conf, **k):
     rc=np.zeros(N,dtype=bool); ch=C['ch']
     if ch is not None and ch.get('recall_comp') is not None: rc[np.asarray(ch['recall_comp'])]=True
     C['rc'].append(rc)
-    if GARDE_OFF or SAILL_F or K0_ENV: C['lgv'].append(C['gv'])
+    if GARDE_OFF or SAILL_F or K0_ENV or GARDE2: C['lgv'].append(C['gv']); C['lg2'].append(C['g2']); C['lR'].append(np.nan if C['Rl'] is None else C['Rl'])
     if NOUVEAUTE: C['lnu'].append(C['nu'].copy() if C['nu'] is not None else np.full(N,np.nan)); C['lh'].append(C['hab'].copy() if C['hab'] is not None else np.full(N,np.nan))
     if SURPRISE: C['lA'].append(C['uA'].copy() if C['uA'] is not None else np.full(N,np.nan)); C['lf'].append(C['uf'].copy() if C['uf'] is not None else np.full(N,np.nan))
     return r
@@ -150,7 +161,7 @@ XTRA={}
 if PARVOIX:                                        # un appel par pas, dans l'ordre : verifie contre la colonne du moteur
     assert len(XR['r'])==n, (len(XR['r']), n); _a=np.asarray(XR['agg']); _b=g('attention_lect_resserrement'); assert np.array_equal(_a,_b,equal_nan=True)
     XTRA=dict(xr=np.asarray(XR['r'],dtype=np.float32), xn=np.asarray(XR['n'],dtype=np.int16))
-if GARDE_OFF or SAILL_F or K0_ENV: XTRA.update(garde_vraie=np.asarray(C['lgv'],dtype=float), garde_retiree=GARDE_OFF, saillance_forcee=(int(SAILL_F) if SAILL_F else 0), k0=float(cfg['attention']['K0']))
+if GARDE_OFF or SAILL_F or K0_ENV or GARDE2: XTRA.update(garde_vraie=np.asarray(C['lgv'],dtype=float), garde_retiree=GARDE_OFF, saillance_forcee=(int(SAILL_F) if SAILL_F else 0), k0=float(cfg['attention']['K0']), garde2=GARDE2, frein2=np.asarray(C['lg2'],dtype=float), R_lisse=np.asarray(C['lR'],dtype=float), r_bas=R_BAS, r_haut=R_HAUT, tau_r=TAU_R)
 if SAILL_F: assert C['nsf']==n, ('la saillance n est pas appelee une fois par pas', C['nsf'], n)
 if NOUVEAUTE: assert C['nsp']==n, ('la saillance n est pas appelee une fois par pas', C['nsp'], n); XTRA.update(nu_geste=np.asarray(C['lnu'],dtype=np.float32), hab=np.asarray(C['lh'],dtype=np.float32), nouveaute_geste=NOUVEAUTE, tau_h=TAU_H)
 if SURPRISE: XTRA.update(uA=np.asarray(C['lA'],dtype=np.float32), uf=np.asarray(C['lf'],dtype=np.float32), surprise_geste=SURPRISE)
